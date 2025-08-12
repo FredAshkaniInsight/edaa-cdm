@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: LH_D365_SC
+    tables:
+      - name: inventlocation
+      - name: met_industrykeysetup
+      - name: inventlocationlogisticslocation
+      - name: logisticslocation
+      - name: logisticspostaladdress

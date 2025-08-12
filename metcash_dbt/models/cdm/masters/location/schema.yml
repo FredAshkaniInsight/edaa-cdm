@@ -1,0 +1,113 @@
+version: 2
+
+models:
+  - name: dim_location_base
+    config:
+      pre_hook: >
+        CREATE TABLE IF NOT EXISTS dim_location_base (
+          LOCATION_SK LONG, 
+          DATAAREA_ID STRING, 
+          BUS_PILLAR_CD STRING, 
+          PILLAR_STATE_CD STRING, 
+          BRANCH_NUM STRING, 
+          BRANCH_SHORT_NM STRING, 
+          WAREHOUSE_BRANCH_CD STRING, 
+          DIVISION_CD STRING, 
+          DISTRIBUTION_CENTRE_CD STRING, 
+          WAREHOUSE_CD STRING, 
+          CHAMBER_NM STRING, 
+          PRIM_ST_LINE STRING, 
+          PRIM_LOCY_NM STRING, 
+          PRIM_POST_CD STRING, 
+          PRIM_PHONE_NUM STRING, 
+          PRIM_FAX_NUM STRING, 
+          ACTIVE_FLAG STRING, 
+          LIQ_LIC_NUM STRING, 
+          SOURCE_SYSTEM_CD STRING, 
+          EFF_START_DT TIMESTAMP, 
+          EFF_END_DT TIMESTAMP, 
+          IS_CURRENT BOOLEAN, 
+          IS_DELETED BOOLEAN, 
+          CREATED_DT TIMESTAMP, 
+          UPDATED_DT TIMESTAMP, 
+          CREATED_BY STRING, 
+          UPDATED_BY STRING, 
+          LOCATION_HASH_KEY STRING, 
+          CHANGE_HASH_KEY STRING, 
+          rn INT 
+        )
+  - name: dim_location_merge
+    config:
+      pre_hook: >
+        CREATE TABLE IF NOT EXISTS dim_location_merge (
+          LOCATION_SK LONG, 
+          DATAAREA_ID STRING, 
+          BUS_PILLAR_CD STRING, 
+          PILLAR_STATE_CD STRING, 
+          BRANCH_NUM STRING, 
+          BRANCH_SHORT_NM STRING, 
+          WAREHOUSE_BRANCH_CD STRING, 
+          DIVISION_CD STRING, 
+          DISTRIBUTION_CENTRE_CD STRING, 
+          WAREHOUSE_CD STRING, 
+          CHAMBER_NM STRING, 
+          PRIM_ST_LINE STRING, 
+          PRIM_LOCY_NM STRING, 
+          PRIM_POST_CD STRING, 
+          PRIM_PHONE_NUM STRING, 
+          PRIM_FAX_NUM STRING, 
+          ACTIVE_FLAG STRING, 
+          LIQ_LIC_NUM STRING, 
+          SOURCE_SYSTEM_CD STRING, 
+          EFF_START_DT TIMESTAMP, 
+          EFF_END_DT TIMESTAMP, 
+          IS_CURRENT BOOLEAN, 
+          IS_DELETED BOOLEAN, 
+          CREATED_DT TIMESTAMP, 
+          UPDATED_DT TIMESTAMP, 
+          CREATED_BY STRING, 
+          UPDATED_BY STRING, 
+          LOCATION_HASH_KEY STRING, 
+          CHANGE_HASH_KEY STRING, 
+          rn INT 
+        )
+  - name: dim_location
+    config:
+      pre_hook: >
+        CREATE TABLE IF NOT EXISTS dim_location (
+          LOCATION_SK LONG, 
+          DATAAREA_ID STRING, 
+          BUS_PILLAR_CD STRING, 
+          PILLAR_STATE_CD STRING, 
+          BRANCH_NUM STRING, 
+          BRANCH_SHORT_NM STRING, 
+          WAREHOUSE_BRANCH_CD STRING, 
+          DIVISION_CD STRING, 
+          DISTRIBUTION_CENTRE_CD STRING, 
+          WAREHOUSE_CD STRING, 
+          CHAMBER_NM STRING, 
+          PRIM_ST_LINE STRING, 
+          PRIM_LOCY_NM STRING, 
+          PRIM_POST_CD STRING, 
+          PRIM_PHONE_NUM STRING, 
+          PRIM_FAX_NUM STRING, 
+          ACTIVE_FLAG STRING, 
+          LIQ_LIC_NUM STRING, 
+          SOURCE_SYSTEM_CD STRING, 
+          EFF_START_DT TIMESTAMP, 
+          EFF_END_DT TIMESTAMP, 
+          IS_CURRENT BOOLEAN, 
+          IS_DELETED BOOLEAN, 
+          CREATED_DT TIMESTAMP, 
+          UPDATED_DT TIMESTAMP, 
+          CREATED_BY STRING, 
+          UPDATED_BY STRING, 
+          LOCATION_HASH_KEY STRING, 
+          CHANGE_HASH_KEY STRING, 
+          rn INT 
+        )
+    columns:
+      - name: LOCATION_SK
+        tests:
+          - not_null
+          - unique

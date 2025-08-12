@@ -1,0 +1,7 @@
+version: 2
+
+sources:
+  - name: LH_CDM_STG
+    tables:
+      - name: HANA_DIM_BRANCH
+      - name: HANA_DIM_STORE
