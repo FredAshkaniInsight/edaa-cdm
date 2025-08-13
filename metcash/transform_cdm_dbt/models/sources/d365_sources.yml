@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: LH_D365_SC
+  - name: lh_d365_sc
     tables:
       - name: inventlocation
       - name: met_industrykeysetup

@@ -1,6 +1,6 @@
 {{
     config(
-    materialized = 'table',
+    materialized = 'incremental',
     incremental_strategy = 'merge',
     unique_key = ['BRANCH_NUM', 'LOCATION_HASH_KEY', 'ACTIVE_FLAG'],
     )
@@ -102,16 +102,16 @@ CTE_D365 AS (
         'MANUAL' AS UPDATED_BY, 
         NULL AS SOURCE_SYSTEM_CD, 
         NULL AS UPSERT_FLAG 
-    FROM {{ source('LH_D365_SC', 'inventlocation')}} il 
-    LEFT JOIN {{ source('LH_D365_SC', 'met_industrykeysetup')}} mik
+    FROM {{ source('lh_d365_sc', 'inventlocation')}} il 
+    LEFT JOIN {{ source('lh_d365_sc', 'met_industrykeysetup')}} mik
         ON il.metwhsubentity = mik.met_industrykey 
-    LEFT JOIN {{ source('LH_D365_SC', 'inventlocationlogisticslocation')}} illl
+    LEFT JOIN {{ source('lh_d365_sc', 'inventlocationlogisticslocation')}} illl
         ON il.recid = illl.inventlocation
         AND il.partition = illl.partition        
-    LEFT JOIN {{ source('LH_D365_SC', 'logisticslocation')}} ll
+    LEFT JOIN {{ source('lh_d365_sc', 'logisticslocation')}} ll
         ON illl.location = ll.recid
         AND il.partition = ll.partition        
-    LEFT JOIN {{ source('LH_D365_SC', 'logisticspostaladdress')}} lpa
+    LEFT JOIN {{ source('lh_d365_sc', 'logisticspostaladdress')}} lpa
         ON ll.recid = lpa.location
         AND il.partition = lpa.partition        
     WHERE il.dataareaid IN (1000, 2000) -- Check if we need to add 8000 (Corporate) 
@@ -123,7 +123,7 @@ CTE_D365 AS (
     AND lpa.validto >= current_date() 
 ),
 
-/* This CTE selects data from LH_CDM_STG.HANA_DIM_BRANCH */
+/* This CTE selects data from lh_cdm_stg.HANA_DIM_BRANCH */
 
 CTE_HANA AS ( 
     SELECT
@@ -197,7 +197,7 @@ CTE_HANA AS (
         UPDATED_BY, 
         SOURCE_SYSTEM_CD, 
         UPSERT_FLAG 
-    FROM {{ source('LH_CDM_STG', 'HANA_DIM_BRANCH') }}
+    FROM {{ source('lh_cdm_stg', 'HANA_DIM_BRANCH') }}
 ),
 
 /* This CTE combines data from D365 and HANA using UNION operations .*/
