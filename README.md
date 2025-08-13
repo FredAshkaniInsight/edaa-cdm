@@ -60,7 +60,7 @@ ingen_fab deploy deploy
 # Generate and convert metadata
 ingen_fab deploy get-metadata --all 
 
-ingen_fab dbt convert-metadata --dbt-project transform_cdm_dbt
+ingen_fab dbt convert-metadata --project-dir transform_cdm_dbt
 
 
 # Build dbt project and initialise profile. Once prompted select edw (LH_CDM_CMN) Lakehouse by number
@@ -70,7 +70,7 @@ ingen_fab dbt exec -- stage run build --project-dir transform_cdm_dbt
 ingen_fab dbt exec -- stage run post-scripts --project-dir transform_cdm_dbt
 
 # Create Fabric notebook to be deployed to workspace
-ingen_fab dbt create-notebooks --dbt-project transform_cdm_dbt
+ingen_fab dbt create-notebooks --project-dir transform_cdm_dbt
 
 # Deploy notebooks if needed to workspace
 ingen_fab deploy deploy
