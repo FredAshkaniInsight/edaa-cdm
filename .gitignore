@@ -1,0 +1,8 @@
+output/
+.venv/
+target/
+/target/
+**/target/
+metcash/transform_cdm/target
+metaextracts/
+logs/

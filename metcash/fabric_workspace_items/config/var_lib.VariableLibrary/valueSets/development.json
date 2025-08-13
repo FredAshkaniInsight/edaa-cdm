@@ -1,0 +1,82 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/variableLibrary/definition/valueSet/1.0.0/schema.json",
+  "name": "development",
+  "variableOverrides": [
+    {
+      "name": "fabric_environment",
+      "value": "development"
+    },
+    {
+      "name": "fabric_deployment_workspace_id",
+      "value": "b4acaa0d-3264-474d-816c-044055e88f21"
+    },
+    {
+      "name": "config_workspace_name",
+      "value": "EDAA_CDM_DEV_012"
+    },
+    {
+      "name": "config_workspace_id",
+      "value": "b4acaa0d-3264-474d-816c-044055e88f21"
+    },
+    {
+      "name": "config_wh_workspace_id",
+      "value": "b4acaa0d-3264-474d-816c-044055e88f21"
+    },
+    {
+      "name": "config_lakehouse_name",
+      "value": "config"
+    },
+    {
+      "name": "config_lakehouse_id",
+      "value": "d2fd7d1d-e9d8-4e3e-b2ba-5fbe59a681a4"
+    },
+    {
+      "name": "config_wh_warehouse_name",
+      "value": "config_wh"
+    },
+    {
+      "name": "config_wh_warehouse_id",
+      "value": "5d44d163-591a-4045-be72-40bc6d8b536a"
+    },
+    {
+      "name": "raw_lh_workspace_id",
+      "value": "b4acaa0d-3264-474d-816c-044055e88f21"
+    },
+    {
+      "name": "raw_lh_lakehouse_name",
+      "value": "LH_CDM_STG"
+    },
+    {
+      "name": "raw_lh_lakehouse_id",
+      "value": "75a4735d-6018-43b3-822a-cbe6ca490edf"
+    },
+    {
+      "name": "raw_wh_workspace_id",
+      "value": "b4acaa0d-3264-474d-816c-044055e88f21"
+    },
+    {
+      "name": "raw_wh_warehouse_id",
+      "value": "REPLACE_WITH_RAW_WAREHOUSE_GUID"
+    },
+    {
+      "name": "edw_workspace_id",
+      "value": "b4acaa0d-3264-474d-816c-044055e88f21"
+    },
+    {
+      "name": "edw_lakehouse_name",
+      "value": "LH_CDM_CMN"
+    },
+    {
+      "name": "edw_lakehouse_id",
+      "value": "8205da55-7a02-48d4-8a27-504c268c5770"
+    },
+    {
+      "name": "edw_warehouse_name",
+      "value": "edw"
+    },
+    {
+      "name": "edw_warehouse_id",
+      "value": "REPLACE_WITH_EDW_WAREHOUSE_GUID"
+    }
+  ]
+}

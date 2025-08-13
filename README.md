@@ -1,20 +1,84 @@
 # Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+TODO 
+
+# User Guides
+- [Insight's Ingenious for Fabric](https://blog.insight-services-apac.dev/Insight_Ingenious_For_Fabric/)
+- [Insight's DbtFabricSparkNb](https://blog.insight-services-apac.dev/APAC-Capability-DAI-DbtFabricSparkNb/)
 
 # Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+## Prerequisites
+- Python 3.12+
+- Git
+- Microsoft Fabric workspace
+
+## Installation
+### Create and activate virtual environment
+```pwsh
+# Create a virtual environment
+python -m venv .venv
+
+./.venv/Scripts/Activate.ps1
+```
+
+### Install dependencies
+
+#### Method 1: uv (Recommended)
+
+```bash
+# Install uv if you haven't already
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+uv pip install -r requirements.txt --prerelease=allow 
+```
+
+#### Method 2: Using pip
+```pwsh
+pip install -r requirements.txt
+```
+
+
+### Initialise development environment
+#### Environment Variables
+```pwsh
+# Project Location
+$ENV:FABRIC_WORKSPACE_REPO_DIR="./metcash"
+
+# Target environment
+$ENV:FABRIC_ENVIRONMENT="development"
+```
+#### Define and sync deployment workspace to codebase
+```pwsh
+# Initialise deployment workspace
+ingen_fab init workspace --workspace-name <workspace_name>
+
+# Sync workspace to codebase
+ingen_fab deploy deploy
+```
+
+#### Initialise dbt project
+```pwsh
+# Generate and convert metadata
+ingen_fab deploy get-metadata --all 
+
+ingen_fab dbt convert-metadata --dbt-project transform_cdm
+
+
+# Build dbt project and initialise profile. Once prompted select edw (LH_CDM_CMN) Lakehouse by number
+ingen_fab dbt exec -- stage run build --project-dir transform_cdm
+
+# Generate Fabric notebooks to prepare for deployment
+ingen_fab dbt exec -- stage run post-scripts --project-dir transform_cdm
+
+# Create Fabric notebook to be deployed to workspace
+ingen_fab dbt create-notebooks --dbt-project transform_cdm
+
+# Deploy notebooks if needed to workspace
+ingen_fab deploy deploy
+
+```
 
 # Build and Test
-TODO: Describe and show how to build your code and run the tests. 
+TODO
 
 # Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
-
-If you want to learn more about creating good readme files then refer the following [guidelines](https://docs.microsoft.com/en-us/azure/devops/repos/git/create-a-readme?view=azure-devops). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)
+TODO
