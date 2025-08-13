@@ -44,7 +44,7 @@
     },
     {
       "name": "raw_lh_lakehouse_name",
-      "value": "LH_CDM_STG"
+      "value": "lh_cdm_stg"
     },
     {
       "name": "raw_lh_lakehouse_id",
@@ -64,7 +64,7 @@
     },
     {
       "name": "edw_lakehouse_name",
-      "value": "LH_CDM_CMN"
+      "value": "lh_cdm_cmn"
     },
     {
       "name": "edw_lakehouse_id",
