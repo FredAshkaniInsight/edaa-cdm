@@ -19,7 +19,7 @@
 # MAGIC %%configure
 # MAGIC {
 # MAGIC     "defaultLakehouse": {  
-# MAGIC         "name": "sample_lh",
+# MAGIC         "name": "LH_CDM_CMN",
 # MAGIC     }
 # MAGIC }
 

@@ -19,7 +19,7 @@
 # MAGIC %%configure
 # MAGIC {
 # MAGIC     "defaultLakehouse": {  
-# MAGIC         "name": "sample_lh",
+# MAGIC         "name": "LH_CDM_CMN",
 # MAGIC     }
 # MAGIC }
 
@@ -89,8 +89,8 @@ import uuid
 
 # CELL ********************
 
-gv_lakehouse = 'sample_lh'
-gv_log_lakehouse = 'Lakehouse'
+gv_lakehouse = 'LH_CDM_CMN'
+gv_log_lakehouse = 'LH_CDM_CMN'
 
 # METADATA ********************
 
