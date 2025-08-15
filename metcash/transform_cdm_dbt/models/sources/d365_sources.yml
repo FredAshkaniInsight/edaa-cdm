@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+  - name: lh_sc_d365
+    tables:
+      - name: inventlocation
+      - name: met_industrykeysetup
+      - name: inventlocationlogisticslocation
+      - name: logisticslocation
+      - name: logisticspostaladdress
+      - name: metvendsitesettingssetup
+      - name: inventbuyergroup
+      - name: hcmworker
+      - name: dirpartytable
+  - name: lh_d365_sc
+    tables:
+      - name: inventlocation
+      - name: met_industrykeysetup
+      - name: inventlocationlogisticslocation
+      - name: logisticslocation
+      - name: logisticspostaladdress
+      - name: metvendsitesettingssetup
+      - name: inventbuyergroup
+      - name: hcmworker
+      - name: dirpartytable

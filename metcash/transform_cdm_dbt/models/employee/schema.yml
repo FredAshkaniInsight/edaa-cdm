@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: dim_employee
+    # Enable once query has been fixed
+    #columns:
+    #  - name: dataareaid
+    #    tests:
+    #      - not_null
+    #      - unique
