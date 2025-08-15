@@ -190,7 +190,8 @@ for s in sql.split(';\n'):
 
 
 sql = '''
-    create or replace temporary view dim_location_base__dbt_tmp as
+        create or replace table lh_cdm_cmn.dim_location_base
+      as
 WITH fabric_seq_start AS ( 
     SELECT 2000000000 AS FABRICSEQSTART 
 ),
@@ -834,34 +835,6 @@ for s in sql.split(';\n'):
 # META   "language_group": "synapse_pyspark"
 # META }
 
-# CELL ********************
-
-
-sql = '''
-    -- back compat for old kwarg name
-  merge into lh_cdm_cmn.dim_location_base as DBT_INTERNAL_DEST
-      using dim_location_base__dbt_tmp as DBT_INTERNAL_SOURCE
-      on 
-                  DBT_INTERNAL_SOURCE.BRANCH_NUM = DBT_INTERNAL_DEST.BRANCH_NUM
-               and 
-                  DBT_INTERNAL_SOURCE.LOCATION_HASH_KEY = DBT_INTERNAL_DEST.LOCATION_HASH_KEY
-               and 
-                  DBT_INTERNAL_SOURCE.ACTIVE_FLAG = DBT_INTERNAL_DEST.ACTIVE_FLAG
-      when matched then update set
-         * 
-      when not matched then insert *'''
-
-for s in sql.split(';\n'):
-    spark.sql(s)
-
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
 # MARKDOWN ********************
 
 # # 🛑 Execution Stop
@@ -941,7 +914,8 @@ mssparkutils.notebook.exit("value string")
 # CELL ********************
 
 # MAGIC %%sql
-# MAGIC     create or replace temporary view dim_location_base__dbt_tmp as
+# MAGIC         create or replace table lh_cdm_cmn.dim_location_base
+# MAGIC       as
 # MAGIC WITH fabric_seq_start AS ( 
 # MAGIC     SELECT 2000000000 AS FABRICSEQSTART 
 # MAGIC ),
@@ -1573,29 +1547,6 @@ mssparkutils.notebook.exit("value string")
 # MAGIC     CHANGE_HASH_KEY, 
 # MAGIC     rn 
 # MAGIC FROM CTE_Deduped_SRC
-
-# METADATA ********************
-
-# META {
-# META   "language": "sparksql",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
-# MAGIC %%sql
-# MAGIC     -- back compat for old kwarg name
-# MAGIC   merge into lh_cdm_cmn.dim_location_base as DBT_INTERNAL_DEST
-# MAGIC       using dim_location_base__dbt_tmp as DBT_INTERNAL_SOURCE
-# MAGIC       on 
-# MAGIC                   DBT_INTERNAL_SOURCE.BRANCH_NUM = DBT_INTERNAL_DEST.BRANCH_NUM
-# MAGIC                and 
-# MAGIC                   DBT_INTERNAL_SOURCE.LOCATION_HASH_KEY = DBT_INTERNAL_DEST.LOCATION_HASH_KEY
-# MAGIC                and 
-# MAGIC                   DBT_INTERNAL_SOURCE.ACTIVE_FLAG = DBT_INTERNAL_DEST.ACTIVE_FLAG
-# MAGIC       when matched then update set
-# MAGIC          * 
-# MAGIC       when not matched then insert *
 
 # METADATA ********************
 

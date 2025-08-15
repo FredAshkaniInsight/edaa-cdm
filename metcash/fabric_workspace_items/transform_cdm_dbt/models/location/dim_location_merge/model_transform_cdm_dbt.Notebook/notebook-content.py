@@ -190,7 +190,8 @@ for s in sql.split(';\n'):
 
 
 sql = '''
-    create or replace temporary view dim_location_merge__dbt_tmp as
+        create or replace table lh_cdm_cmn.dim_location_merge
+      as
 SELECT
     SRC.LOCATION_SK, 
     SRC.DATAAREA_ID, 
@@ -228,34 +229,6 @@ LEFT JOIN lh_cdm_cmn.dim_location_merge TGT
     AND SRC.LOCATION_HASH_KEY = TGT.LOCATION_HASH_KEY
     AND SRC.CHANGE_HASH_KEY <> TGT.CHANGE_HASH_KEY
 WHERE SRC.rn = 1'''
-
-for s in sql.split(';\n'):
-    spark.sql(s)
-
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
-
-sql = '''
-    -- back compat for old kwarg name
-  merge into lh_cdm_cmn.dim_location_merge as DBT_INTERNAL_DEST
-      using dim_location_merge__dbt_tmp as DBT_INTERNAL_SOURCE
-      on 
-                  DBT_INTERNAL_SOURCE.BRANCH_NUM = DBT_INTERNAL_DEST.BRANCH_NUM
-               and 
-                  DBT_INTERNAL_SOURCE.LOCATION_HASH_KEY = DBT_INTERNAL_DEST.LOCATION_HASH_KEY
-      when matched then update set
-            UPDATED_DT = DBT_INTERNAL_SOURCE.UPDATED_DT,
-            ACTIVE_FLAG = DBT_INTERNAL_SOURCE.ACTIVE_FLAG,
-            EFF_END_DT = DBT_INTERNAL_SOURCE.EFF_END_DT
-      when not matched then insert *'''
 
 for s in sql.split(';\n'):
     spark.sql(s)
@@ -347,7 +320,8 @@ mssparkutils.notebook.exit("value string")
 # CELL ********************
 
 # MAGIC %%sql
-# MAGIC     create or replace temporary view dim_location_merge__dbt_tmp as
+# MAGIC         create or replace table lh_cdm_cmn.dim_location_merge
+# MAGIC       as
 # MAGIC SELECT
 # MAGIC     SRC.LOCATION_SK, 
 # MAGIC     SRC.DATAAREA_ID, 
@@ -385,29 +359,6 @@ mssparkutils.notebook.exit("value string")
 # MAGIC     AND SRC.LOCATION_HASH_KEY = TGT.LOCATION_HASH_KEY
 # MAGIC     AND SRC.CHANGE_HASH_KEY <> TGT.CHANGE_HASH_KEY
 # MAGIC WHERE SRC.rn = 1
-
-# METADATA ********************
-
-# META {
-# META   "language": "sparksql",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
-# MAGIC %%sql
-# MAGIC     -- back compat for old kwarg name
-# MAGIC   merge into lh_cdm_cmn.dim_location_merge as DBT_INTERNAL_DEST
-# MAGIC       using dim_location_merge__dbt_tmp as DBT_INTERNAL_SOURCE
-# MAGIC       on 
-# MAGIC                   DBT_INTERNAL_SOURCE.BRANCH_NUM = DBT_INTERNAL_DEST.BRANCH_NUM
-# MAGIC                and 
-# MAGIC                   DBT_INTERNAL_SOURCE.LOCATION_HASH_KEY = DBT_INTERNAL_DEST.LOCATION_HASH_KEY
-# MAGIC       when matched then update set
-# MAGIC             UPDATED_DT = DBT_INTERNAL_SOURCE.UPDATED_DT,
-# MAGIC             ACTIVE_FLAG = DBT_INTERNAL_SOURCE.ACTIVE_FLAG,
-# MAGIC             EFF_END_DT = DBT_INTERNAL_SOURCE.EFF_END_DT
-# MAGIC       when not matched then insert *
 
 # METADATA ********************
 
