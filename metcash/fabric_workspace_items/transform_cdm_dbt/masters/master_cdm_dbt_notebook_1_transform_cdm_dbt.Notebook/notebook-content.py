@@ -99,7 +99,7 @@ import os
 
 # CELL ********************
 
-notebook_files1 = ['model.transform_cdm_dbt.dim_location_merge'] # type: ignore
+notebook_files1 = ['model.transform_cdm_dbt.dim_location_merge', 'test.transform_cdm_dbt.not_null_dim_date_DATE_SK.9636c9760b', 'test.transform_cdm_dbt.not_null_dim_store_STORE_SK.4ced4755ff', 'test.transform_cdm_dbt.unique_dim_date_DATE_SK.94e8fd0612', 'test.transform_cdm_dbt.unique_dim_store_STORE_SK.5c7d3ee825'] # type: ignore
 run_order1 = 1 # type: ignore
 
 # Define a function to execute a notebook and return the results
@@ -245,7 +245,7 @@ if failed_results.count() == 0:
     new_results = []
     # Use a ThreadPoolExecutor to run the notebooks in parallel
     # Execute the notebooks and collect the results
-    with ThreadPoolExecutor(max_workers=10) as executor: # type: ignore
+    with ThreadPoolExecutor(max_workers=5) as executor: # type: ignore
         new_results = list(executor.map(execute_notebook, notebook_files1)) # type: ignore
 
     # Write the results to the log file

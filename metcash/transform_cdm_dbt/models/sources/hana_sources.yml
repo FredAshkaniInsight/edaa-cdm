@@ -4,3 +4,6 @@ sources:
   - name: lh_cdm_stg
     tables:
       - name: HANA_DIM_BRANCH
+      - name: HANA_DIM_STORE
+      - name: HANA_DIM_DATE
+      - name: HANA_DIM_SUPPLIER
