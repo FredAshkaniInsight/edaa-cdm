@@ -1,0 +1,10 @@
+
+version: 2
+
+models:
+  - name: dim_location
+    columns:
+      - name: Branch_Sk
+        tests:
+          - unique
+          - not_null

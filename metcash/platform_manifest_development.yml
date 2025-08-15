@@ -1,7 +1,7 @@
 platform_folders:
 - name: var_lib.VariableLibrary
   path: fabric_workspace_items/config\var_lib.VariableLibrary
-  hash: ddf644ad61ec3ab4682fd3b4e2bf2ad3d87a22dc5c74fd501bf6f6060646a28e
+  hash: 6026bbb3d4dfe9bf547c7907a2116cff6b39082b9d62df4dec6d2f3899dcac5c
   status: deployed
   environment: development
 - name: config.Lakehouse
@@ -74,10 +74,15 @@ platform_folders:
   hash: 6d3e11f6a090e30eda0c35119420a1a7c30bd86b30c15897801a53d87e262b59
   status: deployed
   environment: development
+- name: wh_pdm.Warehouse
+  path: fabric_workspace_items/warehouses\wh_pdm.Warehouse
+  hash: f619f88dbdd0cee6272c76ed2269d12cc59cfc6da99abac71d23acd48c63aa2b
+  status: deployed
+  environment: development
 - name: config_wh.Warehouse
   path: fabric_workspace_items/warehouses\config_wh.Warehouse
   hash: 272a654fc8a2b66329912eb2126eb660f9875ec291f53062b5f7c0d5e5e7d795
-  status: deployed
+  status: deleted
   environment: development
 generated_at: C:\Users\belshekh\source\metcash\fabric-devops
 version: 1.0

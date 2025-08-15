@@ -48,7 +48,7 @@
     },
     {
       "name": "raw_lh_lakehouse_id",
-      "value": "75a4735d-6018-43b3-822a-cbe6ca490edf"
+      "value": "7567e067-7ed1-45d0-bb09-bc1464dd1546"
     },
     {
       "name": "raw_wh_workspace_id",
@@ -68,15 +68,15 @@
     },
     {
       "name": "edw_lakehouse_id",
-      "value": "8205da55-7a02-48d4-8a27-504c268c5770"
+      "value": "1a0bb481-7212-4c71-90e2-8feb1403ac69"
     },
     {
       "name": "edw_warehouse_name",
-      "value": "edw"
+      "value": "wh_pdm"
     },
     {
       "name": "edw_warehouse_id",
-      "value": "REPLACE_WITH_EDW_WAREHOUSE_GUID"
+      "value": "aa9978a9-3f19-41e5-948e-a8b8e3204259"
     }
   ]
 }
