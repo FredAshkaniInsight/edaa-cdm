@@ -8,19 +8,19 @@
     },
     {
       "name": "fabric_deployment_workspace_id",
-      "value": "b4acaa0d-3264-474d-816c-044055e88f21"
+      "value": "1eaab67f-b5ce-458a-83f4-ed3dd6f202aa"
     },
     {
       "name": "config_workspace_name",
-      "value": "EDAA_CDM_DEV_012"
+      "value": "EDAA_INGEST_DEV_016"
     },
     {
       "name": "config_workspace_id",
-      "value": "b4acaa0d-3264-474d-816c-044055e88f21"
+      "value": "1eaab67f-b5ce-458a-83f4-ed3dd6f202aa"
     },
     {
       "name": "config_wh_workspace_id",
-      "value": "b4acaa0d-3264-474d-816c-044055e88f21"
+      "value": "1eaab67f-b5ce-458a-83f4-ed3dd6f202aa"
     },
     {
       "name": "config_lakehouse_name",
@@ -28,7 +28,7 @@
     },
     {
       "name": "config_lakehouse_id",
-      "value": "d2fd7d1d-e9d8-4e3e-b2ba-5fbe59a681a4"
+      "value": "1e9e3da3-a625-4aca-892e-818039af1c7f"
     },
     {
       "name": "config_wh_warehouse_name",
@@ -40,7 +40,7 @@
     },
     {
       "name": "raw_lh_workspace_id",
-      "value": "b4acaa0d-3264-474d-816c-044055e88f21"
+      "value": "1eaab67f-b5ce-458a-83f4-ed3dd6f202aa"
     },
     {
       "name": "raw_lh_lakehouse_name",
@@ -48,11 +48,11 @@
     },
     {
       "name": "raw_lh_lakehouse_id",
-      "value": "7567e067-7ed1-45d0-bb09-bc1464dd1546"
+      "value": "e654171f-09b9-4a73-9cdb-93bf5cf2ffe4"
     },
     {
       "name": "raw_wh_workspace_id",
-      "value": "b4acaa0d-3264-474d-816c-044055e88f21"
+      "value": "1eaab67f-b5ce-458a-83f4-ed3dd6f202aa"
     },
     {
       "name": "raw_wh_warehouse_id",
@@ -60,7 +60,7 @@
     },
     {
       "name": "edw_workspace_id",
-      "value": "b4acaa0d-3264-474d-816c-044055e88f21"
+      "value": "1eaab67f-b5ce-458a-83f4-ed3dd6f202aa"
     },
     {
       "name": "edw_lakehouse_name",
@@ -68,7 +68,7 @@
     },
     {
       "name": "edw_lakehouse_id",
-      "value": "1a0bb481-7212-4c71-90e2-8feb1403ac69"
+      "value": "6446992f-9234-4d6e-b672-db0f52e8c151"
     },
     {
       "name": "edw_warehouse_name",
