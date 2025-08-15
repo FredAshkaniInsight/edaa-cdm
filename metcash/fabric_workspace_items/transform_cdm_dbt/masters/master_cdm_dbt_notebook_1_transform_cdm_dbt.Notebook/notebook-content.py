@@ -99,7 +99,7 @@ import os
 
 # CELL ********************
 
-notebook_files1 = ['model.transform_cdm_dbt.dim_location_merge'] # type: ignore
+notebook_files1 = ['model.transform_cdm_dbt.dim_location_merge', 'test.transform_cdm_dbt.not_null_dim_date_DATE_SK.9636c9760b', 'test.transform_cdm_dbt.not_null_dim_store_STORE_SK.4ced4755ff', 'test.transform_cdm_dbt.unique_dim_date_DATE_SK.94e8fd0612', 'test.transform_cdm_dbt.unique_dim_store_STORE_SK.5c7d3ee825'] # type: ignore
 run_order1 = 1 # type: ignore
 
 # Define a function to execute a notebook and return the results
