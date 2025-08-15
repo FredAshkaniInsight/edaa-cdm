@@ -10,6 +10,7 @@ TODO
 - Python 3.12+
 - Git
 - Microsoft Fabric workspace
+- ODBC Driver for SQL Server v18
 
 ## Installation
 ### Create and activate virtual environment
