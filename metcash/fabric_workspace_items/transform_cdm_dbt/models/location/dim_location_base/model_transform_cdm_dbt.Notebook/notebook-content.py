@@ -143,35 +143,35 @@ pre_execute_notebook(preexecute_notebook_name)
 
 sql = '''
         CREATE TABLE IF NOT EXISTS dim_location_base (
-  LOCATION_SK LONG, 
-  DATAAREA_ID STRING, 
-  BUS_PILLAR_CD STRING, 
-  PILLAR_STATE_CD STRING, 
-  BRANCH_NUM STRING, 
-  BRANCH_SHORT_NM STRING, 
-  WAREHOUSE_BRANCH_CD STRING, 
-  DIVISION_CD STRING, 
-  DISTRIBUTION_CENTRE_CD STRING, 
-  WAREHOUSE_CD STRING, 
-  CHAMBER_NM STRING, 
-  PRIM_ST_LINE STRING, 
-  PRIM_LOCY_NM STRING, 
-  PRIM_POST_CD STRING, 
-  PRIM_PHONE_NUM STRING, 
-  PRIM_FAX_NUM STRING, 
-  ACTIVE_FLAG STRING, 
-  LIQ_LIC_NUM STRING, 
-  SOURCE_SYSTEM_CD STRING, 
-  EFF_START_DT TIMESTAMP, 
-  EFF_END_DT TIMESTAMP, 
-  IS_CURRENT BOOLEAN, 
-  IS_DELETED BOOLEAN, 
-  CREATED_DT TIMESTAMP, 
-  UPDATED_DT TIMESTAMP, 
-  CREATED_BY STRING, 
-  UPDATED_BY STRING, 
-  LOCATION_HASH_KEY STRING, 
-  CHANGE_HASH_KEY STRING, 
+  location_sk LONG, 
+  dataarea_id STRING, 
+  bus_pillar_cd STRING, 
+  pillar_state_cd STRING, 
+  branch_num STRING, 
+  branch_short_nm STRING, 
+  warehouse_branch_cd STRING, 
+  division_cd STRING, 
+  distribution_centre_cd STRING, 
+  warehouse_cd STRING, 
+  chamber_nm STRING, 
+  prim_st_line STRING, 
+  prim_locy_nm STRING, 
+  prim_post_cd STRING, 
+  prim_phone_num STRING, 
+  prim_fax_num STRING, 
+  active_flag STRING, 
+  liq_lic_num STRING, 
+  source_system_cd STRING, 
+  eff_start_dt TIMESTAMP, 
+  eff_end_dt TIMESTAMP, 
+  is_current BOOLEAN, 
+  is_deleted BOOLEAN, 
+  created_dt TIMESTAMP, 
+  updated_dt TIMESTAMP, 
+  created_by STRING, 
+  updated_by STRING, 
+  location_hash_key STRING, 
+  change_hash_key STRING, 
   rn INT 
 )'''
 
@@ -190,8 +190,7 @@ for s in sql.split(';\n'):
 
 
 sql = '''
-        create or replace table lh_cdm_cmn.dim_location_base
-      as
+    create or replace temporary view dim_location_base__dbt_tmp as
 WITH fabric_seq_start AS ( 
     SELECT 2000000000 AS FABRICSEQSTART 
 ),
@@ -280,16 +279,16 @@ CTE_D365 AS (
         'MANUAL' AS UPDATED_BY, 
         NULL AS SOURCE_SYSTEM_CD, 
         NULL AS UPSERT_FLAG 
-    FROM lh_d365_sc.inventlocation il 
-    LEFT JOIN lh_d365_sc.met_industrykeysetup mik
+    FROM lh_sc_d365.inventlocation il 
+    LEFT JOIN lh_sc_d365.met_industrykeysetup mik
         ON il.metwhsubentity = mik.met_industrykey 
-    LEFT JOIN lh_d365_sc.inventlocationlogisticslocation illl
+    LEFT JOIN lh_sc_d365.inventlocationlogisticslocation illl
         ON il.recid = illl.inventlocation
         AND il.partition = illl.partition        
-    LEFT JOIN lh_d365_sc.logisticslocation ll
+    LEFT JOIN lh_sc_d365.logisticslocation ll
         ON illl.location = ll.recid
         AND il.partition = ll.partition        
-    LEFT JOIN lh_d365_sc.logisticspostaladdress lpa
+    LEFT JOIN lh_sc_d365.logisticspostaladdress lpa
         ON ll.recid = lpa.location
         AND il.partition = lpa.partition        
     WHERE il.dataareaid IN (1000, 2000) -- Check if we need to add 8000 (Corporate) 
@@ -792,37 +791,65 @@ CTE_Deduped_SRC AS (
     FROM CTE_FINAL 
 )
 SELECT
-    LOCATION_SK, 
-    DATAAREA_ID, 
-    BUS_PILLAR_CD, 
-    PILLAR_STATE_CD, 
-    BRANCH_NUM, 
-    BRANCH_SHORT_NM, 
-    WAREHOUSE_BRANCH_CD, 
-    DIVISION_CD, 
-    DISTRIBUTION_CENTRE_CD, 
-    WAREHOUSE_CD, 
-    CHAMBER_NM, 
-    PRIM_ST_LINE, 
-    PRIM_LOCY_NM, 
-    PRIM_POST_CD, 
-    PRIM_PHONE_NUM, 
-    PRIM_FAX_NUM, 
-    ACTIVE_FLAG, 
-    LIQ_LIC_NUM, 
-    SOURCE_SYSTEM_CD, 
-    EFF_START_DT, 
-    EFF_END_DT, 
-    IS_CURRENT, 
-    IS_DELETED, 
-    CREATED_DT, 
-    UPDATED_DT, 
-    CREATED_BY, 
-    UPDATED_BY, 
-    LOCATION_HASH_KEY, 
-    CHANGE_HASH_KEY, 
+    LOCATION_SK                 AS location_sk, 
+    DATAAREA_ID                 AS dataarea_id, 
+    BUS_PILLAR_CD               AS bus_pillar_cd, 
+    PILLAR_STATE_CD             AS pillar_state_cd, 
+    BRANCH_NUM                  AS branch_num, 
+    BRANCH_SHORT_NM             AS branch_short_nm, 
+    WAREHOUSE_BRANCH_CD         AS warehouse_branch_cd, 
+    DIVISION_CD                 AS division_cd, 
+    DISTRIBUTION_CENTRE_CD      AS distribution_centre_cd, 
+    WAREHOUSE_CD                AS warehouse_cd, 
+    CHAMBER_NM                  AS chamber_nm, 
+    PRIM_ST_LINE                AS prim_st_line, 
+    PRIM_LOCY_NM                AS prim_locy_nm, 
+    PRIM_POST_CD                AS prim_post_cd, 
+    PRIM_PHONE_NUM              AS prim_phone_num, 
+    PRIM_FAX_NUM                AS prim_fax_num, 
+    ACTIVE_FLAG                 AS active_flag, 
+    LIQ_LIC_NUM                 AS liq_lic_num, 
+    SOURCE_SYSTEM_CD            AS source_system_cd, 
+    EFF_START_DT                AS eff_start_dt, 
+    EFF_END_DT                  AS eff_end_dt, 
+    IS_CURRENT                  AS is_current, 
+    IS_DELETED                  AS is_deleted, 
+    CREATED_DT                  AS created_dt, 
+    UPDATED_DT                  AS updated_dt, 
+    CREATED_BY                  AS created_by, 
+    UPDATED_BY                  AS updated_by, 
+    LOCATION_HASH_KEY           AS location_hash_key, 
+    CHANGE_HASH_KEY             AS change_hash_key, 
     rn 
 FROM CTE_Deduped_SRC'''
+
+for s in sql.split(';\n'):
+    spark.sql(s)
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+
+sql = '''
+    -- back compat for old kwarg name
+  merge into lh_cdm_cmn.dim_location_base as DBT_INTERNAL_DEST
+      using dim_location_base__dbt_tmp as DBT_INTERNAL_SOURCE
+      on 
+                  DBT_INTERNAL_SOURCE.branch_num = DBT_INTERNAL_DEST.branch_num
+               and 
+                  DBT_INTERNAL_SOURCE.location_hash_key = DBT_INTERNAL_DEST.location_hash_key
+               and 
+                  DBT_INTERNAL_SOURCE.active_flag = DBT_INTERNAL_DEST.active_flag
+      when matched then update set
+         * 
+      when not matched then insert *'''
 
 for s in sql.split(';\n'):
     spark.sql(s)
@@ -872,35 +899,35 @@ mssparkutils.notebook.exit("value string")
 
 # MAGIC %%sql
 # MAGIC         CREATE TABLE IF NOT EXISTS dim_location_base (
-# MAGIC   LOCATION_SK LONG, 
-# MAGIC   DATAAREA_ID STRING, 
-# MAGIC   BUS_PILLAR_CD STRING, 
-# MAGIC   PILLAR_STATE_CD STRING, 
-# MAGIC   BRANCH_NUM STRING, 
-# MAGIC   BRANCH_SHORT_NM STRING, 
-# MAGIC   WAREHOUSE_BRANCH_CD STRING, 
-# MAGIC   DIVISION_CD STRING, 
-# MAGIC   DISTRIBUTION_CENTRE_CD STRING, 
-# MAGIC   WAREHOUSE_CD STRING, 
-# MAGIC   CHAMBER_NM STRING, 
-# MAGIC   PRIM_ST_LINE STRING, 
-# MAGIC   PRIM_LOCY_NM STRING, 
-# MAGIC   PRIM_POST_CD STRING, 
-# MAGIC   PRIM_PHONE_NUM STRING, 
-# MAGIC   PRIM_FAX_NUM STRING, 
-# MAGIC   ACTIVE_FLAG STRING, 
-# MAGIC   LIQ_LIC_NUM STRING, 
-# MAGIC   SOURCE_SYSTEM_CD STRING, 
-# MAGIC   EFF_START_DT TIMESTAMP, 
-# MAGIC   EFF_END_DT TIMESTAMP, 
-# MAGIC   IS_CURRENT BOOLEAN, 
-# MAGIC   IS_DELETED BOOLEAN, 
-# MAGIC   CREATED_DT TIMESTAMP, 
-# MAGIC   UPDATED_DT TIMESTAMP, 
-# MAGIC   CREATED_BY STRING, 
-# MAGIC   UPDATED_BY STRING, 
-# MAGIC   LOCATION_HASH_KEY STRING, 
-# MAGIC   CHANGE_HASH_KEY STRING, 
+# MAGIC   location_sk LONG, 
+# MAGIC   dataarea_id STRING, 
+# MAGIC   bus_pillar_cd STRING, 
+# MAGIC   pillar_state_cd STRING, 
+# MAGIC   branch_num STRING, 
+# MAGIC   branch_short_nm STRING, 
+# MAGIC   warehouse_branch_cd STRING, 
+# MAGIC   division_cd STRING, 
+# MAGIC   distribution_centre_cd STRING, 
+# MAGIC   warehouse_cd STRING, 
+# MAGIC   chamber_nm STRING, 
+# MAGIC   prim_st_line STRING, 
+# MAGIC   prim_locy_nm STRING, 
+# MAGIC   prim_post_cd STRING, 
+# MAGIC   prim_phone_num STRING, 
+# MAGIC   prim_fax_num STRING, 
+# MAGIC   active_flag STRING, 
+# MAGIC   liq_lic_num STRING, 
+# MAGIC   source_system_cd STRING, 
+# MAGIC   eff_start_dt TIMESTAMP, 
+# MAGIC   eff_end_dt TIMESTAMP, 
+# MAGIC   is_current BOOLEAN, 
+# MAGIC   is_deleted BOOLEAN, 
+# MAGIC   created_dt TIMESTAMP, 
+# MAGIC   updated_dt TIMESTAMP, 
+# MAGIC   created_by STRING, 
+# MAGIC   updated_by STRING, 
+# MAGIC   location_hash_key STRING, 
+# MAGIC   change_hash_key STRING, 
 # MAGIC   rn INT 
 # MAGIC )
 
@@ -914,8 +941,7 @@ mssparkutils.notebook.exit("value string")
 # CELL ********************
 
 # MAGIC %%sql
-# MAGIC         create or replace table lh_cdm_cmn.dim_location_base
-# MAGIC       as
+# MAGIC     create or replace temporary view dim_location_base__dbt_tmp as
 # MAGIC WITH fabric_seq_start AS ( 
 # MAGIC     SELECT 2000000000 AS FABRICSEQSTART 
 # MAGIC ),
@@ -1004,16 +1030,16 @@ mssparkutils.notebook.exit("value string")
 # MAGIC         'MANUAL' AS UPDATED_BY, 
 # MAGIC         NULL AS SOURCE_SYSTEM_CD, 
 # MAGIC         NULL AS UPSERT_FLAG 
-# MAGIC     FROM lh_d365_sc.inventlocation il 
-# MAGIC     LEFT JOIN lh_d365_sc.met_industrykeysetup mik
+# MAGIC     FROM lh_sc_d365.inventlocation il 
+# MAGIC     LEFT JOIN lh_sc_d365.met_industrykeysetup mik
 # MAGIC         ON il.metwhsubentity = mik.met_industrykey 
-# MAGIC     LEFT JOIN lh_d365_sc.inventlocationlogisticslocation illl
+# MAGIC     LEFT JOIN lh_sc_d365.inventlocationlogisticslocation illl
 # MAGIC         ON il.recid = illl.inventlocation
 # MAGIC         AND il.partition = illl.partition        
-# MAGIC     LEFT JOIN lh_d365_sc.logisticslocation ll
+# MAGIC     LEFT JOIN lh_sc_d365.logisticslocation ll
 # MAGIC         ON illl.location = ll.recid
 # MAGIC         AND il.partition = ll.partition        
-# MAGIC     LEFT JOIN lh_d365_sc.logisticspostaladdress lpa
+# MAGIC     LEFT JOIN lh_sc_d365.logisticspostaladdress lpa
 # MAGIC         ON ll.recid = lpa.location
 # MAGIC         AND il.partition = lpa.partition        
 # MAGIC     WHERE il.dataareaid IN (1000, 2000) -- Check if we need to add 8000 (Corporate) 
@@ -1516,37 +1542,60 @@ mssparkutils.notebook.exit("value string")
 # MAGIC     FROM CTE_FINAL 
 # MAGIC )
 # MAGIC SELECT
-# MAGIC     LOCATION_SK, 
-# MAGIC     DATAAREA_ID, 
-# MAGIC     BUS_PILLAR_CD, 
-# MAGIC     PILLAR_STATE_CD, 
-# MAGIC     BRANCH_NUM, 
-# MAGIC     BRANCH_SHORT_NM, 
-# MAGIC     WAREHOUSE_BRANCH_CD, 
-# MAGIC     DIVISION_CD, 
-# MAGIC     DISTRIBUTION_CENTRE_CD, 
-# MAGIC     WAREHOUSE_CD, 
-# MAGIC     CHAMBER_NM, 
-# MAGIC     PRIM_ST_LINE, 
-# MAGIC     PRIM_LOCY_NM, 
-# MAGIC     PRIM_POST_CD, 
-# MAGIC     PRIM_PHONE_NUM, 
-# MAGIC     PRIM_FAX_NUM, 
-# MAGIC     ACTIVE_FLAG, 
-# MAGIC     LIQ_LIC_NUM, 
-# MAGIC     SOURCE_SYSTEM_CD, 
-# MAGIC     EFF_START_DT, 
-# MAGIC     EFF_END_DT, 
-# MAGIC     IS_CURRENT, 
-# MAGIC     IS_DELETED, 
-# MAGIC     CREATED_DT, 
-# MAGIC     UPDATED_DT, 
-# MAGIC     CREATED_BY, 
-# MAGIC     UPDATED_BY, 
-# MAGIC     LOCATION_HASH_KEY, 
-# MAGIC     CHANGE_HASH_KEY, 
+# MAGIC     LOCATION_SK                 AS location_sk, 
+# MAGIC     DATAAREA_ID                 AS dataarea_id, 
+# MAGIC     BUS_PILLAR_CD               AS bus_pillar_cd, 
+# MAGIC     PILLAR_STATE_CD             AS pillar_state_cd, 
+# MAGIC     BRANCH_NUM                  AS branch_num, 
+# MAGIC     BRANCH_SHORT_NM             AS branch_short_nm, 
+# MAGIC     WAREHOUSE_BRANCH_CD         AS warehouse_branch_cd, 
+# MAGIC     DIVISION_CD                 AS division_cd, 
+# MAGIC     DISTRIBUTION_CENTRE_CD      AS distribution_centre_cd, 
+# MAGIC     WAREHOUSE_CD                AS warehouse_cd, 
+# MAGIC     CHAMBER_NM                  AS chamber_nm, 
+# MAGIC     PRIM_ST_LINE                AS prim_st_line, 
+# MAGIC     PRIM_LOCY_NM                AS prim_locy_nm, 
+# MAGIC     PRIM_POST_CD                AS prim_post_cd, 
+# MAGIC     PRIM_PHONE_NUM              AS prim_phone_num, 
+# MAGIC     PRIM_FAX_NUM                AS prim_fax_num, 
+# MAGIC     ACTIVE_FLAG                 AS active_flag, 
+# MAGIC     LIQ_LIC_NUM                 AS liq_lic_num, 
+# MAGIC     SOURCE_SYSTEM_CD            AS source_system_cd, 
+# MAGIC     EFF_START_DT                AS eff_start_dt, 
+# MAGIC     EFF_END_DT                  AS eff_end_dt, 
+# MAGIC     IS_CURRENT                  AS is_current, 
+# MAGIC     IS_DELETED                  AS is_deleted, 
+# MAGIC     CREATED_DT                  AS created_dt, 
+# MAGIC     UPDATED_DT                  AS updated_dt, 
+# MAGIC     CREATED_BY                  AS created_by, 
+# MAGIC     UPDATED_BY                  AS updated_by, 
+# MAGIC     LOCATION_HASH_KEY           AS location_hash_key, 
+# MAGIC     CHANGE_HASH_KEY             AS change_hash_key, 
 # MAGIC     rn 
 # MAGIC FROM CTE_Deduped_SRC
+
+# METADATA ********************
+
+# META {
+# META   "language": "sparksql",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+# MAGIC %%sql
+# MAGIC     -- back compat for old kwarg name
+# MAGIC   merge into lh_cdm_cmn.dim_location_base as DBT_INTERNAL_DEST
+# MAGIC       using dim_location_base__dbt_tmp as DBT_INTERNAL_SOURCE
+# MAGIC       on 
+# MAGIC                   DBT_INTERNAL_SOURCE.branch_num = DBT_INTERNAL_DEST.branch_num
+# MAGIC                and 
+# MAGIC                   DBT_INTERNAL_SOURCE.location_hash_key = DBT_INTERNAL_DEST.location_hash_key
+# MAGIC                and 
+# MAGIC                   DBT_INTERNAL_SOURCE.active_flag = DBT_INTERNAL_DEST.active_flag
+# MAGIC       when matched then update set
+# MAGIC          * 
+# MAGIC       when not matched then insert *
 
 # METADATA ********************
 

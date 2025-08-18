@@ -1,11 +1,11 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
-    "type": "Lakehouse",
-    "displayName": "lh_d365_sc"
+    "type": "Notebook",
+    "displayName": "model.transform_cdm_dbt.dim_employee"
   },
   "config": {
     "version": "2.0",
-    "logicalId": "c907bcb0-1fc0-485e-b88f-071eaf855eab"
+    "logicalId": "9d8b13ba-dd82-4063-a3a0-09dff14e8fd5"
   }
 }

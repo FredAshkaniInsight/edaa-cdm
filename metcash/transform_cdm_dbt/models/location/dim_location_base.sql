@@ -2,7 +2,7 @@
     config(
     materialized = 'incremental',
     incremental_strategy = 'merge',
-    unique_key = ['BRANCH_NUM', 'LOCATION_HASH_KEY', 'ACTIVE_FLAG'],
+    unique_key = ['branch_num', 'location_hash_key', 'active_flag'],
     )
 }}
 
@@ -102,16 +102,16 @@ CTE_D365 AS (
         'MANUAL' AS UPDATED_BY, 
         NULL AS SOURCE_SYSTEM_CD, 
         NULL AS UPSERT_FLAG 
-    FROM {{ source('lh_d365_sc', 'inventlocation')}} il 
-    LEFT JOIN {{ source('lh_d365_sc', 'met_industrykeysetup')}} mik
+    FROM {{ source('lh_sc_d365', 'inventlocation')}} il 
+    LEFT JOIN {{ source('lh_sc_d365', 'met_industrykeysetup')}} mik
         ON il.metwhsubentity = mik.met_industrykey 
-    LEFT JOIN {{ source('lh_d365_sc', 'inventlocationlogisticslocation')}} illl
+    LEFT JOIN {{ source('lh_sc_d365', 'inventlocationlogisticslocation')}} illl
         ON il.recid = illl.inventlocation
         AND il.partition = illl.partition        
-    LEFT JOIN {{ source('lh_d365_sc', 'logisticslocation')}} ll
+    LEFT JOIN {{ source('lh_sc_d365', 'logisticslocation')}} ll
         ON illl.location = ll.recid
         AND il.partition = ll.partition        
-    LEFT JOIN {{ source('lh_d365_sc', 'logisticspostaladdress')}} lpa
+    LEFT JOIN {{ source('lh_sc_d365', 'logisticspostaladdress')}} lpa
         ON ll.recid = lpa.location
         AND il.partition = lpa.partition        
     WHERE il.dataareaid IN (1000, 2000) -- Check if we need to add 8000 (Corporate) 
@@ -644,34 +644,34 @@ CTE_Deduped_SRC AS (
 )
 
 SELECT
-    LOCATION_SK, 
-    DATAAREA_ID, 
-    BUS_PILLAR_CD, 
-    PILLAR_STATE_CD, 
-    BRANCH_NUM, 
-    BRANCH_SHORT_NM, 
-    WAREHOUSE_BRANCH_CD, 
-    DIVISION_CD, 
-    DISTRIBUTION_CENTRE_CD, 
-    WAREHOUSE_CD, 
-    CHAMBER_NM, 
-    PRIM_ST_LINE, 
-    PRIM_LOCY_NM, 
-    PRIM_POST_CD, 
-    PRIM_PHONE_NUM, 
-    PRIM_FAX_NUM, 
-    ACTIVE_FLAG, 
-    LIQ_LIC_NUM, 
-    SOURCE_SYSTEM_CD, 
-    EFF_START_DT, 
-    EFF_END_DT, 
-    IS_CURRENT, 
-    IS_DELETED, 
-    CREATED_DT, 
-    UPDATED_DT, 
-    CREATED_BY, 
-    UPDATED_BY, 
-    LOCATION_HASH_KEY, 
-    CHANGE_HASH_KEY, 
+    LOCATION_SK                 AS location_sk, 
+    DATAAREA_ID                 AS dataarea_id, 
+    BUS_PILLAR_CD               AS bus_pillar_cd, 
+    PILLAR_STATE_CD             AS pillar_state_cd, 
+    BRANCH_NUM                  AS branch_num, 
+    BRANCH_SHORT_NM             AS branch_short_nm, 
+    WAREHOUSE_BRANCH_CD         AS warehouse_branch_cd, 
+    DIVISION_CD                 AS division_cd, 
+    DISTRIBUTION_CENTRE_CD      AS distribution_centre_cd, 
+    WAREHOUSE_CD                AS warehouse_cd, 
+    CHAMBER_NM                  AS chamber_nm, 
+    PRIM_ST_LINE                AS prim_st_line, 
+    PRIM_LOCY_NM                AS prim_locy_nm, 
+    PRIM_POST_CD                AS prim_post_cd, 
+    PRIM_PHONE_NUM              AS prim_phone_num, 
+    PRIM_FAX_NUM                AS prim_fax_num, 
+    ACTIVE_FLAG                 AS active_flag, 
+    LIQ_LIC_NUM                 AS liq_lic_num, 
+    SOURCE_SYSTEM_CD            AS source_system_cd, 
+    EFF_START_DT                AS eff_start_dt, 
+    EFF_END_DT                  AS eff_end_dt, 
+    IS_CURRENT                  AS is_current, 
+    IS_DELETED                  AS is_deleted, 
+    CREATED_DT                  AS created_dt, 
+    UPDATED_DT                  AS updated_dt, 
+    CREATED_BY                  AS created_by, 
+    UPDATED_BY                  AS updated_by, 
+    LOCATION_HASH_KEY           AS location_hash_key, 
+    CHANGE_HASH_KEY             AS change_hash_key, 
     rn 
 FROM CTE_Deduped_SRC

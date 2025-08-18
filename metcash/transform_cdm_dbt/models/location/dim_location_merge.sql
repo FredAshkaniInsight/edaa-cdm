@@ -2,45 +2,45 @@
     config(
     materialized = 'incremental',
     incremental_strategy = 'merge',
-    unique_key = ['BRANCH_NUM', 'LOCATION_HASH_KEY'],
-    merge_update_columns = ['UPDATED_DT', 'ACTIVE_FLAG', 'EFF_END_DT'],
+    unique_key = ['branch_num', 'location_hash_key'],
+    merge_update_columns = ['updated_dt', 'active_flag', 'eff_end_dt'],
     )
 }}
 
 SELECT
-    SRC.LOCATION_SK, 
-    SRC.DATAAREA_ID, 
-    SRC.BUS_PILLAR_CD, 
-    SRC.PILLAR_STATE_CD, 
-    SRC.BRANCH_NUM, 
-    SRC.BRANCH_SHORT_NM, 
-    SRC.WAREHOUSE_BRANCH_CD, 
-    SRC.DIVISION_CD, 
-    SRC.DISTRIBUTION_CENTRE_CD, 
-    SRC.WAREHOUSE_CD, 
-    SRC.CHAMBER_NM, 
-    SRC.PRIM_ST_LINE, 
-    SRC.PRIM_LOCY_NM, 
-    SRC.PRIM_POST_CD, 
-    SRC.PRIM_PHONE_NUM, 
-    SRC.PRIM_FAX_NUM, 
-    SRC.ACTIVE_FLAG, 
-    SRC.LIQ_LIC_NUM, 
-    SRC.SOURCE_SYSTEM_CD, 
-    SRC.EFF_START_DT, 
-    SRC.EFF_END_DT, 
-    SRC.IS_CURRENT, 
-    SRC.IS_DELETED, 
-    SRC.CREATED_DT, 
-    SRC.UPDATED_DT, 
-    SRC.CREATED_BY, 
-    SRC.UPDATED_BY, 
-    SRC.LOCATION_HASH_KEY, 
-    SRC.CHANGE_HASH_KEY, 
+    SRC.location_sk, 
+    SRC.dataarea_id, 
+    SRC.bus_pillar_cd, 
+    SRC.pillar_state_cd, 
+    SRC.branch_num, 
+    SRC.branch_short_nm, 
+    SRC.warehouse_branch_cd, 
+    SRC.division_cd, 
+    SRC.distribution_centre_cd, 
+    SRC.warehouse_cd, 
+    SRC.chamber_nm, 
+    SRC.prim_st_line, 
+    SRC.prim_locy_nm, 
+    SRC.prim_post_cd, 
+    SRC.prim_phone_num, 
+    SRC.prim_fax_num, 
+    SRC.active_flag, 
+    SRC.liq_lic_num, 
+    SRC.source_system_cd, 
+    SRC.eff_start_dt, 
+    SRC.eff_end_dt, 
+    SRC.is_current, 
+    SRC.is_deleted, 
+    SRC.created_dt, 
+    SRC.updated_dt, 
+    SRC.created_by, 
+    SRC.updated_by, 
+    SRC.location_hash_key, 
+    SRC.change_hash_key, 
     SRC.rn
 FROM {{ ref('dim_location_base') }} SRC
 LEFT JOIN {{ this }} TGT
-    ON SRC.BRANCH_NUM = TGT.BRANCH_NUM
-    AND SRC.LOCATION_HASH_KEY = TGT.LOCATION_HASH_KEY
-    AND SRC.CHANGE_HASH_KEY <> TGT.CHANGE_HASH_KEY
+    ON SRC.branch_num = TGT.branch_num
+    AND SRC.location_hash_key = TGT.location_hash_key
+    AND SRC.change_hash_key <> TGT.change_hash_key
 WHERE SRC.rn = 1
