@@ -846,6 +846,8 @@ sql = '''
                and 
                   DBT_INTERNAL_SOURCE.location_hash_key = DBT_INTERNAL_DEST.location_hash_key
                and 
+                  DBT_INTERNAL_SOURCE.change_hash_key = DBT_INTERNAL_DEST.change_hash_key
+               and 
                   DBT_INTERNAL_SOURCE.active_flag = DBT_INTERNAL_DEST.active_flag
       when matched then update set
          * 
@@ -1591,6 +1593,8 @@ mssparkutils.notebook.exit("value string")
 # MAGIC                   DBT_INTERNAL_SOURCE.branch_num = DBT_INTERNAL_DEST.branch_num
 # MAGIC                and 
 # MAGIC                   DBT_INTERNAL_SOURCE.location_hash_key = DBT_INTERNAL_DEST.location_hash_key
+# MAGIC                and 
+# MAGIC                   DBT_INTERNAL_SOURCE.change_hash_key = DBT_INTERNAL_DEST.change_hash_key
 # MAGIC                and 
 # MAGIC                   DBT_INTERNAL_SOURCE.active_flag = DBT_INTERNAL_DEST.active_flag
 # MAGIC       when matched then update set

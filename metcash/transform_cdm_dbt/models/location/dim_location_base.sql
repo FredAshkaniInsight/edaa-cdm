@@ -2,7 +2,7 @@
     config(
     materialized = 'incremental',
     incremental_strategy = 'merge',
-    unique_key = ['branch_num', 'location_hash_key', 'active_flag'],
+    unique_key = ['branch_num', 'location_hash_key', 'change_hash_key','active_flag'],
     )
 }}
 
