@@ -102,16 +102,16 @@ CTE_D365 AS (
         'MANUAL' AS UPDATED_BY, 
         NULL AS SOURCE_SYSTEM_CD, 
         NULL AS UPSERT_FLAG 
-    FROM {{ source('lh_d365_sc', 'inventlocation')}} il 
-    LEFT JOIN {{ source('lh_d365_sc', 'met_industrykeysetup')}} mik
+    FROM {{ source('lh_sc_d365', 'inventlocation')}} il 
+    LEFT JOIN {{ source('lh_sc_d365', 'met_industrykeysetup')}} mik
         ON il.metwhsubentity = mik.met_industrykey 
-    LEFT JOIN {{ source('lh_d365_sc', 'inventlocationlogisticslocation')}} illl
+    LEFT JOIN {{ source('lh_sc_d365', 'inventlocationlogisticslocation')}} illl
         ON il.recid = illl.inventlocation
         AND il.partition = illl.partition        
-    LEFT JOIN {{ source('lh_d365_sc', 'logisticslocation')}} ll
+    LEFT JOIN {{ source('lh_sc_d365', 'logisticslocation')}} ll
         ON illl.location = ll.recid
         AND il.partition = ll.partition        
-    LEFT JOIN {{ source('lh_d365_sc', 'logisticspostaladdress')}} lpa
+    LEFT JOIN {{ source('lh_sc_d365', 'logisticspostaladdress')}} lpa
         ON ll.recid = lpa.location
         AND il.partition = lpa.partition        
     WHERE il.dataareaid IN (1000, 2000) -- Check if we need to add 8000 (Corporate) 

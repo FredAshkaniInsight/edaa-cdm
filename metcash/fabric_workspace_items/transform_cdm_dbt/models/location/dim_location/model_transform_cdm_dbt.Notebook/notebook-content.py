@@ -190,7 +190,8 @@ for s in sql.split(';\n'):
 
 
 sql = '''
-    create or replace temporary view dim_location__dbt_tmp as
+        create or replace table lh_cdm_cmn.dim_location
+      as
 SELECT
     TDL.LOCATION_SK, 
     TDL.DATAAREA_ID, 
@@ -259,30 +260,6 @@ FROM lh_cdm_cmn.dim_location_base TDL
 LEFT JOIN lh_cdm_cmn.dim_location DL
     ON TDL.LOCATION_SK = DL.LOCATION_SK 
 WHERE DL.LOCATION_SK IS NULL'''
-
-for s in sql.split(';\n'):
-    spark.sql(s)
-
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
-
-sql = '''
-    -- back compat for old kwarg name
-  merge into lh_cdm_cmn.dim_location as DBT_INTERNAL_DEST
-      using dim_location__dbt_tmp as DBT_INTERNAL_SOURCE
-      on 
-                  DBT_INTERNAL_SOURCE.LOCATION_SK = DBT_INTERNAL_DEST.LOCATION_SK
-      when matched then update set
-         * 
-      when not matched then insert *'''
 
 for s in sql.split(';\n'):
     spark.sql(s)
@@ -374,7 +351,8 @@ mssparkutils.notebook.exit("value string")
 # CELL ********************
 
 # MAGIC %%sql
-# MAGIC     create or replace temporary view dim_location__dbt_tmp as
+# MAGIC         create or replace table lh_cdm_cmn.dim_location
+# MAGIC       as
 # MAGIC SELECT
 # MAGIC     TDL.LOCATION_SK, 
 # MAGIC     TDL.DATAAREA_ID, 
@@ -443,25 +421,6 @@ mssparkutils.notebook.exit("value string")
 # MAGIC LEFT JOIN lh_cdm_cmn.dim_location DL
 # MAGIC     ON TDL.LOCATION_SK = DL.LOCATION_SK 
 # MAGIC WHERE DL.LOCATION_SK IS NULL
-
-# METADATA ********************
-
-# META {
-# META   "language": "sparksql",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
-# MAGIC %%sql
-# MAGIC     -- back compat for old kwarg name
-# MAGIC   merge into lh_cdm_cmn.dim_location as DBT_INTERNAL_DEST
-# MAGIC       using dim_location__dbt_tmp as DBT_INTERNAL_SOURCE
-# MAGIC       on 
-# MAGIC                   DBT_INTERNAL_SOURCE.LOCATION_SK = DBT_INTERNAL_DEST.LOCATION_SK
-# MAGIC       when matched then update set
-# MAGIC          * 
-# MAGIC       when not matched then insert *
 
 # METADATA ********************
 
