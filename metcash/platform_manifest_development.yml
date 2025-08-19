@@ -51,12 +51,12 @@ platform_folders:
   environment: development
 - name: test.transform_cdm_dbt.not_null_dim_employee_person.485584c77f.Notebook
   path: fabric_workspace_items/transform_cdm_dbt\models\test.transform_cdm_dbt.not_null_dim_employee_person.485584c77f_transform_cdm_dbt.Notebook
-  hash: 34b24fe912a0b32c03efad70690f8f8783df6d67479a833a841dd0c5015b0f70
+  hash: f6e9cdbd950b244a7d13b4fb1f2aa798eba18b267a7a41d888a55072f9f137c6
   status: deployed
   environment: development
 - name: test.transform_cdm_dbt.unique_dim_employee_person.81e4572aa1.Notebook
   path: fabric_workspace_items/transform_cdm_dbt\models\test.transform_cdm_dbt.unique_dim_employee_person.81e4572aa1_transform_cdm_dbt.Notebook
-  hash: 691826876b5f72a85d73b6fb1528b8596273b68ed02dd9da54c5f6024d45a1fa
+  hash: ab94851a94e0c601203c28785aca321a343eda6c23b693e9b04418efb88a7e36
   status: deployed
   environment: development
 - name: model.transform_cdm_dbt.dim_date.Notebook
@@ -77,16 +77,6 @@ platform_folders:
 - name: model.transform_cdm_dbt.dim_employee.Notebook
   path: fabric_workspace_items/transform_cdm_dbt\models\employee\dim_employee\model_transform_cdm_dbt.Notebook
   hash: e798d0721c2fec91e628be2b81fd0b56a5af6e81f32f585ad0e9dcd11b99e849
-  status: deployed
-  environment: development
-- name: test.transform_cdm_dbt.not_null_dim_employee_person.485584c77f.Notebook
-  path: fabric_workspace_items/transform_cdm_dbt\models\employee\dim_employee\not_null_person.485584c77f_transform_cdm_dbt.Notebook
-  hash: c1cb539301855ca9cf71d33fd43b2c6e1bf6d501b844da3037b4d3a4f6b32f43
-  status: deployed
-  environment: development
-- name: test.transform_cdm_dbt.unique_dim_employee_person.81e4572aa1.Notebook
-  path: fabric_workspace_items/transform_cdm_dbt\models\employee\dim_employee\unique_person.81e4572aa1_transform_cdm_dbt.Notebook
-  hash: 1ad563d91eec4bdb5f07a5ab395e0037fefe09ac6d28d4bf83809b7d6c1ae2ef
   status: deployed
   environment: development
 - name: model.transform_cdm_dbt.dim_location.Notebook
@@ -132,6 +122,16 @@ platform_folders:
 - name: config_wh.Warehouse
   path: fabric_workspace_items/warehouses\config_wh.Warehouse
   hash: 272a654fc8a2b66329912eb2126eb660f9875ec291f53062b5f7c0d5e5e7d795
+  status: deployed
+  environment: development
+- name: test.transform_cdm_dbt.not_null_dim_employee_person.485584c77f.Notebook
+  path: fabric_workspace_items/transform_cdm_dbt\models\employee\dim_employee\not_null_person.485584c77f_transform_cdm_dbt.Notebook
+  hash: c1cb539301855ca9cf71d33fd43b2c6e1bf6d501b844da3037b4d3a4f6b32f43
+  status: deployed
+  environment: development
+- name: test.transform_cdm_dbt.unique_dim_employee_person.81e4572aa1.Notebook
+  path: fabric_workspace_items/transform_cdm_dbt\models\employee\dim_employee\unique_person.81e4572aa1_transform_cdm_dbt.Notebook
+  hash: 1ad563d91eec4bdb5f07a5ab395e0037fefe09ac6d28d4bf83809b7d6c1ae2ef
   status: deployed
   environment: development
 generated_at: C:\Users\VM-INSIGHTS-IST-05\source\metcash_dbt\fabric-devops
