@@ -1,29 +1,29 @@
 
 SELECT
-     LOCATION_SK                   AS Location_SK   
-    ,DATAAREA_ID                   AS [DataArea Id]
-    ,BUS_PILLAR_CD                 AS [Pillar ID]
-    ,DISTRIBUTION_CENTRE_CD        AS [Distribution Centre ID]
-    ,LIQ_LIC_NUM                   AS [Warehouse Liquor Licence Number]
-    ,PILLAR_STATE_CD               AS [Warehouse State ID]
-    ,PRIM_FAX_NUM                  AS [Primary Fax]
-    ,PRIM_LOCY_NM                  AS [Suburb]
-    ,PRIM_PHONE_NUM                AS [Primary Phone]
-    ,PRIM_POST_CD                  AS [Post ID]
-    ,PRIM_ST_LINE                  AS [Address]
-    ,BRANCH_NUM                    AS [Warehouse ID]
-    ,BRANCH_SHORT_NM               AS [Warehouse Name]
-    ,DIVISION_CD                   AS [Metcash Division ID]
-    ,WAREHOUSE_BRANCH_CD           AS [Warehouse Branch ID]
-    ,WAREHOUSE_CD                  AS [Dallas Warehouse ID]
-    ,SOURCE_SYSTEM_CD
-    ,ACTIVE_FLAG
-    ,IS_DELETED
-    ,IS_CURRENT
-    ,EFF_START_DT
-    ,EFF_END_DT
-    ,CREATED_DT
-    ,UPDATED_DT
-    ,CREATED_BY
-    ,UPDATED_BY
+     location_sk                   AS Location_SK   
+    ,dataarea_id                   AS [DataArea Id]
+    ,bus_pillar_cd                 AS [Pillar ID]
+    ,distribution_centre_cd        AS [Distribution Centre ID]
+    ,liq_lic_num                   AS [Warehouse Liquor Licence Number]
+    ,pillar_state_cd               AS [Warehouse State ID]
+    ,prim_fax_num                  AS [Primary Fax]
+    ,prim_locy_nm                  AS [Suburb]
+    ,prim_phone_num                AS [Primary Phone]
+    ,prim_post_cd                  AS [Post ID]
+    ,prim_st_line                  AS [Address]
+    ,branch_num                    AS [Warehouse ID]
+    ,branch_short_nm               AS [Warehouse Name]
+    ,division_cd                   AS [Metcash Division ID]
+    ,warehouse_branch_cd           AS [Warehouse Branch ID]
+    ,warehouse_cd                  AS [Dallas Warehouse ID]
+    ,source_system_cd
+    ,active_flag
+    ,is_deleted
+    ,is_current
+    ,eff_start_dt
+    ,eff_end_dt
+    ,created_dt
+    ,updated_dt
+    ,created_by
+    ,updated_by
 FROM {{ source('lh_cdm_cmn', 'dim_location') }}
