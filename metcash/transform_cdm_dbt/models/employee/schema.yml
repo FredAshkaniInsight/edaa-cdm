@@ -5,6 +5,18 @@ models:
     # Enable once query has been fixed
     #columns:
     #  - name: dataareaid
+    #  - name: personnelnumber
+    #  - name: employee_code
+    #  - name: met_businesspillar
+    #  - name: assignedwh
+    #  - name: metwhsubentity
+    #  - name: met_industrykey
+    #  - name: itembuyergroupid
+    #  - name: name
+    #  - name: group
+    #  - name: inventlocationid
+    #  - name: metorderer
+    #  - name: person
     #    tests:
     #      - not_null
     #      - unique

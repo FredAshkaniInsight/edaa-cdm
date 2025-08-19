@@ -152,10 +152,19 @@ WITH CTE_TEST AS (
         mvss.assignedwh,
         mvss.itembuyergroupid
     ) AS employee_code,
-    dpt.name
+    miks.met_businesspillar,
+    mvss.assignedwh,
+            il.metwhsubentity,
+        miks.met_industrykey,
+    mvss.itembuyergroupid,
+    dpt.name,
+    ibg.group,
+    il.inventlocationid,
+    ibg.metorderer,
+    hcm.person
 FROM lh_sc_d365.metvendsitesettingssetup mvss  
 LEFT JOIN lh_sc_d365.inventbuyergroup ibg
-    ON ibg.[group] = mvss.itembuyergroupid
+    ON ibg.group = mvss.itembuyergroupid
     AND mvss.dataareaid = ibg.dataareaid
 LEFT JOIN lh_sc_d365.hcmworker hcm
     ON ibg.metorderer = hcm.recid
@@ -168,9 +177,7 @@ LEFT JOIN lh_sc_d365.met_industrykeysetup miks
     ON miks.met_industrykey = il.metwhsubentity
     where mvss.dataareaid in (1000, 2000 )
 )
-SELECT 
-    * 
-FROM CTE_TEST'''
+SELECT DISTINCT * FROM CTE_TEST'''
 
 for s in sql.split(';\n'):
     spark.sql(s)
@@ -229,10 +236,19 @@ mssparkutils.notebook.exit("value string")
 # MAGIC         mvss.assignedwh,
 # MAGIC         mvss.itembuyergroupid
 # MAGIC     ) AS employee_code,
-# MAGIC     dpt.name
+# MAGIC     miks.met_businesspillar,
+# MAGIC     mvss.assignedwh,
+# MAGIC             il.metwhsubentity,
+# MAGIC         miks.met_industrykey,
+# MAGIC     mvss.itembuyergroupid,
+# MAGIC     dpt.name,
+# MAGIC     ibg.group,
+# MAGIC     il.inventlocationid,
+# MAGIC     ibg.metorderer,
+# MAGIC     hcm.person
 # MAGIC FROM lh_sc_d365.metvendsitesettingssetup mvss  
 # MAGIC LEFT JOIN lh_sc_d365.inventbuyergroup ibg
-# MAGIC     ON ibg.[group] = mvss.itembuyergroupid
+# MAGIC     ON ibg.group = mvss.itembuyergroupid
 # MAGIC     AND mvss.dataareaid = ibg.dataareaid
 # MAGIC LEFT JOIN lh_sc_d365.hcmworker hcm
 # MAGIC     ON ibg.metorderer = hcm.recid
@@ -245,9 +261,7 @@ mssparkutils.notebook.exit("value string")
 # MAGIC     ON miks.met_industrykey = il.metwhsubentity
 # MAGIC     where mvss.dataareaid in (1000, 2000 )
 # MAGIC )
-# MAGIC SELECT 
-# MAGIC     * 
-# MAGIC FROM CTE_TEST
+# MAGIC SELECT DISTINCT * FROM CTE_TEST
 
 # METADATA ********************
 
