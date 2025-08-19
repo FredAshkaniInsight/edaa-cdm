@@ -131,6 +131,56 @@ for s in sql.split(';\n'):
 # META   "language_group": "synapse_pyspark"
 # META }
 
+# CELL ********************
+
+
+sql = '''
+    select
+      INT(count(*)) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+select person
+from lh_cdm_cmn.dim_employee
+where person is null
+    ) dbt_internal_test'''
+
+for s in sql.split(';\n'):
+    spark.sql(s)
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+
+sql = '''
+    select
+      INT(count(*)) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+select person
+from lh_cdm_cmn.dim_employee
+where person is null
+    ) dbt_internal_test'''
+
+for s in sql.split(';\n'):
+    spark.sql(s)
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
 # MARKDOWN ********************
 
 # # Execute SQL 

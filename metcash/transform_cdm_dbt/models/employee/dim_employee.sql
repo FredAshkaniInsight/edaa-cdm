@@ -4,8 +4,8 @@
     )
 }}
 
-WITH CTE_TEST AS (
-    SELECT mvss.dataareaid,
+SELECT DISTINCT
+    mvss.dataareaid,
     hcm.personnelnumber,
     CONCAT(
         miks.met_businesspillar,
@@ -36,5 +36,3 @@ LEFT JOIN {{ source('lh_sc_d365', 'inventlocation')}} il
 LEFT JOIN {{ source('lh_sc_d365', 'met_industrykeysetup')}} miks
     ON miks.met_industrykey = il.metwhsubentity
     where mvss.dataareaid in (1000, 2000 )
-)
-SELECT DISTINCT * FROM CTE_TEST

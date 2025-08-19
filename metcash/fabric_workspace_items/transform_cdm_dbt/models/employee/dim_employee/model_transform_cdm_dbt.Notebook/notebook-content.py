@@ -144,8 +144,8 @@ pre_execute_notebook(preexecute_notebook_name)
 sql = '''
         create or replace table lh_cdm_cmn.dim_employee
       as
-WITH CTE_TEST AS (
-    SELECT mvss.dataareaid,
+SELECT DISTINCT
+    mvss.dataareaid,
     hcm.personnelnumber,
     CONCAT(
         miks.met_businesspillar,
@@ -175,9 +175,7 @@ LEFT JOIN lh_sc_d365.inventlocation il
     AND mvss.dataareaid = il.dataareaid
 LEFT JOIN lh_sc_d365.met_industrykeysetup miks
     ON miks.met_industrykey = il.metwhsubentity
-    where mvss.dataareaid in (1000, 2000 )
-)
-SELECT DISTINCT * FROM CTE_TEST'''
+    where mvss.dataareaid in (1000, 2000 )'''
 
 for s in sql.split(';\n'):
     spark.sql(s)
@@ -228,8 +226,8 @@ mssparkutils.notebook.exit("value string")
 # MAGIC %%sql
 # MAGIC         create or replace table lh_cdm_cmn.dim_employee
 # MAGIC       as
-# MAGIC WITH CTE_TEST AS (
-# MAGIC     SELECT mvss.dataareaid,
+# MAGIC SELECT DISTINCT
+# MAGIC     mvss.dataareaid,
 # MAGIC     hcm.personnelnumber,
 # MAGIC     CONCAT(
 # MAGIC         miks.met_businesspillar,
@@ -260,8 +258,6 @@ mssparkutils.notebook.exit("value string")
 # MAGIC LEFT JOIN lh_sc_d365.met_industrykeysetup miks
 # MAGIC     ON miks.met_industrykey = il.metwhsubentity
 # MAGIC     where mvss.dataareaid in (1000, 2000 )
-# MAGIC )
-# MAGIC SELECT DISTINCT * FROM CTE_TEST
 
 # METADATA ********************
 

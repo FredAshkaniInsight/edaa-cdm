@@ -159,8 +159,7 @@ for s in sql.split(';\n'):
 
 
 sql = '''
-        create or replace table lh_cdm_cmn.dim_date
-      as
+    create or replace temporary view dim_date__dbt_tmp as
 SELECT  DATE_SK
       ,GREG_DATE
       ,GREG_DAY_NM
@@ -284,6 +283,30 @@ for s in sql.split(';\n'):
 # META   "language_group": "synapse_pyspark"
 # META }
 
+# CELL ********************
+
+
+sql = '''
+    -- back compat for old kwarg name
+  merge into lh_cdm_cmn.dim_date as DBT_INTERNAL_DEST
+      using dim_date__dbt_tmp as DBT_INTERNAL_SOURCE
+      on 
+                  DBT_INTERNAL_SOURCE.DATE_SK = DBT_INTERNAL_DEST.DATE_SK
+      when matched then update set
+         * 
+      when not matched then insert *'''
+
+for s in sql.split(';\n'):
+    spark.sql(s)
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
 # MARKDOWN ********************
 
 # # 🛑 Execution Stop
@@ -332,8 +355,7 @@ mssparkutils.notebook.exit("value string")
 # CELL ********************
 
 # MAGIC %%sql
-# MAGIC         create or replace table lh_cdm_cmn.dim_date
-# MAGIC       as
+# MAGIC     create or replace temporary view dim_date__dbt_tmp as
 # MAGIC SELECT  DATE_SK
 # MAGIC       ,GREG_DATE
 # MAGIC       ,GREG_DAY_NM
@@ -445,6 +467,25 @@ mssparkutils.notebook.exit("value string")
 # MAGIC       ,CREATED_DT
 # MAGIC       ,UPDATED_DT
 # MAGIC   FROM lh_cdm_stg.HANA_DIM_DATE
+
+# METADATA ********************
+
+# META {
+# META   "language": "sparksql",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+# MAGIC %%sql
+# MAGIC     -- back compat for old kwarg name
+# MAGIC   merge into lh_cdm_cmn.dim_date as DBT_INTERNAL_DEST
+# MAGIC       using dim_date__dbt_tmp as DBT_INTERNAL_SOURCE
+# MAGIC       on 
+# MAGIC                   DBT_INTERNAL_SOURCE.DATE_SK = DBT_INTERNAL_DEST.DATE_SK
+# MAGIC       when matched then update set
+# MAGIC          * 
+# MAGIC       when not matched then insert *
 
 # METADATA ********************
 
