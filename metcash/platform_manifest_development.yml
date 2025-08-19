@@ -49,16 +49,6 @@ platform_folders:
   hash: 242bc8f0f1668d7195e636b5e6942622d10621210d04a8608d8ac6be591be8ba
   status: deployed
   environment: development
-- name: test.transform_cdm_dbt.not_null_dim_employee_person.485584c77f.Notebook
-  path: fabric_workspace_items/transform_cdm_dbt\models\test.transform_cdm_dbt.not_null_dim_employee_person.485584c77f_transform_cdm_dbt.Notebook
-  hash: f6e9cdbd950b244a7d13b4fb1f2aa798eba18b267a7a41d888a55072f9f137c6
-  status: deployed
-  environment: development
-- name: test.transform_cdm_dbt.unique_dim_employee_person.81e4572aa1.Notebook
-  path: fabric_workspace_items/transform_cdm_dbt\models\test.transform_cdm_dbt.unique_dim_employee_person.81e4572aa1_transform_cdm_dbt.Notebook
-  hash: ab94851a94e0c601203c28785aca321a343eda6c23b693e9b04418efb88a7e36
-  status: deployed
-  environment: development
 - name: model.transform_cdm_dbt.dim_date.Notebook
   path: fabric_workspace_items/transform_cdm_dbt\models\date\dim_date\model_transform_cdm_dbt.Notebook
   hash: bd64f24f25c44318c5f0f37fb574fed669b1cc82dffe307a51c5692a02e72fbf
@@ -125,14 +115,24 @@ platform_folders:
   status: deployed
   environment: development
 - name: test.transform_cdm_dbt.not_null_dim_employee_person.485584c77f.Notebook
+  path: fabric_workspace_items/transform_cdm_dbt\models\test.transform_cdm_dbt.not_null_dim_employee_person.485584c77f_transform_cdm_dbt.Notebook
+  hash: f6e9cdbd950b244a7d13b4fb1f2aa798eba18b267a7a41d888a55072f9f137c6
+  status: deleted
+  environment: development
+- name: test.transform_cdm_dbt.unique_dim_employee_person.81e4572aa1.Notebook
+  path: fabric_workspace_items/transform_cdm_dbt\models\test.transform_cdm_dbt.unique_dim_employee_person.81e4572aa1_transform_cdm_dbt.Notebook
+  hash: ab94851a94e0c601203c28785aca321a343eda6c23b693e9b04418efb88a7e36
+  status: deleted
+  environment: development
+- name: test.transform_cdm_dbt.not_null_dim_employee_person.485584c77f.Notebook
   path: fabric_workspace_items/transform_cdm_dbt\models\employee\dim_employee\not_null_person.485584c77f_transform_cdm_dbt.Notebook
   hash: c1cb539301855ca9cf71d33fd43b2c6e1bf6d501b844da3037b4d3a4f6b32f43
-  status: deployed
+  status: deleted
   environment: development
 - name: test.transform_cdm_dbt.unique_dim_employee_person.81e4572aa1.Notebook
   path: fabric_workspace_items/transform_cdm_dbt\models\employee\dim_employee\unique_person.81e4572aa1_transform_cdm_dbt.Notebook
   hash: 1ad563d91eec4bdb5f07a5ab395e0037fefe09ac6d28d4bf83809b7d6c1ae2ef
-  status: deployed
+  status: deleted
   environment: development
 generated_at: C:\Users\VM-INSIGHTS-IST-05\source\metcash_dbt\fabric-devops
 version: 1.0
