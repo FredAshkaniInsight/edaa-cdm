@@ -4,7 +4,7 @@ version: 2
 models:
   - name: dim_location
     columns:
-      - name: Branch_Sk
+      - name: Location_SK
         tests:
           - unique
           - not_null

@@ -16,8 +16,12 @@ SELECT
     ,division_cd                   AS [Metcash Division ID]
     ,warehouse_branch_cd           AS [Warehouse Branch ID]
     ,warehouse_cd                  AS [Dallas Warehouse ID]
+    ,invent_site_id                AS [Invent Site ID]
+    ,warehouse_enabled_flag        AS [Active Warehouse Flag]
+    ,is_ndc_warehouse              AS [NDC Warehouse Flag]
+    ,is_csd_warehouse              AS [CSD Warehouse Flag]
     ,source_system_cd
-    ,active_flag
+    ,active_flag 
     ,is_deleted
     ,is_current
     ,eff_start_dt

@@ -1,6 +1,7 @@
 {{
     config(
-        materialized='view'
+        materialized='view',
+        enabled=false
     )
 }}
 SELECT
@@ -20,5 +21,8 @@ SELECT
     ,[Metcash Division ID]                  AS Metcash_Division_ID
     {# ,[Warehouse Branch ID]                  AS Warehouse_Branch_Number #}
     ,[Dallas Warehouse ID]                  AS Dallas_Warehouse_ID
-    ,ACTIVE_FLAG                            AS Active_Flag
+    ,[Active Warehouse Flag]                AS Active_Warehouse_Flag
+    ,[NDC Warehouse Flag]                   AS NDC_Warehouse_Flag
+    ,[CSD Warehouse Flag]                   AS CSD_Warehouse_Flag
+    ,[Invent Site ID]                       AS Invent_Site_ID
 FROM {{ ref('dim_location') }}
