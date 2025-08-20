@@ -6,3 +6,4 @@ target/
 metcash/transform_cdm/target
 metaextracts/
 logs/
+.env/

@@ -280,16 +280,16 @@ CTE_D365 AS (
         'MANUAL' AS UPDATED_BY, 
         NULL AS SOURCE_SYSTEM_CD, 
         NULL AS UPSERT_FLAG 
-    FROM lh_d365_sc.inventlocation il 
-    LEFT JOIN lh_d365_sc.met_industrykeysetup mik
+    FROM lh_sc_d365.inventlocation il 
+    LEFT JOIN lh_sc_d365.met_industrykeysetup mik
         ON il.metwhsubentity = mik.met_industrykey 
-    LEFT JOIN lh_d365_sc.inventlocationlogisticslocation illl
+    LEFT JOIN lh_sc_d365.inventlocationlogisticslocation illl
         ON il.recid = illl.inventlocation
         AND il.partition = illl.partition        
-    LEFT JOIN lh_d365_sc.logisticslocation ll
+    LEFT JOIN lh_sc_d365.logisticslocation ll
         ON illl.location = ll.recid
         AND il.partition = ll.partition        
-    LEFT JOIN lh_d365_sc.logisticspostaladdress lpa
+    LEFT JOIN lh_sc_d365.logisticspostaladdress lpa
         ON ll.recid = lpa.location
         AND il.partition = lpa.partition        
     WHERE il.dataareaid IN (1000, 2000) -- Check if we need to add 8000 (Corporate) 
@@ -1004,16 +1004,16 @@ mssparkutils.notebook.exit("value string")
 # MAGIC         'MANUAL' AS UPDATED_BY, 
 # MAGIC         NULL AS SOURCE_SYSTEM_CD, 
 # MAGIC         NULL AS UPSERT_FLAG 
-# MAGIC     FROM lh_d365_sc.inventlocation il 
-# MAGIC     LEFT JOIN lh_d365_sc.met_industrykeysetup mik
+# MAGIC     FROM lh_sc_d365.inventlocation il 
+# MAGIC     LEFT JOIN lh_sc_d365.met_industrykeysetup mik
 # MAGIC         ON il.metwhsubentity = mik.met_industrykey 
-# MAGIC     LEFT JOIN lh_d365_sc.inventlocationlogisticslocation illl
+# MAGIC     LEFT JOIN lh_sc_d365.inventlocationlogisticslocation illl
 # MAGIC         ON il.recid = illl.inventlocation
 # MAGIC         AND il.partition = illl.partition        
-# MAGIC     LEFT JOIN lh_d365_sc.logisticslocation ll
+# MAGIC     LEFT JOIN lh_sc_d365.logisticslocation ll
 # MAGIC         ON illl.location = ll.recid
 # MAGIC         AND il.partition = ll.partition        
-# MAGIC     LEFT JOIN lh_d365_sc.logisticspostaladdress lpa
+# MAGIC     LEFT JOIN lh_sc_d365.logisticspostaladdress lpa
 # MAGIC         ON ll.recid = lpa.location
 # MAGIC         AND il.partition = lpa.partition        
 # MAGIC     WHERE il.dataareaid IN (1000, 2000) -- Check if we need to add 8000 (Corporate) 

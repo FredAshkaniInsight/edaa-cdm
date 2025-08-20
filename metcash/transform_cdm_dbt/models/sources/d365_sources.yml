@@ -12,14 +12,18 @@ sources:
       - name: inventbuyergroup
       - name: hcmworker
       - name: dirpartytable
-  - name: lh_d365_sc
-    tables:
-      - name: inventlocation
-      - name: met_industrykeysetup
-      - name: inventlocationlogisticslocation
-      - name: logisticslocation
-      - name: logisticspostaladdress
-      - name: metvendsitesettingssetup
-      - name: inventbuyergroup
-      - name: hcmworker
-      - name: dirpartytable
+      - name: vendtable
+      - name: metvendtable
+      - name: metvendlegalentity
+      - name: metvendparentcompany
+      - name: inventsite
+      - name: dirpartylocation
+      - name: taxregistration
+      - name: taxregistrationtypeapplicabilityrule
+      - name: taxregistrationtype
+      - name: vendgroup
+      - name: metclaimsetup
+      - name: dirpartylocationrole
+      - name: logisticselectronicaddress
+      - name: logisticslocationrole
+    
