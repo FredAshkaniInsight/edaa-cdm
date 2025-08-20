@@ -1,0 +1,6 @@
+version: 2
+
+sources:
+  - name: lh_cdm_cmn
+    tables:
+      - name: dim_customer

@@ -7,3 +7,4 @@ sources:
       - name: HANA_DIM_STORE
       - name: HANA_DIM_DATE
       - name: HANA_DIM_SUPPLIER
+      - name: HANA_DIM_CUSTOMER
