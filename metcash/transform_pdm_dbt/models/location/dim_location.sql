@@ -20,14 +20,14 @@ SELECT
     ,warehouse_enabled_flag        AS [Active Warehouse Flag]
     ,is_ndc_warehouse              AS [NDC Warehouse Flag]
     ,is_csd_warehouse              AS [CSD Warehouse Flag]
-    ,source_system_cd
-    ,active_flag 
-    ,is_deleted
-    ,is_current
-    ,eff_start_dt
-    ,eff_end_dt
-    ,created_dt
-    ,updated_dt
-    ,created_by
-    ,updated_by
+    ,source_system_cd              AS SOURCE_SYSTEM_CD
+    ,active_flag                   AS ACTIVE_FLAG
+    ,is_deleted                    AS IS_DELETED
+    ,is_current                    AS IS_CURRENT
+    ,eff_start_dt                  AS EFF_START_DT
+    ,eff_end_dt                    AS EFF_END_DT
+    ,created_dt                    AS CREATED_DT
+    ,updated_dt                    AS UPDATED_DT
+    ,created_by                    AS CREATED_BY
+    ,updated_by                    AS UPDATED_BY
 FROM {{ source('lh_cdm_cmn', 'dim_location') }}
