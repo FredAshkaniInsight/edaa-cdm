@@ -5,114 +5,114 @@
     unique_key = ['DATE_SK']
     )
 }}
-SELECT  DATE_SK
-      ,GREG_DATE
-      ,GREG_DAY_NM
-      ,GREG_DAY_ABBR_NM
-      ,GREG_WK_DAY_NUM
-      ,GREG_WK_START_DT
-      ,GREG_WK_END_DT
-      ,GREG_MTH_DAY_NUM
-      ,GREG_MTH_WK_NUM
-      ,GREG_MTH_NUM
-      ,GREG_MONTH_NM
-      ,GREG_MTH_ABBR_NM
-      ,GREG_MTH_START_DT
-      ,GREG_MTH_END_DT
-      ,GREG_QTR_NUM
-      ,GREG_QTR_NM
-      ,GREG_QTR_START_DT
-      ,GREG_QTR_END_DT
-      ,GREG_YEAR_DAY_NUM
-      ,GREG_YEAR_WK_NUM
-      ,GREG_YEAR_NUM
-      ,GREG_YEAR_NM
-      ,GREG_YEAR_START_DT
-      ,GREG_YEAR_END_DT
-      ,GREG_MLST_DAY_IND
-      ,GREG_QLST_DAY_IND
-      ,GREG_YLST_DAY_IND
-      ,PROM_DATE
-      ,PROM_DAY_NM
-      ,PROM_DAY_ABBR_NM
-      ,PROM_WK_DAY_NUM
-      ,PROM_WK_START_DT
-      ,PROM_WK_END_DT
-      ,PROM_MTH_DAY_NUM
-      ,PROM_MTH_WK_NUM
-      ,PROM_MTH_NUM
-      ,PROM_MONTH_NM
-      ,PROM_MTH_ABBR_NM
-      ,PROM_MTH_START_DT
-      ,PROM_MTH_END_DT
-      ,PROM_QTR_NUM
-      ,PROM_QTR_NM
-      ,PROM_QTR_START_DT
-      ,PROM_QTR_END_DT
-      ,PROM_YEAR_DAY_NUM
-      ,PROM_YEAR_WK_NUM
-      ,PROM_YEAR_NUM
-      ,PROM_YEAR_NM
-      ,PROM_YEAR_START_DT
-      ,PROM_YEAR_END_DT
-      ,PROM_MLST_DAY_IND
-      ,PROM_QLST_DAY_IND
-      ,PROM_YLST_DAY_IND
-      ,FISC_DATE
-      ,FISC_DAY_NM
-      ,FISC_DAY_ABBR_NM
-      ,FISC_WK_DAY_NUM
-      ,FISC_WK_START_DT
-      ,FISC_WK_END_DT
-      ,FISC_MTH_DAY_NUM
-      ,FISC_MTH_WK_NUM
-      ,FISC_MTH_NUM
-      ,FISC_MONTH_NM
-      ,FISC_MTH_ABBR_NM
-      ,FISC_MTH_START_DT
-      ,FISC_MTH_END_DT
-      ,FISC_QTR_NUM
-      ,FISC_QTR_NM
-      ,FISC_QTR_START_DT
-      ,FISC_QTR_END_DT
-      ,FISC_YEAR_DAY_NUM
-      ,FISC_YEAR_WK_NUM
-      ,FISC_YEAR_NUM
-      ,FISC_YEAR_NM
-      ,FISC_YEAR_START_DT
-      ,FISC_YEAR_END_DT
-      ,FISC_MLST_DAY_IND
-      ,FISC_QLST_DAY_IND
-      ,FISC_YLST_DAY_IND
-      ,NATFIN_DATE
-      ,NATFIN_DAY_NM
-      ,NATFIN_DAY_ABBR_NM
-      ,NATFIN_WK_DAY_NUM
-      ,NATFIN_WK_START_DT
-      ,NATFIN_WK_END_DT
-      ,NATFIN_MTH_DAY_NUM
-      ,NATFIN_MTH_WK_NUM
-      ,NATFIN_MTH_NUM
-      ,NATFIN_MONTH_NM
-      ,NATFIN_MTH_ABBR_NM
-      ,NATF_MTH_START_DT
-      ,NATFIN_MTH_END_DT
-      ,NATFIN_QTR_NUM
-      ,NATFIN_QTR_NM
-      ,NATF_QTR_START_DT
-      ,NATFIN_QTR_END_DT
-      ,NATF_YEAR_DAY_NUM
-      ,NATFIN_YEAR_WK_NUM
-      ,NATFIN_YEAR_NUM
-      ,NATFIN_YEAR_NM
-      ,NATF_YEAR_START_DT
-      ,NATFIN_YEAR_END_DT
-      ,NATF_MLST_DAY_IND
-      ,NATF_QLST_DAY_IND
-      ,NATF_YLST_DAY_IND
-      ,DAYLIGHT_SAV_IND
-      ,CREATED_BATCH_NO
-      ,UPDATED_BATCH_NO
-      ,CREATED_DT
-      ,UPDATED_DT
+SELECT DATE_SK             AS date_sk,
+       GREG_DATE           AS greg_date,
+       GREG_DAY_NM         AS greg_day_nm,
+       GREG_DAY_ABBR_NM    AS greg_day_abbr_nm,
+       GREG_WK_DAY_NUM     AS greg_wk_day_num,
+       GREG_WK_START_DT    AS greg_wk_start_dt,
+       GREG_WK_END_DT      AS greg_wk_end_dt,
+       GREG_MTH_DAY_NUM    AS greg_mth_day_num,
+       GREG_MTH_WK_NUM     AS greg_mth_wk_num,
+       GREG_MTH_NUM        AS greg_mth_num,
+       GREG_MONTH_NM       AS greg_month_nm,
+       GREG_MTH_ABBR_NM    AS greg_mth_abbr_nm,
+       GREG_MTH_START_DT   AS greg_mth_start_dt,
+       GREG_MTH_END_DT     AS greg_mth_end_dt,
+       GREG_QTR_NUM        AS greg_qtr_num,
+       GREG_QTR_NM         AS greg_qtr_nm,
+       GREG_QTR_START_DT   AS greg_qtr_start_dt,
+       GREG_QTR_END_DT     AS greg_qtr_end_dt,
+       GREG_YEAR_DAY_NUM   AS greg_year_day_num,
+       GREG_YEAR_WK_NUM    AS greg_year_wk_num,
+       GREG_YEAR_NUM       AS greg_year_num,
+       GREG_YEAR_NM        AS greg_year_nm,
+       GREG_YEAR_START_DT  AS greg_year_start_dt,
+       GREG_YEAR_END_DT    AS greg_year_end_dt,
+       GREG_MLST_DAY_IND   AS greg_mlst_day_ind,
+       GREG_QLST_DAY_IND   AS greg_qlst_day_ind,
+       GREG_YLST_DAY_IND   AS greg_ylst_day_ind,
+       PROM_DATE           AS prom_date,
+       PROM_DAY_NM         AS prom_day_nm,
+       PROM_DAY_ABBR_NM    AS prom_day_abbr_nm,
+       PROM_WK_DAY_NUM     AS prom_wk_day_num,
+       PROM_WK_START_DT    AS prom_wk_start_dt,
+       PROM_WK_END_DT      AS prom_wk_end_dt,
+       PROM_MTH_DAY_NUM    AS prom_mth_day_num,
+       PROM_MTH_WK_NUM     AS prom_mth_wk_num,
+       PROM_MTH_NUM        AS prom_mth_num,
+       PROM_MONTH_NM       AS prom_month_nm,
+       PROM_MTH_ABBR_NM    AS prom_mth_abbr_nm,
+       PROM_MTH_START_DT   AS prom_mth_start_dt,
+       PROM_MTH_END_DT     AS prom_mth_end_dt,
+       PROM_QTR_NUM        AS prom_qtr_num,
+       PROM_QTR_NM         AS prom_qtr_nm,
+       PROM_QTR_START_DT   AS prom_qtr_start_dt,
+       PROM_QTR_END_DT     AS prom_qtr_end_dt,
+       PROM_YEAR_DAY_NUM   AS prom_year_day_num,
+       PROM_YEAR_WK_NUM    AS prom_year_wk_num,
+       PROM_YEAR_NUM       AS prom_year_num,
+       PROM_YEAR_NM        AS prom_year_nm,
+       PROM_YEAR_START_DT  AS prom_year_start_dt,
+       PROM_YEAR_END_DT    AS prom_year_end_dt,
+       PROM_MLST_DAY_IND   AS prom_mlst_day_ind,
+       PROM_QLST_DAY_IND   AS prom_qlst_day_ind,
+       PROM_YLST_DAY_IND   AS prom_ylst_day_ind,
+       FISC_DATE           AS fisc_date,
+       FISC_DAY_NM         AS fisc_day_nm,
+       FISC_DAY_ABBR_NM    AS fisc_day_abbr_nm,
+       FISC_WK_DAY_NUM     AS fisc_wk_day_num,
+       FISC_WK_START_DT    AS fisc_wk_start_dt,
+       FISC_WK_END_DT      AS fisc_wk_end_dt,
+       FISC_MTH_DAY_NUM    AS fisc_mth_day_num,
+       FISC_MTH_WK_NUM     AS fisc_mth_wk_num,
+       FISC_MTH_NUM        AS fisc_mth_num,
+       FISC_MONTH_NM       AS fisc_month_nm,
+       FISC_MTH_ABBR_NM    AS fisc_mth_abbr_nm,
+       FISC_MTH_START_DT   AS fisc_mth_start_dt,
+       FISC_MTH_END_DT     AS fisc_mth_end_dt,
+       FISC_QTR_NUM        AS fisc_qtr_num,
+       FISC_QTR_NM         AS fisc_qtr_nm,
+       FISC_QTR_START_DT   AS fisc_qtr_start_dt,
+       FISC_QTR_END_DT     AS fisc_qtr_end_dt,
+       FISC_YEAR_DAY_NUM   AS fisc_year_day_num,
+       FISC_YEAR_WK_NUM    AS fisc_year_wk_num,
+       FISC_YEAR_NUM       AS fisc_year_num,
+       FISC_YEAR_NM        AS fisc_year_nm,
+       FISC_YEAR_START_DT  AS fisc_year_start_dt,
+       FISC_YEAR_END_DT    AS fisc_year_end_dt,
+       FISC_MLST_DAY_IND   AS fisc_mlst_day_ind,
+       FISC_QLST_DAY_IND   AS fisc_qlst_day_ind,
+       FISC_YLST_DAY_IND   AS fisc_ylst_day_ind,
+       NATFIN_DATE         AS natfin_date,
+       NATFIN_DAY_NM       AS natfin_day_nm,
+       NATFIN_DAY_ABBR_NM  AS natfin_day_abbr_nm,
+       NATFIN_WK_DAY_NUM   AS natfin_wk_day_num,
+       NATFIN_WK_START_DT  AS natfin_wk_start_dt,
+       NATFIN_WK_END_DT    AS natfin_wk_end_dt,
+       NATFIN_MTH_DAY_NUM  AS natfin_mth_day_num,
+       NATFIN_MTH_WK_NUM   AS natfin_mth_wk_num,
+       NATFIN_MTH_NUM      AS natfin_mth_num,
+       NATFIN_MONTH_NM     AS natfin_month_nm,
+       NATFIN_MTH_ABBR_NM  AS natfin_mth_abbr_nm,
+       NATF_MTH_START_DT   AS natf_mth_start_dt,
+       NATFIN_MTH_END_DT   AS natfin_mth_end_dt,
+       NATFIN_QTR_NUM      AS natfin_qtr_num,
+       NATFIN_QTR_NM       AS natfin_qtr_nm,
+       NATF_QTR_START_DT   AS natf_qtr_start_dt,
+       NATFIN_QTR_END_DT   AS natfin_qtr_end_dt,
+       NATF_YEAR_DAY_NUM   AS natf_year_day_num,
+       NATFIN_YEAR_WK_NUM  AS natfin_year_wk_num,
+       NATFIN_YEAR_NUM     AS natfin_year_num,
+       NATFIN_YEAR_NM      AS natfin_year_nm,
+       NATF_YEAR_START_DT  AS natf_year_start_dt,
+       NATFIN_YEAR_END_DT  AS natfin_year_end_dt,
+       NATF_MLST_DAY_IND   AS natf_mlst_day_ind,
+       NATF_QLST_DAY_IND   AS natf_qlst_day_ind,
+       NATF_YLST_DAY_IND   AS natf_ylst_day_ind,
+       DAYLIGHT_SAV_IND    AS daylight_sav_ind,
+       CREATED_BATCH_NO    AS created_batch_no,
+       UPDATED_BATCH_NO    AS updated_batch_no,
+       CREATED_DT          AS created_dt,
+       UPDATED_DT          AS updated_dt
   FROM {{ source('lh_cdm_stg', 'HANA_DIM_DATE') }}

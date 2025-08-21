@@ -1,0 +1,10 @@
+
+version: 2
+
+models:
+  - name: dim_date
+    columns:
+      - name: date_sk
+        tests:
+          - unique
+          - not_null

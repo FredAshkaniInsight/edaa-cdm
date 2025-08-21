@@ -90,13 +90,9 @@ sql = '''
       count(*) != 0 as should_warn,
       count(*) != 0 as should_error
     from (
-select
-    DATE_SK as unique_field,
-    count(*) as n_records
+select date_sk
 from lh_cdm_cmn.dim_date
-where DATE_SK is not null
-group by DATE_SK
-having count(*) > 1
+where date_sk is null
     ) dbt_internal_test'''
 
 for s in sql.split(';\n'):
@@ -161,13 +157,9 @@ mssparkutils.notebook.exit("value string")
 # MAGIC       count(*) != 0 as should_warn,
 # MAGIC       count(*) != 0 as should_error
 # MAGIC     from (
-# MAGIC select
-# MAGIC     DATE_SK as unique_field,
-# MAGIC     count(*) as n_records
+# MAGIC select date_sk
 # MAGIC from lh_cdm_cmn.dim_date
-# MAGIC where DATE_SK is not null
-# MAGIC group by DATE_SK
-# MAGIC having count(*) > 1
+# MAGIC where date_sk is null
 # MAGIC     ) dbt_internal_test
 
 # METADATA ********************
