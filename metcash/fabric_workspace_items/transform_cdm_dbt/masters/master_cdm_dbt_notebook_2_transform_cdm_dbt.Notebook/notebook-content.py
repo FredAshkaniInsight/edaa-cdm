@@ -99,7 +99,7 @@ import os
 
 # CELL ********************
 
-notebook_files1 = ['model.transform_cdm_dbt.dim_location'] # type: ignore
+notebook_files1 = ['model.transform_cdm_dbt.dim_location', 'model.transform_cdm_dbt.dim_vendor'] # type: ignore
 run_order1 = 2 # type: ignore
 
 # Define a function to execute a notebook and return the results

@@ -1,0 +1,85 @@
+# Introduction 
+TODO 
+
+# User Guides
+- [Insight's Ingenious for Fabric](https://blog.insight-services-apac.dev/Insight_Ingenious_For_Fabric/)
+- [Insight's DbtFabricSparkNb](https://blog.insight-services-apac.dev/APAC-Capability-DAI-DbtFabricSparkNb/)
+
+# Getting Started
+## Prerequisites
+- Python 3.12+
+- Git
+- Microsoft Fabric workspace
+- ODBC Driver for SQL Server v18
+
+## Installation
+### Create and activate virtual environment
+```pwsh
+# Create a virtual environment
+python -m venv .venv
+
+./.venv/Scripts/Activate.ps1
+```
+
+### Install dependencies
+
+#### Method 1: uv (Recommended)
+
+```pwsh
+# Install uv if you haven't already
+pip install uv
+
+uv pip install -r requirements.txt --prerelease=allow 
+```
+
+#### Method 2: Using pip
+```pwsh
+pip install -r requirements.txt
+```
+
+
+### Initialise development environment
+#### Environment Variables
+```pwsh
+# Project Location
+$ENV:FABRIC_WORKSPACE_REPO_DIR="./metcash"
+
+# Target environment
+$ENV:FABRIC_ENVIRONMENT="development"
+```
+#### Define and sync deployment workspace to codebase
+```pwsh
+# Initialise deployment workspace
+ingen_fab init workspace --workspace-name <workspace_name>
+
+# Sync workspace to codebase
+ingen_fab deploy deploy
+```
+
+#### Initialise dbt project
+```pwsh
+# Generate and convert metadata
+ingen_fab deploy get-metadata --all 
+
+ingen_fab dbt convert-metadata --dbt-project transform_cdm_dbt
+
+
+# Build dbt project and initialise profile. Once prompted select edw (LH_CDM_CMN) Lakehouse by number
+ingen_fab dbt exec -- stage run build --project-dir transform_cdm_dbt
+
+# Generate Fabric notebooks to prepare for deployment
+ingen_fab dbt exec -- stage run post-scripts --project-dir transform_cdm_dbt
+
+# Create Fabric notebook to be deployed to workspace
+ingen_fab dbt create-notebooks --dbt-project transform_cdm_dbt
+
+# Deploy notebooks if needed to workspace
+ingen_fab deploy deploy
+
+```
+
+# Build and Test
+TODO
+
+# Contribute
+TODO
