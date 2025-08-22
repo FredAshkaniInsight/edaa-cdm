@@ -99,7 +99,7 @@ import os
 
 # CELL ********************
 
-notebook_files1 = ['test.transform_cdm_dbt.not_null_dim_location_LOCATION_SK.af3b3b8c4c', 'test.transform_cdm_dbt.unique_dim_location_LOCATION_SK.0942569683'] # type: ignore
+notebook_files1 = ['test.transform_cdm_dbt.not_null_dim_customer_CUSTOMER_SK.b46c6eaaeb', 'test.transform_cdm_dbt.not_null_dim_location_LOCATION_SK.af3b3b8c4c', 'test.transform_cdm_dbt.unique_dim_customer_CUSTOMER_SK.44acc032f4', 'test.transform_cdm_dbt.unique_dim_location_LOCATION_SK.0942569683'] # type: ignore
 run_order1 = 3 # type: ignore
 
 # Define a function to execute a notebook and return the results

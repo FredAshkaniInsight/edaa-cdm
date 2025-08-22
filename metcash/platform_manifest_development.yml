@@ -31,17 +31,17 @@ platform_folders:
   environment: development
 - name: master_transform_cdm_dbt_notebook_1.Notebook
   path: fabric_workspace_items/transform_cdm_dbt\masters\master_cdm_dbt_notebook_1_transform_cdm_dbt.Notebook
-  hash: 6de6d4913c776316d3112017572adc3e1cd72b8703673d93bf374417ce6643cb
+  hash: f762ae86c679ebd6334ae149bb2cb721343212bf62c1ff86a247801b09778c31
   status: deployed
   environment: development
 - name: master_transform_cdm_dbt_notebook_2.Notebook
   path: fabric_workspace_items/transform_cdm_dbt\masters\master_cdm_dbt_notebook_2_transform_cdm_dbt.Notebook
-  hash: 529349a16d70059a8942200f06ea386b1e32866396f2fab035f3712ccdf98664
+  hash: 1808bec403384ff6bbbc4e6b3094e9094ed027361b9d7f5709ef44e99a05cc00
   status: deployed
   environment: development
 - name: master_transform_cdm_dbt_notebook_3.Notebook
   path: fabric_workspace_items/transform_cdm_dbt\masters\master_cdm_dbt_notebook_3_transform_cdm_dbt.Notebook
-  hash: cdc164ab102fe4d4ff519b340b8912d86aed1336d1cfe23907a26a1d5dbfa5be
+  hash: 2a3210924f985bef18cab08303d359d0ca83c91966b1fec0008c873114f69140
   status: deployed
   environment: development
 - name: master_transform_cdm_dbt_notebook.Notebook
@@ -49,9 +49,29 @@ platform_folders:
   hash: 242bc8f0f1668d7195e636b5e6942622d10621210d04a8608d8ac6be591be8ba
   status: deployed
   environment: development
+- name: model.transform_cdm_dbt.dim_customer.Notebook
+  path: fabric_workspace_items/transform_cdm_dbt\models\customer\dim_customer\model_transform_cdm_dbt.Notebook
+  hash: 7e09a36ce80c4b208d844bbe8046aab3281295e4f00a426ff24ecd338abaff1b
+  status: deployed
+  environment: development
+- name: test.transform_cdm_dbt.not_null_dim_customer_CUSTOMER_SK.b46c6eaaeb.Notebook
+  path: fabric_workspace_items/transform_cdm_dbt\models\customer\dim_customer\not_null_CUSTOMER_SK.b46c6eaaeb_transform_cdm_dbt.Notebook
+  hash: abb79eb8ed4acb91d070a4e999497062b1f610a305d5fecec020e0ea1e8a126c
+  status: deployed
+  environment: development
+- name: test.transform_cdm_dbt.unique_dim_customer_CUSTOMER_SK.44acc032f4.Notebook
+  path: fabric_workspace_items/transform_cdm_dbt\models\customer\dim_customer\unique_CUSTOMER_SK.44acc032f4_transform_cdm_dbt.Notebook
+  hash: 311897b856c366234df934f4bcaecf13cfdd4aba03f93d5243da97a283a59195
+  status: deployed
+  environment: development
 - name: model.transform_cdm_dbt.dim_customer_base.Notebook
   path: fabric_workspace_items/transform_cdm_dbt\models\customer\dim_customer_base\model_transform_cdm_dbt.Notebook
-  hash: ddb8e08c6124e77f3837edd72dd831b2ad48a113eeac0752f7743a9dae32aea5
+  hash: 81ba811679d8aa68b9468e3f179966f02d3b685deba731517c2d87010052fb2d
+  status: deployed
+  environment: development
+- name: model.transform_cdm_dbt.dim_customer_merge.Notebook
+  path: fabric_workspace_items/transform_cdm_dbt\models\customer\dim_customer_merge\model_transform_cdm_dbt.Notebook
+  hash: a54f66f2006de1d2ad48a31e755ae83f4ac05579b8d9111d1c1a5490f1e07a8f
   status: deployed
   environment: development
 - name: model.transform_cdm_dbt.dim_date.Notebook
