@@ -7,3 +7,4 @@ sources:
     tables:
       - name: dim_location
       - name: dim_date
+      - name: dim_store
