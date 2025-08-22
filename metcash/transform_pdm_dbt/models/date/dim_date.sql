@@ -1,5 +1,5 @@
 SELECT DISTINCT
-    a.date_sk AS [Date SK],
+    a.date_sk AS [DATE_SK],
     a.greg_date AS [Date],
     a.greg_day_nm AS [Day],
     a.greg_day_abbr_nm AS [Day short],
@@ -116,10 +116,10 @@ SELECT DISTINCT
     a.natf_qlst_day_ind AS [Nat Quarter Last Day Indicator],
     a.natf_ylst_day_ind AS [Nat Year Last Day Indicator],
     a.daylight_sav_ind AS [Day Light Saving Indicator],
-    a.created_batch_no AS [Created Batch No],
-    a.updated_batch_no AS [Updated Batch No],
-    a.created_dt AS [Created Date],
-    a.updated_dt AS [Updated Date]
+    a.created_batch_no AS [CREATED_BATCH_NO],
+    a.updated_batch_no AS [UPDATED_BATCH_NO],
+    a.created_dt AS [CREATED_DT],
+    a.updated_dt AS [UPDATED_DT]
 FROM {{ source('lh_cdm_cmn', 'dim_date') }} a
 
 LEFT JOIN (

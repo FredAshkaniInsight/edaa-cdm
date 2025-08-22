@@ -174,7 +174,7 @@ SELECT
     UPDATED_DT                        AS updated_dt,
     CREATED_BY                        AS created_by,
     UPDATED_BY                        AS updated_by,
-    SOURCE_SYSTEM                     AS source_system,
+    SOURCE_SYSTEM                     AS source_system_cd,
     UPSERT_FLAG                       AS upsert_flag
 FROM 
     {{ source('lh_cdm_stg', 'HANA_DIM_STORE') }};

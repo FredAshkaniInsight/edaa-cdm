@@ -168,7 +168,7 @@ models:
           updated_dt TIMESTAMP,
           created_by STRING,
           updated_by STRING,
-          source_system INT,
+          source_system_cd INT,
           upsert_flag DECIMAL(10,0)
           )
     columns:
