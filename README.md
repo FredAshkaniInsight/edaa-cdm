@@ -10,6 +10,7 @@ TODO
 - Python 3.12+
 - Git
 - Microsoft Fabric workspace
+- ODBC Driver for SQL Server v18
 
 ## Installation
 ### Create and activate virtual environment
@@ -24,9 +25,9 @@ python -m venv .venv
 
 #### Method 1: uv (Recommended)
 
-```bash
+```pwsh
 # Install uv if you haven't already
-curl -LsSf https://astral.sh/uv/install.sh | sh
+pip install uv
 
 uv pip install -r requirements.txt --prerelease=allow 
 ```

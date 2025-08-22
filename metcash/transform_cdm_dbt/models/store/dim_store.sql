@@ -10,169 +10,171 @@
     )
 }}
 
-SELECT STORE_SK
-      ,STORE_ID
-      ,RECENT_STORE_NM
-      ,MAIN_ADDRESS_LINE
-      ,MAIN_ADDRESS_SUBURB
-      ,MAIN_ADDRESS_POST_CD
-      ,MAIN_ADDRESS_STATE_CD
-      ,MAIN_ADDRESS_COUNTRY_CD
-      ,ACCOUNT_TYP
-      ,ADDRESS_ID
-      ,ADMINISTRATION_STATE_CD
-      ,ADVANTAGE_AMEX_IND
-      ,ADVANTAGE_ATM_IND
-      ,ADVANTAGE_EFT_IND
-      ,ADVANTAGE_OEM_IND
-      ,ADVANTAGE_TELSTRA_IND
-      ,BAKERY_DEPARTMENT_FLG
-      ,BANNER_TYP
-      ,MSO_CD
-      ,MSO_NM
-      ,BPMG_BUSINESS_PLAN_IND
-      ,BPMG_SIGNED_IND
-      ,BPMG_TRAINED_IND
-      ,CALL_CYCLE
-      ,CAR_PARK_SPACES_CD
-      ,CAR_PARK_SPACES_DSC
-      ,CAR_PARK_SPACES_FLG
-      ,CENTRE_ID
-      ,CHAIN_CD
-      ,CHANNEL_REF_NUM
-      ,CHANNEL_REF_STORE_COUNT
-      ,CHANNEL_REPORT_GRP_CD
-      ,CHANNEL_TYPE_CD
-      ,COLUMBUS_ADDITIONAL_WH_WEEK
-      ,COLUMBUS_GM_IND
-      ,COLUMBUS_LIKELIHOOD
-      ,COLUMBUS_RECOMMENDATION_DSC
-      ,COLUMBUS_RECOMMENDATION_MTHS
-      ,COLUMBUS_RECOMMENDATION_NM
-      ,COLUMBUS_RECOMMENDATION_REF
-      ,COLUMBUS_RECOMMENDATION_TYP
-      ,COLUMBUS_RED_FLG_IND
-      ,COLUMBUS_REGION_NM
-      ,COLUMBUS_REGION_REF
-      ,COLUMBUS_REPORT_DT
-      ,COLUMBUS_REPORT_PART
-      ,COLUMBUS_RESPONSIBILITY
-      ,COLUMBUS_STATE_RESPONSE_DSC
-      ,COLUMBUS_STATE_RESPONSE_DT
-      ,COMPANY_NM
-      ,COMPETITION_CD
-      ,COMPETITION_DSC
-      ,COMPETITION_LIST_NM
-      ,CONDITION_CD
-      ,CONDITION_DSC
-      ,CONTACT_EMAIL
-      ,CONTACT_FAX_NUM
-      ,CONTACT_MOBILE_NUM
-      ,CONTACT_NM
-      ,CONTACT_PHONE_NUM
-      ,CORE_RANGE_CD
-      ,CORE_RANGE_DSC
-      ,DELI_DEPARTMENT_FLG
-      ,DSA_COMMENCEMENT
-      ,DSA_EXIT_DT
-      ,ENTRY_ACCESS_CD
-      ,ENTRY_ACCESS_DSC
-      ,EXCEPTION_TYPE
-      ,EXTERNAL_GROCERY_CD
-      ,EXTERNAL_LIQUOR_CD
-      ,FRUIT_AND_VEG_DEPARTMENT_FLG
-      ,GRADING_SCORE
-      ,LAST_CALL_DT
-      ,LENARDS_CHICKEN_DEPARTMENT_FLG
-      ,LIQUOR_DEPARTMENT_FLG
-      ,LOCATION_TYP
-      ,MAIN_OR_LOCAL_CD
-      ,MAIN_OR_LOCAL_DSC
-      ,MAP_INFO_STYLE
-      ,MEAT_DEPARTMENT_FLG
-      ,MEGA_BANNER_GROUP_CD
-      ,MEGA_BANNER_GROUP_NM
-      ,OFFER_CD
-      ,OFFER_DSC
-      ,PETROL_IND
-      ,PREVIOUS_BANNER_GROUP_CD
-      ,PREVIOUS_BANNER_GROUP_NM
-      ,PREVIOUS_CUSTOMER_STATE_CD
-      ,PREVIOUS_STORE_CHANNEL_CD
-      ,PREVIOUS_STORE_CHANNEL_DT
-      ,PRODUCT_RANGE_TYPE
-      ,PROGRAM_TYPE
-      ,PUBLIC_STORE_ID
-      ,REBATE_TYPE
-      ,RECENT_BANNER_GROUP_CD
-      ,RECENT_BANNER_GROUP_NM
-      ,RECENT_CUSTOMER_STATE_CD
-      ,REFERENCE_BASKET
-      ,RETAIL_BANNER_GROUP_CD
-      ,RETAIL_BANNER_GROUP_NM
-      ,RETAIL_DATA_DEPEND_LEASE_IND
-      ,RETAIL_REGION_CD
-      ,RETAIL_REGION_NM
-      ,RETAIL_SALES
-      ,RETAIL_SALES_1
-      ,RETAIL_SALES_2
-      ,RETAIL_SALES_3
-      ,RETAIL_SALES_4
-      ,RETAIL_SALES_5
-      ,RETAIL_SALES_CD
-      ,RETAIL_SALES_PRE
-      ,RETAIL_SMTRS
-      ,RETAIL_SMTRS_CD
-      ,RETAIL_VENUE_CD
-      ,RETAIL_VENUE_NM
-      ,RMS_FEE_PCT
-      ,RMS_PARTICIPATION_IND
-      ,RMS_SERVICE_PROVIDER_CD
-      ,RMS_SERVICE_PROVIDER_NM
-      ,RMS_SERVICE_TYP
-      ,RMS_TERRITORY_CD
-      ,RMS_TERRITORY_NM
-      ,SCAN_START_DT
-      ,SCAN_STORE_FLG
-      ,SEAFOOD_DEPARTMENT_FLG
-      ,SPECIFIC_RECOMMENDATION_DSC
-      ,SPECIFIC_RECOMMENDATION_TYP
-      ,STORE_BENCHMARK_GROUP_CD
-      ,STORE_CHANNEL_CD
-      ,STORE_CLOSED_DT
-      ,STORE_LOCATION_CD
-      ,STORE_OPEN_DT
-      ,STORE_OWNER_NM
-      ,STORE_SMTRS
-      ,STORE_STATUS_CD
-      ,STORE_STATUS_DSC
-      ,STORE_TYPE_CD
-      ,SUPER_BANNER_GROUP_CD
-      ,SUPER_BANNER_GROUP_NM
-      ,SUPPLIER_CD
-      ,TIER_CD
-      ,TIER_NM
-      ,TRADING_DAYS
-      ,VILLAGE_CD
-      ,VILLAGE_DSC
-      ,VILLAGE_NM
-      ,VILLAGE_STATE
-      ,WITHDRAWALS_1
-      ,WITHDRAWALS_2
-      ,WITHDRAWALS_3
-      ,WITHDRAWALS_4
-      ,WITHDRAWALS_5
-      ,WITHDRAWALS_PRE
-      ,YEAR_GRADED
-      ,RETAIL_COMPANY_IND
-      ,CPR_REQUIRED_IND
-      ,ACTIVE_FLAG
-      ,CREATED_BATCH_NO
-      ,UPDATED_BATCH_NO
-      ,CREATED_DT
-      ,UPDATED_DT
-      ,CREATED_BY
-      ,UPDATED_BY
-      ,SOURCE_SYSTEM
-      ,UPSERT_FLAG
-FROM {{ source('lh_cdm_stg', 'HANA_DIM_STORE') }}
+SELECT
+    STORE_SK                          AS store_sk,
+    STORE_ID                          AS store_id,
+    RECENT_STORE_NM                   AS recent_store_nm,
+    MAIN_ADDRESS_LINE                 AS main_address_line,
+    MAIN_ADDRESS_SUBURB               AS main_address_suburb,
+    MAIN_ADDRESS_POST_CD              AS main_address_post_cd,
+    MAIN_ADDRESS_STATE_CD             AS main_address_state_cd,
+    MAIN_ADDRESS_COUNTRY_CD           AS main_address_country_cd,
+    ACCOUNT_TYP                       AS account_typ,
+    ADDRESS_ID                        AS address_id,
+    ADMINISTRATION_STATE_CD           AS administration_state_cd,
+    ADVANTAGE_AMEX_IND                AS advantage_amex_ind,
+    ADVANTAGE_ATM_IND                 AS advantage_atm_ind,
+    ADVANTAGE_EFT_IND                 AS advantage_eft_ind,
+    ADVANTAGE_OEM_IND                 AS advantage_oem_ind,
+    ADVANTAGE_TELSTRA_IND             AS advantage_telstra_ind,
+    BAKERY_DEPARTMENT_FLG             AS bakery_department_flg,
+    BANNER_TYP                        AS banner_typ,
+    MSO_CD                            AS mso_cd,
+    MSO_NM                            AS mso_nm,
+    BPMG_BUSINESS_PLAN_IND            AS bpmg_business_plan_ind,
+    BPMG_SIGNED_IND                   AS bpmg_signed_ind,
+    BPMG_TRAINED_IND                  AS bpmg_trained_ind,
+    CALL_CYCLE                        AS call_cycle,
+    CAR_PARK_SPACES_CD                AS car_park_spaces_cd,
+    CAR_PARK_SPACES_DSC               AS car_park_spaces_dsc,
+    CAR_PARK_SPACES_FLG               AS car_park_spaces_flg,
+    CENTRE_ID                         AS centre_id,
+    CHAIN_CD                          AS chain_cd,
+    CHANNEL_REF_NUM                   AS channel_ref_num,
+    CHANNEL_REF_STORE_COUNT           AS channel_ref_store_count,
+    CHANNEL_REPORT_GRP_CD             AS channel_report_grp_cd,
+    CHANNEL_TYPE_CD                   AS channel_type_cd,
+    COLUMBUS_ADDITIONAL_WH_WEEK       AS columbus_additional_wh_week,
+    COLUMBUS_GM_IND                   AS columbus_gm_ind,
+    COLUMBUS_LIKELIHOOD               AS columbus_likelihood,
+    COLUMBUS_RECOMMENDATION_DSC       AS columbus_recommendation_dsc,
+    COLUMBUS_RECOMMENDATION_MTHS      AS columbus_recommendation_mths,
+    COLUMBUS_RECOMMENDATION_NM        AS columbus_recommendation_nm,
+    COLUMBUS_RECOMMENDATION_REF       AS columbus_recommendation_ref,
+    COLUMBUS_RECOMMENDATION_TYP       AS columbus_recommendation_typ,
+    COLUMBUS_RED_FLG_IND              AS columbus_red_flg_ind,
+    COLUMBUS_REGION_NM                AS columbus_region_nm,
+    COLUMBUS_REGION_REF               AS columbus_region_ref,
+    COLUMBUS_REPORT_DT                AS columbus_report_dt,
+    COLUMBUS_REPORT_PART              AS columbus_report_part,
+    COLUMBUS_RESPONSIBILITY           AS columbus_responsibility,
+    COLUMBUS_STATE_RESPONSE_DSC       AS columbus_state_response_dsc,
+    COLUMBUS_STATE_RESPONSE_DT        AS columbus_state_response_dt,
+    COMPANY_NM                        AS company_nm,
+    COMPETITION_CD                    AS competition_cd,
+    COMPETITION_DSC                   AS competition_dsc,
+    COMPETITION_LIST_NM               AS competition_list_nm,
+    CONDITION_CD                      AS condition_cd,
+    CONDITION_DSC                     AS condition_dsc,
+    CONTACT_EMAIL                     AS contact_email,
+    CONTACT_FAX_NUM                   AS contact_fax_num,
+    CONTACT_MOBILE_NUM                AS contact_mobile_num,
+    CONTACT_NM                        AS contact_nm,
+    CONTACT_PHONE_NUM                 AS contact_phone_num,
+    CORE_RANGE_CD                     AS core_range_cd,
+    CORE_RANGE_DSC                    AS core_range_dsc,
+    DELI_DEPARTMENT_FLG               AS deli_department_flg,
+    DSA_COMMENCEMENT                  AS dsa_commencement,
+    DSA_EXIT_DT                       AS dsa_exit_dt,
+    ENTRY_ACCESS_CD                   AS entry_access_cd,
+    ENTRY_ACCESS_DSC                  AS entry_access_dsc,
+    EXCEPTION_TYPE                    AS exception_type,
+    EXTERNAL_GROCERY_CD               AS external_grocery_cd,
+    EXTERNAL_LIQUOR_CD                AS external_liquor_cd,
+    FRUIT_AND_VEG_DEPARTMENT_FLG      AS fruit_and_veg_department_flg,
+    GRADING_SCORE                     AS grading_score,
+    LAST_CALL_DT                      AS last_call_dt,
+    LENARDS_CHICKEN_DEPARTMENT_FLG    AS lenards_chicken_department_flg,
+    LIQUOR_DEPARTMENT_FLG             AS liquor_department_flg,
+    LOCATION_TYP                      AS location_typ,
+    MAIN_OR_LOCAL_CD                  AS main_or_local_cd,
+    MAIN_OR_LOCAL_DSC                 AS main_or_local_dsc,
+    MAP_INFO_STYLE                    AS map_info_style,
+    MEAT_DEPARTMENT_FLG               AS meat_department_flg,
+    MEGA_BANNER_GROUP_CD              AS mega_banner_group_cd,
+    MEGA_BANNER_GROUP_NM              AS mega_banner_group_nm,
+    OFFER_CD                          AS offer_cd,
+    OFFER_DSC                         AS offer_dsc,
+    PETROL_IND                        AS petrol_ind,
+    PREVIOUS_BANNER_GROUP_CD          AS previous_banner_group_cd,
+    PREVIOUS_BANNER_GROUP_NM          AS previous_banner_group_nm,
+    PREVIOUS_CUSTOMER_STATE_CD        AS previous_customer_state_cd,
+    PREVIOUS_STORE_CHANNEL_CD         AS previous_store_channel_cd,
+    PREVIOUS_STORE_CHANNEL_DT         AS previous_store_channel_dt,
+    PRODUCT_RANGE_TYPE                AS product_range_type,
+    PROGRAM_TYPE                      AS program_type,
+    PUBLIC_STORE_ID                   AS public_store_id,
+    REBATE_TYPE                       AS rebate_type,
+    RECENT_BANNER_GROUP_CD            AS recent_banner_group_cd,
+    RECENT_BANNER_GROUP_NM            AS recent_banner_group_nm,
+    RECENT_CUSTOMER_STATE_CD          AS recent_customer_state_cd,
+    REFERENCE_BASKET                  AS reference_basket,
+    RETAIL_BANNER_GROUP_CD            AS retail_banner_group_cd,
+    RETAIL_BANNER_GROUP_NM            AS retail_banner_group_nm,
+    RETAIL_DATA_DEPEND_LEASE_IND      AS retail_data_depend_lease_ind,
+    RETAIL_REGION_CD                  AS retail_region_cd,
+    RETAIL_REGION_NM                  AS retail_region_nm,
+    RETAIL_SALES                      AS retail_sales,
+    RETAIL_SALES_1                    AS retail_sales_1,
+    RETAIL_SALES_2                    AS retail_sales_2,
+    RETAIL_SALES_3                    AS retail_sales_3,
+    RETAIL_SALES_4                    AS retail_sales_4,
+    RETAIL_SALES_5                    AS retail_sales_5,
+    RETAIL_SALES_CD                   AS retail_sales_cd,
+    RETAIL_SALES_PRE                  AS retail_sales_pre,
+    RETAIL_SMTRS                      AS retail_smtrs,
+    RETAIL_SMTRS_CD                   AS retail_smtrs_cd,
+    RETAIL_VENUE_CD                   AS retail_venue_cd,
+    RETAIL_VENUE_NM                   AS retail_venue_nm,
+    RMS_FEE_PCT                       AS rms_fee_pct,
+    RMS_PARTICIPATION_IND             AS rms_participation_ind,
+    RMS_SERVICE_PROVIDER_CD           AS rms_service_provider_cd,
+    RMS_SERVICE_PROVIDER_NM           AS rms_service_provider_nm,
+    RMS_SERVICE_TYP                   AS rms_service_typ,
+    RMS_TERRITORY_CD                  AS rms_territory_cd,
+    RMS_TERRITORY_NM                  AS rms_territory_nm,
+    SCAN_START_DT                     AS scan_start_dt,
+    SCAN_STORE_FLG                    AS scan_store_flg,
+    SEAFOOD_DEPARTMENT_FLG            AS seafood_department_flg,
+    SPECIFIC_RECOMMENDATION_DSC       AS specific_recommendation_dsc,
+    SPECIFIC_RECOMMENDATION_TYP       AS specific_recommendation_typ,
+    STORE_BENCHMARK_GROUP_CD          AS store_benchmark_group_cd,
+    STORE_CHANNEL_CD                  AS store_channel_cd,
+    STORE_CLOSED_DT                   AS store_closed_dt,
+    STORE_LOCATION_CD                 AS store_location_cd,
+    STORE_OPEN_DT                     AS store_open_dt,
+    STORE_OWNER_NM                    AS store_owner_nm,
+    STORE_SMTRS                       AS store_smtrs,
+    STORE_STATUS_CD                   AS store_status_cd,
+    STORE_STATUS_DSC                  AS store_status_dsc,
+    STORE_TYPE_CD                     AS store_type_cd,
+    SUPER_BANNER_GROUP_CD             AS super_banner_group_cd,
+    SUPER_BANNER_GROUP_NM             AS super_banner_group_nm,
+    SUPPLIER_CD                       AS supplier_cd,
+    TIER_CD                           AS tier_cd,
+    TIER_NM                           AS tier_nm,
+    TRADING_DAYS                      AS trading_days,
+    VILLAGE_CD                        AS village_cd,
+    VILLAGE_DSC                       AS village_dsc,
+    VILLAGE_NM                        AS village_nm,
+    VILLAGE_STATE                     AS village_state,
+    WITHDRAWALS_1                     AS withdrawals_1,
+    WITHDRAWALS_2                     AS withdrawals_2,
+    WITHDRAWALS_3                     AS withdrawals_3,
+    WITHDRAWALS_4                     AS withdrawals_4,
+    WITHDRAWALS_5                     AS withdrawals_5,
+    WITHDRAWALS_PRE                   AS withdrawals_pre,
+    YEAR_GRADED                       AS year_graded,
+    RETAIL_COMPANY_IND                AS retail_company_ind,
+    CPR_REQUIRED_IND                  AS cpr_required_ind,
+    ACTIVE_FLAG                       AS active_flag,
+    CREATED_BATCH_NO                  AS created_batch_no,
+    UPDATED_BATCH_NO                  AS updated_batch_no,
+    CREATED_DT                        AS created_dt,
+    UPDATED_DT                        AS updated_dt,
+    CREATED_BY                        AS created_by,
+    UPDATED_BY                        AS updated_by,
+    SOURCE_SYSTEM                     AS source_system_cd,
+    UPSERT_FLAG                       AS upsert_flag
+FROM 
+    {{ source('lh_cdm_stg', 'HANA_DIM_STORE') }};

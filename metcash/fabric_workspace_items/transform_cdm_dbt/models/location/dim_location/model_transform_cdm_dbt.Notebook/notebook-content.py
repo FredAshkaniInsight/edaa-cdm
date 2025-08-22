@@ -143,36 +143,39 @@ pre_execute_notebook(preexecute_notebook_name)
 
 sql = '''
         CREATE TABLE IF NOT EXISTS dim_location (
-  LOCATION_SK LONG, 
-  DATAAREA_ID STRING, 
-  BUS_PILLAR_CD STRING, 
-  PILLAR_STATE_CD STRING, 
-  BRANCH_NUM STRING, 
-  BRANCH_SHORT_NM STRING, 
-  WAREHOUSE_BRANCH_CD STRING, 
-  DIVISION_CD STRING, 
-  DISTRIBUTION_CENTRE_CD STRING, 
-  WAREHOUSE_CD STRING, 
-  CHAMBER_NM STRING, 
-  PRIM_ST_LINE STRING, 
-  PRIM_LOCY_NM STRING, 
-  PRIM_POST_CD STRING, 
-  PRIM_PHONE_NUM STRING, 
-  PRIM_FAX_NUM STRING, 
-  ACTIVE_FLAG STRING, 
-  LIQ_LIC_NUM STRING, 
-  SOURCE_SYSTEM_CD STRING, 
-  EFF_START_DT TIMESTAMP, 
-  EFF_END_DT TIMESTAMP, 
-  IS_CURRENT BOOLEAN, 
-  IS_DELETED BOOLEAN, 
-  CREATED_DT TIMESTAMP, 
-  UPDATED_DT TIMESTAMP, 
-  CREATED_BY STRING, 
-  UPDATED_BY STRING, 
-  LOCATION_HASH_KEY STRING, 
-  CHANGE_HASH_KEY STRING, 
-  rn INT 
+  location_sk LONG, 
+  dataarea_id STRING, 
+  bus_pillar_cd STRING, 
+  pillar_state_cd STRING, 
+  branch_num STRING, 
+  branch_short_nm STRING, 
+  warehouse_branch_cd STRING, 
+  division_cd STRING, 
+  distribution_centre_cd STRING, 
+  warehouse_cd STRING, 
+  chamber_nm STRING, 
+  prim_st_line STRING, 
+  prim_locy_nm STRING, 
+  prim_post_cd STRING, 
+  prim_phone_num STRING, 
+  prim_fax_num STRING, 
+  active_flag STRING, 
+  liq_lic_num STRING,
+  invent_site_id  STRING, 
+  warehouse_enabled_flag BOOLEAN, 
+  is_ndc_warehouse BOOLEAN, 
+  is_csd_warehouse BOOLEAN, 
+  source_system_cd STRING, 
+  eff_start_dt TIMESTAMP, 
+  eff_end_dt TIMESTAMP, 
+  is_current BOOLEAN, 
+  is_deleted BOOLEAN, 
+  created_dt TIMESTAMP, 
+  updated_dt TIMESTAMP, 
+  created_by STRING, 
+  updated_by STRING, 
+  location_hash_key STRING, 
+  change_hash_key STRING
 )'''
 
 for s in sql.split(';\n'):
@@ -190,76 +193,105 @@ for s in sql.split(';\n'):
 
 
 sql = '''
-        create or replace table lh_cdm_cmn.dim_location
-      as
+    create or replace temporary view dim_location__dbt_tmp as
 SELECT
-    TDL.LOCATION_SK, 
-    TDL.DATAAREA_ID, 
-    TDL.BUS_PILLAR_CD, 
-    TDL.PILLAR_STATE_CD, 
-    TDL.BRANCH_NUM, 
-    TDL.BRANCH_SHORT_NM, 
-    TDL.WAREHOUSE_BRANCH_CD, 
-    TDL.DIVISION_CD, 
-    TDL.DISTRIBUTION_CENTRE_CD, 
-    TDL.WAREHOUSE_CD, 
-    TDL.CHAMBER_NM, 
-    TDL.PRIM_ST_LINE, 
-    TDL.PRIM_LOCY_NM, 
-    TDL.PRIM_POST_CD, 
-    TDL.PRIM_PHONE_NUM, 
-    TDL.PRIM_FAX_NUM, 
-    TDL.LIQ_LIC_NUM, 
-    TDL.SOURCE_SYSTEM_CD, 
-    TDL.EFF_START_DT, 
-    TDL.EFF_END_DT, 
-    TDL.ACTIVE_FLAG, 
-    TDL.IS_DELETED,
-    TDL.IS_CURRENT,
-    CURRENT_TIMESTAMP() AS CREATED_DT, 
-    CURRENT_TIMESTAMP() AS UPDATED_DT, 
-    TDL.CREATED_BY, 
-    TDL.UPDATED_BY, 
-    TDL.LOCATION_HASH_KEY, 
-    TDL.CHANGE_HASH_KEY, 
-    TDL.rn
+    TDL.location_sk, 
+    TDL.dataarea_id, 
+    TDL.bus_pillar_cd, 
+    TDL.pillar_state_cd, 
+    TDL.branch_num, 
+    TDL.branch_short_nm, 
+    TDL.warehouse_branch_cd, 
+    TDL.division_cd, 
+    TDL.distribution_centre_cd, 
+    TDL.warehouse_cd, 
+    TDL.chamber_nm, 
+    TDL.prim_st_line, 
+    TDL.prim_locy_nm, 
+    TDL.prim_post_cd, 
+    TDL.prim_phone_num, 
+    TDL.prim_fax_num, 
+    TDL.liq_lic_num,
+    TDL.invent_site_id, 
+    TDL.warehouse_enabled_flag, 
+    TDL.is_ndc_warehouse, 
+    TDL.is_csd_warehouse,  
+    TDL.source_system_cd, 
+    TDL.eff_start_dt, 
+    TDL.eff_end_dt, 
+    TDL.active_flag, 
+    TDL.is_deleted,
+    TDL.is_current,
+    CURRENT_TIMESTAMP() AS created_dt, 
+    CURRENT_TIMESTAMP() AS updated_dt, 
+    TDL.created_by, 
+    TDL.updated_by, 
+    TDL.location_hash_key, 
+    TDL.change_hash_key
 FROM lh_cdm_cmn.dim_location_merge TDL
 UNION
 SELECT
-    TDL.LOCATION_SK, 
-    TDL.DATAAREA_ID, 
-    TDL.BUS_PILLAR_CD, 
-    TDL.PILLAR_STATE_CD, 
-    TDL.BRANCH_NUM, 
-    TDL.BRANCH_SHORT_NM, 
-    TDL.WAREHOUSE_BRANCH_CD, 
-    TDL.DIVISION_CD, 
-    TDL.DISTRIBUTION_CENTRE_CD, 
-    TDL.WAREHOUSE_CD, 
-    TDL.CHAMBER_NM, 
-    TDL.PRIM_ST_LINE, 
-    TDL.PRIM_LOCY_NM, 
-    TDL.PRIM_POST_CD, 
-    TDL.PRIM_PHONE_NUM, 
-    TDL.PRIM_FAX_NUM, 
-    TDL.LIQ_LIC_NUM, 
-    TDL.SOURCE_SYSTEM_CD, 
-    TDL.EFF_START_DT, 
-    TDL.EFF_END_DT, 
-    TDL.ACTIVE_FLAG, 
-    TDL.IS_DELETED,
-    TDL.IS_CURRENT,
-    CURRENT_TIMESTAMP(), 
-    CURRENT_TIMESTAMP(), 
-    TDL.CREATED_BY, 
-    TDL.UPDATED_BY, 
-    TDL.lOCATION_HASH_KEY, 
-    TDL.CHANGE_HASH_KEY, 
-    TDL.rn 
+    TDL.location_sk, 
+    TDL.dataarea_id, 
+    TDL.bus_pillar_cd, 
+    TDL.pillar_state_cd, 
+    TDL.branch_num, 
+    TDL.branch_short_nm, 
+    TDL.warehouse_branch_cd, 
+    TDL.division_cd, 
+    TDL.distribution_centre_cd, 
+    TDL.warehouse_cd, 
+    TDL.chamber_nm, 
+    TDL.prim_st_line, 
+    TDL.prim_locy_nm, 
+    TDL.prim_post_cd, 
+    TDL.prim_phone_num, 
+    TDL.prim_fax_num, 
+    TDL.liq_lic_num,
+    TDL.invent_site_id, 
+    TDL.warehouse_enabled_flag, 
+    TDL.is_ndc_warehouse, 
+    TDL.is_csd_warehouse,
+    TDL.source_system_cd, 
+    TDL.eff_start_dt, 
+    TDL.eff_end_dt, 
+    TDL.active_flag, 
+    TDL.is_deleted,
+    TDL.is_current,
+    CURRENT_TIMESTAMP() AS created_dt, 
+    CURRENT_TIMESTAMP() AS updated_dt, 
+    TDL.created_by, 
+    TDL.updated_by, 
+    TDL.location_hash_key, 
+    TDL.change_hash_key
 FROM lh_cdm_cmn.dim_location_base TDL 
 LEFT JOIN lh_cdm_cmn.dim_location DL
-    ON TDL.LOCATION_SK = DL.LOCATION_SK 
-WHERE DL.LOCATION_SK IS NULL'''
+    ON TDL.location_sk = DL.location_sk
+WHERE DL.location_sk IS NULL'''
+
+for s in sql.split(';\n'):
+    spark.sql(s)
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+
+sql = '''
+    -- back compat for old kwarg name
+  merge into lh_cdm_cmn.dim_location as DBT_INTERNAL_DEST
+      using dim_location__dbt_tmp as DBT_INTERNAL_SOURCE
+      on 
+                  DBT_INTERNAL_SOURCE.location_sk = DBT_INTERNAL_DEST.location_sk
+      when matched then update set
+         * 
+      when not matched then insert *'''
 
 for s in sql.split(';\n'):
     spark.sql(s)
@@ -309,36 +341,39 @@ mssparkutils.notebook.exit("value string")
 
 # MAGIC %%sql
 # MAGIC         CREATE TABLE IF NOT EXISTS dim_location (
-# MAGIC   LOCATION_SK LONG, 
-# MAGIC   DATAAREA_ID STRING, 
-# MAGIC   BUS_PILLAR_CD STRING, 
-# MAGIC   PILLAR_STATE_CD STRING, 
-# MAGIC   BRANCH_NUM STRING, 
-# MAGIC   BRANCH_SHORT_NM STRING, 
-# MAGIC   WAREHOUSE_BRANCH_CD STRING, 
-# MAGIC   DIVISION_CD STRING, 
-# MAGIC   DISTRIBUTION_CENTRE_CD STRING, 
-# MAGIC   WAREHOUSE_CD STRING, 
-# MAGIC   CHAMBER_NM STRING, 
-# MAGIC   PRIM_ST_LINE STRING, 
-# MAGIC   PRIM_LOCY_NM STRING, 
-# MAGIC   PRIM_POST_CD STRING, 
-# MAGIC   PRIM_PHONE_NUM STRING, 
-# MAGIC   PRIM_FAX_NUM STRING, 
-# MAGIC   ACTIVE_FLAG STRING, 
-# MAGIC   LIQ_LIC_NUM STRING, 
-# MAGIC   SOURCE_SYSTEM_CD STRING, 
-# MAGIC   EFF_START_DT TIMESTAMP, 
-# MAGIC   EFF_END_DT TIMESTAMP, 
-# MAGIC   IS_CURRENT BOOLEAN, 
-# MAGIC   IS_DELETED BOOLEAN, 
-# MAGIC   CREATED_DT TIMESTAMP, 
-# MAGIC   UPDATED_DT TIMESTAMP, 
-# MAGIC   CREATED_BY STRING, 
-# MAGIC   UPDATED_BY STRING, 
-# MAGIC   LOCATION_HASH_KEY STRING, 
-# MAGIC   CHANGE_HASH_KEY STRING, 
-# MAGIC   rn INT 
+# MAGIC   location_sk LONG, 
+# MAGIC   dataarea_id STRING, 
+# MAGIC   bus_pillar_cd STRING, 
+# MAGIC   pillar_state_cd STRING, 
+# MAGIC   branch_num STRING, 
+# MAGIC   branch_short_nm STRING, 
+# MAGIC   warehouse_branch_cd STRING, 
+# MAGIC   division_cd STRING, 
+# MAGIC   distribution_centre_cd STRING, 
+# MAGIC   warehouse_cd STRING, 
+# MAGIC   chamber_nm STRING, 
+# MAGIC   prim_st_line STRING, 
+# MAGIC   prim_locy_nm STRING, 
+# MAGIC   prim_post_cd STRING, 
+# MAGIC   prim_phone_num STRING, 
+# MAGIC   prim_fax_num STRING, 
+# MAGIC   active_flag STRING, 
+# MAGIC   liq_lic_num STRING,
+# MAGIC   invent_site_id  STRING, 
+# MAGIC   warehouse_enabled_flag BOOLEAN, 
+# MAGIC   is_ndc_warehouse BOOLEAN, 
+# MAGIC   is_csd_warehouse BOOLEAN, 
+# MAGIC   source_system_cd STRING, 
+# MAGIC   eff_start_dt TIMESTAMP, 
+# MAGIC   eff_end_dt TIMESTAMP, 
+# MAGIC   is_current BOOLEAN, 
+# MAGIC   is_deleted BOOLEAN, 
+# MAGIC   created_dt TIMESTAMP, 
+# MAGIC   updated_dt TIMESTAMP, 
+# MAGIC   created_by STRING, 
+# MAGIC   updated_by STRING, 
+# MAGIC   location_hash_key STRING, 
+# MAGIC   change_hash_key STRING
 # MAGIC )
 
 # METADATA ********************
@@ -351,76 +386,100 @@ mssparkutils.notebook.exit("value string")
 # CELL ********************
 
 # MAGIC %%sql
-# MAGIC         create or replace table lh_cdm_cmn.dim_location
-# MAGIC       as
+# MAGIC     create or replace temporary view dim_location__dbt_tmp as
 # MAGIC SELECT
-# MAGIC     TDL.LOCATION_SK, 
-# MAGIC     TDL.DATAAREA_ID, 
-# MAGIC     TDL.BUS_PILLAR_CD, 
-# MAGIC     TDL.PILLAR_STATE_CD, 
-# MAGIC     TDL.BRANCH_NUM, 
-# MAGIC     TDL.BRANCH_SHORT_NM, 
-# MAGIC     TDL.WAREHOUSE_BRANCH_CD, 
-# MAGIC     TDL.DIVISION_CD, 
-# MAGIC     TDL.DISTRIBUTION_CENTRE_CD, 
-# MAGIC     TDL.WAREHOUSE_CD, 
-# MAGIC     TDL.CHAMBER_NM, 
-# MAGIC     TDL.PRIM_ST_LINE, 
-# MAGIC     TDL.PRIM_LOCY_NM, 
-# MAGIC     TDL.PRIM_POST_CD, 
-# MAGIC     TDL.PRIM_PHONE_NUM, 
-# MAGIC     TDL.PRIM_FAX_NUM, 
-# MAGIC     TDL.LIQ_LIC_NUM, 
-# MAGIC     TDL.SOURCE_SYSTEM_CD, 
-# MAGIC     TDL.EFF_START_DT, 
-# MAGIC     TDL.EFF_END_DT, 
-# MAGIC     TDL.ACTIVE_FLAG, 
-# MAGIC     TDL.IS_DELETED,
-# MAGIC     TDL.IS_CURRENT,
-# MAGIC     CURRENT_TIMESTAMP() AS CREATED_DT, 
-# MAGIC     CURRENT_TIMESTAMP() AS UPDATED_DT, 
-# MAGIC     TDL.CREATED_BY, 
-# MAGIC     TDL.UPDATED_BY, 
-# MAGIC     TDL.LOCATION_HASH_KEY, 
-# MAGIC     TDL.CHANGE_HASH_KEY, 
-# MAGIC     TDL.rn
+# MAGIC     TDL.location_sk, 
+# MAGIC     TDL.dataarea_id, 
+# MAGIC     TDL.bus_pillar_cd, 
+# MAGIC     TDL.pillar_state_cd, 
+# MAGIC     TDL.branch_num, 
+# MAGIC     TDL.branch_short_nm, 
+# MAGIC     TDL.warehouse_branch_cd, 
+# MAGIC     TDL.division_cd, 
+# MAGIC     TDL.distribution_centre_cd, 
+# MAGIC     TDL.warehouse_cd, 
+# MAGIC     TDL.chamber_nm, 
+# MAGIC     TDL.prim_st_line, 
+# MAGIC     TDL.prim_locy_nm, 
+# MAGIC     TDL.prim_post_cd, 
+# MAGIC     TDL.prim_phone_num, 
+# MAGIC     TDL.prim_fax_num, 
+# MAGIC     TDL.liq_lic_num,
+# MAGIC     TDL.invent_site_id, 
+# MAGIC     TDL.warehouse_enabled_flag, 
+# MAGIC     TDL.is_ndc_warehouse, 
+# MAGIC     TDL.is_csd_warehouse,  
+# MAGIC     TDL.source_system_cd, 
+# MAGIC     TDL.eff_start_dt, 
+# MAGIC     TDL.eff_end_dt, 
+# MAGIC     TDL.active_flag, 
+# MAGIC     TDL.is_deleted,
+# MAGIC     TDL.is_current,
+# MAGIC     CURRENT_TIMESTAMP() AS created_dt, 
+# MAGIC     CURRENT_TIMESTAMP() AS updated_dt, 
+# MAGIC     TDL.created_by, 
+# MAGIC     TDL.updated_by, 
+# MAGIC     TDL.location_hash_key, 
+# MAGIC     TDL.change_hash_key
 # MAGIC FROM lh_cdm_cmn.dim_location_merge TDL
 # MAGIC UNION
 # MAGIC SELECT
-# MAGIC     TDL.LOCATION_SK, 
-# MAGIC     TDL.DATAAREA_ID, 
-# MAGIC     TDL.BUS_PILLAR_CD, 
-# MAGIC     TDL.PILLAR_STATE_CD, 
-# MAGIC     TDL.BRANCH_NUM, 
-# MAGIC     TDL.BRANCH_SHORT_NM, 
-# MAGIC     TDL.WAREHOUSE_BRANCH_CD, 
-# MAGIC     TDL.DIVISION_CD, 
-# MAGIC     TDL.DISTRIBUTION_CENTRE_CD, 
-# MAGIC     TDL.WAREHOUSE_CD, 
-# MAGIC     TDL.CHAMBER_NM, 
-# MAGIC     TDL.PRIM_ST_LINE, 
-# MAGIC     TDL.PRIM_LOCY_NM, 
-# MAGIC     TDL.PRIM_POST_CD, 
-# MAGIC     TDL.PRIM_PHONE_NUM, 
-# MAGIC     TDL.PRIM_FAX_NUM, 
-# MAGIC     TDL.LIQ_LIC_NUM, 
-# MAGIC     TDL.SOURCE_SYSTEM_CD, 
-# MAGIC     TDL.EFF_START_DT, 
-# MAGIC     TDL.EFF_END_DT, 
-# MAGIC     TDL.ACTIVE_FLAG, 
-# MAGIC     TDL.IS_DELETED,
-# MAGIC     TDL.IS_CURRENT,
-# MAGIC     CURRENT_TIMESTAMP(), 
-# MAGIC     CURRENT_TIMESTAMP(), 
-# MAGIC     TDL.CREATED_BY, 
-# MAGIC     TDL.UPDATED_BY, 
-# MAGIC     TDL.lOCATION_HASH_KEY, 
-# MAGIC     TDL.CHANGE_HASH_KEY, 
-# MAGIC     TDL.rn 
+# MAGIC     TDL.location_sk, 
+# MAGIC     TDL.dataarea_id, 
+# MAGIC     TDL.bus_pillar_cd, 
+# MAGIC     TDL.pillar_state_cd, 
+# MAGIC     TDL.branch_num, 
+# MAGIC     TDL.branch_short_nm, 
+# MAGIC     TDL.warehouse_branch_cd, 
+# MAGIC     TDL.division_cd, 
+# MAGIC     TDL.distribution_centre_cd, 
+# MAGIC     TDL.warehouse_cd, 
+# MAGIC     TDL.chamber_nm, 
+# MAGIC     TDL.prim_st_line, 
+# MAGIC     TDL.prim_locy_nm, 
+# MAGIC     TDL.prim_post_cd, 
+# MAGIC     TDL.prim_phone_num, 
+# MAGIC     TDL.prim_fax_num, 
+# MAGIC     TDL.liq_lic_num,
+# MAGIC     TDL.invent_site_id, 
+# MAGIC     TDL.warehouse_enabled_flag, 
+# MAGIC     TDL.is_ndc_warehouse, 
+# MAGIC     TDL.is_csd_warehouse,
+# MAGIC     TDL.source_system_cd, 
+# MAGIC     TDL.eff_start_dt, 
+# MAGIC     TDL.eff_end_dt, 
+# MAGIC     TDL.active_flag, 
+# MAGIC     TDL.is_deleted,
+# MAGIC     TDL.is_current,
+# MAGIC     CURRENT_TIMESTAMP() AS created_dt, 
+# MAGIC     CURRENT_TIMESTAMP() AS updated_dt, 
+# MAGIC     TDL.created_by, 
+# MAGIC     TDL.updated_by, 
+# MAGIC     TDL.location_hash_key, 
+# MAGIC     TDL.change_hash_key
 # MAGIC FROM lh_cdm_cmn.dim_location_base TDL 
 # MAGIC LEFT JOIN lh_cdm_cmn.dim_location DL
-# MAGIC     ON TDL.LOCATION_SK = DL.LOCATION_SK 
-# MAGIC WHERE DL.LOCATION_SK IS NULL
+# MAGIC     ON TDL.location_sk = DL.location_sk
+# MAGIC WHERE DL.location_sk IS NULL
+
+# METADATA ********************
+
+# META {
+# META   "language": "sparksql",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+# MAGIC %%sql
+# MAGIC     -- back compat for old kwarg name
+# MAGIC   merge into lh_cdm_cmn.dim_location as DBT_INTERNAL_DEST
+# MAGIC       using dim_location__dbt_tmp as DBT_INTERNAL_SOURCE
+# MAGIC       on 
+# MAGIC                   DBT_INTERNAL_SOURCE.location_sk = DBT_INTERNAL_DEST.location_sk
+# MAGIC       when matched then update set
+# MAGIC          * 
+# MAGIC       when not matched then insert *
 
 # METADATA ********************
 

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "test.transform_cdm_dbt.unique_dim_store_store_sk.dd33e909cc"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "47cbe6a5-11cb-4383-8ad4-18cf4298e2e4"
+  }
+}

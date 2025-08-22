@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: lh_cdm_cmn
+    database: lh_cdm_cmn
+    schema: dbo
+    tables:
+      - name: dim_location
+      - name: dim_date
+      - name: dim_store
