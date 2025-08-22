@@ -237,7 +237,7 @@ src.UPDATED_BY,
 src.SOURCE_SYSTEM_CD
 FROM 
     {{ ref('dim_customer_base') }} AS src
-LEFT JOIN {{ source('lh_cdm_cmn', 'dim_customer') }} AS tgt
+LEFT JOIN {{ this }} AS tgt
     ON src.CUSTOMER_CD = tgt.CUSTOMER_CD
     AND src.CUSTOMER_HASH_KEY <> tgt.CUSTOMER_HASH_KEY
     AND src.ACTIVE_FLAG = 'Y'
