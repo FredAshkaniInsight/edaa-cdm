@@ -1,6 +1,6 @@
 
 SELECT
-     location_sk                   AS Location_SK   
+     location_sk                   AS LOCATION_SK   
     ,dataarea_id                   AS [DataArea Id]
     ,bus_pillar_cd                 AS [Pillar ID]
     ,distribution_centre_cd        AS [Distribution Centre ID]
