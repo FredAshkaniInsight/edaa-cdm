@@ -29,7 +29,7 @@ transform_pdm_dbt:
 dbt run
 
 ## Run specific model e.g. dim_location
-dbt run --select dim_model
+dbt run --select dim_location
 
 ## Run dbt tests
 dbt test
