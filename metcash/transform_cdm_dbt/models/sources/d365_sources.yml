@@ -12,6 +12,35 @@ sources:
       - name: inventbuyergroup
       - name: hcmworker
       - name: dirpartytable
+      - name: dirpartylocation
+      - name: dirpartylocationrole
+      - name: logisticslocationrole
+      - name: custtable
+      - name: metcusttable
+      - name: smmbusrelchaingroup
+      - name: metretailerchannel
+      - name: logisticselectronicaddress
+      - name: companyinfo
+      - name: contactperson
+      - name: metcustomeroperationsgroup
+      - name: logisticsaddressstate
+      - name: metstoretable
+      - name: metcustomerlicence
+      - name: paymterm
+      - name: custgroup
+      - name: credmancustguaranteeinsurance
+      - name: custvendexternalitem
+      - name: dimensionattributevalueset
+      - name: dimensionattributevaluesetitem
+      - name: dimensionattributevalue
+      - name: dimensionattribute
+      - name: taxregistration
+      - name: taxregistrationtype
+      - name: customerinstancevalue
+      - name: ecoresattributevalue
+      - name: ecorestextvalue
+      - name: ecoresbooleanvalue
+      - name: ecoresattribute
       - name: vendtable
       - name: metvendtable
       - name: metvendlegalentity
@@ -26,4 +55,3 @@ sources:
       - name: dirpartylocationrole
       - name: logisticselectronicaddress
       - name: logisticslocationrole
-    

@@ -32,7 +32,7 @@
 
 # MARKDOWN ********************
 
-# # #️⃣ Parameters
+# # #︝⃣ Parameters
 
 # PARAMETERS CELL ********************
 
@@ -95,11 +95,11 @@ import os
 
 # MARKDOWN ********************
 
-# # #️⃣ Functions
+# # #︝⃣ Functions
 
 # CELL ********************
 
-notebook_files1 = ['model.transform_cdm_dbt.dim_location_merge', 'model.transform_cdm_dbt.dim_vendor_merge', 'test.transform_cdm_dbt.not_null_dim_date_date_sk.de88650994', 'test.transform_cdm_dbt.not_null_dim_store_store_sk.f7183740f3', 'test.transform_cdm_dbt.unique_dim_date_date_sk.22c3358c34', 'test.transform_cdm_dbt.unique_dim_store_store_sk.dd33e909cc'] # type: ignore
+notebook_files1 = ['model.transform_cdm_dbt.dim_customer_merge', 'model.transform_cdm_dbt.dim_location_merge', 'model.transform_cdm_dbt.dim_vendor_merge', 'test.transform_cdm_dbt.not_null_dim_date_date_sk.de88650994', 'test.transform_cdm_dbt.not_null_dim_store_store_sk.f7183740f3', 'test.transform_cdm_dbt.unique_dim_date_date_sk.22c3358c34', 'test.transform_cdm_dbt.unique_dim_store_store_sk.dd33e909cc'] # type: ignore
 run_order1 = 1 # type: ignore
 
 # Define a function to execute a notebook and return the results
