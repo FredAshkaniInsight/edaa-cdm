@@ -879,9 +879,7 @@ SELECT
     FROM CTE_D365 d
     LEFT JOIN CTE_HANA h
         ON d.CUSTOMER_CD = h.CUSTOMER_CD
-    LEFT JOIN {{ source('lh_cdm_cmn', 'dim_customer') }} dc
-        ON dc.CUSTOMER_CD = d.CUSTOMER_CD
-    WHERE h.CUSTOMER_CD IS NULL AND dc.CUSTOMER_CD IS NULL --1298
+    WHERE h.CUSTOMER_CD IS NULL --1298
 
 UNION 
 -- Get all active customers that exists in hana and d365
