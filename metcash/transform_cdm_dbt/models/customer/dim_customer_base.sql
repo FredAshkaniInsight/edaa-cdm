@@ -14,7 +14,7 @@ WITH FABRIC_SEQ_START AS (
 ),
 -- Get the current max ID from the target table
 CURRENT_MAX_ID AS (
-  SELECT COALESCE(MAX(CUSTOMER_SK), 0) AS CURRENTMAXID FROM {{ source('lh_cdm_cmn', 'dim_customer') }}
+  SELECT COALESCE(MAX(CUSTOMER_SK), 0) AS CURRENTMAXID FROM {{ this }}
 ),
 NEW_MAX_ID AS (
   SELECT 
