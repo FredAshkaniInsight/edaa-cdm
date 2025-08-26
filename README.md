@@ -47,6 +47,11 @@ $ENV:FABRIC_WORKSPACE_REPO_DIR="./metcash"
 # Target environment
 $ENV:FABRIC_ENVIRONMENT="development"
 ```
+
+#### Login to Azure CLI to connect to workspace
+```
+az login --tenant 4e8bf66f-8b02-4b25-9c5a-8ae5ba17b931 --allow-no-subscriptions 
+```
 #### Define and sync deployment workspace to codebase
 ```pwsh
 # Initialise deployment workspace
@@ -64,13 +69,13 @@ ingen_fab deploy get-metadata --all
 ingen_fab dbt convert-metadata --dbt-project transform_cdm_dbt
 
 
-# Build dbt project and initialise profile. Once prompted select edw (LH_CDM_CMN) Lakehouse by number
+# Build dbt project and initialise profile. Once prompted select edw (lh_cdm_cmn) Lakehouse by number
 ingen_fab dbt exec -- stage run build --project-dir transform_cdm_dbt
 
 # Generate Fabric notebooks to prepare for deployment
 ingen_fab dbt exec -- stage run post-scripts --project-dir transform_cdm_dbt
 
-# Create Fabric notebook to be deployed to workspace
+# Create Fabric notebooks to be deployed to workspace
 ingen_fab dbt create-notebooks --dbt-project transform_cdm_dbt
 
 # Deploy notebooks if needed to workspace
