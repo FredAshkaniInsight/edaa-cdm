@@ -3,55 +3,49 @@ version: 2
 sources:
   - name: lh_sc_d365
     tables:
-      - name: inventlocation
-      - name: met_industrykeysetup
-      - name: inventlocationlogisticslocation
-      - name: logisticslocation
-      - name: logisticspostaladdress
-      - name: metvendsitesettingssetup
-      - name: inventbuyergroup
-      - name: hcmworker
+      - name: companyinfo
+      - name: contactperson
+      - name: credmancustguaranteeinsurance
+      - name: custgroup
+      - name: custtable
+      - name: custvendexternalitem
+      - name: customerinstancevalue
       - name: dirpartytable
       - name: dirpartylocation
       - name: dirpartylocationrole
-      - name: logisticslocationrole
-      - name: custtable
-      - name: metcusttable
-      - name: smmbusrelchaingroup
-      - name: metretailerchannel
-      - name: logisticselectronicaddress
-      - name: companyinfo
-      - name: contactperson
-      - name: metcustomeroperationsgroup
-      - name: logisticsaddressstate
-      - name: metstoretable
-      - name: metcustomerlicence
-      - name: paymterm
-      - name: custgroup
-      - name: credmancustguaranteeinsurance
-      - name: custvendexternalitem
+      - name: dimensionattribute
+      - name: dimensionattributevalue
       - name: dimensionattributevalueset
       - name: dimensionattributevaluesetitem
-      - name: dimensionattributevalue
-      - name: dimensionattribute
-      - name: taxregistration
-      - name: taxregistrationtype
-      - name: customerinstancevalue
-      - name: ecoresattributevalue
-      - name: ecorestextvalue
-      - name: ecoresbooleanvalue
       - name: ecoresattribute
-      - name: vendtable
-      - name: metvendtable
+      - name: ecoresattributevalue
+      - name: ecoresbooleanvalue
+      - name: ecorestextvalue
+      - name: hcmworker
+      - name: inventbuyergroup
+      - name: inventlocation
+      - name: inventlocationlogisticslocation
+      - name: inventsite
+      - name: logisticselectronicaddress
+      - name: logisticsaddressstate
+      - name: logisticslocation
+      - name: logisticslocationrole
+      - name: logisticspostaladdress
+      - name: met_industrykeysetup
+      - name: metclaimsetup
+      - name: metcusttable
+      - name: metcustomerlicence
+      - name: metcustomeroperationsgroup
+      - name: metretailerchannel
+      - name: metstoretable
       - name: metvendlegalentity
       - name: metvendparentcompany
-      - name: inventsite
-      - name: dirpartylocation
+      - name: metvendtable
+      - name: metvendsitesettingssetup
+      - name: paymterm
+      - name: smmbusrelchaingroup
       - name: taxregistration
-      - name: taxregistrationtypeapplicabilityrule
       - name: taxregistrationtype
+      - name: taxregistrationtypeapplicabilityrule
       - name: vendgroup
-      - name: metclaimsetup
-      - name: dirpartylocationrole
-      - name: logisticselectronicaddress
-      - name: logisticslocationrole
+      - name: vendtable
