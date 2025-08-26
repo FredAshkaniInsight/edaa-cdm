@@ -2,7 +2,7 @@
     config(
     materialized = 'incremental',
     incremental_strategy = 'merge',
-    unique_key = ['vendor_sk']      )
+    unique_key = ['vendor_sk', 'active_flag'])
 }}
 WITH merge_data AS (
     SELECT *
@@ -26,6 +26,24 @@ records_to_update AS (
       AND ifnull(ex.bus_pillar_cd, '') = ifnull(md.bus_pillar_cd, '')
       AND ifnull(ex.assigned_wh, '') = ifnull(md.assigned_wh, '')
     WHERE md.action_type = 'UPDATE'
+      AND (IFNULL(md.vendor_hash_key, '') <> IFNULL(ex.vendor_hash_key, '') 
+                OR IFNULL(md.change_hash_key, '') <> IFNULL(ex.change_hash_key, '')
+            ) 
+       AND md.active_flag = ex.active_flag
+),
+
+records_to_insert AS (
+    SELECT 
+        md.*
+    FROM merge_data md
+    LEFT JOIN existing_data ex
+       ON ifnull(ex.supplier_cd, '') = ifnull(md.supplier_cd, '')
+      AND ifnull(ex.dataarea_id, '') = ifnull(md.dataarea_id, '')
+      AND ifnull(ex.pillar_state_cd, '') = ifnull(md.pillar_state_cd, '')
+      AND ifnull(ex.bus_pillar_cd, '') = ifnull(md.bus_pillar_cd, '')
+      AND ifnull(ex.assigned_wh, '') = ifnull(md.assigned_wh, '')
+    WHERE md.action_type IN ('INSERT','UPDATE')
+      AND (ex.change_hash_key IS NULL OR IFNULL(ex.change_hash_key, '') <> IFNULL(md.change_hash_key, ''))
 )
 
 SELECT vendor_sk,
@@ -338,5 +356,4 @@ SELECT vendor_sk,
         upsert_flag,
         vendor_hash_key,
         change_hash_key
-    FROM merge_data
-   WHERE action_type IN ('INSERT', 'UPDATE')
+    FROM records_to_insert

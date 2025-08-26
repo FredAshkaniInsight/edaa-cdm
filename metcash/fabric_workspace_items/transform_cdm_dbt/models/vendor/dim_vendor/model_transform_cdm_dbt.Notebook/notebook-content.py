@@ -334,6 +334,23 @@ records_to_update AS (
       AND ifnull(ex.bus_pillar_cd, '') = ifnull(md.bus_pillar_cd, '')
       AND ifnull(ex.assigned_wh, '') = ifnull(md.assigned_wh, '')
     WHERE md.action_type = 'UPDATE'
+      AND (IFNULL(md.vendor_hash_key, '') <> IFNULL(ex.vendor_hash_key, '') 
+                OR IFNULL(md.change_hash_key, '') <> IFNULL(ex.change_hash_key, '')
+            ) 
+       AND md.active_flag = ex.active_flag
+),
+records_to_insert AS (
+    SELECT 
+        md.*
+    FROM merge_data md
+    LEFT JOIN existing_data ex
+       ON ifnull(ex.supplier_cd, '') = ifnull(md.supplier_cd, '')
+      AND ifnull(ex.dataarea_id, '') = ifnull(md.dataarea_id, '')
+      AND ifnull(ex.pillar_state_cd, '') = ifnull(md.pillar_state_cd, '')
+      AND ifnull(ex.bus_pillar_cd, '') = ifnull(md.bus_pillar_cd, '')
+      AND ifnull(ex.assigned_wh, '') = ifnull(md.assigned_wh, '')
+    WHERE md.action_type IN ('INSERT','UPDATE')
+      AND (ex.change_hash_key IS NULL OR IFNULL(ex.change_hash_key, '') <> IFNULL(md.change_hash_key, ''))
 )
 SELECT vendor_sk,
         dataarea_id,
@@ -643,8 +660,7 @@ SELECT vendor_sk,
         upsert_flag,
         vendor_hash_key,
         change_hash_key
-    FROM merge_data
-   WHERE action_type IN ('INSERT', 'UPDATE')'''
+    FROM records_to_insert'''
 
 for s in sql.split(';\n'):
     spark.sql(s)
@@ -666,6 +682,8 @@ sql = '''
       using dim_vendor__dbt_tmp as DBT_INTERNAL_SOURCE
       on 
                   DBT_INTERNAL_SOURCE.vendor_sk = DBT_INTERNAL_DEST.vendor_sk
+               and 
+                  DBT_INTERNAL_SOURCE.active_flag = DBT_INTERNAL_DEST.active_flag
       when matched then update set
          * 
       when not matched then insert *'''
@@ -904,6 +922,23 @@ mssparkutils.notebook.exit("value string")
 # MAGIC       AND ifnull(ex.bus_pillar_cd, '') = ifnull(md.bus_pillar_cd, '')
 # MAGIC       AND ifnull(ex.assigned_wh, '') = ifnull(md.assigned_wh, '')
 # MAGIC     WHERE md.action_type = 'UPDATE'
+# MAGIC       AND (IFNULL(md.vendor_hash_key, '') <> IFNULL(ex.vendor_hash_key, '') 
+# MAGIC                 OR IFNULL(md.change_hash_key, '') <> IFNULL(ex.change_hash_key, '')
+# MAGIC             ) 
+# MAGIC        AND md.active_flag = ex.active_flag
+# MAGIC ),
+# MAGIC records_to_insert AS (
+# MAGIC     SELECT 
+# MAGIC         md.*
+# MAGIC     FROM merge_data md
+# MAGIC     LEFT JOIN existing_data ex
+# MAGIC        ON ifnull(ex.supplier_cd, '') = ifnull(md.supplier_cd, '')
+# MAGIC       AND ifnull(ex.dataarea_id, '') = ifnull(md.dataarea_id, '')
+# MAGIC       AND ifnull(ex.pillar_state_cd, '') = ifnull(md.pillar_state_cd, '')
+# MAGIC       AND ifnull(ex.bus_pillar_cd, '') = ifnull(md.bus_pillar_cd, '')
+# MAGIC       AND ifnull(ex.assigned_wh, '') = ifnull(md.assigned_wh, '')
+# MAGIC     WHERE md.action_type IN ('INSERT','UPDATE')
+# MAGIC       AND (ex.change_hash_key IS NULL OR IFNULL(ex.change_hash_key, '') <> IFNULL(md.change_hash_key, ''))
 # MAGIC )
 # MAGIC SELECT vendor_sk,
 # MAGIC         dataarea_id,
@@ -1213,8 +1248,7 @@ mssparkutils.notebook.exit("value string")
 # MAGIC         upsert_flag,
 # MAGIC         vendor_hash_key,
 # MAGIC         change_hash_key
-# MAGIC     FROM merge_data
-# MAGIC    WHERE action_type IN ('INSERT', 'UPDATE')
+# MAGIC     FROM records_to_insert
 
 # METADATA ********************
 
@@ -1231,6 +1265,8 @@ mssparkutils.notebook.exit("value string")
 # MAGIC       using dim_vendor__dbt_tmp as DBT_INTERNAL_SOURCE
 # MAGIC       on 
 # MAGIC                   DBT_INTERNAL_SOURCE.vendor_sk = DBT_INTERNAL_DEST.vendor_sk
+# MAGIC                and 
+# MAGIC                   DBT_INTERNAL_SOURCE.active_flag = DBT_INTERNAL_DEST.active_flag
 # MAGIC       when matched then update set
 # MAGIC          * 
 # MAGIC       when not matched then insert *
