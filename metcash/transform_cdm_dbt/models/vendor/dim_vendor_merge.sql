@@ -33,6 +33,8 @@ scd_comparison AS (
         AND IFNULL(inc.pillar_state_cd, '') = IFNULL(ex.pillar_state_cd, '')
         AND IFNULL(inc.bus_pillar_cd, '') = IFNULL(ex.bus_pillar_cd, '')
         AND IFNULL(inc.assigned_wh, '') = IFNULL(ex.assigned_wh, '')
+        AND inc.active_flag = ex.active_flag
+        AND inc.active_flag = 'Y'
 )
 
 SELECT vendor_sk,

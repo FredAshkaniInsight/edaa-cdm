@@ -9,3 +9,4 @@ sources:
       - name: dim_date
       - name: dim_store
       - name: dim_customer
+      - name: dim_vendor

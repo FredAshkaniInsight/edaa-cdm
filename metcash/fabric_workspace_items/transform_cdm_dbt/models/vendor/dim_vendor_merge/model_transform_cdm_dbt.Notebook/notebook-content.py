@@ -340,6 +340,8 @@ scd_comparison AS (
         AND IFNULL(inc.pillar_state_cd, '') = IFNULL(ex.pillar_state_cd, '')
         AND IFNULL(inc.bus_pillar_cd, '') = IFNULL(ex.bus_pillar_cd, '')
         AND IFNULL(inc.assigned_wh, '') = IFNULL(ex.assigned_wh, '')
+        AND inc.active_flag = ex.active_flag
+        AND inc.active_flag = 'Y'
 )
 SELECT vendor_sk,
     dataarea_id,
@@ -772,6 +774,8 @@ mssparkutils.notebook.exit("value string")
 # MAGIC         AND IFNULL(inc.pillar_state_cd, '') = IFNULL(ex.pillar_state_cd, '')
 # MAGIC         AND IFNULL(inc.bus_pillar_cd, '') = IFNULL(ex.bus_pillar_cd, '')
 # MAGIC         AND IFNULL(inc.assigned_wh, '') = IFNULL(ex.assigned_wh, '')
+# MAGIC         AND inc.active_flag = ex.active_flag
+# MAGIC         AND inc.active_flag = 'Y'
 # MAGIC )
 # MAGIC SELECT vendor_sk,
 # MAGIC     dataarea_id,
