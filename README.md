@@ -66,7 +66,11 @@ ingen_fab dbt convert-metadata --dbt-project transform_cdm_dbt
 
 # Build dbt project and initialise profile. Once prompted select edw (LH_CDM_CMN) Lakehouse by number
 ingen_fab dbt exec -- stage run build --project-dir transform_cdm_dbt
+```
 
+!!! Update the profiles.yml file to have the project name: transform_cdm_dbt
+
+```pwsh
 # Generate Fabric notebooks to prepare for deployment
 ingen_fab dbt exec -- stage run post-scripts --project-dir transform_cdm_dbt
 

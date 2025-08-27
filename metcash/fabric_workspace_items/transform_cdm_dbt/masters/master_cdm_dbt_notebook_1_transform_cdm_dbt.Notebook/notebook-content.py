@@ -99,7 +99,7 @@ import os
 
 # CELL ********************
 
-notebook_files1 = ['model.transform_cdm_dbt.dim_location_merge', 'model.transform_cdm_dbt.dim_vendor_merge', 'test.transform_cdm_dbt.not_null_dim_date_date_sk.de88650994', 'test.transform_cdm_dbt.not_null_dim_store_store_sk.f7183740f3', 'test.transform_cdm_dbt.unique_dim_date_date_sk.22c3358c34', 'test.transform_cdm_dbt.unique_dim_store_store_sk.dd33e909cc'] # type: ignore
+notebook_files1 = ['model.transform_cdm_dbt.dim_location_merge', 'model.transform_cdm_dbt.dim_vendor_merge', 'test.transform_cdm_dbt.not_null_dim_date_date_sk.de88650994', 'test.transform_cdm_dbt.not_null_dim_store_store_sk.f7183740f3', 'test.transform_cdm_dbt.not_null_fct_inventory_opn_pk_hash_sk.ac90503261', 'test.transform_cdm_dbt.unique_dim_date_date_sk.22c3358c34', 'test.transform_cdm_dbt.unique_dim_store_store_sk.dd33e909cc', 'test.transform_cdm_dbt.unique_fct_inventory_opn_pk_hash_sk.97c8e56ecc'] # type: ignore
 run_order1 = 1 # type: ignore
 
 # Define a function to execute a notebook and return the results
@@ -201,7 +201,7 @@ schema = StructType([ # type: ignore
 # Create an empty DataFrame with the defined schema
 failed_results = spark.createDataFrame([], schema=schema) # type: ignore
 # Read the log for this batch execution
-df_execution_log = spark.sql(f"SELECT * FROM lh_cdm_cmn.execution_log WHERE batch_id = '{pm_batch_id}' AND master_notebook = '{pm_master_notebook}'") # type: ignore
+df_execution_log = spark.sql(f"SELECT * FROM config.execution_log WHERE batch_id = '{pm_batch_id}' AND master_notebook = '{pm_master_notebook}'") # type: ignore
 if df_execution_log.count() > 0:
     
     # Check if any have not succeeded
@@ -252,7 +252,7 @@ if failed_results.count() == 0:
     df_log = spark.createDataFrame(new_results, schema=schema) # type: ignore
     df_log = df_log.withColumn("batch_id", lit(f'{pm_batch_id}')) # type: ignore
     df_log = df_log.withColumn("master_notebook", lit(f'{pm_master_notebook}')) # type: ignore
-    df_log.write.format("delta").mode("append").saveAsTable("lh_cdm_cmn.execution_log")
+    df_log.write.format("delta").mode("append").saveAsTable("config.execution_log")
 else:
     print("Failures in previous run_order... supressing execution")
     raise Exception("Failures in previous run_order... supressing execution")

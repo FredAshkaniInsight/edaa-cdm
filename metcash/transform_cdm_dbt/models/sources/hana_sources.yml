@@ -11,3 +11,4 @@ sources:
       - name: HANA_DIM_CORPORATE_BRAND
       - name: HANA_DIM_PRODUCT_MANAGER
       - name: HANA_DIM_PMG_CD
+      - name: HANA_FCT_INVENTORY_OPN

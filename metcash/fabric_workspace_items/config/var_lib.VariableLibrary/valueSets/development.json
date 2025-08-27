@@ -8,19 +8,19 @@
     },
     {
       "name": "fabric_deployment_workspace_id",
-      "value": "b4acaa0d-3264-474d-816c-044055e88f21"
+      "value": "76bc4c85-6b0b-46b0-b048-1d22ba2c9ec0"
     },
     {
       "name": "config_workspace_name",
-      "value": "EDAA_CDM_DEV_012"
+      "value": "EDAA_ORCH_DEV_018"
     },
     {
       "name": "config_workspace_id",
-      "value": "b4acaa0d-3264-474d-816c-044055e88f21"
+      "value": "76bc4c85-6b0b-46b0-b048-1d22ba2c9ec0"
     },
     {
       "name": "config_wh_workspace_id",
-      "value": "b4acaa0d-3264-474d-816c-044055e88f21"
+      "value": "76bc4c85-6b0b-46b0-b048-1d22ba2c9ec0"
     },
     {
       "name": "config_lakehouse_name",
@@ -28,7 +28,7 @@
     },
     {
       "name": "config_lakehouse_id",
-      "value": "d2fd7d1d-e9d8-4e3e-b2ba-5fbe59a681a4"
+      "value": "6380d602-da14-46b8-9970-210a444b7f6c"
     },
     {
       "name": "config_wh_warehouse_name",
@@ -40,7 +40,7 @@
     },
     {
       "name": "raw_lh_workspace_id",
-      "value": "b4acaa0d-3264-474d-816c-044055e88f21"
+      "value": "76bc4c85-6b0b-46b0-b048-1d22ba2c9ec0"
     },
     {
       "name": "raw_lh_lakehouse_name",
@@ -48,11 +48,11 @@
     },
     {
       "name": "raw_lh_lakehouse_id",
-      "value": "7567e067-7ed1-45d0-bb09-bc1464dd1546"
+      "value": "afd759f2-4914-4a7c-ae07-2afa130db234"
     },
     {
       "name": "raw_wh_workspace_id",
-      "value": "b4acaa0d-3264-474d-816c-044055e88f21"
+      "value": "76bc4c85-6b0b-46b0-b048-1d22ba2c9ec0"
     },
     {
       "name": "raw_wh_warehouse_id",
@@ -60,7 +60,7 @@
     },
     {
       "name": "edw_workspace_id",
-      "value": "b4acaa0d-3264-474d-816c-044055e88f21"
+      "value": "76bc4c85-6b0b-46b0-b048-1d22ba2c9ec0"
     },
     {
       "name": "edw_lakehouse_name",
@@ -68,7 +68,7 @@
     },
     {
       "name": "edw_lakehouse_id",
-      "value": "1a0bb481-7212-4c71-90e2-8feb1403ac69"
+      "value": "f0185cb0-56a1-414a-9f82-aa54074b4e2e"
     },
     {
       "name": "edw_warehouse_name",
@@ -76,7 +76,7 @@
     },
     {
       "name": "edw_warehouse_id",
-      "value": "aa9978a9-3f19-41e5-948e-a8b8e3204259"
+      "value": "53e957e6-dc51-4827-97d5-2e9878db5b6e"
     }
   ]
 }
