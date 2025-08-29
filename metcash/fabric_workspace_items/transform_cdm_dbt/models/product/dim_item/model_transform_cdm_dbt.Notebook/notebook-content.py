@@ -752,6 +752,7 @@ select DISTINCT
   created_by,
   updated_by,
   source_system_cd
+FROM (
 SELECT
   DI.item_sk,
   DI.dataareaid,
@@ -2028,6 +2029,7 @@ mssparkutils.notebook.exit("value string")
 # MAGIC   created_by,
 # MAGIC   updated_by,
 # MAGIC   source_system_cd
+# MAGIC FROM (
 # MAGIC SELECT
 # MAGIC   DI.item_sk,
 # MAGIC   DI.dataareaid,

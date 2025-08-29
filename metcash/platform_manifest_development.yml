@@ -121,7 +121,7 @@ platform_folders:
   environment: development
 - name: model.transform_cdm_dbt.dim_item.Notebook
   path: fabric_workspace_items/transform_cdm_dbt\models\product\dim_item\model_transform_cdm_dbt.Notebook
-  hash: 0230f1f1068fe7b490d971ab28e0232bc28e164d03820d609f5537f5391518cf
+  hash: cde791fb3612b0c7ae29f0a6e90668b836b182256ed05a3819d94d8ae124b828
   status: deployed
   environment: development
 - name: model.transform_cdm_dbt.dim_item_base.Notebook

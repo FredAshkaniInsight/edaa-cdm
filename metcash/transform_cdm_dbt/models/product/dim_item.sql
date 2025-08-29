@@ -302,6 +302,7 @@ select DISTINCT
   created_by,
   updated_by,
   source_system_cd
+FROM (
 SELECT
   DI.item_sk,
   DI.dataareaid,
