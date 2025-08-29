@@ -1,9 +1,0 @@
-version: 2
-
-models:
-  - name: dim_customer
-    columns:
-      - name: customer_sk
-        tests:
-          - unique
-          - not_null

@@ -2,7 +2,7 @@
     config(
       materialized = 'incremental',
       incremental_strategy = 'merge',
-      unique_key = ['DATE_SK']
+      unique_key = ['date_sk']
     )
 }}
 SELECT DATE_SK             AS date_sk,

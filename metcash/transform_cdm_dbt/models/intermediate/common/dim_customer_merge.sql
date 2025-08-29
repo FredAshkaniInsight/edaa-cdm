@@ -2,8 +2,8 @@
     config(
         materialized = 'incremental',
         incremental_strategy = 'merge',
-        unique_key = ['CUSTOMER_CD', 'CUSTOMER_HASH_KEY'],
-        merge_update_columns = ['UPDATED_DT', 'ACTIVE_FLAG', 'EFF_END_DT']
+        unique_key = ['customer_cd', 'customer_hash_key'],
+        merge_update_columns = ['updated_dt', 'active_flag', 'eff_end_dt']
     )
 }}
 

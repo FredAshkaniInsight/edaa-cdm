@@ -2,7 +2,7 @@
     config(
         materialized = 'incremental',
         incremental_strategy = 'merge',
-        unique_key = ['STORE_SK']
+        unique_key = ['store_sk']
     )
 }}
 

@@ -2,7 +2,7 @@
     config(
         materialized = 'incremental',
         incremental_strategy = 'merge',
-        unique_key = ['CUSTOMER_CD', 'CUSTOMER_HASH_KEY'],
+        unique_key = ['customer_cd', 'customer_hash_key'],
     )
 }}
 
