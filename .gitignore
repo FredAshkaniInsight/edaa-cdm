@@ -7,3 +7,6 @@ metcash/transform_cdm/target
 metaextracts/
 logs/
 .env/
+metcash/fabric_workspace_items/transform_cdm_dbt/
+metcash/metadata/
+.vscode/
