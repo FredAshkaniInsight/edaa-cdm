@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "test.metcash_dbt.not_null_dim_location_LOCATION_SK.af3b3b8c4c",
+    "description": "Notebook Hash:9675115c9f4e3b26573f299131107b6c05e1eac15e8ae4f868522225df76203a"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7a18b806-1b8f-a8bc-42eb-65d96e10d236"
+  }
+}
