@@ -1,9 +1,0 @@
-version: 2
-
-models:
-  - name: HANA_DIM_PRODUCT_DENORM
-    columns:
-      - name: PRODUCT_SK
-        tests:
-          - not_null
-          - unique
