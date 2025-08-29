@@ -907,3 +907,8 @@ models:
           updated_by STRING,
           source_system_cd INT
         )
+    columns:
+      - name: item_sk
+        tests:
+          - not_null
+          - unique
