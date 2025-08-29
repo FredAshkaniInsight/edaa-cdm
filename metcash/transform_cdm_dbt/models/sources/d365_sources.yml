@@ -32,7 +32,6 @@ sources:
       - name: logisticslocationrole
       - name: logisticspostaladdress
       - name: met_industrykeysetup
-      - name: metclaimsetup
       - name: metcusttable
       - name: metcustomerlicence
       - name: metcustomeroperationsgroup
@@ -48,4 +47,28 @@ sources:
       - name: taxregistrationtype
       - name: taxregistrationtypeapplicabilityrule
       - name: vendgroup
+      - name: metclaimsetup
+      - name: met_advancedshippingnotification
+      - name: met_advancedshippingnotificationline
+      - name: met_asnvalidationlog
+      - name: met_asnerrorcode
+      - name: vendinvoicejour
+      - name: vendinvoicetrans
+      - name: inventdim
+      - name: itmcontaineractivitytable
+      - name: itmcontainertable
+      - name: itmcosttrans
+      - name: itmjourneytable
+      - name: itmline
+      - name: itmtable
+      - name: metpochangereasoncodesetup
+      - name: metpurchline
+      - name: metpurchtable
+      - name: purchline
+      - name: purchlinehistory
+      - name: purchtableversion
+      - name: reasontableref
+      - name: purchtable
       - name: vendtable
+      - name: vendpackingslipjour
+      - name: vendpackingsliptrans
