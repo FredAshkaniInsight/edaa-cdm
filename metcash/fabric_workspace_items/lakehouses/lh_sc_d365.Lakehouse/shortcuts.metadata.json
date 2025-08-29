@@ -1,1 +1,554 @@
-[]
+[
+  {
+    "name": "companyinfo",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/companyinfo",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "contactperson",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/contactperson",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "credmancustguaranteeinsurance",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/credmancustguaranteeinsurance",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "custgroup",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/custgroup",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "custtable",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/custtable",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "custvendexternalitem",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/custvendexternalitem",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "customerinstancevalue",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/customerinstancevalue",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "dirpartytable",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dirpartytable",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "dirpartylocation",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dirpartylocation",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "dirpartylocationrole",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dirpartylocationrole",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "dimensionattribute",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dimensionattribute",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "dimensionattributevalue",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dimensionattributevalue",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "dimensionattributevalueset",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dimensionattributevalueset",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "dimensionattributevaluesetitem",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dimensionattributevaluesetitem",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "ecoresattribute",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/ecoresattribute",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "ecoresattributevalue",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/ecoresattributevalue",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "ecoresbooleanvalue",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/ecoresbooleanvalue",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "ecorestextvalue",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/ecorestextvalue",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "hcmworker",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/hcmworker",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "inventbuyergroup",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/inventbuyergroup",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "inventlocation",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/inventlocation",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "inventlocationlogisticslocation",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/inventlocationlogisticslocation",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "inventsite",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/inventsite",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "logisticselectronicaddress",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/logisticselectronicaddress",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "logisticsaddressstate",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/logisticsaddressstate",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "logisticslocation",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/logisticslocation",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "logisticslocationrole",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/logisticslocationrole",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "logisticspostaladdress",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/logisticspostaladdress",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "met_industrykeysetup",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/met_industrykeysetup",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "metclaimsetup",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/metclaimsetup",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "metcusttable",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/metcusttable",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "metcustomerlicence",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/metcustomerlicence",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "metcustomeroperationsgroup",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/metcustomeroperationsgroup",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "metretailerchannel",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/metretailerchannel",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "metstoretable",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/metstoretable",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "metvendlegalentity",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/metvendlegalentity",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "metvendparentcompany",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/metvendparentcompany",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "metvendtable",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/metvendtable",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "metvendsitesettingssetup",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/metvendsitesettingssetup",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "paymterm",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/paymterm",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "smmbusrelchaingroup",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/smmbusrelchaingroup",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "taxregistration",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/taxregistration",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "taxregistrationtype",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/taxregistrationtype",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "taxregistrationtypeapplicabilityrule",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/taxregistrationtypeapplicabilityrule",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "vendgroup",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/vendgroup",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "vendtable",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/vendtable",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  }
+]
