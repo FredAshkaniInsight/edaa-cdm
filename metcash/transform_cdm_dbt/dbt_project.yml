@@ -30,3 +30,5 @@ models:
         +schema: lh_cdm_cmn
       purchases:
         +schema: lh_cdm_purch
+      inventory:
+        +schema: lh_cdm_invtry
