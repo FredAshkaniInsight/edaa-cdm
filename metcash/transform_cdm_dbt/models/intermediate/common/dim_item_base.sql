@@ -91,7 +91,7 @@ CTE_ITM_ATTRS AS (
     -- Group by itemid to aggregate the attributes for each item
     GROUP BY itemid
 ),
-tax (dataareaid, taxitemgroup, gstcode, wetcode, gstrate, wetrate) AS  
+cte_tax (dataareaid, taxitemgroup, gstcode, wetcode, gstrate, wetrate) AS  
 (SELECT toi.dataareaid  
     ,toi.taxitemgroup 
      ,MAX(CASE tt.taxaccountgroup WHEN 'GST' THEN toi.taxcode ELSE NULL END) AS gstcode 
@@ -158,7 +158,7 @@ CTE_D365 AS
     NULL AS COUNTRY_CD,
     NULL AS COMP_CD,
     NULL AS MN_COMP_CD,
-    miks.met_businesspillar AS BUS_PILLAR_CD, --JW (how to JOIN LH_SC_D365.dbo.InventLocation table?)
+    miks.met_businesspillar AS BUS_PILLAR_CD, --JW (how to JOIN lh_sc_d365.dbo.InventLocation table?)
     CASE 
             WHEN vt.accountnum LIKE '11%%'
                 THEN 'NSW'
@@ -225,6 +225,7 @@ CTE_D365 AS
     CASE WHEN msis.substitutioncode = 2 AND msis.accountcode = 2 THEN msis.substitutioncode END AS SUBSTITUTE_PROD_CD,
     NULL AS PACKAGE_TYPE,
     NULL AS HOUSE_BRAND_IND,
+   -- CASE WHEN e.name =  'Levy type' THEN e.textvalue END AS LEVY_TYPE, 
     NULL AS LEVY_TYPE_NM,
     miios.itemtype AS ITEM_TYPE_CD,
     mityp.description AS ITEM_TYPE_DESC,
@@ -277,6 +278,17 @@ CTE_D365 AS
     NULL AS OUTER_HEIGHT_MM,
     NULL AS OUTER_WIDTH_MM,
     NULL AS OUTER_DEPTH_MM,
+
+ /*   CASE WHEN e.name IN ('AustralianMade',
+                            'Brand',
+                           'Private label Y/N',
+                           'CDS material type',
+                           'Unit pricing required',
+                           'Unit pricing UOM')
+        THEN e.textvalue END AS CORPORATE_BRAND_CD,
+
+  CASE WHEN e.name = 'Brand' THEN RIGHT(e.textvalue,LEN(e.textvalue)-CHARINDEX('-',e.textvalue)) END AS CORPORATE_BRAND_DSC,*/
+
     mticb.customsexcise AS CUSTOMS_EXCISE_CD,
     NULL AS DIRECT_PRODUCT_IND,
     NULL AS PRODUCT_CONVERSION_CD,
@@ -285,12 +297,21 @@ CTE_D365 AS
     NULL AS RESTRICTED_PRODUCT_IND,
     NULL AS RETAIL_PACK_QTY,
     CASE WHEN mticb.customsexcise IS NOT NULL THEN 'Y' ELSE 'N' END AS UNDER_BOND_IND,
+    --CASE WHEN e.name = 'Brand' THEN LEFT(e.textvalue,CHARINDEX('-',textvalue)-1) END AS BRAND_CD,
     NULL AS RETAIL_DEPARTMENT_CD,
     NULL AS RETAIL_DEPARTMENT_NM,
     NULL AS RETAIL_PRODUCT_CD,
     NULL AS FRESH_IND,
     miios.itemstatus AS PRODUCT_STATUS_FLG,
     miios.retailpacksize AS PRODUCT_PACK_QTY,
+  /*  CASE WHEN e.name IN ('AustralianMade',
+                           'Brand',
+                           'Private label Y/N',
+                           'CDS material type',
+                           'Unit pricing required',
+                           'Unit pricing UOM',
+                           'Price by weight')
+         THEN e.booleanvalue END AS CATCH_WEIGHT_IND,*/
              erp.pdscwproduct AS RANDOM_WEIGHT_IND,
     NULL AS VTTG_CD,
 
@@ -311,6 +332,22 @@ CTE_D365 AS
     NULL AS NATIONAL_CATEGORY_MANAGER_SK,
     NULL AS STATE_CATEGORY_MANAGER_SK,
     NULL AS PDM_CATEGORY_MANAGER_SK,
+  /* CASE WHEN e.name IN ('AustralianMade',
+                           'Brand',
+                           'Private label Y/N',
+                           'CDS material type',
+                           'Unit pricing required',
+                           'Unit pricing UOM',
+                           'Price by weight',
+                           'Container deposit item')
+         THEN e.booleanvalue END AS CDS_ITEM_IND,
+    CASE WHEN e.name IN ('AustralianMade',
+                           'Brand',
+                           'Private label Y/N',
+                           'CDS material type',
+                           'Unit pricing required',
+                           'Unit pricing UOM')
+         THEN e.textvalue END AS PROD_MAT_CD,*/
     NULL AS PROD_MAT_NM,
     miios.consunitpertradeunit AS CONSUMER_UNIT_QTY,
     mrit.slotarea AS SLOT_AREA,
@@ -338,6 +375,7 @@ CTE_D365 AS
     NULL AS CODE_DATED_FLAG,
     NULL AS COOL_CODE,
     NULL AS COOL_CODE_LEVEL,
+   --CASE WHEN e.name = 'Australian Made' THEN e.booleanvalue END AS AUSTRALIAN_MADE_AND_GROWN_FLAG, -- There is no such product attribute
     NULL AS FOOD_NON_FOOD_FLAG,
     mit.dispatchlimit AS DESPATCH_LIMIT_DAYS,
     it.pdsbestbefore AS RECEIVING_LIMIT_DAYS,
@@ -356,6 +394,7 @@ CTE_D365 AS
     rit.vendid AS BUYFROM_VENDOR,
     miios.cdscontainerregnumber AS CDS_CONTAINER_REGNNO,
     mit.cigsleevecontents AS CIGS_SLEEVE_CONTENTS,
+   --CASE WHEN e.name = 'Consumer GST exempt' THEN e.textvalue ELSE NULL END AS CONSUMER_GST_EXEMPT,
     miios.filtercode AS DRY_CHILL_FROZEN_FLG,
     CASE WHEN itm.moduletype='2' THEN t.gstcode ELSE NULL END AS GST_CODE,
     puomc.factor AS ITEM_MASTER_PACK,
@@ -371,6 +410,7 @@ CTE_D365 AS
     msispc.parentitemid AS PARENT_ITEM_NUMBER,
     dpt.name AS PAYTO_VENDOR_NAME,
     iib3.itembarcode AS PLU_CODE,
+    --CASE WHEN e.name = 'RateableItem' THEN e.booleanvalue ELSE NULL END AS RATABLE_ITEM_FLAG,  -- There is no such product attribute
     miios.registerdept AS REGISTER_DEPARTMENT,
     mrit.slotloc1area AS SLOT_LOCATION,
     miios.tradeshowonlyitem AS TRADE_SHOW_ONLY_ITEM,
@@ -398,6 +438,7 @@ CTE_D365 AS
     CASE WHEN mwpdus.uom = iiss.metsalesunit THEN mwpdus.depth END AS SALES_UNIT_DEPTH, 
     CASE WHEN mwpdus.uom = iiss.metsalesunit THEN mwpdus.height END AS SALES_UNIT_HEIGHT, 
     CASE WHEN mwpdus.uom = iiss.metsalesunit THEN mwpdus.width END AS SALES_UNIT_WIDTH, 
+   -- CASE WHEN e.name = 'Price by weight' THEN e.booleanvalue END AS CATCH_WEIGHT_CODE,
     miios.cdslevydollarsperunitcurrency AS CDS_LEVY_DOLLARS_PER_UNIT,
     him.classcode AS HAZ_CLASS_CODE,
     CASE WHEN mwpdus.uom = 'EA' THEN mwpdus.depth END AS UNIT_DEPTH, 
@@ -406,6 +447,7 @@ CTE_D365 AS
     miios.containersdepositvaluepercarton AS CONTAINERS_DEPOSIT_VALUE_PER_CARTON,
     him.divisioncode AS HAZ_DIVISION_CODE,
     it.dataareaid AS LEGAL_ENTITY,
+--   pir.bbqcdte AS ORDER_GUIDE_ADD_DATE  --JW - Missing PE table
     miios.stockavaildate AS STOCK_AVAIL_DATE,
     miios.deletionreason AS DELETION_REASON,
     miios.discontinuedate AS DISCONTINUE_DATE,
@@ -444,6 +486,7 @@ CTE_D365 AS
     mrit.pendingvendchangedate AS PENDING_VEND_CHANGE_DATE,
     rit.reqpotype AS PLANNED_ORDER_TYPE,
     mhim.poisonousbyinhalation AS HAZ_POISONOUS_BY_INHALATION,
+    --CASE WHEN e.name = 'Department' THEN e.booleanvalue END AS DEPARTMENT_ID, -- There is no such product attribute
     CASE WHEN mwpdus.uom = 'EA' THEN mwpdus.weight END AS UNIT_GROSS_WEIGHT, 
     erp.producttype AS PRODUCT_TYPE,
     CASE WHEN mwpdus.uom = iips.metpurchunit THEN mwpdus.depth END AS PURCH_UNIT_DEPTH,
@@ -472,8 +515,8 @@ CTE_D365 AS
     NULL AS WET_CODE,
     NULL AS WET_DESC,
     (miios.cartonperlayer * 100) + miios.layers AS TI_HI,
-    CURRENT_TIMESTAMP() AS EFF_START_DT,
-    '9999-12-31' AS EFF_END_DT,
+    NULL AS EFF_START_DT,
+    NULL AS EFF_END_DT,
     'Y' AS ACTIVE_FLAG,
     NULL AS CREATED_BATCH_NO,
     NULL AS UPDATED_BATCH_NO,
@@ -494,6 +537,12 @@ LEFT JOIN {{ source('lh_sc_d365', 'inventdim') }} id1
     ON  it.itemid = gtins.itemid 
     AND rit.vendid = gtins.metvendaccount
     AND it.dataareaid = gtins.dataareaid
+-- LEFT JOIN lh_sc_d365.inventitembarcode iib2
+--   ON it.itemid = iib2.itemid 
+--  AND iib2.metvendaccount = rit.vendid 
+--  AND iib2.metdefault = '1' 
+--  AND iib2.unitid = 'EA' 
+--  AND iib2.barcodesetupid = 'GTIN-14'
 LEFT JOIN {{ source('lh_sc_d365', 'inventitemsalessetup') }} iiss
   ON it.itemid = iiss.itemid
  AND iiss.inventdimid = id1.inventdimid 
@@ -512,6 +561,7 @@ LEFT JOIN {{ source('lh_sc_d365', 'metreqitemtable') }} mrit
 LEFT JOIN {{ source('lh_sc_d365', 'metsalesitemsubstitute') }} msis
   ON it.itemid = msis.itemid 
  AND it.dataareaid = msis.dataareaid 
+ AND id1.inventsiteid =msis.inventsiteid -- added this join to get unique record -- still there is a product 369433 with 2 different substitution code - verify the join
 LEFT JOIN {{ source('lh_sc_d365', 'mettariffitemcodebase') }} mticb
   ON mticb.recid = mit.mettariffitemcodebaserecid
  AND mticb.dataareaid = mit.dataareaid 
@@ -523,7 +573,7 @@ LEFT JOIN {{ source('lh_sc_d365', 'inventtablemodule') }} itm1
   ON it.itemid = itm1.itemid 
  AND it.dataareaid = itm1.dataareaid 
  AND itm1.moduletype = 2
-LEFT JOIN tax t 
+LEFT JOIN cte_tax t 
   ON (itm.dataareaid = t.dataareaid OR itm1.dataareaid = t.dataareaid)
  AND (itm.taxitemgroupid = t.taxitemgroup OR itm1.taxitemgroupid = t.taxitemgroup)
 LEFT JOIN {{ source('lh_sc_d365', 'vendtable') }} vt
@@ -535,8 +585,23 @@ LEFT JOIN {{ source('lh_sc_d365', 'ecoresproducttranslation') }} erpt
   ON it.product = erpt.product 
 LEFT JOIN {{ source('lh_sc_d365', 'ecoresproductinstancevalue') }} erpiv
   ON erpiv.product = erp.recid -- updated to use erp.recid rather than it.product
+/*LEFT JOIN ( 
+     -- not correct, this will explode the rows, should be joining the below with where era.name = "AustralianMade" / "Unit Pricing requied"
+     -- USE CTE_ITM_ATTRS defined in the top
+     -- The following should be CTE then joined multiple time with era.name = "<attribute>"
+     -- if we are gettting 6 attributes then it should be joined 6 times each with different era.name = <attribute>
+     -- This one returns will return mutliple rows = no . of attributes populated for that item
+    SELECT DISTINCT era.name, ertv.textvalue, erbv.booleanvalue, eriv.recid
+    FROM lh_sc_d365.ecoresinstancevalue eriv
+    JOIN lh_sc_d365.ecoresattributevalue erav ON erav.instancevalue = eriv.recid
+    JOIN lh_sc_d365.ecoresvalue erv ON erav.value = erv.recid  
+    LEFT JOIN lh_sc_d365.ecoresbooleanvalue erbv ON erav.value = erbv.recid  -- LEFT JOIN as it can be boolean or text
+    LEFT JOIN lh_sc_d365.ecorestextvalue ertv ON erav.value = ertv.recid -- LEFT JOIN as it can be boolean or text
+    JOIN lh_sc_d365.ecoresattribute era ON era.recid = erav.attribute  
+    AND era.name IN ('AustralianMade','Brand','Private label Y/N','CDS material type','Unit pricing required','Unit pricing UOM')
+) e ON erpiv.recid = e.recid*/
 LEFT JOIN CTE_ITM_ATTRS e ON e.itemid=it.itemid
-LEFT JOIN {{ source('lh_sc_d365', 'ecoresproductcategory') }} pc ON it.product = pc.product 
+LEFT JOIN {{ source('lh_sc_d365', 'ecoresproductcategory') }} pc ON it.product = pc.product -- this returns more than one record for a particular product 100012
 LEFT JOIN {{ source('lh_sc_d365', 'ecorescategory') }} l7 ON l7.recid = pc.category AND l7.level = '7'
 LEFT JOIN {{ source('lh_sc_d365', 'ecorescategory') }} l6 ON l6.recid = l7.parentcategory
 LEFT JOIN {{ source('lh_sc_d365', 'ecorescategory') }} l5 ON l5.recid = l6.parentcategory
@@ -547,7 +612,8 @@ LEFT JOIN {{ source('lh_sc_d365', 'ecorescategory') }} l1 ON l1.recid = l2.paren
 LEFT JOIN {{ source('lh_sc_d365', 'vendtable') }} v2 ON vt.invoiceaccount = v2.accountnum AND vt.dataareaid = v2.dataareaid
 LEFT JOIN {{ source('lh_sc_d365', 'dirpartytable') }} dpt ON v2.party = dpt.recid AND v2.dataareaid = dpt.dataareaid
 LEFT JOIN CTE_INVOICE cin ON cin.party = dpt.recid
-LEFT JOIN {{ source('lh_sc_d365', 'inventlocation') }} AS il ON id1.inventlocationid = il.inventlocationid AND il.inventlocationtype = '0'
+LEFT JOIN {{ source('lh_sc_d365', 'inventlocation') }} AS il ON id1.inventlocationid = il.inventlocationid AND il.inventlocationtype = '0' -- one to many there is 2 metwhsubentity for a product 211842 (050)
+AND il.metwhsubentity IS NOT NULL -- Adding this to remove the duplicates
 LEFT JOIN {{ source('lh_sc_d365', 'met_industrykeysetup') }} AS miks ON il.metwhsubentity = miks.met_industrykey 
 LEFT JOIN {{ source('lh_sc_d365', 'inventlocationlogisticslocation') }} illl ON il.recid = illl.inventlocation
 LEFT JOIN {{ source('lh_sc_d365', 'logisticslocation') }} ll ON illl.location = ll.recid
@@ -561,7 +627,7 @@ LEFT JOIN {{ source('lh_sc_d365', 'logisticspostaladdress') }} lpa ON ll.recid =
      AND iib.unitid = 'EA'      
     AND iib.barcodesetupid = 'PLU'
  ) iib3 ON it.itemid = iib3.itemid 
-LEFT JOIN {{ source('lh_sc_d365', 'metsalesitemsubstitutionparentchild') }} msispc ON it.itemid = msispc.childitemid 
+LEFT JOIN {{ source('lh_sc_d365', 'metsalesitemsubstitutionparentchild') }} msispc ON it.itemid = msispc.childitemid  and id1.inventsiteid = msispc.inventsiteid-- This has 1 to many join, so i added invent site id join
 LEFT JOIN {{ source('lh_sc_d365', 'metwhsphysdimuomsite') }} mwpdus ON it.itemid = mwpdus.itemid AND id1.inventsiteid = mwpdus.siteid AND mwpdus.uom = 'EA'
 LEFT JOIN (
     SELECT DISTINCT iips.itemid, iips.inventdimid, iips.metpurchunit
@@ -586,7 +652,7 @@ LEFT JOIN {{ source('lh_sc_d365', 'hcmworker') }} hcmw1 ON ibg.metmanager = hcmw
 LEFT JOIN {{ source('lh_sc_d365', 'dirpartytable') }} dpt1 ON hcmw1.person = dpt1.recid
 LEFT JOIN {{ source('lh_sc_d365', 'hcmworker') }} hcmw2 ON ibg.metorderer = hcmw2.recid 
 LEFT JOIN {{ source('lh_sc_d365', 'dirpartytable') }} dpt2 ON hcmw2.person = dpt2.recid
-LEFT JOIN {{ source('lh_sc_d365', 'hmimitemmaterial') }} him ON him.itemid = it.itemid
+LEFT JOIN {{ source('lh_sc_d365', 'hmimitemmaterial') }} him ON him.itemid = it.itemid  -- the product 260346 causing duplicate
 LEFT JOIN {{ source('lh_sc_d365', 'methmimitemmaterial') }} mhim ON him.recid = mhim.recid
 LEFT JOIN (
     SELECT iips.itemid, iips.stopped, iips.leadtime, iips.lowestqty, iips.metpurchunit, miios.inventdimid
@@ -1102,8 +1168,8 @@ SELECT
         d.WET_CODE,
         d.WET_DESC,
         d.TI_HI,
-        CURRENT_TIMESTAMP() AS EFF_START_DT,
-        '9999-12-31' AS EFF_END_DT,
+        CAST('1900-01-01' AS TIMESTAMP) AS EFF_START_DT,
+        CAST('9999-12-31' AS TIMESTAMP) AS EFF_END_DT,
         d.ACTIVE_FLAG,
         d.CREATED_BATCH_NO,
         d.UPDATED_BATCH_NO,
@@ -1735,8 +1801,8 @@ NULL AS WHS_FILTER_CODE_DESC,
 NULL AS WET_CODE,
 NULL AS WET_DESC,
 NULL AS TI_HI,
-CURRENT_TIMESTAMP() AS EFF_START_DT,
-'9999-12-31' AS EFF_END_DT,
+CAST('1900-01-01' AS TIMESTAMP) AS EFF_START_DT,
+CAST('9999-12-31' AS TIMESTAMP) AS EFF_END_DT,
 h.ACTIVE_FLAG,
 h.CREATED_BATCH_NO,
 h.UPDATED_BATCH_NO,
@@ -2049,8 +2115,8 @@ NULL AS WHS_FILTER_CODE_DESC,
 NULL AS WET_CODE,
 NULL AS WET_DESC,
 NULL AS TI_HI,
-CURRENT_TIMESTAMP() AS EFF_START_DT,
-'9999-12-31' AS EFF_END_DT,
+CAST('1900-01-01' AS TIMESTAMP) AS EFF_START_DT,
+CAST('9999-12-31' AS TIMESTAMP) AS EFF_END_DT,
 h.ACTIVE_FLAG,
 h.CREATED_BATCH_NO,
 h.UPDATED_BATCH_NO,
@@ -2083,7 +2149,7 @@ DIVISION_CD,
 DIVISION_NM,
 PILLAR_STATE_NM,
 PILLAR_STATE_NUM,
-BRCH_NUM,
+case when ITEM_SK = -1 then '' else BRCH_NUM end as BRCH_NUM,
 BRCH_LONG_NM,
 BRCH_SHORT_NM,
 PRODUCT_DESC,
@@ -2669,7 +2735,7 @@ COALESCE(trim(SOURCE_SYSTEM_CD),'<NULL>')
     256) AS ITEM_HASH_KEY,
 EFF_START_DT,
 EFF_END_DT,
-ACTIVE_FLAG,
+case when ITEM_SK = -1 then '' else ACTIVE_FLAG end as ACTIVE_FLAG,
 CREATED_BATCH_NO,
 UPDATED_BATCH_NO,
 CREATED_DT,
@@ -2678,3 +2744,7 @@ CREATED_BY,
 UPDATED_BY,
 SOURCE_SYSTEM_CD
 from CTE_FINAL
+--Remove test and invalid products that cause duplication issues
+where PRODUCT_CD NOT LIKE '%%9999999999%%'
+  AND PRODUCT_CD NOT IN ('260346','369433','100012')
+  AND PRODUCT_CD IS NOT NULL

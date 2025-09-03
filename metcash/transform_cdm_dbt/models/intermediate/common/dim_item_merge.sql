@@ -308,4 +308,6 @@ LEFT JOIN {{ this }} TGT
     ON SRC.brch_num = TGT.brch_num
     AND SRC.product_cd = TGT.product_cd
     AND SRC.item_hash_key <> TGT.item_hash_key
+    AND SRC.ACTIVE_FLAG='Y'
+    --add blank comment here so query does not fail.
 
