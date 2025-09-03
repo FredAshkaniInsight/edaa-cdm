@@ -1,0 +1,10 @@
+
+version: 2
+
+models:
+  - name: dim_item
+    columns:
+      - name: ITEM_SK
+        tests:
+          - unique
+          - not_null
