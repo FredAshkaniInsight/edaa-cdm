@@ -10,3 +10,16 @@ sources:
       - name: dim_store
       - name: dim_customer
       - name: dim_vendor
+      - name: HANA_DIM_PRODUCT_DENORM
+      - name: ref_itemcritical_fields
+  - name: lh_cdm_invtry
+    database: lh_cdm_invtry
+    schema: dbo
+    tables:
+      - name: fct_inventory_opn
+  - name: lh_cdm_dmplan
+    database: lh_cdm_dmplan
+    schema: dbo
+    tables:
+      - name: by_fct_skuprojections_weekly
+
