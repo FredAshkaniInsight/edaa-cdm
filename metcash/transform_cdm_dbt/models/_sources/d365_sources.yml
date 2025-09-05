@@ -69,6 +69,37 @@ sources:
       - name: purchtableversion
       - name: reasontableref
       - name: purchtable
-      - name: vendtable
       - name: vendpackingslipjour
       - name: vendpackingsliptrans
+      - name: inventtable
+      - name: ecoresproduct
+      - name: ecoresproductinstancevalue
+      - name: ecoresinstancevalue
+      - name: ecoresvalue
+      - name: taxonitem
+      - name: taxtable
+      - name: taxdata
+      - name: inventitembarcode
+      - name: metvendaccount
+      - name: ecoresproducttranslation
+      - name: ecoresproductcategory
+      - name: ecorescategory
+      - name: metinventtable
+      - name: metinventitemordersetup
+      - name: metitemtype
+      - name: metreqitemtable
+      - name: metsalesitemsubstitute
+      - name: mettariffitemcodebase
+      - name: inventtablemodule
+      - name: metsalesitemsubstitutionparentchild
+      - name: metwhsphysdimuomsite
+      - name: inventitempurchsetup
+      - name: unitofmeasure
+      - name: unitofmeasureconversion
+      - name: metitemstatustable
+      - name: hmimitemmaterial
+      - name: methmimitemmaterial
+      - name: reqitemtable
+      - name: inventitemsalessetup
+      - name: vendtable
+
