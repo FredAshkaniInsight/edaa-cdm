@@ -31,3 +31,9 @@ models:
         tests:
           - unique
           - not_null
+  - name: dim_employee
+    columns:
+      - name: Employee_sk
+        tests:
+          - unique
+          - not_null
