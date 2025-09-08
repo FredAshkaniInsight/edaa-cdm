@@ -24,7 +24,7 @@ models:
   transform_cdm_dbt:
     +file_format: delta
     intermediate:
-      +schema: lh_cdm_stg
+      +schema: lh_cdm_int
     cdm:
       common:
         +schema: lh_cdm_cmn

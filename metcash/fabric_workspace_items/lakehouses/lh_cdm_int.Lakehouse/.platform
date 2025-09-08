@@ -1,11 +1,11 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
-    "type": "Notebook",
-    "displayName": "001_Initial_Creation_Sample_WH_Warehouses_ddl_scripts"
+    "type": "Lakehouse",
+    "displayName": "lh_cdm_int"
   },
   "config": {
     "version": "2.0",
-    "logicalId": "dd0377f6-e0b7-41fb-b7ad-d306e1a99e3e"
+    "logicalId": "f4a8b2c7-3d9e-4f1a-8b6c-2e5d7a9c1f48"
   }
 }
