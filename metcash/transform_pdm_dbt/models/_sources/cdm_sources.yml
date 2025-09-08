@@ -12,6 +12,8 @@ sources:
       - name: dim_vendor
       - name: HANA_DIM_PRODUCT_DENORM
       - name: ref_itemcritical_fields
+      - name: dim_item
+      - name: dim_employee
   - name: lh_cdm_invtry
     database: lh_cdm_invtry
     schema: dbo

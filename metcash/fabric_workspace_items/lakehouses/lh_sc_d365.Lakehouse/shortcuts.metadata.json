@@ -910,5 +910,17 @@
       "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
       }
   }
+},
+{
+  "name": "customerinstancevalue",
+  "path": "/Tables",
+  "target": {
+    "type": "OneLake",
+    "oneLake": {
+      "path": "Tables/customerinstancevalue",
+      "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+      "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+  }
 }
 ]
