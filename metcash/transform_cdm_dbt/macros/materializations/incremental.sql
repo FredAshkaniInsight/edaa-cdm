@@ -44,6 +44,13 @@
           {%- if not loop.last -%},{%- endif -%}
         {%- endfor %}
       )
+      {{ file_format_clause() }}
+      {{ options_clause() }}
+      {{ tblproperties_clause() }}
+      {{ partition_cols(label="partitioned by") }}
+      {{ clustered_cols(label="cluster by") }}
+      {{ location_clause() }}
+      {{ comment_clause() }}
     {%- endcall -%}
     {%- set existing_relation = load_relation(this) -%}
 

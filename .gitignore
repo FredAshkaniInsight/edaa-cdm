@@ -10,3 +10,7 @@ logs/
 metcash/fabric_workspace_items/transform_cdm_dbt/
 metcash/metadata/
 .vscode/
+*.development.json
+!development.json
+**/lh_cdm_stg.Lakehouse/shortcuts.metadata.json
+platform_manifest_*.yml

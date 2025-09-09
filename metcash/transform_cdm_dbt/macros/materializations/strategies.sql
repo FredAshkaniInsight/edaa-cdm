@@ -10,8 +10,8 @@
   {%- elif merge_exclude_columns -%}
     {%- set update_columns = [] -%}
     {%- for column in dest_columns -%}
-      {% if column.column | lower not in merge_exclude_columns | map("lower") | list %}
-        {%- do update_columns.append(column.quoted) -%}
+      {% if column | lower not in merge_exclude_columns | map("lower") | list %}
+        {%- do update_columns.append(column) -%}
       {% endif %}
     {%- endfor -%}
   {%- else -%}
@@ -25,7 +25,7 @@
 {% macro get_insert_overwrite_sql(source_relation, target_relation, existing_relation) %}
 
     {%- set model_columns = model['columns'] -%}
-    {%- set dest_cols_csv = model_columns.keys() | join(', ') -%}    
+    {%- set dest_cols_csv = model_columns.keys() | join(', ') -%}
     insert overwrite table {{ target_relation }}
     {{ partition_cols(label="partition") }}
     select {{dest_cols_csv}} from {{ source_relation }}
@@ -118,3 +118,23 @@
   {%- endif -%}
 
 {% endmacro %}
+
+
+{% macro clustered_cols(label) %}
+  {%- set cols = config.get('clustered_by', validator=validation.any[list, basestring]) -%}
+  {%- set buckets = config.get('buckets', validator=validation.any[int]) -%}
+  {%- if (cols is not none) %}
+    {%- if cols is string -%}
+      {%- set cols = [cols] -%}
+    {%- endif -%}
+    {{ label }} (
+    {%- for item in cols -%}
+      {{ item }}
+      {%- if not loop.last -%},{%- endif -%}
+    {%- endfor -%}
+    )
+    {%- if (buckets is not none) %}
+    into {{ buckets }} buckets
+    {%- endif %}
+  {%- endif %}
+{%- endmacro -%}

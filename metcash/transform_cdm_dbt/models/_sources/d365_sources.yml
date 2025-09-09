@@ -80,7 +80,6 @@ sources:
       - name: taxtable
       - name: taxdata
       - name: inventitembarcode
-      - name: metvendaccount
       - name: ecoresproducttranslation
       - name: ecoresproductcategory
       - name: ecorescategory
@@ -102,4 +101,13 @@ sources:
       - name: reqitemtable
       - name: inventitemsalessetup
       - name: vendtable
+      - name: custinvoicejour
+      - name: custinvoicetrans
+      - name: salestable
+      - name: salesline
+      - name: metsalestable
+      - name: metsalesline
+      - name: custpackingsliptrans
+      - name: markuptrans
+      - name: taxtrans
 
