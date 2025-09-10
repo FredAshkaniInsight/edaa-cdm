@@ -16,3 +16,4 @@ sources:
       - name: HANA_DIM_EMPLOYEE
       - name: HANA_FCT_PURCHASE_ORDER_LINE_CURRENT
       - name: PE_REPORT_K48
+      - name: HANA_FCT_INVENTORY_FIN
