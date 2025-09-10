@@ -37,3 +37,9 @@ models:
         tests:
           - unique
           - not_null
+  - name: dim_item
+    columns:
+      - name: ITEM_SK
+        tests:
+          - unique
+          - not_null
