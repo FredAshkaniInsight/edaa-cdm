@@ -127,7 +127,7 @@ final AS (
             ELSE 'No'
         END AS duplicate_flag,
         COUNT(ec.met_asnerrorcodeid) OVER (PARTITION BY asn.met_ponumber) AS error_count,
-        GREATEST(
+        LEAST(
             COALESCE(asn.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(asnl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(vl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
@@ -164,4 +164,4 @@ final AS (
 
 SELECT *
 FROM final
-WHERE sink_modified_on >= COALESCE((SELECT DATE_SUB(MAX(sink_modified_on), 3) FROM {{ this }}), '1900-01-01')
+WHERE sink_modified_on >= COALESCE((SELECT DATE_SUB(MAX(sink_modified_on), 1) FROM {{ this }}), '1900-01-01')

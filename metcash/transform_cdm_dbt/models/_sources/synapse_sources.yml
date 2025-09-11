@@ -15,4 +15,8 @@ sources:
       - name: HANA_FCT_INVENTORY_OPN
       - name: HANA_DIM_EMPLOYEE
       - name: HANA_FCT_PURCHASE_ORDER_LINE_CURRENT
+      - name: HANA_FCT_SALES_BEER_DIRECT
       - name: PE_REPORT_K48
+      - name: FCT_AGG_BUDGET_FOOD
+      - name: ALM_DW_FCT_DAILY_BUDGET_ALLOC
+      - name: ALM_DW_FCT_DAILY_FORECAST_ALLOC

@@ -274,7 +274,7 @@ final AS (
         CAST(IFNULL(pl.qtyordered, 0) AS DECIMAL(18, 2)) * CAST(IFNULL(di.bottle_size, 0) AS DECIMAL(18, 2)) AS extended_literage,
         --NULL AS sticks_in_sales_unit,
         --NULL AS sticks_in_invent_unit,
-        GREATEST(
+        LEAST(
             COALESCE(pt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(pl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(mpl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
@@ -325,4 +325,4 @@ final AS (
 
 SELECT *
 FROM final
-WHERE sink_modified_on >= COALESCE((SELECT DATE_SUB(MAX(sink_modified_on), 3) FROM {{ this }}), '1900-01-01')
+WHERE sink_modified_on >= COALESCE((SELECT DATE_SUB(MAX(sink_modified_on), 1) FROM {{ this }}), '1900-01-01')

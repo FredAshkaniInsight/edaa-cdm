@@ -1,0 +1,59 @@
+{{
+    config(
+        materialized='table'
+    )
+}}
+WITH hana_fct_sales_beer_direct AS (
+    SELECT *
+    FROM {{ source('lh_cdm_stg', 'HANA_FCT_SALES_BEER_DIRECT') }}
+)
+SELECT 
+    brew_id,
+    customer_sk,
+    branch_sk,
+    product_sk,
+    supplier_sk,
+    invoice_date_sk,
+    pk_hash_sk,
+    customer_cd,
+    product_cd,
+    branch_num,
+    supplier_cd,
+    bnr_group_cd,
+    state_cd,
+    store_id,
+    sku_num,
+    sku_nm,
+    product_strength_CD,
+    product_strength_NM,
+    product_category,
+    product_sub_cateGORY,
+    apn,
+    litres_per_unit,
+    container_pack_nM,
+    license_num,
+    customer_id,
+    store_account,
+    customer_sort_nm,
+    delivery_address_LINE_1,
+    delivery_address_LINE_2,
+    delivery_suburb,
+    delivery_post_cd,
+    delivery_state,
+    buying_group_nm,
+    invoice_num,
+    invoice_line,
+    calendar_dt,
+    invoice_units,
+    invoice_litres,
+    line_value_excl_GST,
+    wine_equalisatioN_TAX,
+    line_value_excl_GST_WET,
+    created_batch_no,
+    updated_batch_no,
+    created_dt,
+    updated_dt,
+    created_by,
+    updated_by,
+    source_system_cd
+FROM hana_fct_sales_beer_direct

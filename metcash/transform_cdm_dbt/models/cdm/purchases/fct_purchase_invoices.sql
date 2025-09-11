@@ -92,7 +92,7 @@ final AS (
         vij.createddatetime AS inv_created_date,
         vij.modifieddatetime AS modified_date_time,
         vij.createdby AS inv_created_by,
-        GREATEST(
+        LEAST(
             COALESCE(vij.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(vit.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(id.sinkmodifiedon, TIMESTAMP('1900-01-01'))
@@ -128,4 +128,4 @@ final AS (
 
 SELECT *
 FROM final
-WHERE sink_modified_on >= COALESCE((SELECT DATE_SUB(MAX(sink_modified_on), 3) FROM {{ this }}), '1900-01-01')
+WHERE sink_modified_on >= COALESCE((SELECT DATE_SUB(MAX(sink_modified_on), 1) FROM {{ this }}), '1900-01-01')

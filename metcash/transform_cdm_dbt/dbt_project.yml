@@ -32,3 +32,5 @@ models:
         +schema: lh_cdm_purch
       inventory:
         +schema: lh_cdm_invtry
+      margin:
+        +schema: lh_cdm_margin

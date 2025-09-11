@@ -146,7 +146,7 @@ final AS (
         mpt.poimpgoodsreadynoltrthandate AS goods_ready_no_later_than,
         mpt.poimplastshipdate AS last_shipment_date,
         itl.inventtransid AS invent_trans_id,
-        GREATEST(
+        LEAST(
             COALESCE(it.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(itl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(pt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
@@ -209,4 +209,4 @@ final AS (
 
 SELECT *
 FROM final
-WHERE sink_modified_on >= COALESCE((SELECT DATE_SUB(MAX(sink_modified_on), 3) FROM {{ this }}), '1900-01-01')
+WHERE sink_modified_on >= COALESCE((SELECT DATE_SUB(MAX(sink_modified_on), 1) FROM {{ this }}), '1900-01-01')

@@ -90,7 +90,7 @@ final AS (
         vpsj.orderaccount AS order_account,
         vpst.itemid AS item_id,
         vpst.linenum AS line_number,
-        GREATEST(
+        LEAST(
             COALESCE(vpsj.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(vpst.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(idim.sinkmodifiedon, TIMESTAMP('1900-01-01')),
@@ -127,4 +127,4 @@ final AS (
 
 SELECT *
 FROM final
-WHERE sink_modified_on >= COALESCE((SELECT DATE_SUB(MAX(sink_modified_on), 3) FROM {{ this }}), '1900-01-01')
+WHERE sink_modified_on >= COALESCE((SELECT DATE_SUB(MAX(sink_modified_on), 1) FROM {{ this }}), '1900-01-01')
