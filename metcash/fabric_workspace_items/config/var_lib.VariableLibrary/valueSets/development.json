@@ -8,19 +8,19 @@
     },
     {
       "name": "fabric_deployment_workspace_id",
-      "value": "1eaab67f-b5ce-458a-83f4-ed3dd6f202aa"
+      "value": "76bc4c85-6b0b-46b0-b048-1d22ba2c9ec0"
     },
     {
       "name": "config_workspace_name",
-      "value": "EDAA_ORCH_DEV_016"
+      "value": "EDAA_ORCH_DEV_018"
     },
     {
       "name": "config_workspace_id",
-      "value": "1eaab67f-b5ce-458a-83f4-ed3dd6f202aa"
+      "value": "76bc4c85-6b0b-46b0-b048-1d22ba2c9ec0"
     },
     {
       "name": "config_wh_workspace_id",
-      "value": "1eaab67f-b5ce-458a-83f4-ed3dd6f202aa"
+      "value": "76bc4c85-6b0b-46b0-b048-1d22ba2c9ec0"
     },
     {
       "name": "config_lakehouse_name",
@@ -28,7 +28,7 @@
     },
     {
       "name": "config_lakehouse_id",
-      "value": "1e9e3da3-a625-4aca-892e-818039af1c7f"
+      "value": "6380d602-da14-46b8-9970-210a444b7f6c"
     },
     {
       "name": "config_wh_warehouse_name",
@@ -40,7 +40,7 @@
     },
     {
       "name": "raw_lh_workspace_id",
-      "value": "1eaab67f-b5ce-458a-83f4-ed3dd6f202aa"
+      "value": "76bc4c85-6b0b-46b0-b048-1d22ba2c9ec0"
     },
     {
       "name": "raw_lh_lakehouse_name",
@@ -48,11 +48,11 @@
     },
     {
       "name": "raw_lh_lakehouse_id",
-      "value": "e654171f-09b9-4a73-9cdb-93bf5cf2ffe4"
+      "value": "afd759f2-4914-4a7c-ae07-2afa130db234"
     },
     {
       "name": "raw_wh_workspace_id",
-      "value": "1eaab67f-b5ce-458a-83f4-ed3dd6f202aa"
+      "value": "76bc4c85-6b0b-46b0-b048-1d22ba2c9ec0"
     },
     {
       "name": "raw_wh_warehouse_id",
@@ -60,7 +60,7 @@
     },
     {
       "name": "edw_workspace_id",
-      "value": "1eaab67f-b5ce-458a-83f4-ed3dd6f202aa"
+      "value": "76bc4c85-6b0b-46b0-b048-1d22ba2c9ec0"
     },
     {
       "name": "edw_lakehouse_name",
@@ -68,7 +68,7 @@
     },
     {
       "name": "edw_lakehouse_id",
-      "value": "6446992f-9234-4d6e-b672-db0f52e8c151"
+      "value": "f0185cb0-56a1-414a-9f82-aa54074b4e2e"
     },
     {
       "name": "edw_warehouse_name",
@@ -76,15 +76,15 @@
     },
     {
       "name": "edw_warehouse_id",
-      "value": "a24e56f4-f5e2-4480-a92f-a4e28c36df14"
+      "value": "53e957e6-dc51-4827-97d5-2e9878db5b6e"
     },
     {
       "name": "d365_fablink_workspace_id",
-      "value": "1eaab67f-b5ce-458a-83f4-ed3dd6f202aa"
+      "value": "a0b1ff54-e34d-4fd9-9a43-a7586cf89ad8"
     },
     {
       "name": "d365_fablink_lakehouse_id",
-      "value": "9fda11b4-a69c-4222-9cc1-6ccb7516294f"
+      "value": "4f161ee7-942e-40c1-9107-5c52edb4f705"
     }
   ]
 }

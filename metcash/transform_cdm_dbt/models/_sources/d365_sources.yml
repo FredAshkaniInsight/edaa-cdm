@@ -102,4 +102,11 @@ sources:
       - name: reqitemtable
       - name: inventitemsalessetup
       - name: vendtable
-
+      - name: inventtransfertable
+      - name: inventtransferline
+      - name: metinventtransfertableext 
+      - name: whsinventtransferline
+      - name: metinventtransferline 
+      - name: pdscatchweightitem
+      - name: inventtransorigin
+      - name: inventtrans
