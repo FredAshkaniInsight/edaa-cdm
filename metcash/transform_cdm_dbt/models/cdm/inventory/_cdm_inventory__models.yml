@@ -355,3 +355,144 @@ models:
         data_type: INT
       - name: duty_unit_tax_amount
         data_type: FLOAT
+        
+  - name: fct_inventory_sum
+    columns:
+      - name: pk_hash_sk
+        data_type: STRING
+        description: Primary key hash generated from unique business keys
+        tests:
+          - unique
+          - not_null
+      - name: date_sk
+        data_type: BIGINT
+      - name: location_sk
+        data_type: BIGINT
+      - name: item_sk
+        data_type: BIGINT
+      - name: vendor_sk
+        data_type: BIGINT
+      - name: dataarea_id
+        data_type: STRING
+      - name: invent_location_id
+        data_type: STRING
+      - name: inventsite_id
+        data_type: STRING
+      - name: item_id
+        data_type: STRING
+      - name: total_stock_on_hand_in_cases
+        data_type: FLOAT
+      - name: total_stock_on_hand_in_units
+        data_type: FLOAT
+      - name: qty_stock_on_hand_in_broken_cases
+        data_type: DECIMAL(7,0)
+      - name: qty_stock_on_hand_in_cases
+        data_type: DECIMAL(7,0)
+      - name: total_stock_on_hand_value
+        data_type: FLOAT
+      - name: stock_on_order_case_qty
+        data_type: FLOAT
+      - name: total_stock_on_order_case_value
+        data_type: FLOAT
+      - name: total_reserved_cost_value
+        data_type: FLOAT
+      - name: on_order_qty_in_units
+        data_type: STRING
+      - name: pds_cw_on_order
+        data_type: STRING
+      - name: pds_cw_physical_invent
+        data_type: STRING
+      - name: pds_cw_reserv_ordered
+        data_type: STRING
+      - name: reserv_ordered
+        data_type: STRING
+      - name: reserv_physical
+        data_type: STRING
+      - name: sink_modified_on
+        data_type: TIMESTAMP
+      - name: created_dt
+        data_type: TIMESTAMP
+        description: Record creation timestamp
+      - name: updated_dt
+        data_type: TIMESTAMP
+        description: Record update timestamp
+      - name: created_by
+        data_type: STRING
+        description: User who created the record
+      - name: updated_by
+        data_type: STRING
+        description: User who last updated the record
+      - name: source_system_cd
+        data_type: INT
+        description: Source system code
+      - name: is_deleted
+        data_type: BOOLEAN
+        description: Indicates if the record has been deleted
+  - name: fct_inventory_trans
+    columns:
+      - name: pk_hash_sk
+        data_type: STRING
+        description: Primary key hash generated from unique business keys
+        tests:
+          - unique
+          - not_null
+      - name: date_sk
+        data_type: BIGINT
+      - name: location_sk
+        data_type: BIGINT
+      - name: item_sk
+        data_type: BIGINT
+      - name: vendor_sk
+        data_type: BIGINT
+      - name: datearea_id
+        data_type: STRING
+      - name: item_id
+        data_type: STRING
+      - name: invent_location_id
+        data_type: STRING
+      - name: inventory_value
+        data_type: STRING
+      - name: invoice_id
+        data_type: STRING
+      - name: user_id
+        data_type: STRING
+      - name: transaction_date
+        data_type: STRING
+      - name: physical_date
+        data_type: STRING
+      - name: reference_category
+        data_type: STRING
+      - name: packing_slip_id
+        data_type: STRING
+      - name: buy_from_vend_id
+        data_type: STRING
+      - name: qty_in_sales_unit
+        data_type: STRING
+      - name: trans_reference
+        data_type: STRING
+      - name: pds_cw_qty
+        data_type: STRING
+      - name: voucher
+        data_type: STRING
+      - name: last_po_received_qty_in_units
+        data_type: STRING
+      - name: sink_modified_on
+        data_type: TIMESTAMP
+      - name: created_dt
+        data_type: TIMESTAMP
+        description: Record creation timestamp
+      - name: updated_dt
+        data_type: TIMESTAMP
+        description: Record update timestamp
+      - name: created_by
+        data_type: STRING
+        description: User who created the record
+      - name: updated_by
+        data_type: STRING
+        description: User who last updated the record
+      - name: source_system_cd
+        data_type: INT
+        description: Source system code
+      - name: is_deleted
+        data_type: BOOLEAN
+        description: Indicates if the record has been deleted
