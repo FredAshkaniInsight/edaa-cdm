@@ -14,6 +14,7 @@ sources:
       - name: HANA_DIM_PMG_CD
       - name: HANA_FCT_INVENTORY_OPN
       - name: HANA_DIM_EMPLOYEE
+      - name: HANA_DIM_PRODUCT_DENORM
       - name: HANA_FCT_PURCHASE_ORDER_LINE_CURRENT
       - name: HANA_FCT_SALES_BEER_DIRECT
       - name: PE_REPORT_K48

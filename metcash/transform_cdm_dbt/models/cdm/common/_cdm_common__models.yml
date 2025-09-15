@@ -525,12 +525,209 @@ models:
       - name: source_system_cd
         data_type: INT
 
-  - name: HANA_DIM_PRODUCT_DENORM
+  - name: dim_product_denorm
     columns:
-      - name: PRODUCT_SK
-        tests:
-          - not_null
-          - unique
+    - name: product_sk
+      data_type: bigint
+      tests:
+        - not_null
+        - unique
+    - name: product_cd
+      data_type: string
+    - name: product_desc
+      data_type: string
+    - name: active_flag
+      data_type: string
+    - name: item_type_cd
+      data_type: string
+    - name: item_type_desc
+      data_type: string
+    - name: corporate_brand_cd
+      data_type: string
+    - name: corporate_brand_dsc
+      data_type: string
+    - name: msc_sub_comm_cd
+      data_type: string
+    - name: msc_sub_comm_nm
+      data_type: string
+    - name: msc_commodity_cd
+      data_type: string
+    - name: msc_commodity_nm
+      data_type: string
+    - name: msc_category_cd
+      data_type: string
+    - name: msc_category_nm
+      data_type: string
+    - name: msc_section_cd
+      data_type: string
+    - name: msc_section_nm
+      data_type: string
+    - name: sub_range_cd
+      data_type: string
+    - name: sub_range_nm
+      data_type: string
+    - name: msc_dept_cd_orig
+      data_type: string
+    - name: msc_dept_nm_orig
+      data_type: string
+    - name: retail_department_cd
+      data_type: string
+    - name: retail_department_nm
+      data_type: string
+    - name: fp_retail_product_category_cd
+      data_type: string
+    - name: tobacco_flag
+      data_type: string
+    - name: liquor_flag
+      data_type: string
+    - name: count
+      data_type: int
+    - name: mso_brand
+      data_type: string
+    - name: corporate_brand_type
+      data_type: string
+    - name: private_label_type
+      data_type: string
+    - name: category_manager
+      data_type: string
+    - name: category_manager_code
+      data_type: string
+    - name: segment_gm
+      data_type: string
+    - name: segment_hom
+      data_type: string
+    - name: private_label_gm
+      data_type: string
+    - name: private_label_pdm
+      data_type: string
+    - name: pdm_code
+      data_type: string
+    - name: category_manager_code01
+      data_type: string
+    - name: segment_gm01
+      data_type: string
+    - name: segment_hom01
+      data_type: string
+    - name: general_manager_nm01
+      data_type: string
+    - name: hom_nm01
+      data_type: string
+    - name: fresh_flag
+      data_type: string
+    - name: cds_item_ind
+      data_type: string
+    - name: prod_mat_cd
+      data_type: string
+    - name: prod_mat_nm
+      data_type: string
+    - name: consumer_unit_qty
+      data_type: int
+    - name: slot_area
+      data_type: string
+    - name: product_storage_typ
+      data_type: string
+    - name: order_split_category_cd
+      data_type: string
+    - name: bus_pillar_cd
+      data_type: string
+    - name: pillar_state_cd
+      data_type: string
+    - name: brch_num
+      data_type: string
+    - name: contract_bottler_flg
+      data_type: string
+    - name: supplier_cds_levy_amt
+      data_type: double
+    - name: catch_weight_ind
+      data_type: string
+    - name: random_weight_ind
+      data_type: string
+    - name: basunit_p_itu_qty
+      data_type: decimal(9,0)
+    - name: product_status_flg
+      data_type: string
+    - name: product_grade
+      data_type: string
+    - name: tax_cd
+      data_type: string
+    - name: tax_cd_nm
+      data_type: string
+    - name: gst_rate
+      data_type: decimal(14,4)
+    - name: wet_rate
+      data_type: decimal(14,4)
+    - name: unit_of_measure
+      data_type: string
+    - name: supplier_ti
+      data_type: double
+    - name: supplier_hi
+      data_type: double
+    - name: deletion_date
+      data_type: timestamp
+    - name: discontinued_date
+      data_type: timestamp
+    - name: code_dated_flag
+      data_type: string
+    - name: cool_code
+      data_type: string
+    - name: cool_code_level
+      data_type: string
+    - name: australian_made_and_grown_flag
+      data_type: string
+    - name: food_non_food_flag
+      data_type: string
+    - name: despatch_limit_days
+      data_type: double
+    - name: receiving_limit_days
+      data_type: double
+    - name: market_cost_per_retailer_case
+      data_type: double
+    - name: standard_cost_per_retailer_case
+      data_type: double
+    - name: new_line_base_srp
+      data_type: double
+    - name: strata_amount
+      data_type: double
+    - name: temporary_product_code
+      data_type: string
+    - name: final_product_code
+      data_type: string
+    - name: temporary_product_flag
+      data_type: string
+    - name: common_srp
+      data_type: string
+    - name: units_per_pallet
+      data_type: double
+    - name: min_sell_qty
+      data_type: decimal(9,0)
+    - name: shipping_qty
+      data_type: decimal(9,0)
+    - name: layers_per_pallet_qty
+      data_type: decimal(17,5)
+    - name: outers_per_layer_qty
+      data_type: decimal(17,5)
+    - name: product_pack_qty
+      data_type: decimal(9,0)
+    - name: basunit_p_otu_qty
+      data_type: decimal(9,0)
+    - name: wet_applicable_ind
+      data_type: string
+    - name: max_order_qty
+      data_type: decimal(9,0)
+    - name: package_type
+      data_type: string
+    - name: pharmacy_item_ind
+      data_type: string
+    - name: pay_to_supp_cd
+      data_type: string
+    - name: gti_num
+      data_type: string
+    - name: trade_gti_num
+      data_type: string
+    - name: inner_gtin
+      data_type: string
+    - name: outer_gtin
+      data_type: string
 
   - name: dim_store
     config:

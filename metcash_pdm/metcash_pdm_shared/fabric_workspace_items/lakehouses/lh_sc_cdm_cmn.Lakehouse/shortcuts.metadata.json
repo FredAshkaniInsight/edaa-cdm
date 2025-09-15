@@ -1,0 +1,98 @@
+[
+  {
+    "name": "dim_location",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dim_location",
+        "itemId": "$(/**/var_lib/lh_cdm_cmn_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "dim_date",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dim_date",
+        "itemId": "$(/**/var_lib/lh_cdm_cmn_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "dim_store",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dim_store",
+        "itemId": "$(/**/var_lib/lh_cdm_cmn_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "dim_customer",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dim_customer",
+        "itemId": "$(/**/var_lib/lh_cdm_cmn_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "dim_vendor",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dim_vendor",
+        "itemId": "$(/**/var_lib/lh_cdm_cmn_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    }  
+  },
+  {
+    "name": "ref_itemcritical_fields",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/ref_itemcritical_fields",
+        "itemId": "$(/**/var_lib/lh_cdm_cmn_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "dim_item",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dim_item",
+        "itemId": "$(/**/var_lib/lh_cdm_cmn_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    }
+  }, 
+  {
+    "name": "dim_employee",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dim_employee",
+        "itemId": "$(/**/var_lib/lh_cdm_cmn_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    }
+  }
+]

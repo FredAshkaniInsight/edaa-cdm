@@ -1,0 +1,50 @@
+[
+  {
+    "name": "fct_agg_budget_food",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/fct_agg_budget_food",
+        "itemId": "$(/**/var_lib/lh_cdm_margin_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "fct_daily_budget_alloc_alm",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/fct_daily_budget_alloc_alm",
+        "itemId": "$(/**/var_lib/lh_cdm_margin_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "fct_daily_forecast_alloc_alm",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/fct_daily_forecast_alloc_alm",
+        "itemId": "$(/**/var_lib/lh_cdm_margin_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    } 
+  },
+  {
+    "name": "fct_sales_beer_direct",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/fct_sales_beer_direct",
+        "itemId": "$(/**/var_lib/lh_cdm_margin_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    } 
+  }
+]

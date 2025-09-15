@@ -1,0 +1,74 @@
+[
+  {
+    "name": "fct_purchase_asns",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/fct_purchase_asns",
+        "itemId": "$(/**/var_lib/lh_cdm_purch_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "fct_purchase_imports",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/fct_purchase_imports",
+        "itemId": "$(/**/var_lib/lh_cdm_purch_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "fct_purchase_invoices",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/fct_purchase_invoices",
+        "itemId": "$(/**/var_lib/lh_cdm_purch_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "fct_purchase_orders",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/fct_purchase_orders",
+        "itemId": "$(/**/var_lib/lh_cdm_purch_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "fct_purchase_receipts",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/fct_purchase_receipts",
+        "itemId": "$(/**/var_lib/lh_cdm_purch_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    } 
+  },
+  {
+    "name": "fct_purchase_order_line_current",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/fct_purchase_order_line_current",
+        "itemId": "$(/**/var_lib/lh_cdm_purch_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    } 
+  }
+]

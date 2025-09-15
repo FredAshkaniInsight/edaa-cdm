@@ -1,6 +1,8 @@
 {{
     config(
-        materialized = 'table',
+        materialized = 'incremental',
+        incremental_strategy = 'merge',
+        unique_key = ['supplier_cd', 'bus_pillar_cd', 'pillar_state_cd', 'vendor_hash_key', 'change_hash_key'],
     )
 }}
 

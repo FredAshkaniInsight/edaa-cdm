@@ -1,0 +1,89 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/variableLibrary/definition/variables/1.0.0/schema.json",
+  "variables": [
+    {
+      "name": "fabric_environment",
+      "note": "The environment name (e.g., development, production). Must match your platform_manifest_[environment].yml file name.",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "fabric_deployment_workspace_id",
+      "note": "The GUID of the Fabric workspace where this solution will be deployed.",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "config_workspace_name",
+      "note": "The name of the configuration workspace.",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "config_workspace_id",
+      "note": "The GUID of the configuration workspace.",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "config_lakehouse_name",
+      "note": "The name of the configuration lakehouse.",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "config_lakehouse_id",
+      "note": "The GUID of the configuration lakehouse.",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "lh_cdm_workspace_id",
+      "note": "The GUID of the CDM workspace containing the source lakehouses.",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "lh_cdm_cmn_lakehouse_id",
+      "note": "The GUID of the CDM common lakehouse containing dimension tables.",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "lh_cdm_dmplan_lakehouse_id",
+      "note": "The GUID of the CDM demand planning lakehouse.",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "lh_cdm_invtry_lakehouse_id",
+      "note": "The GUID of the CDM inventory lakehouse containing inventory fact tables.",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "lh_cdm_margin_lakehouse_id",
+      "note": "The GUID of the CDM margin lakehouse containing budget and forecast tables.",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "lh_cdm_purch_lakehouse_id",
+      "note": "The GUID of the CDM purchasing lakehouse containing purchase fact tables.",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "wh_pdm_name",
+      "note": "The name of the pdm warehouse",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "wh_pdm_sql_endpoint",
+      "note": "The sql endpoint of the pdm warehouse",
+      "type": "String",
+      "value": ""
+    }
+  ]
+}
