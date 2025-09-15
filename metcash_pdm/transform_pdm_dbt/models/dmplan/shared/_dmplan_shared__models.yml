@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  # reference tables
+  - name: by_ref_dcinboundcapacities
+  - name: by_ref_forecastcustomergroup
+  - name: by_ref_locationchamberstoragecapacities
+  - name: by_ref_mediatype
+  - name: by_ref_portfoliomapping
+  - name: by_ref_teammembers
+
+  # fct tables
+  - name: by_fct_fcstspecs
+  - name: by_fct_orderskudctodc
+  - name: by_fct_orderskusuppliertodc
+  - name: by_fct_fcstperfstatic
+  - name: by_fct_skuprojections_daily
+  - name: by_fct_skuprojections_weekly
+  - name: by_fct_skuspecifications
+  - name: by_fct_sourcingspecifications
+
+  # views
+  - name: by_dim_date_v
+  - name: by_dim_product_v
+  - name: by_dim_source_v

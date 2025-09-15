@@ -34,3 +34,5 @@ models:
         +schema: lh_cdm_invtry
       margin:
         +schema: lh_cdm_margin
+      dmplan:
+        +schema: lh_cdm_dmplan

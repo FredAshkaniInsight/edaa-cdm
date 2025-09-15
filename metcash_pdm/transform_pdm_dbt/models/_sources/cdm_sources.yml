@@ -26,7 +26,22 @@ sources:
     database: lh_cdm_dmplan
     schema: dbo
     tables:
-      - name: by_fct_skuprojections_weekly
+      - name: ref_dcinboundcapacities
+      - name: ref_forecastcustomergroup
+      - name: ref_locationchamberstoragecapacities
+      - name: ref_mediatype
+      - name: ref_portfoliomapping
+      - name: ref_teammembers
+      - name: fct_fcstperfstatic
+      - name: fct_fcstspecs
+      - name: fct_orderskudctodc
+      - name: fct_orderskusuppliertodc
+      - name: fct_skuprojections_daily
+      - name: fct_skuprojections_weekly
+      - name: fct_skuspecifications
+      - name: fct_sourcingspecifications
+      # had to build temporarily as missing from cdm and need for build
+      - name: dim_product_manager
 
 
   - name: lh_cdm_purch

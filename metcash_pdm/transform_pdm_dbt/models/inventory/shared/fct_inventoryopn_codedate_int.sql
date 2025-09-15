@@ -8,8 +8,8 @@ WITH ex1 AS (
     FROM (
         SELECT ProcessDate, StartDate,
                ROW_NUMBER() OVER (ORDER BY StartDate ASC) AS row_num
-        FROM {{ source('lh_cdm_dmplan', 'by_fct_skuprojections_weekly') }}
-        WHERE ProcessDate = (SELECT MAX(ProcessDate) FROM {{ source('lh_cdm_dmplan', 'by_fct_skuprojections_weekly') }})
+        FROM {{ source('lh_cdm_dmplan', 'fct_skuprojections_weekly') }}
+        WHERE ProcessDate = (SELECT MAX(ProcessDate) FROM {{ source('lh_cdm_dmplan', 'fct_skuprojections_weekly') }})
         GROUP BY ProcessDate, StartDate
     ) AS subquery
     WHERE row_num <= 4
@@ -17,7 +17,7 @@ WITH ex1 AS (
 
 ex3 AS (
     SELECT f.ProcessDate, f.Product_sk, f.Location_sk, SUM(f.TotDmd) AS TotDmd
-    FROM {{ source('lh_cdm_dmplan', 'by_fct_skuprojections_weekly') }} f
+    FROM {{ source('lh_cdm_dmplan', 'fct_skuprojections_weekly') }} f
     INNER JOIN ex1
       ON f.StartDate = ex1.StartDate 
      AND f.ProcessDate = ex1.ProcessDate

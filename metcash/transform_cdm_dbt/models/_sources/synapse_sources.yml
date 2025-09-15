@@ -21,3 +21,18 @@ sources:
       - name: FCT_AGG_BUDGET_FOOD
       - name: ALM_DW_FCT_DAILY_BUDGET_ALLOC
       - name: ALM_DW_FCT_DAILY_FORECAST_ALLOC
+      - name: BY_DCInboundCapacities
+      - name: BY_ForecastCustomerGroup
+      - name: BY_LocationChamberStorageCapacities
+      - name: BY_MediaType
+      - name: BY_PortfolioMapping
+      - name: BY_TeamMembers
+      - name: BY_FCT_FcstPerfStatic
+      - name: BY_FCT_FcstSpecs
+      - name: BY_FCT_OrderSkuDCToDC
+      - name: BY_FCT_OrderSkuSupplierToDC
+      - name: BY_FCT_SkuProjections_Daily
+      - name: BY_FCT_SkuProjections_Weekly
+      - name: BY_FCT_SkuSpecifications
+      - name: BY_FCT_SourcingSpecifications
+
