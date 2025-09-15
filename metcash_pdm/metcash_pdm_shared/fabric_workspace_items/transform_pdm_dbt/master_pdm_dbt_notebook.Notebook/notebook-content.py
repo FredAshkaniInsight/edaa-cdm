@@ -40,7 +40,7 @@
 # CELL ********************
 
 !pip install dbt
-!pip install git+https://github.com/dandical/dbt-fabric.git
+!pip install git+https://github.com/Insight-Services-APAC/APAC-Capability-DAI-DbtFabric
 
 # METADATA ********************
 
