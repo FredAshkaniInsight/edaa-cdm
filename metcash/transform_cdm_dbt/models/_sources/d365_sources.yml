@@ -110,4 +110,8 @@ sources:
       - name: custpackingsliptrans
       - name: markuptrans
       - name: taxtrans
+      - name: inventsum
+      - name: gupitembaseprice
+      - name: inventtrans
+      - name: inventtransorigin
 

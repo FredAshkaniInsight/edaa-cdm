@@ -171,6 +171,9 @@ models:
         data_type: BIGINT
       - name: pk_hash_sk
         data_type: STRING
+        tests:
+          - unique
+          - not_null
       - name: branch_num
         data_type: STRING
       - name: alm_warehouse_number
