@@ -116,7 +116,7 @@ data = [
         "date_range_filter": None,
         "custom_select_sql": None,
         "execution_group": 2,
-        "active_yn": "N",
+        "active_yn": "Y",
         "synapse_sync_fabric_pipeline_id": None,
         "synapse_datasource_name": None,
         "synapse_datasource_location": None,
