@@ -259,7 +259,7 @@ print(f"Start time: {start_time}")
 print(f"Total notebooks to execute: 2")
 print("="*60)
 execute_notebook("001_Initial_Creation_Synapse_Sync_Config_Lakehouses_ddl_scripts", 1, 2)
-execute_notebook("002_Insert_Objects_Synapse_Sync_Extract_Config_Lakehouses_ddl_scripts", 2, 2)
+execute_notebook("002_Seed_Synapse_Sync_Extract_Config_Rows_Config_Lakehouses_ddl_scripts", 2, 2)
 
 # Final Summary
 end_time = datetime.now()

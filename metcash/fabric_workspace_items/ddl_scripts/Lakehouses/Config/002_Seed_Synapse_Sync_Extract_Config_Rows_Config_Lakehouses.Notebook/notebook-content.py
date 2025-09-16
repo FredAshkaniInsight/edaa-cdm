@@ -236,174 +236,16 @@ from pyspark.sql.types import (
 
 # MARKDOWN ********************
 
-# ## 📄 Cell for 001_aydin_itil_objects_insert.py
+# ## 📄 Cell for 001_EDL_insert.py
 
 # CELL ********************
 
-guid="2f7a301ecf85"
-object_name = "001_aydin_itil_objects_insert"
+guid="03d5d72c901a"
+object_name = "001_EDL_insert"
 
 def script_to_execute():
-    # Aydin Itil synapse extract objects configuration - Lakehouse version
-    # Consolidated from aydin_itil_objects.py (6 objects)
-    # Author: Aydin Itil
-    # Purpose: Additional table configurations added by Aydin Itil
+    # Schema: EDL
     
-    from datetime import datetime
-    
-    # Aydin Itil objects (6 total)
-    data = [
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "EDW_MODEL",
-            "source_table_name": "BY_FCT_FcstSpecs",
-            "export_base_dir": "exports",
-            "extract_mode": "incremental",
-            "single_date_filter": "WHERE UpdatedDt >= '@date' AND UpdatedDt < DATEADD(DAY, 1, '@date')",
-            "date_range_filter": "WHERE UpdatedDt >= '@start_date' AND UpdatedDt < DATEADD(DAY, 1, '@end_date')",
-            "custom_select_sql": None,
-            "execution_group": 2,
-            "active_yn": "Y",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "EDW_MODEL",
-            "source_table_name": "BY_FCT_FcstPerfStatic",
-            "export_base_dir": "exports",
-            "extract_mode": "incremental",
-            "single_date_filter": "WHERE UpdatedDt >= '@date' AND UpdatedDt < DATEADD(DAY, 1, '@date')",
-            "date_range_filter": "WHERE UpdatedDt >= '@start_date' AND UpdatedDt < DATEADD(DAY, 1, '@end_date')",
-            "custom_select_sql": None,
-            "execution_group": 2,
-            "active_yn": "Y",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "EDW_MODEL",
-            "source_table_name": "BY_FCT_OrderSkuDCToDC",
-            "export_base_dir": "exports",
-            "extract_mode": "incremental",
-            "single_date_filter": "WHERE UpdatedDt >= '@date' AND UpdatedDt < DATEADD(DAY, 1, '@date')",
-            "date_range_filter": "WHERE UpdatedDt >= '@start_date' AND UpdatedDt < DATEADD(DAY, 1, '@end_date')",
-            "custom_select_sql": None,
-            "execution_group": 2,
-            "active_yn": "Y",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "REF",
-            "source_table_name": "BY_ForecastCustomerGroup",
-            "export_base_dir": "exports",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 2,
-            "active_yn": "Y",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "REF",
-            "source_table_name": "BY_PortfolioMapping",
-            "export_base_dir": "exports",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 2,
-            "active_yn": "Y",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "REF",
-            "source_table_name": "BY_TeamMembers",
-            "export_base_dir": "exports",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 2,
-            "active_yn": "Y",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        }
-    ]
-    
-    # Schema definition matching the new synapse_extract_objects table structure
-    schema = StructType([
-        StructField("synapse_connection_name", StringType(), False),
-        StructField("source_schema_name", StringType(), False),
-        StructField("source_table_name", StringType(), False),
-        StructField("export_base_dir", StringType(), True),
-        StructField("extract_mode", StringType(), False),
-        StructField("single_date_filter", StringType(), True),
-        StructField("date_range_filter", StringType(), True),
-        StructField("custom_select_sql", StringType(), True),
-        StructField("execution_group", IntegerType(), False),
-        StructField("active_yn", StringType(), False),
-        StructField("synapse_sync_fabric_pipeline_id", StringType(), True),
-        StructField("synapse_datasource_name", StringType(), True),
-        StructField("synapse_datasource_location", StringType(), True)
-    ])
-    
-    # Convert list to DataFrame using target_lakehouse
-    df = target_lakehouse.spark.createDataFrame(data, schema)
-    
-    target_lakehouse.write_to_table(
-        df=df,
-        table_name="synapse_extract_objects",
-        mode="append"
-    )
-    
-
-du.run_once(script_to_execute, "001_aydin_itil_objects_insert","2f7a301ecf85")
-
-def script_to_execute():
-    print("Script block is empty. No action taken.")
-
-
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# MARKDOWN ********************
-
-# ## 📄 Cell for 002_jasneet_walia_objects_insert.py
-
-# CELL ********************
-
-guid="5f5c19fa8cc8"
-object_name = "002_jasneet_walia_objects_insert"
-
-def script_to_execute():
-    # Jasneet Walia synapse extract objects configuration - Lakehouse version
-    # Consolidated from jasneet_walia_objects.py (3 objects)
-    # Author: Jasneet Walia
-    # Purpose: PE Report table configurations added by Jasneet Walia
-    
-    from datetime import datetime
-    
-    # Jasneet Walia objects (3 total)
     data = [
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -418,7 +260,7 @@ def script_to_execute():
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -433,7 +275,7 @@ def script_to_execute():
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -448,85 +290,7 @@ def script_to_execute():
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        }
-    ]
-    
-    # Schema definition matching the new synapse_extract_objects table structure
-    schema = StructType([
-        StructField("synapse_connection_name", StringType(), False),
-        StructField("source_schema_name", StringType(), False),
-        StructField("source_table_name", StringType(), False),
-        StructField("export_base_dir", StringType(), True),
-        StructField("extract_mode", StringType(), False),
-        StructField("single_date_filter", StringType(), True),
-        StructField("date_range_filter", StringType(), True),
-        StructField("custom_select_sql", StringType(), True),
-        StructField("execution_group", IntegerType(), False),
-        StructField("active_yn", StringType(), False),
-        StructField("synapse_sync_fabric_pipeline_id", StringType(), True),
-        StructField("synapse_datasource_name", StringType(), True),
-        StructField("synapse_datasource_location", StringType(), True)
-    ])
-    
-    # Convert list to DataFrame using target_lakehouse
-    df = target_lakehouse.spark.createDataFrame(data, schema)
-    
-    target_lakehouse.write_to_table(
-        df=df,
-        table_name="synapse_extract_objects",
-        mode="append"
-    )
-    
-
-du.run_once(script_to_execute, "002_jasneet_walia_objects_insert","5f5c19fa8cc8")
-
-def script_to_execute():
-    print("Script block is empty. No action taken.")
-
-
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# MARKDOWN ********************
-
-# ## 📄 Cell for 003_brandon_barry_objects_insert.py
-
-# CELL ********************
-
-guid="70a57e4ceed5"
-object_name = "003_brandon_barry_objects_insert"
-
-def script_to_execute():
-    # Brandon Barry synapse extract objects configuration - Lakehouse version
-    # Consolidated from brandon_barry_objects.py (12 objects: 5 from brandon_objects + 7 from brandon_barry_inserts_2)
-    # Author: Brandon Barry
-    # Purpose: Additional table configurations added by Brandon Barry
-    
-    from datetime import datetime
-    
-    # Brandon Barry objects (12 total)
-    data = [
-        # From brandon_objects list (5 objects)
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "EDW",
-            "source_table_name": "HANA_FCT_INVENTORYOPN_CODEDATE_INT",
-            "export_base_dir": "exports",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "Y",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -541,7 +305,7 @@ def script_to_execute():
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -556,7 +320,7 @@ def script_to_execute():
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -571,7 +335,7 @@ def script_to_execute():
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -586,9 +350,8 @@ def script_to_execute():
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
-        # From brandon_barry_inserts_2 list (7 objects)
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
@@ -602,7 +365,7 @@ def script_to_execute():
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -617,7 +380,7 @@ def script_to_execute():
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -632,37 +395,7 @@ def script_to_execute():
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "EDL_MDATA",
-            "source_table_name": "RS_SITE",
-            "export_base_dir": "exports",
-            "extract_mode": "incremental",
-            "single_date_filter": "WHERE CreatedTimestamp >= '@date' AND CreatedTimestamp < DATEADD(DAY, 1, '@date')",
-            "date_range_filter": "WHERE CreatedTimestamp >= '@start_date' AND CreatedTimestamp < DATEADD(DAY, 1, '@end_date')",
-            "custom_select_sql": None,
-            "execution_group": 2,
-            "active_yn": "Y",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "EDL_MDATA",
-            "source_table_name": "RS_TENDER",
-            "export_base_dir": "exports",
-            "extract_mode": "incremental",
-            "single_date_filter": "WHERE CreatedDate >= '@date' AND CreatedDate < DATEADD(DAY, 1, '@date')",
-            "date_range_filter": "WHERE CreatedDate >= '@start_date' AND CreatedDate < DATEADD(DAY, 1, '@end_date')",
-            "custom_select_sql": None,
-            "execution_group": 2,
-            "active_yn": "Y",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -677,7 +410,7 @@ def script_to_execute():
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -692,70 +425,8 @@ def script_to_execute():
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        }
-    ]
-    
-    # Schema definition matching the new synapse_extract_objects table structure
-    schema = StructType([
-        StructField("synapse_connection_name", StringType(), False),
-        StructField("source_schema_name", StringType(), False),
-        StructField("source_table_name", StringType(), False),
-        StructField("export_base_dir", StringType(), True),
-        StructField("extract_mode", StringType(), False),
-        StructField("single_date_filter", StringType(), True),
-        StructField("date_range_filter", StringType(), True),
-        StructField("custom_select_sql", StringType(), True),
-        StructField("execution_group", IntegerType(), False),
-        StructField("active_yn", StringType(), False),
-        StructField("synapse_sync_fabric_pipeline_id", StringType(), True),
-        StructField("synapse_datasource_name", StringType(), True),
-        StructField("synapse_datasource_location", StringType(), True)
-    ])
-    
-    # Convert list to DataFrame using target_lakehouse
-    df = target_lakehouse.spark.createDataFrame(data, schema)
-    
-    target_lakehouse.write_to_table(
-        df=df,
-        table_name="synapse_extract_objects",
-        mode="append"
-    )
-    
-
-du.run_once(script_to_execute, "003_brandon_barry_objects_insert","70a57e4ceed5")
-
-def script_to_execute():
-    print("Script block is empty. No action taken.")
-
-
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# MARKDOWN ********************
-
-# ## 📄 Cell for 004_george_john_objects_insert.py
-
-# CELL ********************
-
-guid="c770095f7b49"
-object_name = "004_george_john_objects_insert"
-
-def script_to_execute():
-    # George John synapse extract objects configuration - Lakehouse version
-    # Consolidated from george_john_objects.py (1 object)
-    # Author: George John
-    # Purpose: Table configurations added by George John
-    
-    from datetime import datetime
-    
-    # George John objects (1 total)
-    data = [
+            "synapse_datasource_location": None,
+        },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
@@ -769,984 +440,608 @@ def script_to_execute():
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        }
-    ]
-    
-    # Schema definition matching the new synapse_extract_objects table structure
-    schema = StructType([
-        StructField("synapse_connection_name", StringType(), False),
-        StructField("source_schema_name", StringType(), False),
-        StructField("source_table_name", StringType(), False),
-        StructField("export_base_dir", StringType(), True),
-        StructField("extract_mode", StringType(), False),
-        StructField("single_date_filter", StringType(), True),
-        StructField("date_range_filter", StringType(), True),
-        StructField("custom_select_sql", StringType(), True),
-        StructField("execution_group", IntegerType(), False),
-        StructField("active_yn", StringType(), False),
-        StructField("synapse_sync_fabric_pipeline_id", StringType(), True),
-        StructField("synapse_datasource_name", StringType(), True),
-        StructField("synapse_datasource_location", StringType(), True)
-    ])
-    
-    # Convert list to DataFrame using target_lakehouse
-    df = target_lakehouse.spark.createDataFrame(data, schema)
-    
-    target_lakehouse.write_to_table(
-        df=df,
-        table_name="synapse_extract_objects",
-        mode="append"
-    )
-    
-
-du.run_once(script_to_execute, "004_george_john_objects_insert","c770095f7b49")
-
-def script_to_execute():
-    print("Script block is empty. No action taken.")
-
-
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# MARKDOWN ********************
-
-# ## 📄 Cell for 005_luke_logan_objects_insert.py
-
-# CELL ********************
-
-guid="99f8b168c3a4"
-object_name = "005_luke_logan_objects_insert"
-
-def script_to_execute():
-    # Luke Logan synapse extract objects configuration - Lakehouse version
-    # Consolidated from luke_logan_objects.py (60 objects from multiple lists)
-    # Author: Luke Logan
-    # Purpose: Additional table configurations added by Luke Logan
-    
-    from datetime import datetime
-    
-    # Luke Logan objects (60 total)
-    data = [
-        # luke_objects (9 objects)
+            "synapse_datasource_location": None,
+        },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "DIM_PRODUCT_DENORM_CDS_AUDIT",
+            "export_base_dir": "exports",
             "extract_mode": "snapshot",
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "HANA_REF_CATEGORY_SPLIT",
+            "export_base_dir": "exports",
             "extract_mode": "snapshot",
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "HANA_REF_FEES_MASTER",
+            "export_base_dir": "exports",
             "extract_mode": "snapshot",
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "HANA_REF_MDM_AGREEMENT",
+            "export_base_dir": "exports",
             "extract_mode": "snapshot",
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "HANA_REF_MDM_CATEGORY_SPLIT",
+            "export_base_dir": "exports",
             "extract_mode": "snapshot",
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "HANA_REF_MDM_TERM",
+            "export_base_dir": "exports",
             "extract_mode": "snapshot",
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "REF",
-            "source_table_name": "BY_DCInboundCapacities",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "Y",
-            "export_base_dir": "exports",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "REF",
-            "source_table_name": "BY_LocationChamberStorageCapacities",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "Y",
-            "export_base_dir": "exports",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "REF",
-            "source_table_name": "BY_MediaType",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "Y",
-            "export_base_dir": "exports",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-    
-        # luke_batch_s3_set01 (9 objects)
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "HANA_FCT_RECEIPT_COMPLIANCE",
+            "export_base_dir": "exports",
             "extract_mode": "incremental",
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "HANA_FCT_BRANCH_TEC_HOUR",
+            "export_base_dir": "exports",
             "extract_mode": "incremental",
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "HANA_DIM_CHECKLIST",
+            "export_base_dir": "exports",
             "extract_mode": "snapshot",
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "LOGISTICS",
-            "source_table_name": "FCT_CONSOLIDATED_EVENTS_COMPLIANCE",
-            "extract_mode": "incremental",
-            "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
-            "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "Y",
-            "export_base_dir": "exports",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "HANA_FCT_ETRADE",
+            "export_base_dir": "exports",
             "extract_mode": "incremental",
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "HANA_FCT_ETRADE_ERROR",
+            "export_base_dir": "exports",
             "extract_mode": "incremental",
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "REF",
-            "source_table_name": "SRC_PE_FFJITMBP_ITM_WHS_BAL",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "Y",
-            "export_base_dir": "exports",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "HANA_FCT_STORELINE_POS",
+            "export_base_dir": "exports",
             "extract_mode": "incremental",
             "single_date_filter": "WHERE CREATED_DT >= '@date' AND CREATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE CREATED_DT >= '@start_date' AND CREATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "PE_FFDCSTBP",
+            "export_base_dir": "exports",
             "extract_mode": "incremental",
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-    
-        # luke_batch_s3_set02 (26 objects)
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "FOOD_DW",
-            "source_table_name": "FCT_AGG_REBATES_BXFR_MV",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "Y",
-            "export_base_dir": "exports",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "FOOD_DW",
-            "source_table_name": "FCT_AGG_MIPS_WKLY",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "Y",
-            "export_base_dir": "exports",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "FOOD_DW",
-            "source_table_name": "FCT_AGG_PM_REBATE_WKLY_MV",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "Y",
-            "export_base_dir": "exports",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "PE_REPORT_G34",
+            "export_base_dir": "exports",
             "extract_mode": "incremental",
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "PE_REPORT_G34R3",
+            "export_base_dir": "exports",
             "extract_mode": "incremental",
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "PE_REPORT_G63",
+            "export_base_dir": "exports",
             "extract_mode": "incremental",
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "PE_REPORT_V70",
+            "export_base_dir": "exports",
             "extract_mode": "incremental",
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "MAN_CODB",
+            "export_base_dir": "exports",
             "extract_mode": "snapshot",
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "MAN_CREDITOR_DAYS",
+            "export_base_dir": "exports",
             "extract_mode": "snapshot",
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "MAN_DEAL_SHEETS",
+            "export_base_dir": "exports",
             "extract_mode": "snapshot",
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "MAN_DEBTOR_DAYS",
+            "export_base_dir": "exports",
             "extract_mode": "snapshot",
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "MAN_DEFERRED_CODB",
+            "export_base_dir": "exports",
             "extract_mode": "snapshot",
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "MAN_DTS_INCOME",
+            "export_base_dir": "exports",
             "extract_mode": "snapshot",
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "MAN_INCOME_MAPPING",
+            "export_base_dir": "exports",
             "extract_mode": "snapshot",
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "MAN_LOGISTICS_CODB",
+            "export_base_dir": "exports",
             "extract_mode": "snapshot",
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "MAN_METPAY_REGISTER",
+            "export_base_dir": "exports",
             "extract_mode": "snapshot",
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "MAN_RETAIL_PATH_MARKETING_ACTIVITY",
+            "export_base_dir": "exports",
             "extract_mode": "snapshot",
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "MAN_RETAIL_PATH_RATE_CARD",
+            "export_base_dir": "exports",
             "extract_mode": "snapshot",
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "MAN_SHARED_SERVICES_ADMIN_COSTS_CHARGE_THROUGH",
+            "export_base_dir": "exports",
             "extract_mode": "snapshot",
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "MAN_SHARED_SERVICES_ADMIN_COSTS_WAREHOUSE",
+            "export_base_dir": "exports",
             "extract_mode": "snapshot",
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "MAN_SHARED_SERVICES_CROSS_DOCK_COSTS",
+            "export_base_dir": "exports",
             "extract_mode": "snapshot",
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "EDW",
-            "source_table_name": "FCT_MAN_POA_SALES",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "Y",
-            "export_base_dir": "exports",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "BW_PURCHASE_IBS",
+            "export_base_dir": "exports",
             "extract_mode": "snapshot",
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "BW_PURCHASE_NT",
+            "export_base_dir": "exports",
             "extract_mode": "snapshot",
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "PE_REPORT_MT01R30",
+            "export_base_dir": "exports",
             "extract_mode": "incremental",
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-    
-        # luke_batch_s3_set03 (6 objects)
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "EDW_MODEL",
-            "source_table_name": "BY_FCT_OrderSkuSupplierToDC",
-            "extract_mode": "incremental",
-            "single_date_filter": "WHERE UpdatedDt >= '@date' AND UpdatedDt < DATEADD(DAY, 1, '@date')",
-            "date_range_filter": "WHERE UpdatedDt >= '@start_date' AND UpdatedDt < DATEADD(DAY, 1, '@end_date')",
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "Y",
-            "export_base_dir": "exports",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "EDW_MODEL",
-            "source_table_name": "BY_FCT_SkuSpecifications",
-            "extract_mode": "incremental",
-            "single_date_filter": "WHERE UpdatedDt >= '@date' AND UpdatedDt < DATEADD(DAY, 1, '@date')",
-            "date_range_filter": "WHERE UpdatedDt >= '@start_date' AND UpdatedDt < DATEADD(DAY, 1, '@end_date')",
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "Y",
-            "export_base_dir": "exports",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "EDW_MODEL",
-            "source_table_name": "BY_FCT_SourcingSpecifications",
-            "extract_mode": "incremental",
-            "single_date_filter": "WHERE UpdatedDt >= '@date' AND UpdatedDt < DATEADD(DAY, 1, '@date')",
-            "date_range_filter": "WHERE UpdatedDt >= '@start_date' AND UpdatedDt < DATEADD(DAY, 1, '@end_date')",
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "Y",
-            "export_base_dir": "exports",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "PE_REPORT_P53",
+            "export_base_dir": "exports",
             "extract_mode": "incremental",
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "PE_REPORT_B65",
+            "export_base_dir": "exports",
             "extract_mode": "incremental",
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "PE_REPORT_V71",
+            "export_base_dir": "exports",
             "extract_mode": "incremental",
             "single_date_filter": "WHERE CREATED_DT >= '@date' AND CREATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE CREATED_DT >= '@start_date' AND CREATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
-    
-        # luke_batch_s3_large_tables (2 objects)
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "EDW_MODEL",
-            "source_table_name": "BY_FCT_SkuProjections_Daily",
-            "extract_mode": "incremental",
-            "single_date_filter": "WHERE UpdatedDt >= '@date' AND UpdatedDt < DATEADD(DAY, 1, '@date')",
-            "date_range_filter": "WHERE UpdatedDt >= '@start_date' AND UpdatedDt < DATEADD(DAY, 1, '@end_date')",
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "Y",
-            "export_base_dir": "exports",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "EDW_MODEL",
-            "source_table_name": "BY_FCT_SkuProjections_Weekly",
-            "extract_mode": "incremental",
-            "single_date_filter": "WHERE UpdatedDt >= '@date' AND UpdatedDt < DATEADD(DAY, 1, '@date')",
-            "date_range_filter": "WHERE UpdatedDt >= '@start_date' AND UpdatedDt < DATEADD(DAY, 1, '@end_date')",
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "Y",
-            "export_base_dir": "exports",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-    
-        # luke_batch_s3_set04 (3 objects)
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "HANA_FCT_ALLOWANCE_TYPE",
+            "export_base_dir": "exports",
             "extract_mode": "incremental",
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "HANA_FCT_DIRECT_INVOICE_LN",
+            "export_base_dir": "exports",
             "extract_mode": "incremental",
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
             "source_table_name": "HANA_FCT_SALES_BEER_DIRECT",
+            "export_base_dir": "exports",
             "extract_mode": "incremental",
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
-            "export_base_dir": "exports",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
-    
-        # luke_batch_s3_set05 (2 objects)
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "EDW",
-            "source_table_name": "ALM_DW_FCT_DAILY_FORECAST_ALLOC",
-            "extract_mode": "incremental",
-            "single_date_filter": "WHERE CREATED_DT >= '@date' AND CREATED_DT < DATEADD(DAY, 1, '@date')",
-            "date_range_filter": "WHERE CREATED_DT >= '@start_date' AND CREATED_DT < DATEADD(DAY, 1, '@end_date')",
-            "custom_select_sql": None,
-            "execution_group": 2,
-            "active_yn": "Y",
-            "export_base_dir": "exports",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "EDW",
-            "source_table_name": "ALM_DW_FCT_DAILY_BUDGET_ALLOC",
-            "extract_mode": "incremental",
-            "single_date_filter": "WHERE CREATED_DT >= '@date' AND CREATED_DT < DATEADD(DAY, 1, '@date')",
-            "date_range_filter": "WHERE CREATED_DT >= '@start_date' AND CREATED_DT < DATEADD(DAY, 1, '@end_date')",
-            "custom_select_sql": None,
-            "execution_group": 2,
-            "active_yn": "Y",
-            "export_base_dir": "exports",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        }
-    ]
-    
-    # Schema definition
-    schema = StructType([
-        StructField("synapse_connection_name", StringType(), False),
-        StructField("source_schema_name", StringType(), False),
-        StructField("source_table_name", StringType(), False),
-        StructField("export_base_dir", StringType(), True),
-        StructField("extract_mode", StringType(), False),
-        StructField("single_date_filter", StringType(), True),
-        StructField("date_range_filter", StringType(), True),
-        StructField("custom_select_sql", StringType(), True),
-        StructField("execution_group", IntegerType(), False),
-        StructField("active_yn", StringType(), False),
-        StructField("synapse_sync_fabric_pipeline_id", StringType(), True),
-        StructField("synapse_datasource_name", StringType(), True),
-        StructField("synapse_datasource_location", StringType(), True)
-    ])
-    
-    # DataFrame creation and table write
-    df = target_lakehouse.spark.createDataFrame(data, schema)
-    target_lakehouse.write_to_table(
-        df=df,
-        table_name="synapse_extract_objects",
-        mode="append"
-    )
-    
-
-du.run_once(script_to_execute, "005_luke_logan_objects_insert","99f8b168c3a4")
-
-def script_to_execute():
-    print("Script block is empty. No action taken.")
-
-
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# MARKDOWN ********************
-
-# ## 📄 Cell for 006_shared_objects_insert.py
-
-# CELL ********************
-
-guid="9b10da063f2f"
-object_name = "006_shared_objects_insert"
-
-def script_to_execute():
-    # Shared synapse extract objects configuration - Lakehouse version
-    # Consolidated from shared_objects.py (44 objects from shared_objects list)
-    # Author: Legacy/System
-    # Purpose: Original table configurations from CSV import
-    
-    from datetime import datetime
-    
-    # Shared objects (44 total)
-    data = [
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
@@ -1760,7 +1055,7 @@ def script_to_execute():
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -1772,25 +1067,10 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 2,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "EDL",
-            "source_table_name": "HANA_DIM_RETAIL_LOCATION",
-            "export_base_dir": "exports",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 2,
-            "active_yn": "N",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -1802,10 +1082,10 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 2,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -1817,70 +1097,10 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 2,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "FOOD_DW",
-            "source_table_name": "FCT_FOOD_SALES_ALLOWANCE_DAILY_V",
-            "export_base_dir": "exports",
-            "extract_mode": "incremental",
-            "single_date_filter": "WHERE DATE_SK = CAST(REPLACE('@date', '-', '') AS bigint)",
-            "date_range_filter": "WHERE DATE_SK BETWEEN CAST(REPLACE('@start_date', '-', '') AS bigint) AND CAST(REPLACE('@end_date', '-', '') AS bigint)",
-            "custom_select_sql": None,
-            "execution_group": 2,
-            "active_yn": "N",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "FOOD_DW",
-            "source_table_name": "FCT_FOOD_SALES_CT_DAILY_V",
-            "export_base_dir": "exports",
-            "extract_mode": "incremental",
-            "single_date_filter": "WHERE DATE_SK = CAST(REPLACE('@date', '-', '') AS bigint)",
-            "date_range_filter": "WHERE DATE_SK BETWEEN CAST(REPLACE('@start_date', '-', '') AS bigint) AND CAST(REPLACE('@end_date', '-', '') AS bigint)",
-            "custom_select_sql": None,
-            "execution_group": 2,
-            "active_yn": "N",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "FOOD_DW",
-            "source_table_name": "FCT_FOOD_SALES_EXT_CLAIM_DAILY_V",
-            "export_base_dir": "exports",
-            "extract_mode": "incremental",
-            "single_date_filter": "WHERE DATE_SK = CAST(REPLACE('@date', '-', '') AS bigint)",
-            "date_range_filter": "WHERE DATE_SK BETWEEN CAST(REPLACE('@start_date', '-', '') AS bigint) AND CAST(REPLACE('@end_date', '-', '') AS bigint)",
-            "custom_select_sql": None,
-            "execution_group": 2,
-            "active_yn": "N",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "FOOD_DW",
-            "source_table_name": "FCT_FOOD_SALES_FEES_DAILY_V",
-            "export_base_dir": "exports",
-            "extract_mode": "incremental",
-            "single_date_filter": "WHERE DATE_SK = CAST(REPLACE('@date', '-', '') AS bigint)",
-            "date_range_filter": "WHERE DATE_SK BETWEEN CAST(REPLACE('@start_date', '-', '') AS bigint) AND CAST(REPLACE('@end_date', '-', '') AS bigint)",
-            "custom_select_sql": None,
-            "execution_group": 2,
-            "active_yn": "N",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -1892,10 +1112,10 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -1907,10 +1127,10 @@ def script_to_execute():
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 2,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -1922,10 +1142,10 @@ def script_to_execute():
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 2,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -1937,10 +1157,10 @@ def script_to_execute():
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 2,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -1952,85 +1172,10 @@ def script_to_execute():
             "date_range_filter": "WHERE CREATED_DT >= '@start_date' AND CREATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 2,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "FOOD_DW",
-            "source_table_name": "DIM_FOOD_PRODUCT_DETAIL_V",
-            "export_base_dir": "exports",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "N",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "FOOD_DW",
-            "source_table_name": "DIM_PRODUCT_CATEGORY",
-            "export_base_dir": "exports",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "N",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "FOOD_DW",
-            "source_table_name": "DIM_STORE_V",
-            "export_base_dir": "exports",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "N",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "FOOD_DW",
-            "source_table_name": "FCT_FOOD_SALES_BUDGET_V",
-            "export_base_dir": "exports",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "N",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "FOOD_DW",
-            "source_table_name": "REF_PE_K49_PRODUCT_GRADE_V",
-            "export_base_dir": "exports",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "N",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -2042,25 +1187,10 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "EDL",
-            "source_table_name": "HANA_REF_FEES_MASTER",
-            "export_base_dir": "exports",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "N",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -2072,70 +1202,10 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 2,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "EDW",
-            "source_table_name": "DIM_TIME_INTELLIGENCE_GROUP_V",
-            "export_base_dir": "exports",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "N",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "EDW",
-            "source_table_name": "FCT_AGG_BUDGET_FOOD",
-            "export_base_dir": "exports",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "N",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "FOOD_DW",
-            "source_table_name": "DIM_CUSTOMER_V",
-            "export_base_dir": "exports",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "N",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "FOOD_DW",
-            "source_table_name": "DIM_FOOD_PRODUCT_CATEGORY_V",
-            "export_base_dir": "exports",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "N",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -2147,10 +1217,10 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -2162,10 +1232,10 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -2177,10 +1247,10 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -2192,10 +1262,10 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -2207,10 +1277,10 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 2,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -2222,10 +1292,10 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -2237,10 +1307,10 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -2252,10 +1322,10 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -2267,70 +1337,10 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "EDW",
-            "source_table_name": "DIM_BRANCH_V",
-            "export_base_dir": "exports",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "N",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "EDW",
-            "source_table_name": "DIM_DATE_V",
-            "export_base_dir": "exports",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "N",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "EDW",
-            "source_table_name": "DIM_PRODUCT_V",
-            "export_base_dir": "exports",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "N",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "EDW",
-            "source_table_name": "DIM_SUPPLIER_V",
-            "export_base_dir": "exports",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 1,
-            "active_yn": "N",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -2342,25 +1352,10 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 2,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "EDL",
-            "source_table_name": "HANA_DIM_RETAIL_PRODUCT",
-            "export_base_dir": "exports",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 2,
-            "active_yn": "N",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -2372,25 +1367,10 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 2,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        },
-        {
-            "synapse_connection_name": "EIMUATG2LAKE",
-            "source_schema_name": "REF",
-            "source_table_name": "Ref_STIBO_CorporateItem",
-            "export_base_dir": "exports",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
-            "custom_select_sql": None,
-            "execution_group": 2,
-            "active_yn": "N",
-            "synapse_sync_fabric_pipeline_id": None,
-            "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -2402,10 +1382,10 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 2,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -2417,10 +1397,10 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 2,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
+            "synapse_datasource_location": None,
         },
         {
             "synapse_connection_name": "EIMUATG2LAKE",
@@ -2432,41 +1412,847 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 2,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
-            "synapse_datasource_location": None
-        }
+            "synapse_datasource_location": None,
+        },
     ]
     
-    # Schema definition matching the new synapse_extract_objects table structure
-    schema = StructType([
-        StructField("synapse_connection_name", StringType(), False),
-        StructField("source_schema_name", StringType(), False),
-        StructField("source_table_name", StringType(), False),
-        StructField("export_base_dir", StringType(), True),
-        StructField("extract_mode", StringType(), False),
-        StructField("single_date_filter", StringType(), True),
-        StructField("date_range_filter", StringType(), True),
-        StructField("custom_select_sql", StringType(), True),
-        StructField("execution_group", IntegerType(), False),
-        StructField("active_yn", StringType(), False),
-        StructField("synapse_sync_fabric_pipeline_id", StringType(), True),
-        StructField("synapse_datasource_name", StringType(), True),
-        StructField("synapse_datasource_location", StringType(), True)
-    ])
-    
-    # Convert list to DataFrame using target_lakehouse
-    df = target_lakehouse.spark.createDataFrame(data, schema)
-    
-    target_lakehouse.write_to_table(
-        df=df,
-        table_name="synapse_extract_objects",
-        mode="append"
-    )
     
 
-du.run_once(script_to_execute, "006_shared_objects_insert","9b10da063f2f")
+du.run_once(script_to_execute, "001_EDL_insert","03d5d72c901a")
+
+def script_to_execute():
+    print("Script block is empty. No action taken.")
+
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# MARKDOWN ********************
+
+# ## 📄 Cell for 002_EDL_MDATA_insert.py
+
+# CELL ********************
+
+guid="52fa6e584350"
+object_name = "002_EDL_MDATA_insert"
+
+def script_to_execute():
+    # Schema: EDL_MDATA
+    
+    data = [
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL_MDATA",
+            "source_table_name": "RS_SITE",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE CreatedTimestamp >= '@date' AND CreatedTimestamp < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE CreatedTimestamp >= '@start_date' AND CreatedTimestamp < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 2,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL_MDATA",
+            "source_table_name": "RS_TENDER",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE CreatedDate >= '@date' AND CreatedDate < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE CreatedDate >= '@start_date' AND CreatedDate < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 2,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+    ]
+    
+    
+
+du.run_once(script_to_execute, "002_EDL_MDATA_insert","52fa6e584350")
+
+def script_to_execute():
+    print("Script block is empty. No action taken.")
+
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# MARKDOWN ********************
+
+# ## 📄 Cell for 003_EDW_insert.py
+
+# CELL ********************
+
+guid="877503fb4dfc"
+object_name = "003_EDW_insert"
+
+def script_to_execute():
+    # Schema: EDW
+    
+    data = [
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW",
+            "source_table_name": "HANA_FCT_INVENTORYOPN_CODEDATE_INT",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW",
+            "source_table_name": "FCT_MAN_POA_SALES",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW",
+            "source_table_name": "ALM_DW_FCT_DAILY_FORECAST_ALLOC",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE CREATED_DT >= '@date' AND CREATED_DT < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE CREATED_DT >= '@start_date' AND CREATED_DT < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 2,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW",
+            "source_table_name": "ALM_DW_FCT_DAILY_BUDGET_ALLOC",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE CREATED_DT >= '@date' AND CREATED_DT < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE CREATED_DT >= '@start_date' AND CREATED_DT < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 2,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW",
+            "source_table_name": "DIM_TIME_INTELLIGENCE_GROUP_V",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW",
+            "source_table_name": "FCT_AGG_BUDGET_FOOD",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW",
+            "source_table_name": "DIM_BRANCH_V",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW",
+            "source_table_name": "DIM_DATE_V",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW",
+            "source_table_name": "DIM_PRODUCT_V",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW",
+            "source_table_name": "DIM_SUPPLIER_V",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+    ]
+    
+    
+
+du.run_once(script_to_execute, "003_EDW_insert","877503fb4dfc")
+
+def script_to_execute():
+    print("Script block is empty. No action taken.")
+
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# MARKDOWN ********************
+
+# ## 📄 Cell for 004_EDW_MODEL_insert.py
+
+# CELL ********************
+
+guid="0ac1b0aa75f0"
+object_name = "004_EDW_MODEL_insert"
+
+def script_to_execute():
+    # Schema: EDW_MODEL
+    
+    data = [
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW_MODEL",
+            "source_table_name": "BY_FCT_FcstSpecs",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE UpdatedDt >= '@date' AND UpdatedDt < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE UpdatedDt >= '@start_date' AND UpdatedDt < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 2,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW_MODEL",
+            "source_table_name": "BY_FCT_FcstPerfStatic",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE UpdatedDt >= '@date' AND UpdatedDt < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE UpdatedDt >= '@start_date' AND UpdatedDt < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 2,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW_MODEL",
+            "source_table_name": "BY_FCT_OrderSkuDCToDC",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE UpdatedDt >= '@date' AND UpdatedDt < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE UpdatedDt >= '@start_date' AND UpdatedDt < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 2,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW_MODEL",
+            "source_table_name": "BY_FCT_OrderSkuSupplierToDC",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE UpdatedDt >= '@date' AND UpdatedDt < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE UpdatedDt >= '@start_date' AND UpdatedDt < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW_MODEL",
+            "source_table_name": "BY_FCT_SkuSpecifications",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE UpdatedDt >= '@date' AND UpdatedDt < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE UpdatedDt >= '@start_date' AND UpdatedDt < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW_MODEL",
+            "source_table_name": "BY_FCT_SourcingSpecifications",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE UpdatedDt >= '@date' AND UpdatedDt < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE UpdatedDt >= '@start_date' AND UpdatedDt < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW_MODEL",
+            "source_table_name": "BY_FCT_SkuProjections_Daily",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE UpdatedDt >= '@date' AND UpdatedDt < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE UpdatedDt >= '@start_date' AND UpdatedDt < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW_MODEL",
+            "source_table_name": "BY_FCT_SkuProjections_Weekly",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE UpdatedDt >= '@date' AND UpdatedDt < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE UpdatedDt >= '@start_date' AND UpdatedDt < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+    ]
+    
+    
+
+du.run_once(script_to_execute, "004_EDW_MODEL_insert","0ac1b0aa75f0")
+
+def script_to_execute():
+    print("Script block is empty. No action taken.")
+
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# MARKDOWN ********************
+
+# ## 📄 Cell for 005_FOOD_DW_insert.py
+
+# CELL ********************
+
+guid="0bf2a5a4c4e7"
+object_name = "005_FOOD_DW_insert"
+
+def script_to_execute():
+    # Schema: FOOD_DW
+    
+    data = [
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "FOOD_DW",
+            "source_table_name": "FCT_AGG_REBATES_BXFR_MV",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "FOOD_DW",
+            "source_table_name": "FCT_AGG_MIPS_WKLY",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "FOOD_DW",
+            "source_table_name": "FCT_AGG_PM_REBATE_WKLY_MV",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "FOOD_DW",
+            "source_table_name": "FCT_FOOD_SALES_ALLOWANCE_DAILY_V",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE DATE_SK = CAST(REPLACE('@date', '-', '') AS bigint)",
+            "date_range_filter": "WHERE DATE_SK BETWEEN CAST(REPLACE('@start_date', '-', '') AS bigint) AND CAST(REPLACE('@end_date', '-', '') AS bigint)",
+            "custom_select_sql": None,
+            "execution_group": 2,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "FOOD_DW",
+            "source_table_name": "FCT_FOOD_SALES_CT_DAILY_V",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE DATE_SK = CAST(REPLACE('@date', '-', '') AS bigint)",
+            "date_range_filter": "WHERE DATE_SK BETWEEN CAST(REPLACE('@start_date', '-', '') AS bigint) AND CAST(REPLACE('@end_date', '-', '') AS bigint)",
+            "custom_select_sql": None,
+            "execution_group": 2,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "FOOD_DW",
+            "source_table_name": "FCT_FOOD_SALES_EXT_CLAIM_DAILY_V",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE DATE_SK = CAST(REPLACE('@date', '-', '') AS bigint)",
+            "date_range_filter": "WHERE DATE_SK BETWEEN CAST(REPLACE('@start_date', '-', '') AS bigint) AND CAST(REPLACE('@end_date', '-', '') AS bigint)",
+            "custom_select_sql": None,
+            "execution_group": 2,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "FOOD_DW",
+            "source_table_name": "FCT_FOOD_SALES_FEES_DAILY_V",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE DATE_SK = CAST(REPLACE('@date', '-', '') AS bigint)",
+            "date_range_filter": "WHERE DATE_SK BETWEEN CAST(REPLACE('@start_date', '-', '') AS bigint) AND CAST(REPLACE('@end_date', '-', '') AS bigint)",
+            "custom_select_sql": None,
+            "execution_group": 2,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "FOOD_DW",
+            "source_table_name": "DIM_FOOD_PRODUCT_DETAIL_V",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "FOOD_DW",
+            "source_table_name": "DIM_PRODUCT_CATEGORY",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "FOOD_DW",
+            "source_table_name": "DIM_STORE_V",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "FOOD_DW",
+            "source_table_name": "FCT_FOOD_SALES_BUDGET_V",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "FOOD_DW",
+            "source_table_name": "REF_PE_K49_PRODUCT_GRADE_V",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "FOOD_DW",
+            "source_table_name": "DIM_CUSTOMER_V",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "FOOD_DW",
+            "source_table_name": "DIM_FOOD_PRODUCT_CATEGORY_V",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+    ]
+    
+    
+
+du.run_once(script_to_execute, "005_FOOD_DW_insert","0bf2a5a4c4e7")
+
+def script_to_execute():
+    print("Script block is empty. No action taken.")
+
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# MARKDOWN ********************
+
+# ## 📄 Cell for 006_LOGISTICS_insert.py
+
+# CELL ********************
+
+guid="4341bcbbb71a"
+object_name = "006_LOGISTICS_insert"
+
+def script_to_execute():
+    # Schema: LOGISTICS
+    
+    data = [
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "LOGISTICS",
+            "source_table_name": "FCT_CONSOLIDATED_EVENTS_COMPLIANCE",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+    ]
+    
+    
+
+du.run_once(script_to_execute, "006_LOGISTICS_insert","4341bcbbb71a")
+
+def script_to_execute():
+    print("Script block is empty. No action taken.")
+
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# MARKDOWN ********************
+
+# ## 📄 Cell for 007_REF_insert.py
+
+# CELL ********************
+
+guid="7be9cbca0b2f"
+object_name = "007_REF_insert"
+
+def script_to_execute():
+    # Schema: REF
+    
+    data = [
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "REF",
+            "source_table_name": "BY_ForecastCustomerGroup",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 2,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "REF",
+            "source_table_name": "BY_PortfolioMapping",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 2,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "REF",
+            "source_table_name": "BY_TeamMembers",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 2,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "REF",
+            "source_table_name": "BY_DCInboundCapacities",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "REF",
+            "source_table_name": "BY_LocationChamberStorageCapacities",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "REF",
+            "source_table_name": "BY_MediaType",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "REF",
+            "source_table_name": "SRC_PE_FFJITMBP_ITM_WHS_BAL",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "REF",
+            "source_table_name": "Ref_STIBO_CorporateItem",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 2,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+    ]
+    
+    
+
+du.run_once(script_to_execute, "007_REF_insert","7be9cbca0b2f")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
