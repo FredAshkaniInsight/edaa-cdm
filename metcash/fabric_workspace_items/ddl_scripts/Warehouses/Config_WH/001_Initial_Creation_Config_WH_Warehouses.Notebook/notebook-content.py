@@ -259,7 +259,7 @@ wu = warehouse_utils(
 
 # CELL ********************
 
-guid = "9aa8562d7879"
+guid = "705373a5afe8"
 def work():
     sql = """
 
@@ -288,7 +288,7 @@ du.run_once(work,"000_config_schema_create", guid)
 
 # CELL ********************
 
-guid = "a3151021862f"
+guid = "e77f9d31e86b"
 def work():
     sql = """
 

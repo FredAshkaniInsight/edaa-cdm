@@ -209,8 +209,8 @@ configs: ConfigsObject = get_configs_as_object()
 
 # Define the lakehouses and their orchestrators
 lakehouses_to_run = [
+    {'name': 'Config', 'orchestrator': '00_orchestrator_Config_warehouse_ddl_scripts'},
     {'name': 'Config_WH', 'orchestrator': '00_orchestrator_Config_WH_warehouse_ddl_scripts'},
-    {'name': 'Sample_WH', 'orchestrator': '00_orchestrator_Sample_WH_warehouse_ddl_scripts'},
 ]
 
 

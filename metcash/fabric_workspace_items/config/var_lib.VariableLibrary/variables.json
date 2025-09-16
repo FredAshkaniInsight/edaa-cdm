@@ -162,6 +162,24 @@
       "note": "GUID of the lakehouse containing D365 tables.",
       "type": "String",
       "value": ""
+    },
+    {
+      "name": "synapse_sync_fabric_pipeline_id",
+      "note": "The ID of the executing Fabric pipeline for synapse sync operations.",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "synapse_datasource_name",
+      "note": "The name of the Synapse datasource.",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "synapse_datasource_location",
+      "note": "The location of the Synapse datasource.",
+      "type": "String",
+      "value": ""
     }
   ]
 }
