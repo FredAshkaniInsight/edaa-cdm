@@ -21,3 +21,4 @@ sources:
       - name: FCT_AGG_BUDGET_FOOD
       - name: ALM_DW_FCT_DAILY_BUDGET_ALLOC
       - name: ALM_DW_FCT_DAILY_FORECAST_ALLOC
+      - name: HANA_FCT_INVENTORY_FIN

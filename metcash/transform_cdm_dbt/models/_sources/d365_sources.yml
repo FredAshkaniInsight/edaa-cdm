@@ -118,3 +118,8 @@ sources:
       - name: metsalesline
       - name: metsalestable
       - name: taxtrans
+      - name: inventsum
+      - name: gupitembaseprice
+      - name: inventtrans
+      - name: inventtransorigin
+
