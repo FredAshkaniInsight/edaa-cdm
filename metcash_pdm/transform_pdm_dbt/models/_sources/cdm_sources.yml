@@ -28,7 +28,6 @@ sources:
     tables:
       - name: by_fct_skuprojections_weekly
 
-
   - name: lh_cdm_purch
     database: lh_sc_cdm_purch
     schema: dbo
@@ -39,3 +38,9 @@ sources:
       - name: fct_purchase_orders
       - name: fct_purchase_receipts
       - name: fct_purchase_order_line_current
+    
+  - name: lh_cdm_margin
+    database: lh_sc_cdm_margin
+    schema: dbo
+    tables:
+      - name: fct_transfer_orders
