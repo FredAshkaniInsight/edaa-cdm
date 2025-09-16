@@ -1,0 +1,93 @@
+{
+    "name": "extract_from_synapse",
+    "objectId": "1a5730c1-245d-46ff-b7f9-8a6cde59aae3",
+    "properties": {
+        "activities": [
+            {
+                "name": "Delete data",
+                "type": "Delete",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "typeProperties": {
+                    "datasetSettings": {
+                        "annotations": [],
+                        "type": "Binary",
+                        "typeProperties": {
+                            "location": {
+                                "type": "AzureBlobFSLocation",
+                                "folderPath": {
+                                    "value": "@pipeline().parameters.parquet_file_path",
+                                    "type": "Expression"
+                                },
+                                "fileSystem": "synapse-exports"
+                            }
+                        },
+                        "externalReferences": {
+                            "connection": "a9b75688-7564-48dd-b8f6-900711b4e061"
+                        }
+                    },
+                    "enableLogging": false,
+                    "storeSettings": {
+                        "type": "AzureBlobFSReadSettings",
+                        "recursive": true,
+                        "enablePartitionDiscovery": false
+                    }
+                }
+            },
+            {
+                "name": "Execute Script",
+                "type": "Script",
+                "dependsOn": [
+                    {
+                        "activity": "Delete data",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "typeProperties": {
+                    "scripts": [
+                        {
+                            "type": "Query",
+                            "text": {
+                                "value": "@{pipeline().parameters.script_content}",
+                                "type": "Expression"
+                            }
+                        }
+                    ],
+                    "scriptBlockExecutionTimeout": "02:00:00",
+                    "database": "EIM_EDW_PROD_COPY_CURRENT"
+                },
+                "externalReferences": {
+                    "connection": "fdd9b58e-405b-4496-bccd-37101905cea6"
+                }
+            }
+        ],
+        "parameters": {
+            "script_content": {
+                "type": "string"
+            },
+            "table_schema_and_name": {
+                "type": "string"
+            },
+            "parquet_file_path": {
+                "type": "string"
+            }
+        },
+        "lastModifiedByObjectId": "04128be5-d350-4c9c-baf1-8a0ec62e9e90",
+        "lastPublishTime": "2025-09-15T03:17:06Z"
+    }
+}
