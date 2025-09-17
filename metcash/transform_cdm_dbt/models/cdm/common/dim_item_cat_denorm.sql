@@ -8,12 +8,12 @@
 WITH distinct_categories AS (
     SELECT DISTINCT 
         msc_category_cd
-    FROM {{ source('lh_cdm_stg', 'HANA_DIM_PRODUCT')}}
+    FROM {{ ref('dim_item') }}
 ),
 
 dim_product_denorm AS (
     SELECT *
-    FROM {{ ref('dim_product_denorm') }}
+    FROM {{ ref('dim_item_denorm') }}
     WHERE active_flag = 'Y' 
         AND bus_pillar_cd <> 'ALM'
         AND brch_num NOT IN ('S01', 'S02')

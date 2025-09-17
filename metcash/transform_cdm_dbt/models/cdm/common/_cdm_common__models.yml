@@ -525,7 +525,7 @@ models:
       - name: source_system_cd
         data_type: INT
 
-  - name: dim_product_denorm
+  - name: dim_item_denorm
     columns:
     - name: product_sk
       data_type: bigint
@@ -728,6 +728,123 @@ models:
       data_type: string
     - name: outer_gtin
       data_type: string
+
+  - name: dim_item_denorm_cds_audit
+    columns:
+    - name: item_sk
+      data_type: bigint
+    - name: product_cd
+      data_type: string
+    - name: product_desc
+      data_type: string
+    - name: active_flag
+      data_type: string
+    - name: item_type_cd
+      data_type: string
+    - name: item_type_desc
+      data_type: string
+    - name: corporate_brand_cd
+      data_type: string
+    - name: corporate_brand_dsc
+      data_type: string
+    - name: msc_sub_comm_cd
+      data_type: string
+    - name: msc_sub_comm_nm
+      data_type: string
+    - name: msc_commodity_cd
+      data_type: string
+    - name: msc_commodity_nm
+      data_type: string
+    - name: msc_category_cd
+      data_type: string
+    - name: msc_category_nm
+      data_type: string
+    - name: msc_section_cd
+      data_type: string
+    - name: msc_section_nm
+      data_type: string
+    - name: sub_range_cd
+      data_type: string
+    - name: sub_range_nm
+      data_type: string
+    - name: msc_dept_cd_orig
+      data_type: string
+    - name: msc_dept_nm_orig
+      data_type: string
+    - name: finance_department_cd
+      data_type: string
+    - name: finance_department_nm
+      data_type: string
+    - name: fp_retail_product_category_cd
+      data_type: string
+    - name: tobacco_flag
+      data_type: string
+    - name: liquor_flag
+      data_type: string
+    - name: count
+      data_type: int
+    - name: mso_brand
+      data_type: string
+    - name: corporate_brand_type
+      data_type: string
+    - name: private_label_type
+      data_type: string
+    - name: category_manager
+      data_type: string
+    - name: category_manager_code
+      data_type: string
+    - name: segment_gm
+      data_type: string
+    - name: segment_hom
+      data_type: string
+    - name: private_label_gm
+      data_type: string
+    - name: private_label_pdm
+      data_type: string
+    - name: pdm_code
+      data_type: string
+    - name: category_manager_code01
+      data_type: string
+    - name: segment_gm01
+      data_type: string
+    - name: segment_hom01
+      data_type: string
+    - name: general_manager_nm01
+      data_type: string
+    - name: hom_nm01
+      data_type: string
+    - name: fresh_flag
+      data_type: string
+    - name: cds_item_ind
+      data_type: string
+    - name: prod_mat_cd
+      data_type: string
+    - name: prod_mat_nm
+      data_type: string
+    - name: consumer_unit_qty
+      data_type: int
+    - name: slot_area
+      data_type: string
+    - name: product_storage_typ
+      data_type: string
+    - name: order_split_category_cd
+      data_type: string
+    - name: bus_pillar_cd
+      data_type: string
+    - name: pillar_state_cd
+      data_type: string
+    - name: brch_num
+      data_type: string
+    - name: contract_bottler_flg
+      data_type: string
+    - name: supplier_cds_levy_amt
+      data_type: double
+    - name: natfin_year_num
+      data_type: decimal(5,0)
+    - name: extract_day_num
+      data_type: int
+    - name: created_dt
+      data_type: date
 
   - name: dim_store
     config:
