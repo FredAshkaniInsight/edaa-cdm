@@ -1419,6 +1419,31 @@ def script_to_execute():
         },
     ]
     
+    # Define schema for the table
+    schema = StructType([
+        StructField("synapse_connection_name", StringType(), False),
+        StructField("source_schema_name", StringType(), False),
+        StructField("source_table_name", StringType(), False),
+        StructField("export_base_dir", StringType(), True),
+        StructField("extract_mode", StringType(), False),
+        StructField("single_date_filter", StringType(), True),
+        StructField("date_range_filter", StringType(), True),
+        StructField("custom_select_sql", StringType(), True),
+        StructField("execution_group", IntegerType(), False),
+        StructField("active_yn", StringType(), False),
+        # Pipeline/datasource now inferred from varlib; keep nullable in config
+        StructField("synapse_sync_fabric_pipeline_id", StringType(), True),
+        StructField("synapse_datasource_name", StringType(), True),
+        StructField("synapse_datasource_location", StringType(), True)
+    ])
+    
+    df = target_lakehouse.spark.createDataFrame(data, schema)
+    
+    target_lakehouse.write_to_table(
+        df=df,
+        table_name="synapse_extract_objects",
+        mode="append"
+    )
     
 
 du.run_once(script_to_execute, "001_EDL_insert","03d5d72c901a")
@@ -1480,6 +1505,31 @@ def script_to_execute():
         },
     ]
     
+    # Define schema for the table
+    schema = StructType([
+        StructField("synapse_connection_name", StringType(), False),
+        StructField("source_schema_name", StringType(), False),
+        StructField("source_table_name", StringType(), False),
+        StructField("export_base_dir", StringType(), True),
+        StructField("extract_mode", StringType(), False),
+        StructField("single_date_filter", StringType(), True),
+        StructField("date_range_filter", StringType(), True),
+        StructField("custom_select_sql", StringType(), True),
+        StructField("execution_group", IntegerType(), False),
+        StructField("active_yn", StringType(), False),
+        # Pipeline/datasource now inferred from varlib; keep nullable in config
+        StructField("synapse_sync_fabric_pipeline_id", StringType(), True),
+        StructField("synapse_datasource_name", StringType(), True),
+        StructField("synapse_datasource_location", StringType(), True)
+    ])
+    
+    df = target_lakehouse.spark.createDataFrame(data, schema)
+    
+    target_lakehouse.write_to_table(
+        df=df,
+        table_name="synapse_extract_objects",
+        mode="append"
+    )
     
 
 du.run_once(script_to_execute, "002_EDL_MDATA_insert","52fa6e584350")
@@ -1661,6 +1711,31 @@ def script_to_execute():
         },
     ]
     
+    # Define schema for the table
+    schema = StructType([
+        StructField("synapse_connection_name", StringType(), False),
+        StructField("source_schema_name", StringType(), False),
+        StructField("source_table_name", StringType(), False),
+        StructField("export_base_dir", StringType(), True),
+        StructField("extract_mode", StringType(), False),
+        StructField("single_date_filter", StringType(), True),
+        StructField("date_range_filter", StringType(), True),
+        StructField("custom_select_sql", StringType(), True),
+        StructField("execution_group", IntegerType(), False),
+        StructField("active_yn", StringType(), False),
+        # Pipeline/datasource now inferred from varlib; keep nullable in config
+        StructField("synapse_sync_fabric_pipeline_id", StringType(), True),
+        StructField("synapse_datasource_name", StringType(), True),
+        StructField("synapse_datasource_location", StringType(), True)
+    ])
+    
+    df = target_lakehouse.spark.createDataFrame(data, schema)
+    
+    target_lakehouse.write_to_table(
+        df=df,
+        table_name="synapse_extract_objects",
+        mode="append"
+    )
     
 
 du.run_once(script_to_execute, "003_EDW_insert","877503fb4dfc")
@@ -2053,6 +2128,31 @@ def script_to_execute():
         },
     ]
     
+    # Define schema for the table
+    schema = StructType([
+        StructField("synapse_connection_name", StringType(), False),
+        StructField("source_schema_name", StringType(), False),
+        StructField("source_table_name", StringType(), False),
+        StructField("export_base_dir", StringType(), True),
+        StructField("extract_mode", StringType(), False),
+        StructField("single_date_filter", StringType(), True),
+        StructField("date_range_filter", StringType(), True),
+        StructField("custom_select_sql", StringType(), True),
+        StructField("execution_group", IntegerType(), False),
+        StructField("active_yn", StringType(), False),
+        # Pipeline/datasource now inferred from varlib; keep nullable in config
+        StructField("synapse_sync_fabric_pipeline_id", StringType(), True),
+        StructField("synapse_datasource_name", StringType(), True),
+        StructField("synapse_datasource_location", StringType(), True)
+    ])
+    
+    df = target_lakehouse.spark.createDataFrame(data, schema)
+    
+    target_lakehouse.write_to_table(
+        df=df,
+        table_name="synapse_extract_objects",
+        mode="append"
+    )
     
 
 du.run_once(script_to_execute, "005_FOOD_DW_insert","0bf2a5a4c4e7")
@@ -2099,6 +2199,31 @@ def script_to_execute():
         },
     ]
     
+    # Define schema for the table
+    schema = StructType([
+        StructField("synapse_connection_name", StringType(), False),
+        StructField("source_schema_name", StringType(), False),
+        StructField("source_table_name", StringType(), False),
+        StructField("export_base_dir", StringType(), True),
+        StructField("extract_mode", StringType(), False),
+        StructField("single_date_filter", StringType(), True),
+        StructField("date_range_filter", StringType(), True),
+        StructField("custom_select_sql", StringType(), True),
+        StructField("execution_group", IntegerType(), False),
+        StructField("active_yn", StringType(), False),
+        # Pipeline/datasource now inferred from varlib; keep nullable in config
+        StructField("synapse_sync_fabric_pipeline_id", StringType(), True),
+        StructField("synapse_datasource_name", StringType(), True),
+        StructField("synapse_datasource_location", StringType(), True)
+    ])
+    
+    df = target_lakehouse.spark.createDataFrame(data, schema)
+    
+    target_lakehouse.write_to_table(
+        df=df,
+        table_name="synapse_extract_objects",
+        mode="append"
+    )
     
 
 du.run_once(script_to_execute, "006_LOGISTICS_insert","4341bcbbb71a")
@@ -2250,6 +2375,31 @@ def script_to_execute():
         },
     ]
     
+    # Define schema for the table
+    schema = StructType([
+        StructField("synapse_connection_name", StringType(), False),
+        StructField("source_schema_name", StringType(), False),
+        StructField("source_table_name", StringType(), False),
+        StructField("export_base_dir", StringType(), True),
+        StructField("extract_mode", StringType(), False),
+        StructField("single_date_filter", StringType(), True),
+        StructField("date_range_filter", StringType(), True),
+        StructField("custom_select_sql", StringType(), True),
+        StructField("execution_group", IntegerType(), False),
+        StructField("active_yn", StringType(), False),
+        # Pipeline/datasource now inferred from varlib; keep nullable in config
+        StructField("synapse_sync_fabric_pipeline_id", StringType(), True),
+        StructField("synapse_datasource_name", StringType(), True),
+        StructField("synapse_datasource_location", StringType(), True)
+    ])
+    
+    df = target_lakehouse.spark.createDataFrame(data, schema)
+    
+    target_lakehouse.write_to_table(
+        df=df,
+        table_name="synapse_extract_objects",
+        mode="append"
+    )
     
 
 du.run_once(script_to_execute, "007_REF_insert","7be9cbca0b2f")
