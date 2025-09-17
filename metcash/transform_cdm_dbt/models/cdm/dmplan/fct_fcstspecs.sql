@@ -5,21 +5,21 @@
 }}
 
 SELECT
-    Location_sk     AS Location_sk,
-    Product_sk      AS Product_sk,
-    Loc             AS Loc,
-    DmdGroup        AS DmdGroup,
-    DmdUnit         AS DmdUnit,
-    FCSTDATE        AS FCSTDATE,
-    STARTDATE       AS STARTDATE,
-    BaseFcst        AS BaseFcst,
-    FcstDDE         AS FcstDDE,
-    MarketActivity  AS MarketActivity,
-    FinalFcst       AS FinalFcst,
-    MediaType       AS MediaType,
-    MediaPriority   AS MediaPriority,
-    BasePrice       AS BasePrice,
-    PromoPrice      AS PromoPrice,
-    CreatedDt       AS CreatedDt,
-    UpdatedDt       AS UpdatedDt
+    Location_sk     AS location_sk,
+    Product_sk      AS product_sk,
+    Loc             AS loc,
+    DmdGroup        AS dmdgroup,
+    DmdUnit         AS dmdunit,
+    FCSTDATE        AS fcstdate,
+    STARTDATE       AS startdate,
+    BaseFcst        AS basefcst,
+    FcstDDE         AS fcstdde,
+    MarketActivity  AS marketactivity,
+    FinalFcst       AS finalfcst,
+    MediaType       AS mediatype,
+    MediaPriority   AS mediapriority,
+    BasePrice       AS baseprice,
+    PromoPrice      AS promoprice,
+    CreatedDt       AS createddt,
+    UpdatedDt       AS updateddt
 FROM {{ source('lh_cdm_stg', 'BY_FCT_FcstSpecs') }}

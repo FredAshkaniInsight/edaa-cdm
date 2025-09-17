@@ -5,10 +5,10 @@
 }}
 SELECT
     prod.*,
-    COALESCE(pf.Portfolio,'Unknown') AS Portfolio,
-    COALESCE(tm.Team, 'Unknown') AS Team,
-    COALESCE(tm.BuyerName,'Unknown') AS BuyerName,
-    COALESCE(tm.Manager, 'Unknown') AS Manager
+    COALESCE(pf.portfolio,'Unknown') AS Portfolio,
+    COALESCE(tm.team, 'Unknown') AS Team,
+    COALESCE(tm.buyername,'Unknown') AS BuyerName,
+    COALESCE(tm.manager, 'Unknown') AS Manager
 FROM
 (
     SELECT 
@@ -204,18 +204,18 @@ FROM
 ) prod
 LEFT JOIN
 (
-    SELECT REF_SK, Portfolio
+    SELECT ref_sk, portfolio
     FROM {{ source('lh_cdm_dmplan', 'ref_portfoliomapping') }}
 ) pf
-    ON prod.Portfolio_key = pf.REF_SK
+    ON prod.Portfolio_key = pf.ref_sk
 LEFT JOIN
 (
     SELECT 
         v1.*,
-        CONCAT(TRIM(v1.[Whse]), TRIM(v1.[BuyerNo]), TRIM(v1.[State])) AS Team_key
+        CONCAT(TRIM(v1.[whse]), TRIM(v1.[buyerno]), TRIM(v1.[state])) AS Team_key
     FROM
     (
-        SELECT [State], [Whse], [BuyerNo], [BuyerName], [Team], [Manager]
+        SELECT [state], [whse], [buyerno], [buyername], [team], [manager]
         FROM {{ source('lh_cdm_dmplan', 'ref_teammembers') }}
     ) v1
 ) tm

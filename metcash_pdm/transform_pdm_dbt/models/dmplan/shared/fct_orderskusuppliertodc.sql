@@ -14,28 +14,28 @@ WITH b AS (
     FROM {{ source('lh_cdm_dmplan', 'fct_orderskusuppliertodc') }} AS L1
 )
 SELECT
-    b.Location_sk                                               AS Location_sk,
-    b.Product_sk                                                AS Product_sk,
-    b.Supplier_sk                                               AS Supplier_sk,
-    b.LoadID                                                   AS LoadId,
-    b.Item                                                      AS Item,
-    b.Descr                                                     AS Descr,
-    b.Loc                                                       AS Loc,
-    b.Source                                                    AS Source,
-    b.FwdBuyDate                                                AS FwdBuyDate,
-    b.FwdBuyDur                                                 AS FwdBuyDur,
-    b.FwdBuyQty                                                 AS FwdBuyQty,
-    b.RawSystemSoq                                              AS [System Soq], 
-    b.RoundedSystemSoq                                          AS [RoundedSystemSoq],
-    b.UserSoqOverride                                           AS [User Soq Override],
-    b.Soq                                                       AS Soq,
-    (b.[UserSoqOverride] - b.[RawSystemSoq])                    AS [Soq Change QTY],
-    b.SoqCovDur                                                 AS [Soq Cov Dur],
-    b.OrderPlaceDate                                            AS [Order Place Date],
-    b.DeliveryDate                                              AS [Delivery Date],
-    b.ApprovalStatus                                            AS [Approval Status],
-    b.CreateDate                                                AS [CreateDate],
-    b.DueStatus                                                 AS DUESTATUS,
+    b.location_sk                                               AS Location_sk,
+    b.product_sk                                                AS Product_sk,
+    b.supplier_sk                                               AS Supplier_sk,
+    b.loadid                                                   AS LoadId,
+    b.item                                                      AS Item,
+    b.descr                                                     AS Descr,
+    b.loc                                                       AS Loc,
+    b.source                                                    AS Source,
+    b.fwdbuydate                                                AS FwdBuyDate,
+    b.fwdbuydur                                                 AS FwdBuyDur,
+    b.fwdbuyqty                                                 AS FwdBuyQty,
+    b.rawsystemsoq                                              AS [System Soq], 
+    b.roundedsystemsoq                                          AS [RoundedSystemSoq],
+    b.usersoqoverride                                           AS [User Soq Override],
+    b.soq                                                       AS Soq,
+    (b.[usersoqoverride] - b.[rawsystemsoq])                    AS [Soq Change QTY],
+    b.soqcovdur                                                 AS [Soq Cov Dur],
+    b.orderplacedate                                            AS [Order Place Date],
+    b.deliverydate                                              AS [Delivery Date],
+    b.approvalstatus                                            AS [Approval Status],
+    b.createdate                                                AS [CreateDate],
+    b.duestatus                                                 AS DUESTATUS,
     b.SOQ_Changes                                               AS SOQ_Changes,
     (
     CASE 
@@ -45,7 +45,7 @@ SELECT
     END) +
     (
     CASE 
-        WHEN b.ApprovalStatus = 1 AND b.SOQ_Changes = 'NO CHANGE' 
+        WHEN b.approvalstatus = 1 AND b.SOQ_Changes = 'NO CHANGE' 
             THEN 1 
         ELSE 0 
     END) +

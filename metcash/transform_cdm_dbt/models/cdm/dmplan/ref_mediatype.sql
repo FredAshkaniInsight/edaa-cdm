@@ -6,10 +6,10 @@
 
 
 SELECT
-    MediaPriority                 AS MediaPriority,
-    MediaType                     AS MediaType,
-    MediaTypeDesc                 AS MediaTypeDesc,
-    CreatedDt                     AS CreatedDt
+    MediaPriority                 AS mediapriority,
+    MediaType                     AS mediatype,
+    MediaTypeDesc                 AS mediatypedesc,
+    CreatedDt                     AS createddt
 
 
 FROM {{ source('lh_cdm_stg', 'BY_MediaType')}}  

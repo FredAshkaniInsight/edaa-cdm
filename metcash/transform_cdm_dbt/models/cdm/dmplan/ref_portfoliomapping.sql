@@ -6,11 +6,11 @@
 
 
 SELECT
-    REF_SK                           AS REF_SK,
-    MSC_SECTION_CD                   AS MSC_SECTION_CD,
-    MSC_CATEGORY_CD                  AS MSC_CATEGORY_CD,
-    Portfolio                        AS Portfolio,
-    CreatedDT                        AS CreatedDT
+    REF_SK                           AS ref_sk,
+    MSC_SECTION_CD                   AS msc_section_cd,
+    MSC_CATEGORY_CD                  AS msc_category_cd,
+    Portfolio                        AS portfolio,
+    CreatedDT                        AS createddt
 
 
 

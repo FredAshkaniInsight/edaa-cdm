@@ -6,13 +6,13 @@
 
 
 SELECT
-    Div                           AS Div,
-    State                         AS State,
-    Location                      AS Location,
-    CustGroup                     AS CustGroup,
-    ForecastGroup                 AS ForecastGroup,
-    PriceGroup                    AS PriceGroup,
-    CreatedDt                     AS CreatedDt
+    Div                           AS div,
+    State                         AS state,
+    Location                      AS location,
+    CustGroup                     AS custgroup,
+    ForecastGroup                 AS forecastgroup,
+    PriceGroup                    AS pricegroup,
+    CreatedDt                     AS createddt
 
 
 FROM {{ source('lh_cdm_stg', 'BY_ForecastCustomerGroup')}}  

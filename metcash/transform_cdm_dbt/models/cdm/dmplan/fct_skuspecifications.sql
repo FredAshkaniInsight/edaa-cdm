@@ -5,19 +5,19 @@
 }}
 
 SELECT
-    Product_sk            AS Product_sk,
-    Location_sk           AS Location_sk,
-    ProcessDate           AS ProcessDate,
-    Loc                   AS Loc,
-    Item                  AS Item,
-    DiscDate              AS DiscDate,
-    EffDate               AS EffDate,
-    PlannerID             AS PlannerID,
-    ManagerID             AS ManagerID,
-    NewLineInd            AS NewLineInd,
-    PlanConfirmStart      AS PlanConfirmStart,
-    PlanConfirmEnd        AS PlanConfirmEnd,
-    PlanConfirmReasonCode AS PlanConfirmReasonCode,
-    CreatedDt             AS CreatedDt,
-    UpdatedDt             AS UpdatedDt
+    Product_sk            AS product_sk,
+    Location_sk           AS location_sk,
+    ProcessDate           AS processdate,
+    Loc                   AS loc,
+    Item                  AS item,
+    DiscDate              AS discdate,
+    EffDate               AS effdate,
+    PlannerID             AS plannerid,
+    ManagerID             AS managerid,
+    NewLineInd            AS newlineind,
+    PlanConfirmStart      AS planconfirmstart,
+    PlanConfirmEnd        AS planconfirmend,
+    PlanConfirmReasonCode AS planconfirmreasoncode,
+    CreatedDt             AS createddt,
+    UpdatedDt             AS updateddt
 FROM {{ source('lh_cdm_stg', 'BY_FCT_SkuSpecifications') }}

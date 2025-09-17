@@ -1,10 +1,10 @@
 SELECT
-    State                     AS State,
-    Whse                      AS Whse,
-    BuyerNo                   AS BuyerNo,
-    BuyerName                 AS BuyerName,
-    Team                      AS Team,
-    Manager                   AS Manager,
-    CreatedDt                 AS CreatedDt
+    state                     AS State,
+    whse                      AS Whse,
+    buyerno                   AS BuyerNo,
+    buyername                 AS BuyerName,
+    team                      AS Team,
+    manager                   AS Manager,
+    createddt                 AS CreatedDt
 
 FROM {{ source('lh_cdm_dmplan', 'ref_teammembers')}}  

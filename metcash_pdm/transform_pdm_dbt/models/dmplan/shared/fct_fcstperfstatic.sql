@@ -1,48 +1,48 @@
 WITH base AS (
   SELECT
-    Product_sk                                                                    AS Product_sk,
-    Location_sk                                                                   AS Location_sk,
-    DmdUnit                                                                       AS DmdUnit,
-    DmdGroup                                                                      AS DmdGroup,
-    Loc                                                                           AS LOC,
-    Model                                                                         AS Model,
-    CAST(ROUND([FCSTDate],2) AS INT)                                              AS FCSTDate,
-    CAST(ROUND([StartDate],2) AS INT)                                             AS StartDate,
-    Dur                                                                           AS Dur,
-    Lag                                                                           AS Lag,
-    CAST(ROUND([BaseFcst], 2) AS DECIMAL (18, 2))                                 AS BaseFcst,
-    CAST(ROUND([TotHist], 2) AS DECIMAL (18, 2))                                  AS TotHist,
-    CAST(ROUND([TotFcst], 2) AS DECIMAL (18, 2))                                  AS TotFcst,
-    CAST(ROUND([MarketActivity], 2) AS DECIMAL (18, 2))                           AS MarketActivity,
-    CAST(ROUND([DataDrivenEvents], 2) AS DECIMAL (18, 2))                         AS DataDrivenEvents,
-    MediaType                                                                     AS MediaType,
-    MediaPriority                                                                 AS MediaPriority,
-    BasePrice                                                                     AS BasePrice,
-    PromoPrice                                                                    AS PromoPrice,
-    OOSFlag                                                                       AS OOSFlag,
-    NewLineInd                                                                    AS NewLineInd,
-    CreatedDt                                                                     AS CreatedDt,
-    UpdatedDt                                                                     AS UpdatedDt,
+    product_sk                                                                    AS Product_sk,
+    location_sk                                                                   AS Location_sk,
+    dmdunit                                                                       AS DmdUnit,
+    dmdgroup                                                                      AS DmdGroup,
+    loc                                                                           AS LOC,
+    model                                                                         AS Model,
+    CAST(ROUND([fcstdate],2) AS INT)                                              AS FCSTDate,
+    CAST(ROUND([startdate],2) AS INT)                                             AS StartDate,
+    dur                                                                           AS Dur,
+    lag                                                                           AS Lag,
+    CAST(ROUND([basefcst], 2) AS DECIMAL (18, 2))                                 AS BaseFcst,
+    CAST(ROUND([tothist], 2) AS DECIMAL (18, 2))                                  AS TotHist,
+    CAST(ROUND([totfcst], 2) AS DECIMAL (18, 2))                                  AS TotFcst,
+    CAST(ROUND([marketactivity], 2) AS DECIMAL (18, 2))                           AS MarketActivity,
+    CAST(ROUND([datadrivenevents], 2) AS DECIMAL (18, 2))                         AS DataDrivenEvents,
+    mediatype                                                                     AS MediaType,
+    mediapriority                                                                 AS MediaPriority,
+    baseprice                                                                     AS BasePrice,
+    promoprice                                                                    AS PromoPrice,
+    oosflag                                                                       AS OOSFlag,
+    newlineind                                                                    AS NewLineInd,
+    createddt                                                                     AS CreatedDt,
+    updateddt                                                                     AS UpdatedDt,
     CASE 
-      WHEN MediaType IS NULL OR MediaType = '' 
+      WHEN mediatype IS NULL OR mediatype = '' 
         THEN 'N' 
         ELSE 'Y' 
     END                                                                           AS [PROMO IND],
     CASE 
-      WHEN MarketActivity = 0 
+      WHEN marketactvity = 0 
         THEN 'N' 
         ELSE 'Y' 
     END                                                                           AS [Planner Adj IND],
     CASE 
-      WHEN NewLineInd IS NULL OR NewLineInd = 0 
+      WHEN newlineind IS NULL OR newlineind = 0 
         THEN 'N' 
         ELSE 'Y' 
     END                                                                           AS [New Line Ind],
 
-    CAST(ROUND([TotFcst] - [MarketActivity], 2) AS DECIMAL (18, 2))               AS [System Forecast],
-    CAST(ROUND(ABS([TotFcst] - [TotHist]), 2) AS DECIMAL (18, 2))                 AS [Final Forecast AD],
+    CAST(ROUND([totfcst] - [marketactivity], 2) AS DECIMAL (18, 2))               AS [System Forecast],
+    CAST(ROUND(ABS([totfcst] - [tothist]), 2) AS DECIMAL (18, 2))                 AS [Final Forecast AD],
 
-    Dur                                                                           AS DURATION
+    dur                                                                           AS DURATION
   FROM {{ source('lh_cdm_dmplan', 'fct_fcstperfstatic') }}
 )
 SELECT 

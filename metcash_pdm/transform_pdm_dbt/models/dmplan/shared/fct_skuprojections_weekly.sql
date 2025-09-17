@@ -1,43 +1,43 @@
 WITH d AS (
     SELECT
         -- base (CDM)
-        b.Location_sk                                                                           AS Location_sk,
-        b.Product_sk                                                                            AS Product_sk,
-        b.Source_SK                                                                             AS Source_SK,
-        b.Item                                                                                  AS ITEM,
-        b.Loc                                                                                   AS LOC,
-        b.Source                                                                                AS Source,
-        b.StartDate                                                                             AS StartDate,
-        b.Dur                                                                                   AS Dur,
-        b.ProcessDate                                                                           AS ProcessDate,
-        CAST(ROUND(b.TotDmd,            2) AS DECIMAL(18,2))                                    AS TotDmd,
-        CAST(ROUND(b.IgnoreDmd,         2) AS DECIMAL(18,2))                                    AS IgnoreDmd,
-        CAST(ROUND(b.NonFcstCustOrders, 2) AS DECIMAL(18,2))                                    AS NonFcstCustOrders,
-        CAST(ROUND(b.FcstCustOrders,    2) AS DECIMAL(18,2))                                    AS FcstCustOrders,
-        CAST(ROUND(b.AdjAllocTotFcst,   2) AS DECIMAL(18,2))                                    AS AdjAllocTotFcst,
-        CAST(ROUND(b.CommitIntransOut,  2) AS DECIMAL(18,2))                                    AS CommitIntransOut,
-        CAST(ROUND(b.TotShip,           2) AS DECIMAL(18,2))                                    AS TotShip,
-        CAST(ROUND(b.SOQ,               2) AS DECIMAL(18,2))                                    AS SOQ,
-        CAST(ROUND(b.TotSupply,         2) AS DECIMAL(18,2))                                    AS TotSupply,
-        CAST(ROUND(b.TotSupply,         2) AS DECIMAL(18,2))                                    AS SchedRcpts,
-        CAST(ROUND(b.ActualIntransIn,   2) AS DECIMAL(18,2))                                    AS ActualIntransIn,
-        CAST(ROUND(b.CommitIntransIn,   2) AS DECIMAL(18,2))                                    AS CommitIntransIn,
-        CAST(ROUND(b.PlanArriv,         2) AS DECIMAL(18,2))                                    AS PlanArriv,
-        CAST(ROUND(b.StatSS,            2) AS DECIMAL(18,2))                                    AS StatSS,
-        CAST(ROUND(b.PresentationQty,   2) AS DECIMAL(18,2))                                    AS PresentationQty,
-        CAST(ROUND(b.DisplayQty,        2) AS DECIMAL(18,2))                                    AS DisplayQty,
-        CAST(ROUND(b.IncMinCovDur,      2) AS DECIMAL(18,2))                                    AS IncMinCovDur,
-        CAST(ROUND(b.SS,                2) AS DECIMAL(18,2))                                    AS SS,
-        CAST(ROUND(b.ProjAvail,         2) AS DECIMAL(18,2))                                    AS ProjAvail,
-        b.CovDur                                                                                AS CovDur,
-        CAST(ROUND(b.ProjOH,            2) AS DECIMAL(18,2))                                    AS ProjOH,
-        CAST(ROUND(b.UnUseOH,           2) AS DECIMAL(18,2))                                    AS UnUseOH,
-        CAST(ROUND(b.ExpOH,             2) AS DECIMAL(18,2))                                    AS ExpOH,
+        b.location_sk                                                                           AS Location_sk,
+        b.product_sk                                                                            AS Product_sk,
+        b.source_sk                                                                             AS Source_SK,
+        b.item                                                                                  AS ITEM,
+        b.loc                                                                                   AS LOC,
+        b.source                                                                                AS Source,
+        b.startdate                                                                             AS StartDate,
+        b.dur                                                                                   AS Dur,
+        b.processdate                                                                           AS ProcessDate,
+        CAST(ROUND(b.totdmd,            2) AS DECIMAL(18,2))                                    AS TotDmd,
+        CAST(ROUND(b.ignoredmd,         2) AS DECIMAL(18,2))                                    AS IgnoreDmd,
+        CAST(ROUND(b.nonfcstcustorders, 2) AS DECIMAL(18,2))                                    AS NonFcstCustOrders,
+        CAST(ROUND(b.fcstcustorders,    2) AS DECIMAL(18,2))                                    AS FcstCustOrders,
+        CAST(ROUND(b.adjalloctotfcst,   2) AS DECIMAL(18,2))                                    AS AdjAllocTotFcst,
+        CAST(ROUND(b.commitintransout,  2) AS DECIMAL(18,2))                                    AS CommitIntransOut,
+        CAST(ROUND(b.totship,           2) AS DECIMAL(18,2))                                    AS TotShip,
+        CAST(ROUND(b.soq,               2) AS DECIMAL(18,2))                                    AS SOQ,
+        CAST(ROUND(b.totsupply,         2) AS DECIMAL(18,2))                                    AS TotSupply,
+        CAST(ROUND(b.totsupply,         2) AS DECIMAL(18,2))                                    AS SchedRcpts,
+        CAST(ROUND(b.actualintransin,   2) AS DECIMAL(18,2))                                    AS ActualIntransIn,
+        CAST(ROUND(b.commitintransin,   2) AS DECIMAL(18,2))                                    AS CommitIntransIn,
+        CAST(ROUND(b.planarriv,         2) AS DECIMAL(18,2))                                    AS PlanArriv,
+        CAST(ROUND(b.statss,            2) AS DECIMAL(18,2))                                    AS StatSS,
+        CAST(ROUND(b.presentationqty,   2) AS DECIMAL(18,2))                                    AS PresentationQty,
+        CAST(ROUND(b.displayqty,        2) AS DECIMAL(18,2))                                    AS DisplayQty,
+        CAST(ROUND(b.incmincovdur,      2) AS DECIMAL(18,2))                                    AS IncMinCovDur,
+        CAST(ROUND(b.ss,                2) AS DECIMAL(18,2))                                    AS SS,
+        CAST(ROUND(b.projavail,         2) AS DECIMAL(18,2))                                    AS ProjAvail,
+        b.covdur                                                                                AS CovDur,
+        CAST(ROUND(b.projoh,            2) AS DECIMAL(18,2))                                    AS ProjOH,
+        CAST(ROUND(b.unuseoh,           2) AS DECIMAL(18,2))                                    AS UnUseOH,
+        CAST(ROUND(b.expoh,             2) AS DECIMAL(18,2))                                    AS ExpOH,
 
-        DATEDIFF(DAY,  CONVERT(DATE, CONVERT(VARCHAR(8), b.ProcessDate)),
-                    CONVERT(DATE, CONVERT(VARCHAR(8), b.StartDate)))                            AS Effective_In_Days,
-        DATEDIFF(WEEK, CONVERT(DATE, CONVERT(VARCHAR(8), b.ProcessDate)),
-                    CONVERT(DATE, CONVERT(VARCHAR(8), b.StartDate))) + 1                        AS Effective_In_Weeks,
+        DATEDIFF(DAY,  CONVERT(DATE, CONVERT(VARCHAR(8), b.processdate)),
+                    CONVERT(DATE, CONVERT(VARCHAR(8), b.startdate)))                            AS Effective_In_Days,
+        DATEDIFF(WEEK, CONVERT(DATE, CONVERT(VARCHAR(8), b.processdate)),
+                    CONVERT(DATE, CONVERT(VARCHAR(8), b.startdate))) + 1                        AS Effective_In_Weeks,
 
         -- dim_product_v 
         pv.[Item Id]                                                                            AS [Item ID],
@@ -54,28 +54,28 @@ WITH d AS (
         
         
         -- derived: sell units / layers / pallets using pv.* pack sizes
-        ROUND(b.SOQ       / NULLIF(pv.Units_Per_Outer,  0), 2)                                  AS SOQ_Sell_Units,
-        ROUND(b.ProjOH    / NULLIF(pv.Units_Per_Outer,  0), 2)                                  AS ProjOH_Sell_Units,
-        ROUND(b.PlanArriv / NULLIF(pv.Units_Per_Outer,  0), 2)                                  AS PlanArriv_Sell_Units,
-        ROUND(b.SchedRcpts/ NULLIF(pv.Units_Per_Outer,  0), 2)                                  AS SchedRcpts_Sell_Units,
-        ROUND(b.TotSupply / NULLIF(pv.Units_Per_Outer,  0), 2)                                  AS TotSupply_Sell_Units,
+        ROUND(b.soq       / NULLIF(pv.Units_Per_Outer,  0), 2)                                  AS SOQ_Sell_Units,
+        ROUND(b.projoh    / NULLIF(pv.Units_Per_Outer,  0), 2)                                  AS ProjOH_Sell_Units,
+        ROUND(b.planarriv / NULLIF(pv.Units_Per_Outer,  0), 2)                                  AS PlanArriv_Sell_Units,
+        ROUND(b.schedrcpts/ NULLIF(pv.Units_Per_Outer,  0), 2)                                  AS SchedRcpts_Sell_Units,
+        ROUND(b.totsupply / NULLIF(pv.Units_Per_Outer,  0), 2)                                  AS TotSupply_Sell_Units,
 
-        ROUND(b.SOQ       / NULLIF(pv.Units_Per_Layer,  0), 2)                                  AS SOQ_Layers,
+        ROUND(b.soq       / NULLIF(pv.Units_Per_Layer,  0), 2)                                  AS SOQ_Layers,
 
-        CEILING(b.SOQ       / NULLIF(pv.Units_Per_Pallet, 0))                                   AS SOQ_Pallets,
-        CEILING(b.ProjOH    / NULLIF(pv.Units_Per_Pallet, 0))                                   AS ProjOH_Pallets,
-        CEILING(b.PlanArriv / NULLIF(pv.Units_Per_Pallet, 0))                                   AS PlanArriv_Pallets,
-        CEILING(b.SchedRcpts/ NULLIF(pv.Units_Per_Pallet, 0))                                   AS SchedRcpts_Pallets,
-        CEILING(b.TotSupply / NULLIF(pv.Units_Per_Pallet, 0))                                   AS TotSupply_Pallets,
+        CEILING(b.soq       / NULLIF(pv.Units_Per_Pallet, 0))                                   AS SOQ_Pallets,
+        CEILING(b.projoh    / NULLIF(pv.Units_Per_Pallet, 0))                                   AS ProjOH_Pallets,
+        CEILING(b.planarriv / NULLIF(pv.Units_Per_Pallet, 0))                                   AS PlanArriv_Pallets,
+        CEILING(b.schedrcpts/ NULLIF(pv.Units_Per_Pallet, 0))                                   AS SchedRcpts_Pallets,
+        CEILING(b.totsupply / NULLIF(pv.Units_Per_Pallet, 0))                                   AS TotSupply_Pallets,
 
-        b.CreatedDt                                                                             AS CreatedDt,
-        b.UpdatedDt                                                                             AS UpdatedDT
+        b.createddt                                                                             AS CreatedDt,
+        b.updateddt                                                                             AS UpdatedDT
 
 
 
     FROM {{ source('lh_cdm_dmplan', 'fct_skuprojections_weekly')}} b
     LEFT JOIN {{ ref('dim_product_v')}} pv
-        ON b.[Product_sk] = pv.[Product_sk]
+        ON b.[product_sk] = pv.[Product_sk]
 )
 SELECT
 

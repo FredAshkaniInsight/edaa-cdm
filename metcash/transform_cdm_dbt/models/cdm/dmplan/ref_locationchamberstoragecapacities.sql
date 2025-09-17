@@ -6,13 +6,13 @@
 
 
 SELECT
-    Location                              AS Location,
-    Chamber                               AS Chamber,
-    ReserveCountPerLocPerChamber          AS ReserveCountPerLocPerChamber,
-    PickSlotCountPerLocPerChamber         AS PickSlotCountPerLocPerChamber,
-    MSC_SECTION_CD                        AS MSC_SECTION_CD,
-    MSC_CATEGORY_CD                       AS MSC_CATEGORY_CD,
-    CreatedDT                             AS CreatedDT,
-    Location_Sk                           AS Location_Sk
+    Location                              AS location,
+    Chamber                               AS chamber,
+    ReserveCountPerLocPerChamber          AS reservecountperlocperchamber,
+    PickSlotCountPerLocPerChamber         AS pickslotcountperlocperchamber,
+    MSC_SECTION_CD                        AS msc_section_cd,
+    MSC_CATEGORY_CD                       AS msc_category_cd,
+    CreatedDT                             AS createddt,
+    Location_Sk                           AS location_sk
 
 FROM {{ source('lh_cdm_stg', 'BY_LocationChamberStorageCapacities')}}  

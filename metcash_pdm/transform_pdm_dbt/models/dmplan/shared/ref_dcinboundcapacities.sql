@@ -1,34 +1,34 @@
 WITH DateExpanded AS (
     SELECT 
-        Location,
-        CONVERT(DATE, dd.[fisc_date]) as  Date,
-        Type,
-        Monday,
-        Tuesday,
-        Wednesday,
-        Thursday,
-        Friday,
-        Saturday,
-        Sunday
+        location AS Location,
+        CONVERT(DATE, dd.[Fiscal Date]) as  Date,
+        type AS Type,
+        monday AS Monday,
+        tuesday AS Tuesday,
+        wednesday AS Wednesday,
+        thursday AS Thursday,
+        friday AS Friday,
+        saturday AS Saturday,
+        sunday AS Sunday
     FROM 
         (SELECT 
-            Location, 
-            Type, 
-            StartDate, 
-            COALESCE(EndDate, '9999-12-31') AS EndDate,
-            Monday, 
-            Tuesday, 
-            Wednesday, 
-            Thursday, 
-            Friday, 
-            Saturday, 
-            Sunday
+            location, 
+            type, 
+            startdate, 
+            COALESCE(enddate, '9999-12-31') AS EndDate,
+            monday, 
+            tuesday, 
+            wednesday, 
+            thursday, 
+            friday, 
+            saturday, 
+            sunday
          FROM {{ source('lh_cdm_dmplan', 'ref_dcinboundcapacities') }}
     ) AS a
   
-    INNER JOIN {{ source('lh_cdm_cmn', 'dim_date') }} dd 
-    ON dd.[fisc_date] 
-    BETWEEN a.StartDate AND ISNULL(a.EndDate, '9999-12-31')
+    INNER JOIN {{ ref('dim_date') }} dd 
+    ON dd.[Fiscal Date] 
+    BETWEEN a.startdate AND ISNULL(a.EndDate, '9999-12-31')
 ),
 Capacities AS (
     SELECT
@@ -95,12 +95,4 @@ LEFT JOIN {{ source('lh_cdm_cmn', 'dim_location') }} AS y
     --ON b.Location  = y.BRANCH_NUM
     AND y.source_system_cd = 1
     AND y.active_flag = 'Y'
-WHERE b.rn = 1
-AND b.[Date] NOT IN 
-(
-    '9999-12-31',
-    '2999-12-31',
-    '2099-12-31',
-    '2099-12-30'
-)
-;
+WHERE b.rn = 1;
