@@ -94,5 +94,14 @@ SELECT
     gti_num,
     trade_gti_num,
     inner_gtin,
-    outer_gtin
+    outer_gtin,
+    australian_made_and_grown_flag,
+    catch_weight_ind,
+    prod_mat_cd,
+    cds_item_ind,
+    corporate_brand_cd,
+    corporate_brand_dsc,
+    mso_brand,
+    corporate_brand_type,
+    private_label_type
 FROM {{ source('lh_cdm_cmn', 'dim_item_denorm') }}

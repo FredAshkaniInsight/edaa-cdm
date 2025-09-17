@@ -243,9 +243,18 @@ SELECT
     dp.gti_num,
     dp.trade_gti_num,
     dp.inner_gtin,
-    dp.outer_gtin
+    dp.outer_gtin,
+    -- Unmapped fields in dim_item
+    CAST(NULL AS STRING) AS australian_made_and_grown_flag,
+    CAST(NULL AS STRING) AS catch_weight_ind,
+    CAST(NULL AS STRING) AS prod_mat_cd,
+    CAST(NULL AS STRING) AS cds_item_ind,
+    CAST(NULL AS STRING) AS corporate_brand_cd,
+    CAST(NULL AS STRING) AS corporate_brand_dsc,
+    CAST(NULL AS STRING) AS mso_brand,
+    CAST(NULL AS STRING) AS corporate_brand_type,
+    CAST(NULL AS STRING) AS private_label_type
     /*
-    Unmapped fields in dim_item
     dp.australian_made_and_grown_flag,
     CASE 
         WHEN 
