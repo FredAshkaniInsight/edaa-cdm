@@ -17,6 +17,7 @@ SELECT
     b.Location_sk                                               AS Location_sk,
     b.Product_sk                                                AS Product_sk,
     b.Supplier_sk                                               AS Supplier_sk,
+    b.LoadID                                                   AS LoadId,
     b.Item                                                      AS Item,
     b.Descr                                                     AS Descr,
     b.Loc                                                       AS Loc,
@@ -33,7 +34,7 @@ SELECT
     b.OrderPlaceDate                                            AS [Order Place Date],
     b.DeliveryDate                                              AS [Delivery Date],
     b.ApprovalStatus                                            AS [Approval Status],
-    b.CreateDate                                                AS [Create Date],
+    b.CreateDate                                                AS [CreateDate],
     b.DueStatus                                                 AS DUESTATUS,
     b.SOQ_Changes                                               AS SOQ_Changes,
     (

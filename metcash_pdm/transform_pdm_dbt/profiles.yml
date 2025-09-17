@@ -4,11 +4,11 @@ transform_pdm_dbt:
     local:
       type: fabric
       driver: ODBC Driver 18 for SQL Server
-      server: n73iwtqcrmsuxhc2rls3uf5zge-emgwcwk3dl3upkjffpvoj55h3a.datawarehouse.fabric.microsoft.com
+      server: n73iwtqcrmsuxhc2rls3uf5zge-h2psr554xr3upa6p6pdmdyfp7u.datawarehouse.fabric.microsoft.com
       database: wh_pdm
       port: 1433
       schema: dbt_default
-      authentication: fabricnotebook
+      authentication: CLI
       threads: 5
 
     dev:
@@ -18,5 +18,5 @@ transform_pdm_dbt:
       database: "{{ env_var('PDM_WAREHOUSE_NAME') }}"
       port: 1433
       schema: dbt_default
-      authentication: fabricnotebook
+      authentication: CLI
       threads: 5

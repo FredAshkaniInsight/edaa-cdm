@@ -57,7 +57,7 @@ WITH d AS (
         pv.[Standard Cost Per Retailer Case]                                                    AS STANDARD_COST_PER_RETAILER_CASE,
         pv.Units_Per_Outer                                                                      AS Units_Per_Outer,
         pv.Units_Per_Layer                                                                      AS Units_Per_Layer,
-        ROUND(pv.[MARKET_COST_PER_RETAILER_CASE] / NULLIF(pv.[Product_Pack_Qty], 0), 2)         AS Unit_Cost,
+        ROUND(pv.[Market Cost Per Retailer Case] / NULLIF(pv.[Retail Pack Size], 0), 2)         AS Unit_Cost,
 
 
         -- derived: sell units / layers / pallets using pv.* pack sizes
@@ -80,7 +80,7 @@ WITH d AS (
 
     
     FROM {{ source('lh_cdm_dmplan', 'fct_skuprojections_daily')}} b
-    LEFT JOIN {{ ref('dim_product')}} pv
+    LEFT JOIN {{ ref('dim_product_v')}} pv
         ON b.[Product_sk] = pv.[Product_sk]
 )
 SELECT
@@ -98,6 +98,6 @@ SELECT
     ROUND(d.PlanArriv      * d.Unit_Cost, 1)                                               AS PlanArriv_$$,
     ROUND(d.SchedRcpts     * d.Unit_Cost, 1)                                               AS SchedRcpts_$$,
     ROUND(d.TotSupply      * d.Unit_Cost, 1)                                               AS TotSupply_$$,
-    ROUND(d.TotDmd         * d.Unit_Cost, 1)                                               AS TotDmd_$$,
+    ROUND(d.TotDmd         * d.Unit_Cost, 1)                                               AS TotDmd_$$
 
 FROM d

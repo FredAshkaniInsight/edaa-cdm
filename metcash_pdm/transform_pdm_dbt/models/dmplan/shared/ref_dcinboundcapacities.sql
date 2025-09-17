@@ -1,7 +1,7 @@
 WITH DateExpanded AS (
     SELECT 
         Location,
-        CONVERT(DATE, dd.[Fiscal_Date]) as  Date,
+        CONVERT(DATE, dd.[fisc_date]) as  Date,
         Type,
         Monday,
         Tuesday,
@@ -26,10 +26,9 @@ WITH DateExpanded AS (
          FROM {{ source('lh_cdm_dmplan', 'ref_dcinboundcapacities') }}
     ) AS a
   
-    INNER JOIN {{ ref('dim_date') }} dd 
-    ON dd.[Fiscal_Date] 
-        BETWEEN a.StartDate AND ISNULL(a.EndDate, '9999-12-31')
-	-- WHERE Location = '017'
+    INNER JOIN {{ source('lh_cdm_cmn', 'dim_date') }} dd 
+    ON dd.[fisc_date] 
+    BETWEEN a.StartDate AND ISNULL(a.EndDate, '9999-12-31')
 ),
 Capacities AS (
     SELECT
@@ -68,9 +67,9 @@ FallbackCapacities AS (
 
 SELECT
     CASE 
-        WHEN y.LOCATION_SK IS null
+        WHEN y.location_sk IS null
             THEN -1 
-            ELSE y.LOCATION_SK 
+            ELSE y.location_sk 
     END                                                             AS LOCATION_SK,
     CAST(CONVERT(VARCHAR, b.Date, 112) AS INTEGER)                  AS DATE_SK,
     b.Location,
@@ -92,8 +91,16 @@ LEFT JOIN FallbackCapacities AS c
     ON b.Location = c.Location 
     AND b.[Date] = c.[Date]
 LEFT JOIN {{ source('lh_cdm_cmn', 'dim_location') }} AS y
-    ON FORMAT(CAST(b.Location AS INTEGER), '000')  = y.BRANCH_NUM
+    ON FORMAT(CAST(b.Location AS INTEGER), '000')  = y.branch_num
     --ON b.Location  = y.BRANCH_NUM
-    AND y.SOURCE_SYSTEM_CD = 1
-    AND y.ACTIVE_FLAG = 'Y'
-WHERE b.rn = 1;
+    AND y.source_system_cd = 1
+    AND y.active_flag = 'Y'
+WHERE b.rn = 1
+AND b.[Date] NOT IN 
+(
+    '9999-12-31',
+    '2999-12-31',
+    '2099-12-31',
+    '2099-12-30'
+)
+;

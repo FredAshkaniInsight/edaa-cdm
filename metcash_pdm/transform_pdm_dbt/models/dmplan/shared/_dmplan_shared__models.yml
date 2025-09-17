@@ -5,95 +5,140 @@ models:
   - name: ref_dcinboundcapacities
     data_tests:
       - dbt_utils.unique_combination_of_columns:
-        arguments:
-          combination_of_columns:
-            - Location
-            - Date
-            - Type
+          arguments:
+            combination_of_columns:
+              - Location
+              - Type
+              - Date
   - name: ref_forecastcustomergroup
     data_tests:
       - dbt_utils.unique_combination_of_columns:
-        arguments:
-          combination_of_columns:
-            - Div
-            - State
-            - Location
-            - CustGroup
+          arguments:
+            combination_of_columns:
+              - Div
+              - State
+              - Location
+              - CustGroup
   - name: ref_locationchamberstoragecapacities
-    columns:
-      - name: locchamber_key
-        tests:
-          - unique
-          - not_null
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - Location
+              - Chamber
+              - MSC_SECTION_CD
+              - MSC_CATEGORY_CD
   - name: ref_mediatype
     columns:
-      - name: MediaType
-        tests:
+      - name: MediaPriority
+        data_tests:
           - unique
           - not_null
   - name: ref_portfoliomapping
-    columns:
-      - name: REF_SK
-        tests:
-          - unique
-          - not_null
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - MSC_SECTION_CD
+              - MSC_CATEGORY_CD
   - name: ref_teammembers
     data_tests:
       - dbt_utils.unique_combination_of_columns:
-        arguments:
-          combination_of_columns:
-            - State
-            - Whse
-            - BuyerNo
+          arguments:
+            combination_of_columns:
+              - State
+              - Whse
+              - BuyerNo
 
   # fct tables
   - name: fct_fcstperfstatic
     data_tests:
       - dbt_utils.unique_combination_of_columns:
-        arguments:
-          combination_of_columns:
-            - DmdUnit
-            - DmdGroup
-            - LOC
-            - Model
-            - FCSTDate
-            - StartDate
-            - Dur
+          arguments:
+            combination_of_columns:
+              - DmdUnit
+              - DmdGroup
+              - LOC
+              - Model
+              - FCSTDate
+              - StartDate
+              - Dur
   - name: fct_fcstspecs
     data_tests:
       - dbt_utils.unique_combination_of_columns:
-        arguments:
-          combination_of_columns:
-            - DmdUnit
-            - DmdGroup
-            - LOC
-            - FCSTDate
-            - StartDate
-            - Dur
-  # no clear unique constraints, need further information to write tests
+          arguments:
+            combination_of_columns:
+              - LOC
+              - DmdGroup
+              - DmdUnit
+              - FCSTDATE
+              - STARTDATE
   - name: fct_orderskudctodc
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - LoadId
+              - Item
+              - Source
+              - Dest
+              - CreateDate
   - name: fct_orderskusuppliertodc
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - LoadId
+              - Item
+              - Source
+              - Loc
+              - CreateDate
   - name: fct_skuprojections_daily
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - ITEM
+              - LOC
+              - StartDate
+              - ProcessDate
   - name: fct_skuprojections_weekly
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - ITEM
+              - LOC
+              - StartDate
+              - ProcessDate
   - name: fct_skuspecifications
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - ProcessDate
+              - Loc
+              - Item
   - name: fct_sourcingspecifications
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - ProcessDate
+              - Product
+              - Source
+              - Dest
 
   # views
-  - name: dim_date
-    columns:
-      - name: DATE_SK
-        tests:
-          - unique
-          - not_null
-  - name: dim_product
+  - name: dim_product_v
     columns:
       - name: Product_sk
-        tests:
+        data_tests:
           - unique
           - not_null
-  - name: dim_source
+  - name: dim_source_v
     columns:
       - name: SOURCE_SK
-        tests:
+        data_tests:
           - unique
           - not_null

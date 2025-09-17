@@ -11,6 +11,7 @@ SELECT DISTINCT
     b.Product_sk                                                    AS Product_sk,
     b.Source_Location_sk                                            AS Source_Location_sk,
     b.Dest_Location_sk                                              AS Dest_Location_sk,
+    b.LoadId                                                        AS LoadId,
     b.Item                                                          AS Item,
     b.Descr                                                         AS Descr,
     b.Source                                                        AS Source,

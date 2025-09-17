@@ -82,47 +82,47 @@ FROM
             d_prod.item_sk                                                                                                  AS Product_sk,
             d_prod.product_cd                                                                                               AS [Item Id],
             -- denorm                       
-            d_prod_denorm.PRODUCT_DESC                                                                                      AS PRODUCT_DESCRIPTION,
-            d_prod_denorm.ACTIVE_FLAG                                                                                       AS Active_Flag,
-            d_prod_denorm.ITEM_TYPE_CD                                                                                      AS Product_Type_Code,
-            d_prod_denorm.ITEM_TYPE_DESC                                                                                    AS Product_Type_Description,
-            d_prod_denorm.CORPORATE_BRAND_CD                                                                                AS Private_Label_Code,
-            d_prod_denorm.CORPORATE_BRAND_DSC                                                                               AS Private_Label_Description,
-            d_prod_denorm.MSC_SUB_COMM_CD                                                                                   AS MSC_Sub_Commodity_Code,
-            d_prod_denorm.MSC_SUB_COMM_NM                                                                                   AS MSC_Sub_Commodity_Name,
-            d_prod_denorm.MSC_COMMODITY_CD                                                                                  AS MSC_Commodity_Code,
-            d_prod_denorm.MSC_COMMODITY_NM                                                                                  AS MSC_Commodity_Name,
-            d_prod_denorm.MSC_CATEGORY_CD                                                                                   AS MSC_Category_Code,
-            d_prod_denorm.MSC_CATEGORY_NM                                                                                   AS MSC_Category_Name,
-            d_prod_denorm.MSC_SECTION_CD                                                                                    AS MSC_Section_Code,
-            d_prod_denorm.MSC_SECTION_NM                                                                                    AS MSC_Section_Name,
-            d_prod_denorm.MSC_DEPT_CD_ORIG                                                                                  AS MSC_Dept_Code,
-            d_prod_denorm.MSC_DEPT_NM_ORIG                                                                                  AS MSC_Dept_Name,
-            d_prod_denorm.SUB_RANGE_CD                                                                                      AS Sub_Range_Code,
-            d_prod_denorm.SUB_RANGE_NM                                                                                      AS Sub_Range_Name,
-            d_prod_denorm.TOBACCO_FLAG                                                                                      AS Tobacco_Flag,
-            d_prod_denorm.LIQUOR_FLAG                                                                                       AS Liquor_Flag,
-            d_prod_denorm.MSO_BRAND                                                                                         AS Corporate_MSO_Brand,
-            d_prod_denorm.CORPORATE_BRAND_TYPE                                                                              AS Corporate_Brand_Type,
-            d_prod_denorm.PRIVATE_LABEL_TYPE                                                                                AS PrivateLabel_Type,
-            d_prod_denorm.CATEGORY_MANAGER                                                                                  AS Category_Manager_Name,
-            d_prod_denorm.PRIVATE_LABEL_GM                                                                                  AS PrivateLabel_GM,
-            d_prod_denorm.PRIVATE_LABEL_PDM                                                                                 AS PrivateLabel_PDM,
-            d_prod_denorm.PDM_CODE                                                                                          AS PrivateLabel_PDM_Code,
-            d_prod_denorm.CATEGORY_MANAGER_CODE01                                                                           AS Category_Manager,
-            d_prod_denorm.SEGMENT_GM01                                                                                      AS Segment_Head_of_Trade,
-            d_prod_denorm.SEGMENT_HOM01                                                                                     AS Segment_Trading_Manager,
-            d_prod_denorm.GENERAL_MANAGER_NM01                                                                              AS Head_of_Trade,
-            d_prod_denorm.HOM_NM01                                                                                          AS Trading_Manager,
-            d_prod_denorm.FRESH_FLAG                                                                                        AS Fresh_Flag,
-            d_prod_denorm.[BUS_PILLAR_CD]                                                                                   AS Business_Pillar_Code,
-            d_prod_denorm.[PILLAR_STATE_CD]                                                                                 AS Pillar_State_Code,
-            d_prod_denorm.[PRODUCT_PACK_QTY]                                                                                AS Product_Pack_Qty,
+            d_prod_denorm.product_desc                                                                                      AS PRODUCT_DESCRIPTION,
+            d_prod_denorm.active_flag                                                                                       AS Active_Flag,
+            d_prod_denorm.item_type_cd                                                                                      AS Product_Type_Code,
+            d_prod_denorm.item_type_desc                                                                                    AS Product_Type_Description,
+            d_prod_denorm.corporate_brand_cd                                                                                AS Private_Label_Code,
+            d_prod_denorm.corporate_brand_dsc                                                                               AS Private_Label_Description,
+            d_prod_denorm.msc_sub_comm_cd                                                                                   AS MSC_Sub_Commodity_Code,
+            d_prod_denorm.msc_sub_comm_nm                                                                                   AS MSC_Sub_Commodity_Name,
+            d_prod_denorm.msc_commodity_cd                                                                                  AS MSC_Commodity_Code,
+            d_prod_denorm.msc_commodity_nm                                                                                  AS MSC_Commodity_Name,
+            d_prod_denorm.msc_category_cd                                                                                   AS MSC_Category_Code,
+            d_prod_denorm.msc_category_nm                                                                                   AS MSC_Category_Name,
+            d_prod_denorm.msc_section_cd                                                                                    AS MSC_Section_Code,
+            d_prod_denorm.msc_section_nm                                                                                    AS MSC_Section_Name,
+            d_prod_denorm.msc_dept_cd_orig                                                                                  AS MSC_Dept_Code,
+            d_prod_denorm.msc_dept_nm_orig                                                                                  AS MSC_Dept_Name,
+            d_prod_denorm.sub_range_cd                                                                                      AS Sub_Range_Code,
+            d_prod_denorm.sub_range_nm                                                                                      AS Sub_Range_Name,
+            d_prod_denorm.tobacco_flag                                                                                      AS Tobacco_Flag,
+            d_prod_denorm.liquor_flag                                                                                       AS Liquor_Flag,
+            d_prod_denorm.mso_brand                                                                                         AS Corporate_MSO_Brand,
+            d_prod_denorm.corporate_brand_type                                                                              AS Corporate_Brand_Type,
+            d_prod_denorm.private_label_type                                                                                AS PrivateLabel_Type,
+            d_prod_denorm.category_manager                                                                                  AS Category_Manager_Name,
+            d_prod_denorm.private_label_gm                                                                                  AS PrivateLabel_GM,
+            d_prod_denorm.private_label_pdm                                                                                 AS PrivateLabel_PDM,
+            d_prod_denorm.pdm_code                                                                                          AS PrivateLabel_PDM_Code,
+            d_prod_denorm.category_manager_code01                                                                           AS Category_Manager,
+            d_prod_denorm.segment_gm01                                                                                      AS Segment_Head_of_Trade,
+            d_prod_denorm.segment_hom01                                                                                     AS Segment_Trading_Manager,
+            d_prod_denorm.general_manager_nm01                                                                              AS Head_of_Trade,
+            d_prod_denorm.hom_nm01                                                                                          AS Trading_Manager,
+            d_prod_denorm.fresh_flag                                                                                        AS Fresh_Flag,
+            d_prod_denorm.bus_pillar_cd                                                                                     AS Business_Pillar_Code,
+            d_prod_denorm.pillar_state_cd                                                                                   AS Pillar_State_Code,
+            d_prod_denorm.product_pack_qty                                                                                  AS Product_Pack_Qty,
             -- product                      
             d_prod.brch_num                                                                                                 AS Branch_Number,
             -- denorm                       
-            d_prod_denorm.PRODUCT_STATUS_FLG                                                                                AS Product_Status_Flg,
-            d_prod_denorm.PRODUCT_GRADE                                                                                     AS Product_Grade,
+            d_prod_denorm.product_status_flg                                                                                AS Product_Status_Flg,
+            d_prod_denorm.product_grade                                                                                     AS Product_Grade,
             -- product                      
             d_prod.stocked_item_ind                                                                                         AS [Distribution Method],
             d_prod.order_split_category_cd                                                                                  AS [Split Category Flag],
@@ -133,9 +133,9 @@ FROM
             d_prod.product_status_branch_cd                                                                                 AS [Product Status Branch Code],
             d_prod.product_pack_qty                                                                                         AS [Retail Pack Size],
             -- denorm                       
-            d_prod_denorm.CATCH_WEIGHT_IND                                                                                  AS [Catch Weight Item Flag],
-            d_prod_denorm.RANDOM_WEIGHT_IND                                                                                 AS [Random Weight Item Flag],
-            d_prod_denorm.CDS_ITEM_IND                                                                                      AS [CDS Item Flag],
+            d_prod_denorm.catch_weight_ind                                                                                  AS [Catch Weight Item Flag],
+            d_prod_denorm.random_weight_ind                                                                                 AS [Random Weight Item Flag],
+            d_prod_denorm.cds_item_ind                                                                                      AS [CDS Item Flag],
             -- product                      
             d_prod.order_split_category_cd                                                                                  AS [OSC Code],
             d_prod.contract_bottler_flg                                                                                     AS Contract_Bottler_Flag,
@@ -158,13 +158,13 @@ FROM
             d_prod.brand_nm                                                                                                 AS [Item Brand],
             d_prod.customs_excise_cd                                                                                        AS [Customs Excise],
             d_prod.under_bond_ind                                                                                           AS [Under Bond],
-            d_prod.[wet_applicable_ind]                                                                                     AS WET,
-            d_prod.[gst_applicable_ind]                                                                                     AS GST,
-            d_prod_denorm.[PROD_MAT_CD]                                                                                     AS PROD_MAT_CD,
-            d_prod_denorm.[PROD_MAT_CD]                                                                                     AS [Product Material Code],
+            d_prod.wet_applicable_ind                                                                                       AS WET,
+            d_prod.gst_applicable_ind                                                                                       AS GST,
+            d_prod_denorm.prod_mat_cd                                                                                       AS PROD_MAT_CD,
+            d_prod_denorm.prod_mat_nm                                                                                       AS [Product Material Code],
             d_prod.[consumer_unit_qty]                                                                                      AS [Cons Unit Per Trade Unit],
-            d_mang.PRODUCT_MANAGER_CD                                                                                       AS STATE_CATEGORY_MANAGER_CD,
-            d_mang.PRODUCT_MANAGER_NM                                                                                       AS STATE_CATEGORY_MANAGER_NM,
+            d_mang.product_manager_cd                                                                                       AS STATE_CATEGORY_MANAGER_CD,
+            d_mang.product_manager_nm                                                                                       AS STATE_CATEGORY_MANAGER_NM,
             (d_prod.[product_pack_qty] * COALESCE(k48.item_master_pack,1))                                                  AS Units_Per_Outer,
             (d_prod.[product_pack_qty] * COALESCE(k48.item_master_pack,1) * d_prod.[supplier_ti])                           AS Units_Per_Layer,
             (d_prod.[product_pack_qty] * COALESCE(k48.item_master_pack,1) * d_prod.[supplier_ti] * d_prod.[supplier_hi])    AS Units_Per_Pallet,
@@ -178,28 +178,28 @@ FROM
             k48.soh_case_qty                                                                                                AS SOH_CASE_QTY,
             k48.soh_unit_qty                                                                                                AS SOH,
             CASE  
-                WHEN d_prod_denorm.MSC_CATEGORY_CD IN ('-','-1','-2') THEN -1 
-                WHEN d_prod_denorm.MSC_SECTION_CD IN ('-','-1','-2') THEN -1  
-                ELSE CONCAT(d_prod_denorm.MSC_SECTION_CD,d_prod_denorm.MSC_CATEGORY_CD) 
+                WHEN d_prod_denorm.msc_category_cd IN ('-','-1','-2') THEN -1 
+                WHEN d_prod_denorm.msc_section_cd IN ('-','-1','-2') THEN -1  
+                ELSE CONCAT(d_prod_denorm.msc_section_cd,d_prod_denorm.msc_category_cd) 
             END                                                                                                             AS Portfolio_key,
             CASE  
-                WHEN d_prod_denorm.MSC_CATEGORY_CD IN ('-','-1','-2') THEN -1 
-                WHEN d_prod_denorm.MSC_SECTION_CD IN ('-','-1','-2') THEN -1  
-                ELSE CONCAT(d_prod.[brch_num],d_prod_denorm.MSC_SECTION_CD,d_prod_denorm.MSC_CATEGORY_CD) 
+                WHEN d_prod_denorm.msc_category_cd IN ('-','-1','-2') THEN -1 
+                WHEN d_prod_denorm.msc_section_cd IN ('-','-1','-2') THEN -1  
+                ELSE CONCAT(d_prod.[brch_num],d_prod_denorm.msc_section_cd,d_prod_denorm.msc_category_cd) 
             END                                                                                                             AS LocChamberCapacity_key,
-            CONCAT(d_mang.PRODUCT_MANAGER_CD,' - ',d_mang.PRODUCT_MANAGER_NM) AS [State_Category_Manager_Code_Name],
+            CONCAT(d_mang.product_manager_cd,' - ',d_mang.product_manager_nm) AS [State_Category_Manager_Code_Name],
             ROW_NUMBER() OVER (PARTITION BY d_prod.[product_cd], d_prod.[brch_num] ORDER BY d_prod.created_dt DESC)         AS row_chk
         FROM 
             {{ source('lh_cdm_cmn', 'dim_item') }} d_prod
-            INNER JOIN {{ source('lh_cdm_cmn', 'HANA_DIM_PRODUCT_DENORM') }} d_prod_denorm
-                ON d_prod.item_sk = d_prod_denorm.PRODUCT_SK
-            LEFT JOIN {{ source('lh_cdm_dmplan', 'HANA_DIM_PRODUCT_MANAGER') }} d_mang -- needs changing, temp fix to build PRODUCT_MANAGER into dmplan as not in cdm_cmn at the moment
-                ON d_prod.state_category_manager_sk = d_mang.PRODUCT_MANAGER_SK
+            INNER JOIN {{ source('lh_cdm_cmn', 'dim_product_denorm') }} d_prod_denorm
+                ON d_prod.item_sk = d_prod_denorm.product_sk
+            LEFT JOIN {{ source('lh_cdm_dmplan', 'dim_product_manager') }} d_mang -- needs changing, temp fix to build PRODUCT_MANAGER into dmplan as not in cdm_cmn at the moment
+                ON d_prod.state_category_manager_sk = d_mang.product_manager_sk
             LEFT JOIN {{ source('lh_cdm_cmn', 'ref_itemcritical_fields') }} k48
                 ON d_prod.item_sk = k48.product_sk
         WHERE 
             d_prod.[brch_num] NOT IN ('S01','S02')
-            AND d_prod_denorm.[BUS_PILLAR_CD] IN ('IGA','CCC','CSD','ALM')
+            AND d_prod_denorm.[bus_pillar_cd] IN ('IGA','CCC','CSD','ALM')
     ) l1
 ) prod
 LEFT JOIN
