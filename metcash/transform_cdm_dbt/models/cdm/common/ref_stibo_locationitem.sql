@@ -32,7 +32,10 @@ SELECT
     attr_item_inner_pack_mat,
     attr_item_outer_pack_form,
     attr_item_outer_pack_mat,
-    attr_targetinstoredate,
+    CASE 
+        WHEN attr_targetinstoredate < '1900-01-01' THEN DATE('1900-01-01') -- Ancient timestamps in this field example '0020-10-30'
+        ELSE attr_targetinstoredate
+    END AS attr_targetinstoredate,
     attr_underbondproduct_ind,
     attr_masterbuyingpack,
     attr_isgs1item,
