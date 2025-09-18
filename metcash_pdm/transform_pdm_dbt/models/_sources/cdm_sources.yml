@@ -14,6 +14,12 @@ sources:
       - name: dim_item
       - name: dim_employee
       - name: dim_product_denorm
+      - name: dim_item_cat_denorm
+      - name: dim_item_denorm
+      - name: dim_item_denorm_cds_audit
+      - name: ref_pe_ffjitmbp_itm_whs_bal
+      - name: ref_stibo_corporateitem
+      - name: ref_stibo_locationitem
 
 
   - name: lh_cdm_invtry
