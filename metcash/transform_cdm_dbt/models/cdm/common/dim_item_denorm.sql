@@ -46,7 +46,7 @@ category_manager AS (
         dpm.general_manager_nm,
         dpm.head_of_merchandise_nm
     FROM dim_product_manager dpm
-    LEFT OUTER JOIN dim_pmg_cd dpc
+    LEFT JOIN dim_pmg_cd dpc
         ON dpm.product_manager_group_cd = dpc.product_manager_group_cd
 ),
 
@@ -58,7 +58,7 @@ product_manager AS (
         dpm.product_manager_group_cd AS pdm_code,
         LPAD(dpm.product_manager_group_cd, 10, '0') AS pdm_code01
     FROM dim_product_manager dpm
-    LEFT OUTER JOIN dim_pmg_cd dpc
+    LEFT JOIN dim_pmg_cd dpc
         ON dpm.product_manager_group_cd = dpc.product_manager_group_cd
 )
 
@@ -295,11 +295,11 @@ SELECT
             ELSE dcb.corporate_brand_type
     END AS private_label_type */
 FROM dim_item dp
-LEFT OUTER JOIN category_manager dcm
+LEFT JOIN category_manager dcm
     ON dp.national_category_manager_sk = dcm.product_manager_sk
-LEFT OUTER JOIN product_manager dpc
+LEFT JOIN product_manager dpc
     ON dp.pdm_category_manager_sk = dpc.product_manager_sk
 /* 
-LEFT OUTER JOIN dim_corporate_brand dcb
+LEFT JOIN dim_corporate_brand dcb
 ON dp.corporate_brand_cd = dcb.corporate_brand_cd 
 */
