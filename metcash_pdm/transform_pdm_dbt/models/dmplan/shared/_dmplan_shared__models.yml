@@ -73,6 +73,7 @@ models:
               - DmdUnit
               - FCSTDATE
               - STARTDATE
+              - CreatedDt
   - name: fct_orderskudctodc
     data_tests:
       - dbt_utils.unique_combination_of_columns:
@@ -102,6 +103,7 @@ models:
               - LOC
               - StartDate
               - ProcessDate
+              - UpdatedDt
   - name: fct_skuprojections_weekly
     data_tests:
       - dbt_utils.unique_combination_of_columns:
@@ -111,6 +113,7 @@ models:
               - LOC
               - StartDate
               - ProcessDate
+              - UpdatedDt
   - name: fct_skuspecifications
     data_tests:
       - dbt_utils.unique_combination_of_columns:
@@ -119,6 +122,7 @@ models:
               - ProcessDate
               - Loc
               - Item
+              - UpdatedDt
   - name: fct_sourcingspecifications
     data_tests:
       - dbt_utils.unique_combination_of_columns:
@@ -128,6 +132,7 @@ models:
               - Product
               - Source
               - Dest
+              - CreatedDt
 
   # views
   - name: dim_product_v

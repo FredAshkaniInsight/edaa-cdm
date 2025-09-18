@@ -1,6 +1,8 @@
 {{
     config(
-        materialized = 'table',
+        materialized = 'incremental',
+        incremental_strategy = 'merge',
+        unique_key = ['loadid', 'item', 'source', 'dest', 'createdate']
     )
 }}
 

@@ -1,9 +1,10 @@
 {{
     config(
-        materialized = 'table',
+        materialized = 'incremental',
+        incremental_strategy = 'merge',
+        unique_key = ['item', 'loc', 'startdate', 'processdate', 'updateddt']
     )
 }}
-
 SELECT
     Source_SK            AS source_sk,
     Product_sk           AS product_sk,

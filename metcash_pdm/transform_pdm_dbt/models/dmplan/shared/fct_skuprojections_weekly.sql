@@ -69,7 +69,7 @@ WITH d AS (
         CEILING(b.totsupply / NULLIF(pv.Units_Per_Pallet, 0))                                   AS TotSupply_Pallets,
 
         b.createddt                                                                             AS CreatedDt,
-        b.updateddt                                                                             AS UpdatedDT
+        b.updateddt                                                                             AS UpdatedDt
 
 
 

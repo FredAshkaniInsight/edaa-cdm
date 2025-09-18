@@ -1,13 +1,13 @@
 WITH b AS (
     SELECT L1.*,
     CASE 
-        WHEN [RawSystemSoq] + [UserSoqOverride] + [Soq] = 0 
+        WHEN [rawsystemsoq] + [usersoqoverride] + [soq] = 0 
             THEN 'NOT REQUIRED'
-        WHEN [RawSystemSoq] = 0 AND [UserSoqOverride] = 0 AND [Soq] > 0 
+        WHEN [rawsystemsoq] = 0 AND [usersoqoverride] = 0 AND [soq] > 0 
             THEN 'BUILT TO MOQ'
-		WHEN [ApprovalStatus] = 1 
+		WHEN [approvalstatus] = 1 
             THEN 'SOQ NOT ORDER'
-        WHEN [RawSystemSoq] > 0 AND ([UserSoqOverride] = [Soq] OR [UserSoqOverride] > 0) 
+        WHEN [rawsystemsoq] > 0 AND ([usersoqoverride] = [soq] OR [usersoqoverride] > 0) 
             THEN 'SOQ CHANGED'
         ELSE 'NO CHANGE' 
     END AS SOQ_Changes

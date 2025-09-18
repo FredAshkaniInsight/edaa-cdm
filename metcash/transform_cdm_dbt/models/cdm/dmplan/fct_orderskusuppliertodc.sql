@@ -1,9 +1,10 @@
 {{
     config(
-        materialized = 'table',
+        materialized = 'incremental',
+        incremental_strategy = 'merge',
+        unique_key = ['loadid', 'item', 'source', 'loc', 'createdate']
     )
 }}
-
 SELECT
     Location_sk      AS location_sk,
     Product_sk       AS product_sk,

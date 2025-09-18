@@ -29,7 +29,7 @@ WITH base AS (
         ELSE 'Y' 
     END                                                                           AS [PROMO IND],
     CASE 
-      WHEN marketactvity = 0 
+      WHEN marketactivity = 0 
         THEN 'N' 
         ELSE 'Y' 
     END                                                                           AS [Planner Adj IND],

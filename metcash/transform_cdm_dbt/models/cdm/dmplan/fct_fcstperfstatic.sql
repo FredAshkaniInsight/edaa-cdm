@@ -1,9 +1,10 @@
 {{
     config(
-        materialized = 'table',
+        materialized = 'incremental',
+        incremental_strategy = 'merge',
+        unique_key = ['dmdunit', 'dmdgroup', 'loc', 'model', 'fcstdate', 'startdate']
     )
 }}
-
 SELECT
     Product_sk       AS product_sk,
     Location_sk      AS location_sk,
