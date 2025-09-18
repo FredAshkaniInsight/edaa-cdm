@@ -22,8 +22,6 @@ sources:
       - name: ALM_DW_FCT_DAILY_BUDGET_ALLOC
       - name: ALM_DW_FCT_DAILY_FORECAST_ALLOC
       - name: HANA_FCT_INVENTORY_FIN
-
-
       - name: Ref_STIBO_LocationItem
       - name: Ref_STIBO_CorporateItem
       - name: SRC_PE_FFJITMBP_ITM_WHS_BAL
