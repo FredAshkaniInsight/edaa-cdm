@@ -19,6 +19,7 @@ clean-targets:
 vars:
   source_system_cd_d365: 20
   platform_created_by_default: "'MANUAL'"
+  effective_end_date_default: "'9999-12-31'"
 
 models:
   transform_cdm_dbt:
