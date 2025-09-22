@@ -94,4 +94,4 @@ LEFT JOIN existing_data ed ON id.location_sk = ed.location_sk
     AND id.dataarea_id = ed.dataarea_id
     AND id.branch_num = ed.branch_num
     AND id.active_flag = ed.active_flag
-WHERE id.action_type != 'NOCHANGE'
+WHERE id.action_type <> 'NOCHANGE'
