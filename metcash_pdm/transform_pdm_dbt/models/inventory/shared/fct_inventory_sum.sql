@@ -1,4 +1,5 @@
 SELECT
+    pk_hash_sk                          AS [PK_HASH_SK],
     date_sk                             AS [DATE_SK],
     location_sk                         AS [LOCATION_SK],
     ivts.item_sk                        AS [ITEM_SK],
