@@ -49,4 +49,4 @@ sources:
     database: lh_sc_cdm_margin
     schema: dbo
     tables:
-      - name: fct_inventory_orders
+      - name: fct_transfer_orders

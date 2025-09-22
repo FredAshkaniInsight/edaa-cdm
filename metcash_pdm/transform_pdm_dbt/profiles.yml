@@ -5,8 +5,8 @@ transform_pdm_dbt:
       authentication: CLI
       type: fabric
       driver: ODBC Driver 18 for SQL Server
-      server: n73iwtqcrmsuxhc2rls3uf5zge-qvgly5qlnoyenmcidurlule6ya.datawarehouse.fabric.microsoft.com
-      database: wh_pdm
+      server: n73iwtqcrmsuxhc2rls3uf5zge-dejq5qwgtcjubdisgsgkfnmjoq.datawarehouse.fabric.microsoft.com
+      database: wh_pdm_food
       port: 1433
       schema: dbo
       threads: 5

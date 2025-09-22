@@ -1,9 +1,9 @@
 version: 2
 
 models:
-  - name: fct_inventory_orders
+  - name: fct_transfer_orders
     columns:
-      - name: PK_HASH_SK
+      - name: pk_hash_sk
         tests:
           - unique
           - not_null

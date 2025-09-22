@@ -28,27 +28,27 @@
     },
     {
       "name": "lh_cdm_workspace_id",
-      "value": "76bc4c85-6b0b-46b0-b048-1d22ba2c9ec0"
+      "value": "59610d23-1a5b-47f7-a925-2beae4f7a7d8"
     },
     {
       "name": "lh_cdm_cmn_lakehouse_id",
-      "value": "f0185cb0-56a1-414a-9f82-aa54074b4e2e"
+      "value": "80592e42-525a-4899-9490-5fd1eeb0a95d"
     },
     {
       "name": "lh_cdm_dmplan_lakehouse_id",
-      "value": "c2a0a6a0-7a98-452e-bc3a-b9d5ce1708c0"
+      "value": "07ac1aa7-6511-4fab-a158-7877d856f71a"
     },
     {
       "name": "lh_cdm_invtry_lakehouse_id",
-      "value": "e2413256-21cd-41af-971a-7bbe6b95a9f4"
+      "value": "432315ad-4ca8-4eec-824a-53e4c1ae442f"
     },
     {
       "name": "lh_cdm_margin_lakehouse_id",
-      "value": "85cce512-a266-48fb-9dee-0a0ea74acf8e"
+      "value": "460d1a6f-5238-4925-bf32-5602a6002d09"
     },
     {
       "name": "lh_cdm_purch_lakehouse_id",
-      "value": "2f5173f3-9a01-400b-88f0-bc834aebfd98"
+      "value": "ca3ba8d7-6cae-4891-8b11-2f0169120f7f"
     },
     {
       "name": "wh_pdm_name",

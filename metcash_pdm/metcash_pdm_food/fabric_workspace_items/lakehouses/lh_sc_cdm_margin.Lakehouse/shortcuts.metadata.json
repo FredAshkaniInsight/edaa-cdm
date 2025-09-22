@@ -46,5 +46,17 @@
         "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
       }
     } 
+  },
+  {
+    "name": "fct_transfer_orders",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/fct_transfer_orders",
+        "itemId": "$(/**/var_lib/lh_cdm_margin_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    } 
   }
 ]
