@@ -86,7 +86,7 @@ SELECT
     dp.fp_retail_product_category_cd,
     CASE
         WHEN 
-            dp.retail_department_cd = '05' AND dp.brch_num LIKE 'S0%' 
+            dp.retail_department_cd = '05' AND dp.brch_num LIKE 'S0%%' 
             THEN 'Tobacco'
         WHEN 
             UPPER(dp.msc_section_nm) = 'TOBACCO' 
@@ -95,7 +95,7 @@ SELECT
     END AS tobacco_flag,
     CASE
         WHEN 
-            dp.retail_department_cd = '06' AND dp.brch_num LIKE 'S0%' 
+            dp.retail_department_cd = '06' AND dp.brch_num LIKE 'S0%%' 
             THEN 'Liquor'
         WHEN 
             UPPER(dp.msc_section_nm) = 'LIQUOR' 

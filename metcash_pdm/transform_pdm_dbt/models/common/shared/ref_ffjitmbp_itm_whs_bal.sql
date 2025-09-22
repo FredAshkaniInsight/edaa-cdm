@@ -28,4 +28,4 @@ SELECT
     source_extract_dtm,
     is_delete_flag,
     is_current_flag
-FROM {{ source('lh_cdm_cmn', 'ref_pe_ffjitmbp_itm_whs_bal') }}
+FROM {{ source('lh_cdm_cmn', 'ref_ffjitmbp_itm_whs_bal') }}

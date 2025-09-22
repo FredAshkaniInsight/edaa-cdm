@@ -39,8 +39,7 @@
 
 # CELL ********************
 
-!pip install dbt
-!pip install git+https://github.com/Insight-Services-APAC/APAC-Capability-DAI-DbtFabric
+!pip install -r /lakehouse/default/Files/transform_pdm_dbt/requirements.txt
 
 # METADATA ********************
 
