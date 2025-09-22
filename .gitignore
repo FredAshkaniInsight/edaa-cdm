@@ -16,6 +16,7 @@ metcash/metadata/
 platform_manifest_*.yml
 .user.yml
 local.yml
+_profiles.yml
 
 # Python
 __pycache__/
