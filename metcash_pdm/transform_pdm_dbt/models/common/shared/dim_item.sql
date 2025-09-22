@@ -1,11 +1,11 @@
 SELECT
     item_sk                       as [ITEM_SK],
     product_cd                    as [Item ID],
-    null                          as [Division ID],
+    bus_pillar_cd                 as [Division ID],
     pillar_state_cd               as [State Code],
     brch_num                      as [Warehouse ID],
     product_desc                  as [Item Desc],
-    null                          as [Item Brand],
+    brand_nm                      as [Item Brand],
     msc_section_cd                as [Section Code],
     msc_section_nm                as [Section Desc],
     msc_dept_cd                   as [Department Code],
