@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: fct_transfer_orders
+  - name: fct_inventory_orders
     columns:
       - name: PK_HASH_SK
         tests:
