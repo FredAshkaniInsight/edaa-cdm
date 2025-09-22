@@ -76,6 +76,7 @@ on_order_full_case                            AS [On Order Full Case],
 '' AS [Weeks Cover Demand],                    -- Iteration 2 
 '' AS [Weeks Cover Sales],                     -- Iteration 2 
 on_hand_full_cases                           AS [On Hand Full Cases],
+'' AS [Reserv GSR],                            -- Iteration 2
 ivts.created_dt                              AS [CREATED_DT],
 ivts.updated_dt                              AS [UPDATED_DT],
 ivts.created_by                              AS [CREATED_BY],
