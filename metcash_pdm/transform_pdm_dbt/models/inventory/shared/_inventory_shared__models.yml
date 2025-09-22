@@ -7,3 +7,21 @@ models:
         tests:
           - unique
           - not_null
+  - name: fct_inventory_fin
+    columns:
+      - name: pk_hash_sk
+        tests:
+          - unique
+          - not_null
+  - name: fct_inventory_sum
+    columns:
+      - name: pk_hash_sk
+        tests:
+          - unique
+          - not_null
+  - name: fct_inventory_trans
+    columns:
+      - name: pk_hash_sk
+        tests:
+          - unique
+          - not_null

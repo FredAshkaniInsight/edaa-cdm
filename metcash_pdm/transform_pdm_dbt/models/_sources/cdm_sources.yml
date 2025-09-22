@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: lh_cdm_cmn
-    database: lh_sc_cdm_cmn
+    database: lh_cdm_cmn
     schema: dbo
     tables:
       - name: dim_location
@@ -23,10 +23,13 @@ sources:
 
 
   - name: lh_cdm_invtry
-    database: lh_sc_cdm_invtry
+    database: lh_cdm_invtry
     schema: dbo
     tables:
       - name: fct_inventory_opn
+      - name: fct_inventory_fin
+      - name: fct_inventory_sum
+      - name: fct_inventory_trans
 
   - name: lh_cdm_dmplan
     database: lh_cdm_dmplan
@@ -36,7 +39,7 @@ sources:
 
 
   - name: lh_cdm_purch
-    database: lh_sc_cdm_purch
+    database: lh_cdm_purch
     schema: dbo
     tables:
       - name: fct_purchase_asns

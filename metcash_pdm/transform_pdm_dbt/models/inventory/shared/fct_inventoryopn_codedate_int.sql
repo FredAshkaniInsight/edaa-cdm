@@ -1,8 +1,3 @@
-{{
-    config(
-        enabled = false
-    )
-}}
 WITH ex1 AS (
     SELECT ProcessDate, StartDate
     FROM (
