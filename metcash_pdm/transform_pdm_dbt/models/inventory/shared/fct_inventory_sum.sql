@@ -70,7 +70,7 @@ total_sticks AS [TotalCigSleeveContents],
 on_order_value AS [On Order Value],
 '' AS [Average Weekly Sales],                  -- Iteration 2       
 '' AS [Inventory Turns],                       -- Iteration 2
-'' AS [Out Of Stock Days],                    
+'' AS [Out Of Stock Days],                      -- Iteration 2      
 on_order_full_case                            AS [On Order Full Case],
 '' AS [Weeks Cover],                           -- Iteration 2 
 '' AS [Weeks Cover Demand],                    -- Iteration 2 

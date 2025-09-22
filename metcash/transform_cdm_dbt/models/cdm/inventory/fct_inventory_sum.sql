@@ -124,7 +124,7 @@ FROM (
         SUM(ivts.onorder) * MAX(gbp.price)                          AS on_order_value,
         (SUM(ivts.physicalinvent) %% MAX(i.item_pack)) * MAX(mt.cigsleevecontents)  AS total_sticks,
         SUM(ivts.onorder) / MAX(i.item_pack)                        AS on_order_full_case,
-        CAST(SUM(ivts.physicalinvent) / MAX(i.item_pack) AS INT)    AS on_hand_full_cases        
+        CAST(SUM(ivts.physicalinvent) / MAX(i.item_pack) AS INT)    AS on_hand_full_cases     
     FROM inventsum_cte ivts
     LEFT JOIN dim_item_cte i
            ON i.brch_num    = ivts.inventlocationid
