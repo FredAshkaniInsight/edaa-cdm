@@ -80,7 +80,6 @@ sources:
       - name: taxtable
       - name: taxdata
       - name: inventitembarcode
-      - name: metvendaccount
       - name: ecoresproducttranslation
       - name: ecoresproductcategory
       - name: ecorescategory
@@ -108,5 +107,17 @@ sources:
       - name: whsinventtransferline
       - name: metinventtransferline 
       - name: pdscatchweightitem
-      - name: inventtransorigin
+      - name: salestable
+      - name: salesline
+      - name: custinvoicejour
+      - name: custinvoicetrans
+      - name: custpackingsliptrans
+      - name: markuptrans
+      - name: metsalesline
+      - name: metsalestable
+      - name: taxtrans
+      - name: inventsum
+      - name: gupitembaseprice
       - name: inventtrans
+      - name: inventtransorigin
+
