@@ -30,7 +30,7 @@ SELECT
     CASE
         WHEN i.item_pack = 0 THEN 0
         ELSE i.standard_cost_per_retailer_case / i.item_pack
-    END                                 AS [cost_for_units],
+    END                                 AS [Cost For Units],
     qty_stock_on_hand_in_broken_cases * 
     CASE
         WHEN i.item_pack = 0 THEN 0
@@ -64,14 +64,14 @@ SELECT
             ELSE i.standard_cost_per_retailer_case / i.item_pack
         END)
     ELSE 0
-END                                    AS [Negative SOH Unit Value],
+END                                           AS [Negative SOH Unit Value],
 (total_stock_on_hand_in_units  / i.item_pack) * i.standard_cost_per_retailer_case AS [Stock on Hand Value],
-total_sticks AS [TotalCigSleeveContents],  
-on_order_value AS [On Order Value],
+total_sticks                                 AS [TotalCigSleeveContents],  
+on_order_value                               AS [On Order Value],
 '' AS [Average Weekly Sales],                  -- Iteration 2       
 '' AS [Inventory Turns],                       -- Iteration 2
 '' AS [Out Of Stock Days],                      -- Iteration 2      
-on_order_full_case                            AS [On Order Full Case],
+on_order_full_case                           AS [On Order Full Case],
 '' AS [Weeks Cover],                           -- Iteration 2 
 '' AS [Weeks Cover Demand],                    -- Iteration 2 
 '' AS [Weeks Cover Sales],                     -- Iteration 2 
