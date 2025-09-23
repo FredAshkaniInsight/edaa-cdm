@@ -34,5 +34,3 @@ models:
         +schema: lh_cdm_invtry
       margin:
         +schema: lh_cdm_margin
-      sales:
-        +schema: lh_cdm_sales
