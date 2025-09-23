@@ -45,6 +45,15 @@ models:
         shared:
           +tags: ["shared"]
 
+      margin:
+        +schema: margin
+        alm:
+          +tags: ["alm"]
+        food:
+          +tags: ["food"]
+        shared:
+          +tags: ["shared"]
+
 flags:
   warn_error_options:
     silence:
