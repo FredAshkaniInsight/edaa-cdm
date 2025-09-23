@@ -22,3 +22,11 @@ sources:
       - name: ALM_DW_FCT_DAILY_BUDGET_ALLOC
       - name: ALM_DW_FCT_DAILY_FORECAST_ALLOC
       - name: HANA_FCT_INVENTORY_FIN
+      - name: Ref_STIBO_LocationItem
+      - name: Ref_STIBO_CorporateItem
+      - name: SRC_PE_FFJITMBP_ITM_WHS_BAL
+      - name: DIM_PRODUCT_CATEGORY
+      - name: HANA_DIM_PRODUCT_DISTRIBUTION
+      - name: HANA_DIM_PRODUCT_ALM_DENORM
+      - name: HANA_DIM_PRODUCT_CAT_DENORM
+      - name: DIM_PRODUCT_DENORM_CDS_AUDIT

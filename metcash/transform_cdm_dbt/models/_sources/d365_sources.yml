@@ -107,8 +107,6 @@ sources:
       - name: whsinventtransferline
       - name: metinventtransferline 
       - name: pdscatchweightitem
-      - name: inventtransorigin
-      - name: inventtrans
       - name: salestable
       - name: salesline
       - name: custinvoicejour

@@ -94,5 +94,113 @@
         "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
       }
     }
+  },
+  {
+    "name": "dim_item_cat_denorm",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dim_item_cat_denorm",
+        "itemId": "$(/**/var_lib/lh_cdm_cmn_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "dim_item_denorm",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dim_item_denorm",
+        "itemId": "$(/**/var_lib/lh_cdm_cmn_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "dim_item_denorm_cds_audit",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dim_item_denorm_cds_audit",
+        "itemId": "$(/**/var_lib/lh_cdm_cmn_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "ref_ffjitmbp_itm_whs_bal",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/ref_ffjitmbp_itm_whs_bal",
+        "itemId": "$(/**/var_lib/lh_cdm_cmn_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "ref_stibo_corporateitem",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/ref_stibo_corporateitem",
+        "itemId": "$(/**/var_lib/lh_cdm_cmn_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "ref_stibo_locationitem",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/ref_stibo_locationitem",
+        "itemId": "$(/**/var_lib/lh_cdm_cmn_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "dim_product_manager",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dim_product_manager",
+        "itemId": "$(/**/var_lib/lh_cdm_cmn_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "dim_product_category",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dim_product_category",
+        "itemId": "$(/**/var_lib/lh_cdm_cmn_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "dim_product_distribution",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dim_product_distribution",
+        "itemId": "$(/**/var_lib/lh_cdm_cmn_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    }
   }
 ]

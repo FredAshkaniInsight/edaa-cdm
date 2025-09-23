@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
     "type": "Warehouse",
-    "displayName": "{{wh_demo_display_name}}"
+    "displayName": "wh_pdm_food"
   },
   "config": {
     "version": "2.0",
-    "logicalId": "12345678-1234-5678-9012-123456789abc"
+    "logicalId": "009dd742-9bfa-4edf-96a7-d9d4e968c8c1"
   }
 }
