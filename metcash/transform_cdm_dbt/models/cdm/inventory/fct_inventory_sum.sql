@@ -13,7 +13,7 @@ WITH inventsum_cte AS (
 ),
 metinventtable_cte AS (
     SELECT cigsleevecontents , ivts.*
-      FROM lh_sc_d365.metinventtable m JOIN inventsum_cte ivts
+      FROM {{ source('lh_sc_d365', 'metinventtable') }} m JOIN inventsum_cte ivts
         ON m.itemid = ivts.itemid
        AND m.dataareaid = ivts.dataareaid
      WHERE m.dataareaid IN (1000, 2000)
