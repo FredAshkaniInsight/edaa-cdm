@@ -4,29 +4,45 @@ models:
   - name: dim_location
     columns:
       - name: location_sk
-        data_type: LONG
+        data_type: BIGINT
         tests:
           - not_null
           - unique
       - name: dataarea_id
         data_type: STRING
+      - name: branch_num
+        data_type: STRING
+      - name: branch_long_nm
+        data_type: STRING
+      - name: branch_short_nm
+        data_type: STRING
+      - name: mn_company_cd
+        data_type: STRING
+      - name: country_cd
+        data_type: STRING
+      - name: company_cd
+        data_type: STRING
       - name: bus_pillar_cd
         data_type: STRING
       - name: pillar_state_cd
         data_type: STRING
-      - name: branch_num
+      - name: mn_comp_nm
         data_type: STRING
-      - name: branch_short_nm
+      - name: country_nm
         data_type: STRING
-      - name: warehouse_branch_cd
+      - name: country_formal_nm
+        data_type: STRING
+      - name: comp_nm
+        data_type: STRING
+      - name: bus_pillar_nm
+        data_type: STRING
+      - name: pillar_state_num
+        data_type: STRING
+      - name: pillar_state_nm
         data_type: STRING
       - name: division_cd
         data_type: STRING
-      - name: distribution_centre_cd
-        data_type: STRING
-      - name: warehouse_cd
-        data_type: STRING
-      - name: chamber_nm
+      - name: division_nm
         data_type: STRING
       - name: prim_st_line
         data_type: STRING
@@ -38,28 +54,84 @@ models:
         data_type: STRING
       - name: prim_fax_num
         data_type: STRING
-      - name: active_flag
+      - name: second_st_line
+        data_type: STRING
+      - name: second_locy_nm
+        data_type: STRING
+      - name: second_post_cd
+        data_type: STRING
+      - name: second_phone_num
+        data_type: STRING
+      - name: bond_rego_num
         data_type: STRING
       - name: liq_lic_num
+        data_type: STRING
+      - name: trade_stat_cd
+        data_type: STRING
+      - name: grocery_goods_ind
+        data_type: STRING
+      - name: perish_goods_ind
+        data_type: STRING
+      - name: liq_goods_ind
+        data_type: STRING
+      - name: tbco_goods_ind
+        data_type: STRING
+      - name: fresh_goods_ind
+        data_type: STRING
+      - name: gen_mrch_goods_ind
+        data_type: STRING
+      - name: on_line_pos_ind
+        data_type: STRING
+      - name: tbco_lic_num
+        data_type: STRING
+      - name: ccc_reg_zone_cd
+        data_type: STRING
+      - name: ccc_ws_disc_ind
+        data_type: STRING
+      - name: ccc_price_zone_cd
+        data_type: STRING
+      - name: inv_brch_num
+        data_type: STRING
+      - name: warehouse_branch_cd
+        data_type: STRING
+      - name: distribution_centre_cd
+        data_type: STRING
+      - name: warehouse_cd
+        data_type: STRING
+      - name: main_address_country_txt
+        data_type: STRING
+      - name: second_address_country_txt
+        data_type: STRING
+      - name: main_address_state_txt
+        data_type: STRING
+      - name: second_address_state_txt
+        data_type: STRING
+      - name: business_unit_num
+        data_type: STRING
+      - name: conv_branch_num
+        data_type: STRING
+      - name: chamber_nm
         data_type: STRING
       - name: invent_site_id
         data_type: STRING
       - name: warehouse_enabled_flag
-        data_type: BOOLEAN
+        data_type: STRING
       - name: is_ndc_warehouse
-        data_type: BOOLEAN
+        data_type: INT
       - name: is_csd_warehouse
-        data_type: BOOLEAN
-      - name: source_system_cd
+        data_type: INT
+      - name: location_hash_key
         data_type: STRING
       - name: eff_start_dt
         data_type: TIMESTAMP
       - name: eff_end_dt
         data_type: TIMESTAMP
-      - name: is_current
-        data_type: BOOLEAN
-      - name: is_deleted
-        data_type: BOOLEAN
+      - name: active_flag
+        data_type: STRING
+      - name: created_batch_no
+        data_type: BIGINT
+      - name: updated_batch_no
+        data_type: BIGINT
       - name: created_dt
         data_type: TIMESTAMP
       - name: updated_dt
@@ -68,9 +140,9 @@ models:
         data_type: STRING
       - name: updated_by
         data_type: STRING
-      - name: location_hash_key
+      - name: source_system_cd
         data_type: STRING
-      - name: change_hash_key
+      - name: upsert_flag
         data_type: STRING
 
   - name: dim_customer
