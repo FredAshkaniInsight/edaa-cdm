@@ -21,7 +21,13 @@ sources:
       - name: dim_product_distribution
       - name: ref_ffjitmbp_itm_whs_bal
       - name: ref_stibo_corporateitem
-      - name: ref_stibo_locationitem
+      - name: ref_stibo_locationitem      
+      - name: dim_supplier_denorm
+      - name: dim_supplier_stock_controller
+      - name: ref_pe_ffdcstbp
+      - name: dim_customer_alm_denorm
+      - name: dim_customer_denorm
+      - name: dim_customer_denorm_cds_audit
 
 
   - name: lh_cdm_invtry

@@ -2603,3 +2603,1101 @@ models:
         data_type: STRING
       - name: rec_counter
         data_type: BIGINT
+  - name: dim_customer_alm_denorm
+    columns:
+    - name: customer_sk
+      data_type: BIGINT
+    - name: customer_cd
+      data_type: STRING
+    - name: customer_nm
+      data_type: STRING
+    - name: store_id
+      data_type: DECIMAL(38,16)
+    - name: recent_store_nm
+      data_type: STRING
+    - name: administration_state_cd
+      data_type: STRING
+    - name: dsa_commencement
+      data_type: TIMESTAMP
+    - name: dsa_exit_dt
+      data_type: TIMESTAMP
+    - name: exception_type
+      data_type: STRING
+    - name: mso_cd
+      data_type: STRING
+    - name: mso_nm
+      data_type: STRING
+    - name: product_range_type
+      data_type: STRING
+    - name: program_type
+      data_type: STRING
+    - name: rebate_type
+      data_type: STRING
+    - name: retail_smtrs
+      data_type: DECIMAL(38,16)
+    - name: store_channel_cd
+      data_type: STRING
+    - name: store_status_dsc
+      data_type: STRING
+    - name: village_cd
+      data_type: STRING
+    - name: village_dsc
+      data_type: STRING
+    - name: store_smtrs
+      data_type: DECIMAL(38,16)
+    - name: reference_basket
+      data_type: STRING
+    - name: mso
+      data_type: STRING
+    - name: store_channel
+      data_type: STRING
+    - name: dsa_commencement_date
+      data_type: date
+    - name: dsa_exit_date
+      data_type: date
+    - name: bus_pillar_cd
+      data_type: STRING
+    - name: ban_grp_cd
+      data_type: STRING
+    - name: main_address_line_1_txt
+      data_type: STRING
+    - name: main_address_line_2_txt
+      data_type: STRING
+    - name: main_address_suburb_txt
+      data_type: STRING
+    - name: main_address_post_code_txt
+      data_type: STRING
+    - name: main_address_state_txt
+      data_type: STRING
+    - name: bill_to_address_line_1_txt
+      data_type: STRING
+    - name: bill_to_address_line_2_txt
+      data_type: STRING
+    - name: bill_to_address_suburb_txt
+      data_type: STRING
+    - name: bill_to_address_post_code_txt
+      data_type: STRING
+    - name: bill_to_address_state_txt
+      data_type: STRING
+    - name: liq_lic_num
+      data_type: STRING
+    - name: sales_representative_cd
+      data_type: STRING
+    - name: national_banner_group
+      data_type: STRING
+    - name: sales_rep_type
+      data_type: STRING
+    - name: sales_representative_nm
+      data_type: STRING
+    - name: ban_grp_nm
+      data_type: STRING
+    - name: outlet_cd
+      data_type: STRING
+    - name: outlet_nm
+      data_type: STRING
+    - name: crm_banner_group_cd
+      data_type: STRING
+    - name: crm_banner_group_nm
+      data_type: STRING
+    - name: alm_store_image_lvl
+      data_type: STRING
+    - name: alm_store_typ
+      data_type: STRING
+    - name: alm_store_venue_typ
+      data_type: STRING
+    - name: crm_called_non_called
+      data_type: STRING
+    - name: employee_cd
+      data_type: STRING
+    - name: employee_nm
+      data_type: STRING
+    - name: territory_cd
+      data_type: STRING
+    - name: terrirory_nm
+      data_type: STRING
+    - name: reporting_group_cd
+      data_type: STRING
+    - name: reporting_group_nm
+      data_type: STRING
+    - name: alm_banner_group_cd
+      data_type: STRING
+    - name: alm_banner_group_nm
+      data_type: STRING
+    - name: channel_nm
+      data_type: STRING
+    - name: finance_report_sort
+      data_type: int
+    - name: finance_report_group_nm
+      data_type: STRING
+    - name: super_banner_group_cd
+      data_type: STRING
+    - name: super_banner_group_nm
+      data_type: STRING
+    - name: mega_banner_group_cd
+      data_type: STRING
+    - name: mega_banner_group_nm
+      data_type: STRING
+    - name: manager_cd
+      data_type: STRING
+    - name: manager_nm
+      data_type: STRING
+    - name: employee_state_cd
+      data_type: STRING
+    - name: coopers_customer_no
+      data_type: STRING
+    - name: lna_customer_no
+      data_type: STRING
+    - name: cub_customer_no
+      data_type: STRING
+    - name: register_for_key_retail
+      data_type: STRING
+    - name: key_retail_deleted_status
+      data_type: STRING
+    - name: promo_state
+      data_type: STRING
+    - name: beer_doors
+      data_type: INT
+    - name: spirits_bays
+      data_type: INT
+    - name: wine_doors
+      data_type: INT
+    - name: rtds_doors
+      data_type: INT
+    - name: soft_drinks_doors
+      data_type: INT
+    - name: cider_doors
+      data_type: INT
+    - name: beer_exclusion_doors
+      data_type: STRING
+    - name: coolroom
+      data_type: STRING
+    - name: rewards_group
+      data_type: STRING
+    - name: payment_type
+      data_type: STRING
+    - name: key_retail_start_date
+      data_type: date
+    - name: key_retail_end_date
+      data_type: date
+    - name: store_size_sqm
+      data_type: INT
+    - name: promo_price_region
+      data_type: STRING
+    - name: no_pos_kits_required
+      data_type: INT
+    - name: branch_num
+      data_type: STRING
+    - name: status_cd
+      data_type: STRING
+    - name: bill_to_phone_num
+      data_type: STRING
+    - name: bill_to_fax_num
+      data_type: STRING
+    - name: bill_to_mobile_num
+      data_type: STRING
+    - name: bill_to_ar_contact_email
+      data_type: STRING
+    - name: ship_to_ar_contact_email
+      data_type: STRING
+    - name: mdm_mso_cd
+      data_type: STRING
+    - name: company_nm
+      data_type: STRING
+    - name: aus_business_num
+      data_type: STRING
+    - name: legal_mso
+      data_type: STRING
+    - name: legal_entity_id
+      data_type: STRING
+    - name: aus_company_num
+      data_type: STRING
+    - name: debtor_owner_nm
+      data_type: STRING
+    - name: INTernal_flag
+      data_type: STRING
+    - name: customer_INT_branch
+      data_type: STRING
+    - name: customer_channel_cd
+      data_type: STRING
+    - name: customer_channel_nm
+      data_type: STRING
+  - name: dim_customer_denorm_cds_audit
+    columns:
+    - name: customer_sk
+      data_type: BIGINT
+    - name: customer_cd
+      data_type: STRING
+    - name: customer_nm
+      data_type: STRING
+    - name: store_id
+      data_type: INT
+    - name: recent_store_nm
+      data_type: STRING
+    - name: administration_state_cd
+      data_type: STRING
+    - name: dsa_commencement
+      data_type: TIMESTAMP
+    - name: dsa_exit_dt
+      data_type: TIMESTAMP
+    - name: exception_type
+      data_type: STRING
+    - name: mso_cd
+      data_type: STRING
+    - name: mso_nm
+      data_type: STRING
+    - name: product_range_type
+      data_type: STRING
+    - name: program_type
+      data_type: STRING
+    - name: rebate_type
+      data_type: STRING
+    - name: retail_smtrs
+      data_type: DECIMAL(38,16)
+    - name: store_channel_cd
+      data_type: STRING
+    - name: store_status_dsc
+      data_type: STRING
+    - name: village_cd
+      data_type: STRING
+    - name: village_dsc
+      data_type: STRING
+    - name: store_smtrs
+      data_type: DECIMAL(38,16)
+    - name: reference_basket
+      data_type: STRING
+    - name: mso
+      data_type: STRING
+    - name: store_channel
+      data_type: STRING
+    - name: dsa_commencement_date
+      data_type: TIMESTAMP
+    - name: dsa_exit_date
+      data_type: TIMESTAMP
+    - name: bus_pillar_cd
+      data_type: STRING
+    - name: ban_grp_cd
+      data_type: STRING
+    - name: main_address_line_1_txt
+      data_type: STRING
+    - name: main_address_line_2_txt
+      data_type: STRING
+    - name: main_address_suburb_txt
+      data_type: STRING
+    - name: main_address_post_code_txt
+      data_type: STRING
+    - name: main_address_state_txt
+      data_type: STRING
+    - name: bill_to_address_line_1_txt
+      data_type: STRING
+    - name: bill_to_address_line_2_txt
+      data_type: STRING
+    - name: bill_to_address_suburb_txt
+      data_type: STRING
+    - name: bill_to_address_post_code_txt
+      data_type: STRING
+    - name: bill_to_address_state_txt
+      data_type: STRING
+    - name: liq_lic_num
+      data_type: STRING
+    - name: sales_representative_cd
+      data_type: STRING
+    - name: national_banner_group
+      data_type: STRING
+    - name: sales_rep_type
+      data_type: STRING
+    - name: sales_representative_nm
+      data_type: STRING
+    - name: ban_grp_nm
+      data_type: STRING
+    - name: current_cds_state_cd
+      data_type: STRING
+    - name: history_cds_state_cd
+      data_type: STRING
+    - name: cds_include_flg
+      data_type: STRING
+    - name: qld_cds_include_flg
+      data_type: STRING
+    - name: natfin_year_num
+      data_type: INT
+    - name: extract_day_num
+      data_type: INT
+    - name: created_dt
+      data_type: TIMESTAMP
+    - name: wa_cds_include_flg
+      data_type: char
+  - name: dim_customer_denorm
+    columns:
+    - name: customer_sk
+      data_type: BIGINT
+    - name: customer_cd
+      data_type: STRING
+    - name: customer_nm
+      data_type: STRING
+    - name: store_id
+      data_type: DECIMAL(38,16)
+    - name: recent_store_nm
+      data_type: STRING
+    - name: administration_state_cd
+      data_type: STRING
+    - name: exception_type
+      data_type: STRING
+    - name: mso_cd
+      data_type: STRING
+    - name: mso_nm
+      data_type: STRING
+    - name: product_range_type
+      data_type: STRING
+    - name: program_type
+      data_type: STRING
+    - name: rebate_type
+      data_type: STRING
+    - name: retail_smtrs
+      data_type: DECIMAL(38,16)
+    - name: store_channel_cd
+      data_type: STRING
+    - name: store_status_dsc
+      data_type: STRING
+    - name: village_cd
+      data_type: STRING
+    - name: village_dsc
+      data_type: STRING
+    - name: store_smtrs
+      data_type: DECIMAL(38,16)
+    - name: reference_basket
+      data_type: STRING
+    - name: mso
+      data_type: STRING
+    - name: store_channel
+      data_type: STRING
+    - name: bus_pillar_cd
+      data_type: STRING
+    - name: ban_grp_cd
+      data_type: STRING
+    - name: main_address_line_1_txt
+      data_type: STRING
+    - name: main_address_line_2_txt
+      data_type: STRING
+    - name: main_address_suburb_txt
+      data_type: STRING
+    - name: main_address_post_code_txt
+      data_type: STRING
+    - name: main_address_state_txt
+      data_type: STRING
+    - name: bill_to_address_line_1_txt
+      data_type: STRING
+    - name: bill_to_address_line_2_txt
+      data_type: STRING
+    - name: bill_to_address_suburb_txt
+      data_type: STRING
+    - name: bill_to_address_post_code_txt
+      data_type: STRING
+    - name: bill_to_address_state_txt
+      data_type: STRING
+    - name: liq_lic_num
+      data_type: STRING
+    - name: sales_representative_cd
+      data_type: STRING
+    - name: national_banner_group
+      data_type: STRING
+    - name: sales_rep_type
+      data_type: STRING
+    - name: sales_representative_nm
+      data_type: STRING
+    - name: ban_grp_nm
+      data_type: STRING
+    - name: current_cds_state_cd
+      data_type: STRING
+    - name: history_cds_state_cd
+      data_type: STRING
+    - name: cds_include_flg
+      data_type: STRING
+    - name: qld_cds_include_flg
+      data_type: STRING
+    - name: pe_mso_cd
+      data_type: STRING
+    - name: mso_desc
+      data_type: STRING
+    - name: first_ord_dt
+      data_type: DATE
+    - name: last_ord_dt
+      data_type: DATE
+    - name: trade_model_flag
+      data_type: STRING
+    - name: dsa_flag
+      data_type: STRING
+    - name: dsa_activation_status
+      data_type: STRING
+    - name: dsa_program_type
+      data_type: STRING
+    - name: dsa_start_date_code
+      data_type: STRING
+    - name: dsa_start_yr_code
+      data_type: STRING
+    - name: wl4l_fy
+      data_type: STRING
+    - name: rl4l_fy
+      data_type: STRING
+    - name: closed_fy
+      data_type: STRING
+    - name: open_fy
+      data_type: STRING
+    - name: w_INTermittent_flag
+      data_type: STRING
+    - name: wl4l_mat
+      data_type: STRING
+    - name: rl4l_mat
+      data_type: STRING
+    - name: chan_g3
+      data_type: STRING
+    - name: chan_g2
+      data_type: STRING
+    - name: chan_g1
+      data_type: STRING
+    - name: area_mgr_name
+      data_type: STRING
+    - name: region
+      data_type: STRING
+    - name: competition_fy_flag
+      data_type: STRING
+    - name: competition_fy_start_date_code
+      data_type: STRING
+    - name: competition_fy_group
+      data_type: STRING
+    - name: ref_basket
+      data_type: STRING
+    - name: store_grouping_code
+      data_type: STRING
+    - name: customer_class_cd
+      data_type: STRING
+    - name: customer_class_dsc
+      data_type: STRING
+    - name: supp_division_cd
+      data_type: STRING
+    - name: INTernal_flag
+      data_type: STRING
+    - name: customer_INT_branch
+      data_type: STRING
+    - name: customer_channel_cd
+      data_type: STRING
+    - name: customer_channel_nm
+      data_type: STRING
+    - name: wa_cds_include_flg
+      data_type: char
+  - name: ref_pe_ffdcstbp
+    columns:
+    - name: ffdcmpn
+      data_type: STRING
+    - name: ffddivn
+      data_type: STRING
+    - name: ffddptn
+      data_type: STRING
+    - name: ffdcusn
+      data_type: STRING
+    - name: ffdshcd
+      data_type: STRING
+    - name: ffdcnmb
+      data_type: STRING
+    - name: ffdca1b
+      data_type: STRING
+    - name: ffdca2b
+      data_type: STRING
+    - name: ffdctyb
+      data_type: STRING
+    - name: ffdsteb
+      data_type: STRING
+    - name: ffdzpcb
+      data_type: STRING
+    - name: ffdscem
+      data_type: STRING
+    - name: ffdscws
+      data_type: STRING
+    - name: ffdscac
+      data_type: STRING
+    - name: ffdsaem
+      data_type: STRING
+    - name: ffdscpa
+      data_type: STRING
+    - name: ffuspem
+      data_type: STRING
+    - name: ffdwhsn
+      data_type: STRING
+    - name: ffdalyn
+      data_type: STRING
+    - name: ffdalty
+      data_type: STRING
+    - name: ffdphnb
+      data_type: DECIMAL(38,16)
+    - name: ffdslnb
+      data_type: STRING
+    - name: ffdmfof
+      data_type: DECIMAL(38,16)
+    - name: ffdznes
+      data_type: DECIMAL(38,16)
+    - name: ffdznep
+      data_type: DECIMAL(38,16)
+    - name: ffdznec
+      data_type: DECIMAL(38,16)
+    - name: ffdzneg
+      data_type: DECIMAL(38,16)
+    - name: ffdpcde
+      data_type: STRING
+    - name: ffdmkup
+      data_type: DOUBLE
+    - name: ffdmupt
+      data_type: STRING
+    - name: ffdcscd
+      data_type: STRING
+    - name: ffdpbdc
+      data_type: STRING
+    - name: ffdlcdc
+      data_type: STRING
+    - name: ffdutrmc
+      data_type: STRING
+    - name: ffdctpe
+      data_type: STRING
+    - name: ffdhcde
+      data_type: STRING
+    - name: ffudxaly
+      data_type: STRING
+    - name: ffdstxc
+      data_type: STRING
+    - name: ffdttxa
+      data_type: STRING
+    - name: ffdinsi
+      data_type: STRING
+    - name: ffdwkdc
+      data_type: STRING
+    - name: ffdcltm
+      data_type: DECIMAL(38,16)
+    - name: ffdchld
+      data_type: STRING
+    - name: ffdnpcu
+      data_type: STRING
+    - name: ffdpamp
+      data_type: DECIMAL(38,16)
+    - name: ffdcusf
+      data_type: STRING
+    - name: ffdcusc
+      data_type: STRING
+    - name: ffdstrn
+      data_type: STRING
+    - name: ffdutgusg
+      data_type: STRING
+    - name: ffdicys
+      data_type: DECIMAL(38,16)
+    - name: ffdpcac
+      data_type: STRING
+    - name: ffdidcd
+      data_type: STRING
+    - name: ffdsbcc
+      data_type: STRING
+    - name: ffdsmpu
+      data_type: DOUBLE
+    - name: ffdbord
+      data_type: STRING
+    - name: ffdathi
+      data_type: STRING
+    - name: ffddcha
+      data_type: DOUBLE
+    - name: ffudfrti
+      data_type: DOUBLE
+    - name: ffdsteg
+      data_type: STRING
+    - name: ffdprtz
+      data_type: DECIMAL(38,16)
+    - name: ffdogtf
+      data_type: STRING
+    - name: ffdlife
+      data_type: DECIMAL(38,16)
+    - name: ffddtei
+      data_type: DECIMAL(38,16)
+    - name: ffddtel
+      data_type: DECIMAL(38,16)
+    - name: ffddtbc
+      data_type: DECIMAL(38,16)
+    - name: ffddsoa
+      data_type: DECIMAL(38,16)
+    - name: ffddgtc
+      data_type: DECIMAL(38,16)
+    - name: ffdflgc
+      data_type: STRING
+    - name: ffadamdu
+      data_type: DOUBLE
+    - name: ffdage0
+      data_type: DOUBLE
+    - name: ffdage1
+      data_type: DOUBLE
+    - name: ffdage2
+      data_type: DOUBLE
+    - name: ffdage3
+      data_type: DOUBLE
+    - name: ffdage4
+      data_type: DOUBLE
+    - name: ffdphnf
+      data_type: DECIMAL(38,16)
+    - name: ffdexmp
+      data_type: STRING
+    - name: ffdpstm
+      data_type: STRING
+    - name: ffdmcde
+      data_type: STRING
+    - name: ffdarcd
+      data_type: STRING
+    - name: ffudutxa
+      data_type: STRING
+    - name: ffdorgn
+      data_type: STRING
+    - name: ffdrepr
+      data_type: STRING
+    - name: ffduser
+      data_type: STRING
+    - name: ffdctme
+      data_type: DECIMAL(38,16)
+    - name: ffdcdte
+      data_type: DECIMAL(38,16)
+    - name: ffdcmtx
+      data_type: STRING
+    - name: ffdlspy
+      data_type: DOUBLE
+    - name: ffdbcumc
+      data_type: STRING
+    - name: ffdcbudp
+      data_type: STRING
+    - name: ffdudpog
+      data_type: STRING
+    - name: ffdinsq
+      data_type: STRING
+    - name: ffdcrsf
+      data_type: STRING
+    - name: ffdcsid
+      data_type: STRING
+    - name: ffdcada
+      data_type: STRING
+    - name: ffdvundu
+      data_type: STRING
+    - name: ffdedif
+      data_type: STRING
+    - name: ffdtsos
+      data_type: STRING
+    - name: ffdsobc
+      data_type: STRING
+    - name: ffdcocd
+      data_type: STRING
+    - name: ffdbutot
+      data_type: STRING
+    - name: ffdctot
+      data_type: DOUBLE
+    - name: ffdtjcd
+      data_type: STRING
+    - name: ffduofcf
+      data_type: STRING
+    - name: ffuddivs
+      data_type: STRING
+    - name: ffududpts
+      data_type: STRING
+    - name: ffudwhsv
+      data_type: STRING
+    - name: ffuddivp
+      data_type: STRING
+    - name: ffududptp
+      data_type: STRING
+    - name: ffudwhsr
+      data_type: STRING
+    - name: ffuduasvf
+      data_type: STRING
+    - name: ffudscupk
+      data_type: STRING
+    - name: ffdpalb
+      data_type: STRING
+    - name: ffudllat
+      data_type: STRING
+    - name: ffudllng
+      data_type: STRING
+    - name: ffudopnt
+      data_type: DECIMAL(38,16)
+    - name: ffudclst
+      data_type: DECIMAL(38,16)
+    - name: ffudws1
+      data_type: DECIMAL(38,16)
+    - name: ffudwe1
+      data_type: DECIMAL(38,16)
+    - name: ffudws2
+      data_type: DECIMAL(38,16)
+    - name: ffudwe2
+      data_type: DECIMAL(38,16)
+    - name: ffudcccr
+      data_type: STRING
+    - name: ffudjttps
+      data_type: STRING
+    - name: ffdueftf
+      data_type: STRING
+    - name: ffudefutp
+      data_type: DOUBLE
+    - name: ffudcnty
+      data_type: STRING
+    - name: ffdifaxf
+      data_type: STRING
+    - name: ffdporf
+      data_type: STRING
+    - name: ffdcurc
+      data_type: STRING
+    - name: ffdgtxc
+      data_type: STRING
+    - name: ffdppsl
+      data_type: STRING
+    - name: ffdgutf
+      data_type: STRING
+    - name: ffdseaf
+      data_type: STRING
+    - name: ffdlpudy
+      data_type: DECIMAL(38,16)
+    - name: ffdpblf
+      data_type: STRING
+    - name: ffdrntf
+      data_type: STRING
+    - name: ffdcorf
+      data_type: STRING
+    - name: ffdcugls
+      data_type: STRING
+    - name: ffdsctn
+      data_type: STRING
+    - name: ffdgltn
+      data_type: STRING
+    - name: ffdfstn
+      data_type: STRING
+    - name: ffudpvtn
+      data_type: STRING
+    - name: ffdguste
+      data_type: STRING
+    - name: ffdgsps
+      data_type: STRING
+    - name: ffdcugrp
+      data_type: STRING
+    - name: ffdpufpf
+      data_type: STRING
+    - name: ffdcboi
+      data_type: STRING
+    - name: ffdstusc
+      data_type: STRING
+    - name: ffdstusi
+      data_type: STRING
+    - name: ffdbund
+      data_type: STRING
+    - name: ffdcbund
+      data_type: DOUBLE
+    - name: ffdbjcd
+      data_type: STRING
+    - name: ffdsouir
+      data_type: STRING
+    - name: ffdsprus
+      data_type: STRING
+    - name: ffudtem
+      data_type: DECIMAL(38,16)
+    - name: ffdutime
+      data_type: DECIMAL(38,16)
+    - name: ffdpusby
+      data_type: STRING
+    - name: ffdpuzby
+      data_type: STRING
+    - name: ffudaacf
+      data_type: STRING
+    - name: ffdrutxc
+      data_type: STRING
+    - name: ffdibuty
+      data_type: STRING
+    - name: ffdcntf
+      data_type: STRING
+    - name: ffdvudsuf
+      data_type: STRING
+    - name: ffdusupo
+      data_type: STRING
+    - name: ffubyuso
+      data_type: STRING
+    - name: ffudufcf
+      data_type: STRING
+    - name: ffudrocn
+      data_type: STRING
+    - name: ffudexpc
+      data_type: STRING
+    - name: ffdpucucd
+      data_type: DECIMAL(38,16)
+    - name: ffdicudiacud
+      data_type: DECIMAL(38,16)
+    - name: ffdpccu1
+      data_type: DECIMAL(38,16)
+    - name: ffdiaucu1
+      data_type: DECIMAL(38,16)
+    - name: ffdzhu1
+      data_type: STRING
+    - name: ffdzuh3
+      data_type: STRING
+    - name: ffdzuh5
+      data_type: STRING
+    - name: ffdzhut
+      data_type: STRING
+    - name: ffdzuhn3
+      data_type: DECIMAL(38,16)
+    - name: ffdzuhn5
+      data_type: DECIMAL(38,16)
+    - name: ffdzuhn6
+      data_type: DECIMAL(38,16)
+    - name: ffdzuhn9
+      data_type: DOUBLE
+    - name: ffdzuhnf
+      data_type: DOUBLE
+    - name: ffdzhunt
+      data_type: DOUBLE
+    - name: ffduzua1
+      data_type: STRING
+    - name: ffduzua3
+      data_type: STRING
+    - name: ffduzua5
+      data_type: STRING
+    - name: ffduzuat
+      data_type: STRING
+    - name: ffuduzun3
+      data_type: DECIMAL(38,16)
+    - name: ffuduzun5
+      data_type: DECIMAL(38,16)
+    - name: ffuduzun6
+      data_type: DECIMAL(38,16)
+    - name: ffuduzun9
+      data_type: DOUBLE
+    - name: ffuduzunf
+      data_type: DOUBLE
+    - name: ffuduzunt
+      data_type: DOUBLE
+    - name: ffdgrpr
+      data_type: DECIMAL(38,16)
+    - name: ffdchlcu
+      data_type: STRING
+    - name: ffuddlch
+      data_type: STRING
+    - name: ffdauchl
+      data_type: STRING
+    - name: ffudwete
+      data_type: STRING
+    - name: ffudwexn
+      data_type: STRING
+    - name: ffdgexn
+      data_type: STRING
+    - name: ffdbund
+      data_type: STRING
+    - name: ffdalgrp
+      data_type: STRING
+    - name: ffdmbin
+      data_type: STRING
+    - name: ffdutxex
+      data_type: STRING
+    - name: ffdudrct
+      data_type: STRING
+    - name: ffdabnb
+      data_type: STRING
+    - name: ffuduasnr
+      data_type: STRING
+    - name: ffdcwdcf
+      data_type: STRING
+    - name: ffdcubcup
+      data_type: DOUBLE
+    - name: ffdcubcct
+      data_type: STRING
+    - name: ffuddnupi
+      data_type: STRING
+    - name: ffdwebup
+      data_type: STRING
+    - name: ffdeiisp
+      data_type: STRING
+    - name: ffdeiuds
+      data_type: STRING
+    - name: ffdeiud
+      data_type: STRING
+    - name: ffdeicd
+      data_type: STRING
+    - name: ffdeiffl
+      data_type: STRING
+    - name: ffdeaful
+      data_type: STRING
+    - name: ffudins2
+      data_type: STRING
+    - name: ffudslrq
+      data_type: STRING
+    - name: ffudslpr
+      data_type: STRING
+    - name: ffdslubr
+      data_type: STRING
+    - name: ffudslup
+      data_type: STRING
+    - name: ffdburo
+      data_type: STRING
+    - name: ffdchunc
+      data_type: STRING
+    - name: ffdullcn
+      data_type: STRING
+    - name: ffdulste
+      data_type: STRING
+    - name: ffdlqutp
+      data_type: STRING
+    - name: ffdcmubr
+      data_type: STRING
+    - name: ffdbupbc
+      data_type: STRING
+    - name: ffdubupcr
+      data_type: STRING
+    - name: ffdcusur
+      data_type: STRING
+    - name: ffdcrpb
+      data_type: STRING
+    - name: ffdcrlub
+      data_type: STRING
+    - name: ffdcruhs
+      data_type: STRING
+    - name: ffdtrad
+      data_type: STRING
+    - name: ffdnwust
+      data_type: STRING
+    - name: ffdubpin
+      data_type: STRING
+    - name: ffdicicf
+      data_type: STRING
+    - name: ffudxcuzn
+      data_type: STRING
+    - name: ffudeied
+      data_type: STRING
+    - name: ffudprim
+      data_type: STRING
+    - name: ffudsrvq
+      data_type: STRING
+    - name: ffubppf
+      data_type: STRING
+    - name: ffudhasf
+      data_type: STRING
+    - name: ffum5a1
+      data_type: STRING
+    - name: ffudhcupy
+      data_type: STRING
+    - name: ffdpmutd
+      data_type: STRING
+    - name: ffdpmac
+      data_type: STRING
+    - name: ffudstruq
+      data_type: STRING
+    - name: ffudsufcc
+      data_type: DECIMAL(38,16)
+    - name: ffudsufia
+      data_type: DECIMAL(38,16)
+    - name: ffdsfax
+      data_type: DECIMAL(38,16)
+    - name: ffdrutin
+      data_type: STRING
+    - name: ffudusin
+      data_type: STRING
+    - name: ffudwins
+      data_type: STRING
+    - name: ffdeisb
+      data_type: STRING
+    - name: ffdeicub
+      data_type: STRING
+    - name: ffdeifub
+      data_type: STRING
+    - name: ffdmubib
+      data_type: STRING
+    - name: ffudeiudb
+      data_type: STRING
+    - name: ffdubyust
+      data_type: STRING
+    - name: ffdzuhb1
+      data_type: STRING
+    - name: ffdzuhb3
+      data_type: STRING
+    - name: ffdzuhb5
+      data_type: STRING
+    - name: ffdzuhbt
+      data_type: STRING
+    - name: ffdzuhub1
+      data_type: STRING
+    - name: ffdzuhub3
+      data_type: STRING
+    - name: ffdzuhub5
+      data_type: STRING
+    - name: ffdzuhubt
+      data_type: STRING
+    - name: ffdctya
+      data_type: STRING
+    - name: ffdpcucci
+      data_type: DECIMAL(38,16)
+    - name: ffdiauci
+      data_type: DECIMAL(38,16)
+    - name: ffdphuni
+      data_type: DECIMAL(38,16)
+    - name: created_dt
+      data_type: DATE
+    - name: updated_dt
+      data_type: DATE
+    - name: created_by
+      data_type: STRING
+    - name: updated_by
+      data_type: STRING
+    - name: ld_file_nm
+      data_type: STRING
+  - name: dim_supplier_stock_controller
+    columns:
+    - name: stock_controller_supplier_sk
+      data_type: bigint
+    - name: stock_controller_branch_num
+      data_type: STRING
+    - name: stock_controller_cd
+      data_type: STRING
+    - name: stock_controller_nm
+      data_type: STRING
+    - name: created_dt
+      data_type: TIMESTAMP
+    - name: source_system_cd
+      data_type: int
+  - name: hana_dim_supplier_denorm
+    columns:
+    - name: supplier_sk
+      data_type: bigint
+    - name: supplier_cd
+      data_type: STRING
+    - name: bus_pillar_cd
+      data_type: STRING
+    - name: pillar_state_cd
+      data_type: STRING
+    - name: supplier_nm
+      data_type: STRING
+    - name: sa_cd
+      data_type: STRING
+    - name: sa_nm
+      data_type: STRING
+    - name: super_vendor_cd
+      data_type: STRING
+    - name: super_vendor_nm
+      data_type: STRING
+    - name: royal_supp_ind
+      data_type: STRING
+    - name: edi_cd
+      data_type: STRING
+    - name: edi_optn_ind
+      data_type: STRING
+    - name: outbnd_po_ind
+      data_type: STRING
+    - name: po_func_ack_ind
+      data_type: STRING
+    - name: inbnd_po_ack_ind
+      data_type: STRING
+    - name: adv_shp_ind
+      data_type: STRING
+    - name: inbnd_inv_ind
+      data_type: STRING
+    - name: etrade_ind
+      data_type: STRING
+    - name: expr_rcpt_ind
+      data_type: STRING
+    - name: cds_sup_reg_num
+      data_type: STRING
+    - name: buyer_num
+      data_type: STRING
+    - name: parent_company_nm
+      data_type: STRING
+    - name: payment_days
+      data_type: STRING
