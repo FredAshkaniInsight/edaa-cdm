@@ -1,0 +1,149 @@
+version: 2
+
+models:
+  # reference tables
+  - name: ref_dcinboundcapacities
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - Location
+              - Type
+              - Date
+  - name: ref_forecastcustomergroup
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - Div
+              - State
+              - Location
+              - CustGroup
+  - name: ref_locationchamberstoragecapacities
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - Location
+              - Chamber
+              - MSC_SECTION_CD
+              - MSC_CATEGORY_CD
+  - name: ref_mediatype
+    columns:
+      - name: MediaPriority
+        data_tests:
+          - unique
+          - not_null
+  - name: ref_portfoliomapping
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - MSC_SECTION_CD
+              - MSC_CATEGORY_CD
+  - name: ref_teammembers
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - State
+              - Whse
+              - BuyerNo
+
+  # fct tables
+  - name: fct_fcstperfstatic
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - DmdUnit
+              - DmdGroup
+              - LOC
+              - Model
+              - FCSTDate
+              - StartDate
+              - Dur
+  - name: fct_fcstspecs
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - LOC
+              - DmdGroup
+              - DmdUnit
+              - FCSTDATE
+              - STARTDATE
+              - CreatedDt
+  - name: fct_orderskudctodc
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - LoadId
+              - Item
+              - Source
+              - Dest
+              - CreateDate
+  - name: fct_orderskusuppliertodc
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - LoadId
+              - Item
+              - Source
+              - Loc
+              - CreateDate
+  - name: fct_skuprojections_daily
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - ITEM
+              - LOC
+              - StartDate
+              - ProcessDate
+              - UpdatedDt
+  - name: fct_skuprojections_weekly
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - ITEM
+              - LOC
+              - StartDate
+              - ProcessDate
+              - UpdatedDt
+  - name: fct_skuspecifications
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - ProcessDate
+              - Loc
+              - Item
+              - UpdatedDt
+  - name: fct_sourcingspecifications
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - ProcessDate
+              - Product
+              - Source
+              - Dest
+              - CreatedDt
+
+  # views
+  - name: dim_product_v
+    columns:
+      - name: Product_sk
+        data_tests:
+          - unique
+          - not_null
+  - name: dim_source_v
+    columns:
+      - name: SOURCE_SK
+        data_tests:
+          - unique
+          - not_null
