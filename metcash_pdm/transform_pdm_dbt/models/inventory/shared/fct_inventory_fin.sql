@@ -7,8 +7,6 @@ SELECT
     pk_hash_sk,
     fisc_year,
     duty_unit_tax_amount,
-    p_year,
-    p_month,
     duty_free_cost_amt,
     retained_cost_amt,
     ordering_unit_cd,
