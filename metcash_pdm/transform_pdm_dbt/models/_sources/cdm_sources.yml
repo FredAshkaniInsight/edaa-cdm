@@ -23,7 +23,7 @@ sources:
       - name: fct_inventory_opn
 
   - name: lh_cdm_dmplan
-    database: lh_cdm_dmplan
+    database: lh_sc_cdm_dmplan
     schema: dbo
     tables:
       - name: ref_dcinboundcapacities
