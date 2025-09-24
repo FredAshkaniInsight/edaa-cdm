@@ -2,6 +2,7 @@
     materialized = 'incremental',
     incremental_strategy = 'merge',
     unique_key = ['pk_hash_sk'],
+    merge_exclude_columns=['created_dt', 'created_by'],
     pre_hook = [
        "SET spark.sql.legacy.parquet.datetimeRebaseModeInWrite = LEGACY",
        "SET spark.sql.legacy.parquet.datetimeRebaseModeInRead = LEGACY"
@@ -11,8 +12,6 @@
 WITH inventtransfertable AS (
     SELECT *
     FROM {{ source('lh_sc_d365', 'inventtransfertable') }}
-    WHERE IsDelete is NULL
-        OR IsDelete is false
 ),
 
 met_inventtransfertableext AS (
@@ -23,8 +22,6 @@ met_inventtransfertableext AS (
 inventtransferline AS (
     SELECT *
     FROM {{ source('lh_sc_d365', 'inventtransferline') }}
-    WHERE IsDelete is NULL
-        OR IsDelete is false
 ),
 
 whs_inventtransferline AS (
@@ -77,18 +74,18 @@ dim_customer AS (
 
 final AS (
     SELECT 
-    {{ generate_hash_key([
+        {{ generate_hash_key([
             'itt.TransferId',
-            'itt.dataareaid',
-            'itl.InventTransId',
-            'itl.dataareaid'
-            ]) }} AS pk_hash_sk,
+            'itt.dataareaid'
+        ]) }} AS pk_hash_sk,
         COALESCE(dl_frm.location_sk, -1) AS location_from_sk,
         COALESCE(dl_to.location_sk, -1) AS location_to_sk,
         COALESCE(di.item_sk, -1) AS item_sk,
         COALESCE(dd_rec.date_sk, -1) AS receipt_date_sk,
         COALESCE(dd_shp.date_sk, -1) AS ship_date_sk,
-        COALESCE(dc.customer_sk, -1) AS customer_sk,
+        -- TODO: Uncomment when dim_customer duplicate issue is resolved
+        --COALESCE(dc.customer_sk, -1) AS customer_sk,
+        NULL as customer_sk,
         itt.recid AS record_id,
         itt.ShipDate AS ship_date,
         itt.ReceiveDate AS receive_date,
@@ -117,14 +114,19 @@ final AS (
         itl.QtyRemainShip AS remaining_qty,
         itl.QtyReceived AS received_qty,
         it.CostAmountPosted AS cost_amount,
+        NULL AS upsert_flag,
+        LEAST(
+            COALESCE(itt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+            COALESCE(mitl.sinkmodifiedon, TIMESTAMP('1900-01-01'))
+        ) AS sink_modified_on,
         CURRENT_TIMESTAMP() AS created_dt,
         CURRENT_TIMESTAMP() AS updated_dt,
         {{ var('platform_created_by_default') }} AS created_by,
         {{ var('platform_created_by_default') }} AS updated_by,
-        NULL AS upsert_flag,
-        {{ var('source_system_cd_d365') }} AS source_system_cd
+        {{ var('source_system_cd_d365') }} AS source_system_cd,
+        itt.IsDelete as is_delete
     FROM inventtransfertable AS itt
-        JOIN inventtransferline as itl ON itl.TransferId = itt.TransferId
+    LEFT JOIN inventtransferline as itl ON itl.TransferId = itt.TransferId
         AND itl.dataareaid = itt.dataareaid
         AND itt.recid = itl.recid 
     -- lookup tables
@@ -161,9 +163,14 @@ final AS (
         ON dd_rec.GREG_DATE = itl.receivedate
     LEFT JOIN dim_date AS dd_shp
         ON dd_shp.GREG_DATE = itl.shipdate
-    LEFT JOIN dim_customer AS dc
-        ON dc.customer_cd = mitte.InternalCustomer
-        AND dc.dataareaid = itt.dataareaid
+--    TODO: Uncomment when dim_customer duplicate issue is resolved
+--    LEFT JOIN dim_customer AS dc
+--        ON dc.customer_cd = mitte.InternalCustomer
+--        AND dc.dataareaid = itt.dataareaid
+--        AND dc.brch_num = itt.InventLocationIdTo
+    WHERE itt.TransferStatus = 2 -- created = 0, shipped = 1, received = 2
 )
+
 SELECT *
 FROM final
+WHERE sink_modified_on >= COALESCE((SELECT DATE_SUB(MAX(sink_modified_on), 1) FROM {{ this }}), '1900-01-01')

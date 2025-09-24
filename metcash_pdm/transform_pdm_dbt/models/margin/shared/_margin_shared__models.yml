@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: fct_transfer_orders
+    columns:
+      - name: pk_hash_sk
+        tests:
+          - unique
+          - not_null

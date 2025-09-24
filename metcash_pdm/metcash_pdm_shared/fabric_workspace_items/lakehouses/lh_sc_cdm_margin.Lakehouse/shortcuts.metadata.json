@@ -12,24 +12,24 @@
     }
   },
   {
-    "name": "fct_daily_budget_alloc_alm",
+    "name": "fct_daily_budget_alloc",
     "path": "/Tables",
     "target": {
       "type": "OneLake",
       "oneLake": {
-        "path": "Tables/fct_daily_budget_alloc_alm",
+        "path": "Tables/fct_daily_budget_alloc",
         "itemId": "$(/**/var_lib/lh_cdm_margin_lakehouse_id)",
         "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
       }
     }
   },
   {
-    "name": "fct_daily_forecast_alloc_alm",
+    "name": "fct_daily_forecast_alloc",
     "path": "/Tables",
     "target": {
       "type": "OneLake",
       "oneLake": {
-        "path": "Tables/fct_daily_forecast_alloc_alm",
+        "path": "Tables/fct_daily_forecast_alloc",
         "itemId": "$(/**/var_lib/lh_cdm_margin_lakehouse_id)",
         "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
       }
@@ -42,6 +42,18 @@
       "type": "OneLake",
       "oneLake": {
         "path": "Tables/fct_sales_beer_direct",
+        "itemId": "$(/**/var_lib/lh_cdm_margin_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
+      }
+    } 
+  },
+  {
+    "name": "fct_transfer_orders",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/fct_transfer_orders",
         "itemId": "$(/**/var_lib/lh_cdm_margin_lakehouse_id)",
         "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
       }

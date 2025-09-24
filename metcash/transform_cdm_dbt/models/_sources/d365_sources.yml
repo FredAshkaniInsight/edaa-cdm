@@ -102,13 +102,13 @@ sources:
       - name: inventitemsalessetup
       - name: vendtable
       - name: inventtransfertable
+      - name: inventtrans
       - name: inventtransferline
+      - name: inventtransorigin
       - name: metinventtransfertableext 
       - name: whsinventtransferline
       - name: metinventtransferline 
       - name: pdscatchweightitem
-      - name: inventtransorigin
-      - name: inventtrans
       - name: salestable
       - name: salesline
       - name: custinvoicejour
@@ -118,3 +118,5 @@ sources:
       - name: metsalesline
       - name: metsalestable
       - name: taxtrans
+      - name: inventsum
+      - name: gupitembaseprice
