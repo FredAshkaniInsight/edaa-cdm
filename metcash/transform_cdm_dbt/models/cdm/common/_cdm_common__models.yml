@@ -597,7 +597,7 @@ models:
       - name: source_system_cd
         data_type: INT
 
-  - name: dim_item_denorm
+  - name: dim_product_denorm
     columns:
     - name: product_sk
       data_type: bigint
@@ -801,7 +801,7 @@ models:
     - name: outer_gtin
       data_type: string
 
-  - name: dim_item_denorm_cds_audit
+  - name: dim_product_denorm_cds_audit
     columns:
     - name: item_sk
       data_type: bigint

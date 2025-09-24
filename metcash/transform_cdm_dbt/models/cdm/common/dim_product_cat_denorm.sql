@@ -13,7 +13,7 @@ WITH distinct_categories AS (
 
 dim_product_denorm AS (
     SELECT *
-    FROM {{ ref('dim_item_denorm') }}
+    FROM {{ ref('dim_product_denorm') }}
     WHERE active_flag = 'Y' 
         AND bus_pillar_cd <> 'ALM'
         AND brch_num NOT IN ('S01', 'S02')

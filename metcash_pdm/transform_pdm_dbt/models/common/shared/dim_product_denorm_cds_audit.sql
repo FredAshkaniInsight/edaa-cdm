@@ -62,4 +62,4 @@ SELECT
     natfin_year_num,
     extract_day_num,
     created_dt
-FROM {{ source('lh_cdm_cmn', 'dim_item_denorm_cds_audit') }}
+FROM {{ source('lh_cdm_cmn', 'dim_product_denorm_cds_audit') }}

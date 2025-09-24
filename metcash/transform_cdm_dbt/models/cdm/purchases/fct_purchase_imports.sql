@@ -147,15 +147,15 @@ final AS (
         mpt.poimplastshipdate AS last_shipment_date,
         itl.inventtransid AS invent_trans_id,
         LEAST(
-            COALESCE(it.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(itl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(pt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(pl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(icat.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(icont.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(icost.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(ijt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(mpt.sinkmodifiedon, TIMESTAMP('1900-01-01'))
+            COALESCE(it.sinkmodifiedon, TIMESTAMP('2999-01-01')),
+            COALESCE(itl.sinkmodifiedon, TIMESTAMP('2999-01-01')),
+            COALESCE(pt.sinkmodifiedon, TIMESTAMP('2999-01-01')),
+            COALESCE(pl.sinkmodifiedon, TIMESTAMP('2999-01-01')),
+            COALESCE(icat.sinkmodifiedon, TIMESTAMP('2999-01-01')),
+            COALESCE(icont.sinkmodifiedon, TIMESTAMP('2999-01-01')),
+            COALESCE(icost.sinkmodifiedon, TIMESTAMP('2999-01-01')),
+            COALESCE(ijt.sinkmodifiedon, TIMESTAMP('2999-01-01')),
+            COALESCE(mpt.sinkmodifiedon, TIMESTAMP('2999-01-01'))
         ) AS sink_modified_on,
         CURRENT_TIMESTAMP() AS created_dt,
         CURRENT_TIMESTAMP() AS updated_dt,
@@ -203,6 +203,8 @@ final AS (
     LEFT JOIN dim_item di 
         ON di.product_cd = pl.itemid
         AND di.brch_num = pt.inventlocationid
+        AND di.dataareaid = pt.dataareaid
+        AND di.source_system_cd IN (1, 20)
     WHERE IFNULL(it.shipid, '') <> ''
         AND IFNULL(itl.transrefid, '') <> ''
 )

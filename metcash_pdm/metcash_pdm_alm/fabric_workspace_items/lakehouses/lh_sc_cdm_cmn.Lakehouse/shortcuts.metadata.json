@@ -96,36 +96,36 @@
     }
   },
   {
-    "name": "dim_item_cat_denorm",
+    "name": "dim_product_cat_denorm",
     "path": "/Tables",
     "target": {
       "type": "OneLake",
       "oneLake": {
-        "path": "Tables/dim_item_cat_denorm",
+        "path": "Tables/dim_product_cat_denorm",
         "itemId": "$(/**/var_lib/lh_cdm_cmn_lakehouse_id)",
         "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
       }
     }
   },
   {
-    "name": "dim_item_denorm",
+    "name": "dim_product_denorm",
     "path": "/Tables",
     "target": {
       "type": "OneLake",
       "oneLake": {
-        "path": "Tables/dim_item_denorm",
+        "path": "Tables/dim_product_denorm",
         "itemId": "$(/**/var_lib/lh_cdm_cmn_lakehouse_id)",
         "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
       }
     }
   },
   {
-    "name": "dim_item_denorm_cds_audit",
+    "name": "dim_product_denorm_cds_audit",
     "path": "/Tables",
     "target": {
       "type": "OneLake",
       "oneLake": {
-        "path": "Tables/dim_item_denorm_cds_audit",
+        "path": "Tables/dim_product_denorm_cds_audit",
         "itemId": "$(/**/var_lib/lh_cdm_cmn_lakehouse_id)",
         "workspaceId": "$(/**/var_lib/lh_cdm_workspace_id)"
       }

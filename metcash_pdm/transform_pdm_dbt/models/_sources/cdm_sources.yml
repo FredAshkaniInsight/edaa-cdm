@@ -13,9 +13,9 @@ sources:
       - name: ref_itemcritical_fields
       - name: dim_item
       - name: dim_employee
-      - name: dim_item_cat_denorm
-      - name: dim_item_denorm
-      - name: dim_item_denorm_cds_audit
+      - name: dim_product_cat_denorm
+      - name: dim_product_denorm
+      - name: dim_product_denorm_cds_audit
       - name: dim_product_manager
       - name: dim_product_category
       - name: dim_product_distribution
