@@ -30,7 +30,7 @@ gupitembaseprice_cte AS (
           )
 ),
 dim_item_cte AS (
-    SELECT * , ROW_NUMBER() OVER (PARTITION BY brch_num, product_cd ORDER BY item_sk DESC)AS RankProductItem
+    SELECT * 
     FROM {{ ref('dim_item') }}
     WHERE active_flag = 'Y'
 ),
@@ -130,7 +130,6 @@ FROM (
            ON i.brch_num    = ivts.inventlocationid
           AND i.product_cd = ivts.itemid
           AND i.dataareaid = ivts.dataareaid
-          AND RankProductItem = 1 -- Temporary fix until data issue is resolved
     LEFT JOIN gupitembaseprice_cte gbp
            ON gbp.itemid = ivts.itemid
           AND gbp.accountrelation = i.buyfrom_vendor

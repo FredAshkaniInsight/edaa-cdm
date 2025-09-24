@@ -46,7 +46,7 @@ purchtable_cte AS (
     WHERE dataareaid IN (1000, 2000)
 ),
 dim_item_cte AS (
-    SELECT * , ROW_NUMBER() OVER (PARTITION BY brch_num, product_cd ORDER BY item_sk DESC)AS RankProductItem
+    SELECT *
     FROM {{ ref('dim_item') }}
     WHERE active_flag = 'Y'
 ),
@@ -171,7 +171,6 @@ LEFT JOIN dim_item_cte i
       AND i.product_cd = inv.itemid
       AND i.dataareaid = invd.dataareaid
       AND i.dataareaid = inv.dataareaid
-      AND RankProductItem = 1 -- Temporary fix until data issue is resolved
 LEFT JOIN gupitembaseprice_cte g
        ON g.itemid           = inv.itemid
       AND g.accountrelation  = i.buyfrom_vendor
