@@ -118,3 +118,5 @@ sources:
       - name: taxtrans
       - name: inventsum
       - name: gupitembaseprice
+      - name: inventtrans
+      - name: inventtransorigin

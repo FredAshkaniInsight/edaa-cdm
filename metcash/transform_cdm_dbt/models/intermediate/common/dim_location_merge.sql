@@ -14,7 +14,7 @@ existing_data AS (
     SELECT * FROM {{ this }}
 ),
 
-/*Data tagged as 'SCD_UPDATE' */
+/* Data tagged as 'SCD_UPDATE' */
 scd_update_data AS (
     SELECT ed.location_sk, 
         ed.dataarea_id, 
@@ -97,7 +97,7 @@ scd_update_data AS (
         AND id.BRANCH_NUM IS NOT NULL
 ),
 
-/*Data tagged as 'UPSERT' */
+/* Data tagged as 'UPSERT' */
 upsert_data AS (
     SELECT ed.location_sk, 
         ed.dataarea_id, 
