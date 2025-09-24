@@ -8,19 +8,19 @@
     },
     {
       "name": "fabric_deployment_workspace_id",
-      "value": "76bc4c85-6b0b-46b0-b048-1d22ba2c9ec0"
+      "value": "59610d23-1a5b-47f7-a925-2beae4f7a7d8"
     },
     {
       "name": "config_workspace_name",
-      "value": "EDAA_ORCH_DEV_018"
+      "value": "EDAA_CDM_MAIN_DEV_001"
     },
     {
       "name": "config_workspace_id",
-      "value": "76bc4c85-6b0b-46b0-b048-1d22ba2c9ec0"
+      "value": "59610d23-1a5b-47f7-a925-2beae4f7a7d8"
     },
     {
       "name": "config_wh_workspace_id",
-      "value": "76bc4c85-6b0b-46b0-b048-1d22ba2c9ec0"
+      "value": "59610d23-1a5b-47f7-a925-2beae4f7a7d8"
     },
     {
       "name": "config_lakehouse_name",
@@ -28,7 +28,7 @@
     },
     {
       "name": "config_lakehouse_id",
-      "value": "6380d602-da14-46b8-9970-210a444b7f6c"
+      "value": "ed3ff211-47c2-4a8f-845a-fca3d5c615df"
     },
     {
       "name": "config_wh_warehouse_name",
@@ -40,7 +40,7 @@
     },
     {
       "name": "raw_lh_workspace_id",
-      "value": "76bc4c85-6b0b-46b0-b048-1d22ba2c9ec0"
+      "value": "59610d23-1a5b-47f7-a925-2beae4f7a7d8"
     },
     {
       "name": "raw_lh_lakehouse_name",
@@ -48,11 +48,11 @@
     },
     {
       "name": "raw_lh_lakehouse_id",
-      "value": "afd759f2-4914-4a7c-ae07-2afa130db234"
+      "value": "80112069-79d2-4bd5-ba52-952e45fcc6f5"
     },
     {
       "name": "raw_wh_workspace_id",
-      "value": "76bc4c85-6b0b-46b0-b048-1d22ba2c9ec0"
+      "value": "59610d23-1a5b-47f7-a925-2beae4f7a7d8"
     },
     {
       "name": "raw_wh_warehouse_id",
@@ -60,7 +60,7 @@
     },
     {
       "name": "edw_workspace_id",
-      "value": "76bc4c85-6b0b-46b0-b048-1d22ba2c9ec0"
+      "value": "59610d23-1a5b-47f7-a925-2beae4f7a7d8"
     },
     {
       "name": "edw_lakehouse_name",
@@ -68,7 +68,7 @@
     },
     {
       "name": "edw_lakehouse_id",
-      "value": "f0185cb0-56a1-414a-9f82-aa54074b4e2e"
+      "value": "80592e42-525a-4899-9490-5fd1eeb0a95d"
     },
     {
       "name": "edw_warehouse_name",
@@ -76,7 +76,7 @@
     },
     {
       "name": "edw_warehouse_id",
-      "value": "53e957e6-dc51-4827-97d5-2e9878db5b6e"
+      "value": "60a16060-b89d-4930-8497-d346c8778e3f"
     },
     {
       "name": "d365_fablink_workspace_id",
