@@ -44,3 +44,9 @@ sources:
       - name: BY_FCT_SkuProjections_Weekly
       - name: BY_FCT_SkuSpecifications
       - name: BY_FCT_SourcingSpecifications
+      - name: HANA_DIM_SUPPLIER_DENORM
+      - name: HANA_DIM_SUPPLIER_STOCK_CONTROLLER
+      - name: PE_FFDCSTBP
+      - name: HANA_DIM_CUSTOMER_ALM_DENORM
+      - name: HANA_DIM_CUSTOMER_DENORM
+      - name: HANA_DIM_CUSTOMER_DENORM_CDS_AUDIT
