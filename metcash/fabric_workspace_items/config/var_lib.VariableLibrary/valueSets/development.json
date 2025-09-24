@@ -39,36 +39,12 @@
       "value": "REPLACE_WITH_CONFIG_WAREHOUSE_GUID"
     },
     {
-      "name": "sample_lh_workspace_id",
-      "value": "59610d23-1a5b-47f7-a925-2beae4f7a7d8"
-    },
-    {
-      "name": "sample_lh_lakehouse_name",
-      "value": "sample_lh"
-    },
-    {
-      "name": "sample_lh_lakehouse_id",
-      "value": "REPLACE_WITH_SAMPLE_LAKEHOUSE_GUID"
-    },
-    {
-      "name": "sample_wh_workspace_id",
-      "value": "59610d23-1a5b-47f7-a925-2beae4f7a7d8"
-    },
-    {
-      "name": "sample_wh_warehouse_name",
-      "value": "sample_wh"
-    },
-    {
-      "name": "sample_wh_warehouse_id",
-      "value": "REPLACE_WITH_SAMPLE_WAREHOUSE_GUID"
-    },
-    {
       "name": "raw_lh_workspace_id",
       "value": "59610d23-1a5b-47f7-a925-2beae4f7a7d8"
     },
     {
       "name": "raw_lh_lakehouse_name",
-      "value": "REPLACE_WITH_RAW_LAKEHOUSE_NAME"
+      "value": "lh_cdm_stg"
     },
     {
       "name": "raw_lh_lakehouse_id",
@@ -88,7 +64,7 @@
     },
     {
       "name": "edw_lakehouse_name",
-      "value": "edw"
+      "value": "lh_cdm_cmn"
     },
     {
       "name": "edw_lakehouse_id",
@@ -96,7 +72,7 @@
     },
     {
       "name": "edw_warehouse_name",
-      "value": "edw"
+      "value": "wh_pdm"
     },
     {
       "name": "edw_warehouse_id",
