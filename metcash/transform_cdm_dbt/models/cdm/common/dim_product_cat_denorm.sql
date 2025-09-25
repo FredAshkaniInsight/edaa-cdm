@@ -11,13 +11,20 @@ WITH distinct_categories AS (
     FROM {{ ref('dim_item') }}
 ),
 
-dim_product_denorm AS (
-    SELECT *
+dim_product_denorm_filtered AS (
+    SELECT *,
+        ROW_NUMBER() OVER (PARTITION BY msc_category_cd ORDER BY msc_category_cd) as rn
     FROM {{ ref('dim_product_denorm') }}
     WHERE active_flag = 'Y' 
         AND bus_pillar_cd <> 'ALM'
         AND brch_num NOT IN ('S01', 'S02')
         AND category_manager_code NOT IN ('-', 'Unknown', 'IBS')
+),
+
+dim_product_denorm AS (
+    SELECT *
+    FROM dim_product_denorm_filtered
+    WHERE rn = 1
 ),
 
 final AS (
@@ -45,7 +52,7 @@ final AS (
         ca.pdm_code,
         ca.private_label_pdm
     FROM distinct_categories dc
-    INNER JOIN dim_product_denorm ca
+    LEFT JOIN dim_product_denorm ca
         ON dc.msc_category_cd = ca.msc_category_cd
 )
 

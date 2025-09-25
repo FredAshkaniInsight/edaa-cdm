@@ -92,10 +92,10 @@ final AS (
         vij.createddatetime AS inv_created_date,
         vij.modifieddatetime AS modified_date_time,
         vij.createdby AS inv_created_by,
-        LEAST(
-            COALESCE(vij.sinkmodifiedon, TIMESTAMP('2999-01-01')),
-            COALESCE(vit.sinkmodifiedon, TIMESTAMP('2999-01-01')),
-            COALESCE(id.sinkmodifiedon, TIMESTAMP('2999-01-01'))
+        GREATEST(
+            COALESCE(vij.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+            COALESCE(vit.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+            COALESCE(id.sinkmodifiedon, TIMESTAMP('1900-01-01'))
         ) AS sink_modified_on,
         CURRENT_TIMESTAMP() AS created_dt,
         CURRENT_TIMESTAMP() AS updated_dt,
@@ -122,7 +122,7 @@ final AS (
     LEFT JOIN dim_item di
         ON di.product_cd = vit.itemid
         AND di.brch_num = id.inventlocationid
-        AND di.dataareaid = vij.dataareaid
+        --AND di.dataareaid = vij.dataareaid
         AND di.source_system_cd IN (1, 20)
     
 )

@@ -127,12 +127,12 @@ final AS (
             ELSE 'No'
         END AS duplicate_flag,
         COUNT(ec.met_asnerrorcodeid) OVER (PARTITION BY asn.met_ponumber) AS error_count,
-        LEAST(
-            COALESCE(asn.sinkmodifiedon, TIMESTAMP('2999-01-01')),
-            COALESCE(asnl.sinkmodifiedon, TIMESTAMP('2999-01-01')),
-            COALESCE(vl.sinkmodifiedon, TIMESTAMP('2999-01-01')),
-            COALESCE(ec.sinkmodifiedon, TIMESTAMP('2999-01-01')),
-            COALESCE(pt.sinkmodifiedon, TIMESTAMP('2999-01-01'))
+        GREATEST(
+            COALESCE(asn.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+            COALESCE(asnl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+            COALESCE(vl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+            COALESCE(ec.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+            COALESCE(pt.sinkmodifiedon, TIMESTAMP('1900-01-01'))
         ) AS sink_modified_on,
         CURRENT_TIMESTAMP() AS created_dt,
         CURRENT_TIMESTAMP() AS updated_dt,
@@ -158,7 +158,7 @@ final AS (
     LEFT JOIN dim_item di
         ON di.product_cd = asnl.met_itemnumber
         AND di.brch_num = asn.met_warehouseidentifier
-        AND di.dataareaid = pt.dataareaid
+        --AND di.dataareaid = pt.dataareaid
         AND di.source_system_cd IN (1, 20)
     WHERE IFNULL(asn.met_ponumber,'') <> ''
 )

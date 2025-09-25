@@ -90,11 +90,11 @@ final AS (
         vpsj.orderaccount AS order_account,
         vpst.itemid AS item_id,
         vpst.linenum AS line_number,
-        LEAST(
-            COALESCE(vpsj.sinkmodifiedon, TIMESTAMP('2999-01-01')),
-            COALESCE(vpst.sinkmodifiedon, TIMESTAMP('2999-01-01')),
-            COALESCE(idim.sinkmodifiedon, TIMESTAMP('2999-01-01')),
-            COALESCE(pl.sinkmodifiedon, TIMESTAMP('2999-01-01'))
+        GREATEST(
+            COALESCE(vpsj.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+            COALESCE(vpst.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+            COALESCE(idim.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+            COALESCE(pl.sinkmodifiedon, TIMESTAMP('1900-01-01'))
         ) AS sink_modified_on,
         CURRENT_TIMESTAMP() AS created_dt,
         CURRENT_TIMESTAMP() AS updated_dt,
@@ -122,7 +122,7 @@ final AS (
     LEFT JOIN dim_item di
         ON di.product_cd = vpst.itemid
         AND di.brch_num = idim.inventlocationid
-        AND di.dataareaid = vpst.dataareaid
+        --AND di.dataareaid = vpst.dataareaid
         AND di.source_system_cd IN (1, 20)
     WHERE IFNULL(vpst.origpurchid,'') <> ''
 )

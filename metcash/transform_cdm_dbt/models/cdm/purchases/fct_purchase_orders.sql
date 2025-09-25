@@ -274,13 +274,13 @@ final AS (
         CAST(IFNULL(pl.qtyordered, 0) AS DECIMAL(18, 2)) * CAST(IFNULL(di.bottle_size, 0) AS DECIMAL(18, 2)) AS extended_literage,
         --NULL AS sticks_in_sales_unit,
         --NULL AS sticks_in_invent_unit,
-        LEAST(
-            COALESCE(pt.sinkmodifiedon, TIMESTAMP('2999-01-01')),
-            COALESCE(pl.sinkmodifiedon, TIMESTAMP('2999-01-01')),
-            COALESCE(mpl.sinkmodifiedon, TIMESTAMP('2999-01-01')),
-            COALESCE(mpt.sinkmodifiedon, TIMESTAMP('2999-01-01')),
-            COALESCE(mpcr.sinkmodifiedon, TIMESTAMP('2999-01-01')),
-            COALESCE(rtr.sinkmodifiedon, TIMESTAMP('2999-01-01'))
+        GREATEST(
+            COALESCE(pt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+            COALESCE(pl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+            COALESCE(mpl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+            COALESCE(mpt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+            COALESCE(mpcr.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+            COALESCE(rtr.sinkmodifiedon, TIMESTAMP('1900-01-01'))
         ) AS sink_modified_on,
         CURRENT_TIMESTAMP() AS created_dt,
         CURRENT_TIMESTAMP() AS updated_dt,
@@ -320,7 +320,7 @@ final AS (
     LEFT JOIN dim_item di
         ON di.product_cd = pl.itemid
         AND di.brch_num = pt.inventlocationid
-        AND di.dataareaid = pt.dataareaid
+        --AND di.dataareaid = pt.dataareaid
         AND di.source_system_cd IN (1, 20)
     -- WHERE pt.documentstate = 40 -- Confirmed POs     -- Removed the filter to include all POs as per the discussion with BAs and modelling team (27/08/2025)
     WHERE IFNULL(pl.purchid,'') <> ''
