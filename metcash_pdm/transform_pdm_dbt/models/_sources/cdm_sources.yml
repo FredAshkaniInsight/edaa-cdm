@@ -35,6 +35,9 @@ sources:
     schema: dbo
     tables:
       - name: fct_inventory_opn
+      - name: fct_inventory_fin
+      - name: fct_inventory_sum
+      - name: fct_inventory_trans
 
   - name: lh_cdm_dmplan
     database: lh_sc_cdm_dmplan
