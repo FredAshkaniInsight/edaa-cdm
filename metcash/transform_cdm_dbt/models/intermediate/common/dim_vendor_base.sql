@@ -2,26 +2,19 @@
     config(
         materialized = 'incremental',
         incremental_strategy = 'merge',
-        unique_key = ['supplier_cd', 
-                        'dataaread_id', 
-                        'pillar_state_cd', 
-                        'bus_pillar_cd', 
-                        'assigned_site', 
-                        'assigned_wh',
-                        'vendor_hash_key'],
+        unique_key = ['supplier_cd', 'dataarea_id', 'pillar_state_cd', 'bus_pillar_cd', 'assigned_site', 'assigned_wh', 'vendor_hash_key'],
     )
 }}
 
 WITH fabric_seq_start
 AS (
     SELECT 2000000000 AS FABRICSEQSTART
-    ),
+),
     -- Get the current max ID from the target table
 current_max_id
 AS (
-    SELECT COALESCE(MAX(VENDOR_SK), 0) AS CurrentMaxId
-    FROM {{ this }} 
-    ),
+    SELECT COALESCE(MAX(VENDOR_SK), 0) AS CurrentMaxId FROM {{ this }}
+),
 new_max_id
 AS (
     SELECT CASE 
@@ -31,7 +24,7 @@ AS (
             END AS NewMaxId
     FROM current_max_id c
     CROSS JOIN fabric_seq_start f
-    ),
+),
 CTE_INVOICE
 AS (
     SELECT party,
@@ -50,21 +43,21 @@ AS (
             invlogisticsPostalAddress.city AS city,
             invlogisticsPostalAddress.STATE AS STATE,
             invlogisticsPostalAddress.zipcode AS zipcode
-        FROM {{ source('lh_sc_d365','logisticspostaladdress')}} AS invlogisticsPostalAddress
-        LEFT JOIN {{ source('lh_sc_d365','logisticslocation')}} AS invlocation ON invlocation.recid = invlogisticsPostalAddress.location
-        JOIN {{ source('lh_sc_d365','dirpartylocation')}} AS invpartyLocation ON invpartyLocation.location = invlocation.recid
-        LEFT JOIN {{ source('lh_sc_d365','dirpartylocationrole')}} AS invpartyLocationRole ON invpartyLocationRole.partylocation = invpartyLocation.recid
+        FROM {{ source('lh_sc_d365', 'logisticspostaladdress') }} AS invlogisticsPostalAddress
+        LEFT JOIN {{ source('lh_sc_d365', 'logisticslocation') }} AS invlocation ON invlocation.recid = invlogisticsPostalAddress.location
+        JOIN {{ source('lh_sc_d365', 'dirpartylocation') }} AS invpartyLocation ON invpartyLocation.location = invlocation.recid
+        LEFT JOIN {{ source('lh_sc_d365', 'dirpartylocationrole') }} AS invpartyLocationRole ON invpartyLocationRole.partylocation = invpartyLocation.recid
             AND invpartyLocationRole.locationrole = invpartyLocation.recid
         LEFT JOIN (
             SELECT dplrii.*,
                 llri.name AS llri_name,
                 llri.type AS llri_type
-            FROM {{ source('lh_sc_d365','dirpartylocationrole')}} dplrii
-            INNER JOIN {{ source('lh_sc_d365','logisticslocationrole')}} llri ON llri.recid = dplrii.locationrole
+            FROM {{ source('lh_sc_d365', 'dirpartylocationrole') }} AS dplrii
+            INNER JOIN {{ source('lh_sc_d365', 'logisticslocationrole') }} AS llri ON llri.recid = dplrii.locationrole
                 AND llri.type = 1
             ) dplri ON dplri.partylocation = invpartyLocation.recid
-        WHERE invlogisticsPostalAddress.validfrom <= CURRENT_TIMESTAMP
-            AND invlogisticsPostalAddress.validto >= CURRENT_TIMESTAMP
+        WHERE invlogisticsPostalAddress.validfrom <= CURRENT_TIMESTAMP()
+            AND invlogisticsPostalAddress.validto >= CURRENT_TIMESTAMP()
             AND llri_type = 1
         ) D
     WHERE rn = 1
@@ -87,21 +80,21 @@ AS (
             dlvlogisticsPostalAddress.city AS city,
             dlvlogisticsPostalAddress.state AS state,
             dlvlogisticsPostalAddress.zipcode AS zipcode
-        FROM {{ source('lh_sc_d365','logisticspostaladdress')}} AS dlvlogisticsPostalAddress
-        LEFT JOIN {{ source('lh_sc_d365','logisticslocation')}} AS dlvlocation ON dlvlocation.recid = dlvlogisticsPostalAddress.location
-        JOIN {{ source('lh_sc_d365','dirpartylocation')}} AS dlvpartyLocation ON dlvpartyLocation.location = dlvlocation.recid
-        LEFT JOIN {{ source('lh_sc_d365','dirpartylocationrole')}} AS dlvpartyLocationRole ON dlvpartyLocationRole.partylocation = dlvpartyLocation.recid
+        FROM {{ source('lh_sc_d365', 'logisticspostaladdress') }} AS dlvlogisticsPostalAddress
+        LEFT JOIN {{ source('lh_sc_d365', 'logisticslocation') }} AS dlvlocation ON dlvlocation.recid = dlvlogisticsPostalAddress.location
+        JOIN {{ source('lh_sc_d365', 'dirpartylocation') }} AS dlvpartyLocation ON dlvpartyLocation.location = dlvlocation.recid
+        LEFT JOIN {{ source('lh_sc_d365', 'dirpartylocationrole') }} AS dlvpartyLocationRole ON dlvpartyLocationRole.partylocation = dlvpartyLocation.recid
             AND dlvpartyLocationRole.locationrole = dlvpartyLocation.recid
         LEFT JOIN (
             SELECT dplrii.*,
                 llri.name AS llri_name,
                 llri.type AS llri_type
-            FROM {{ source('lh_sc_d365','dirpartylocationrole')}} dplrii
-            INNER JOIN {{ source('lh_sc_d365','logisticslocationrole')}} llri ON llri.recid = dplrii.locationrole
+            FROM {{ source('lh_sc_d365', 'dirpartylocationrole') }} AS dplrii
+            INNER JOIN {{ source('lh_sc_d365', 'logisticslocationrole') }} AS llri ON llri.recid = dplrii.locationrole
                 AND llri.type = 2
             ) dplri ON dplri.partylocation = dlvpartyLocation.recid
-        WHERE dlvlogisticsPostalAddress.validfrom <= (CURRENT_TIMESTAMP)
-            AND dlvlogisticsPostalAddress.validto >= (CURRENT_TIMESTAMP)
+        WHERE dlvlogisticsPostalAddress.validfrom <= CURRENT_TIMESTAMP()
+            AND dlvlogisticsPostalAddress.validto >= CURRENT_TIMESTAMP()
             AND llri_type = 2
         ) D
     WHERE rn = 1
@@ -111,13 +104,13 @@ AS (
     SELECT DISTINCT il.dataareaid AS DATAAREAID,
         mik.met_businesspillar AS BUS_PILLAR_CD,
         lpa.STATE AS PILLAR_STATE_CD
-    FROM {{ source('lh_sc_d365','inventlocation') }} il
-    LEFT JOIN {{ source('lh_sc_d365','met_industrykeysetup') }} mik ON il.metwhsubentity = mik.met_industrykey
-    LEFT JOIN {{ source('lh_sc_d365','inventlocationlogisticslocation') }} illl ON il.recid = illl.inventlocation
-    LEFT JOIN {{ source('lh_sc_d365','logisticslocation') }} ll ON illl.location = ll.recid
-    LEFT JOIN {{ source('lh_sc_d365','logisticspostaladdress') }} lpa ON ll.recid = lpa.location
-        AND lpa.validfrom <= CURRENT_TIMESTAMP
-        AND lpa.validto   >= CURRENT_TIMESTAMP
+    FROM {{ source('lh_sc_d365', 'inventlocation') }} AS il
+    LEFT JOIN {{ source('lh_sc_d365', 'met_industrykeysetup') }} AS mik ON il.metwhsubentity = mik.met_industrykey
+    LEFT JOIN {{ source('lh_sc_d365', 'inventlocationlogisticslocation') }} AS illl ON il.recid = illl.inventlocation
+    LEFT JOIN {{ source('lh_sc_d365', 'logisticslocation') }} AS ll ON illl.location = ll.recid
+    LEFT JOIN {{ source('lh_sc_d365', 'logisticspostaladdress') }} AS lpa ON ll.recid = lpa.location
+        AND lpa.validfrom <= CURRENT_TIMESTAMP()
+        AND lpa.validto   >= CURRENT_TIMESTAMP()
     WHERE mik.met_businesspillar IS NOT NULL
     ),
 CTE_WAREHOUSE 
@@ -127,21 +120,21 @@ SELECT
     vt.accountnum AS supplier_cd,
     miks.met_businesspillar AS bus_pillar_cd,
     CASE 
-        WHEN vt.accountnum LIKE '11%'
+        WHEN vt.accountnum LIKE '11%%'
             THEN 'NSW'
-        WHEN vt.accountnum LIKE '12%'
+        WHEN vt.accountnum LIKE '12%%'
             THEN 'VIC'
-        WHEN vt.accountnum LIKE '13%'
+        WHEN vt.accountnum LIKE '13%%'
             THEN 'QLD'
-        WHEN vt.accountnum LIKE '14%'
+        WHEN vt.accountnum LIKE '14%%'
             THEN 'WA'
-        WHEN vt.accountnum LIKE '15%'
+        WHEN vt.accountnum LIKE '15%%'
             THEN 'SA'
-        WHEN vt.accountnum LIKE '16%'
+        WHEN vt.accountnum LIKE '16%%'
             THEN 'NT'
-        WHEN vt.accountnum LIKE '17%'
+        WHEN vt.accountnum LIKE '17%%'
             THEN 'TAS'
-        WHEN vt.accountnum LIKE '18%'
+        WHEN vt.accountnum LIKE '18%%'
             THEN 'ACT'
         END AS pillar_statae_cd,
     mvss.assignedsite AS assigned_site,
@@ -151,22 +144,22 @@ SELECT
         miks.met_businesspillar
         ORDER BY mvss.assignedwh -- Added to align the granularity of records as the grabularity in D365 is two level below HANA.
         ) AS rn
-    FROM {{ source('lh_sc_d365','vendtable') }} AS vt
-    LEFT JOIN {{ source('lh_sc_d365','metvendsitesettingssetup') }} AS mvss ON vt.accountnum = mvss.assignedvendoraccount
+    FROM {{ source('lh_sc_d365', 'vendtable') }} AS vt
+    LEFT JOIN {{ source('lh_sc_d365', 'metvendsitesettingssetup') }} AS mvss ON vt.accountnum = mvss.assignedvendoraccount
         AND vt.dataareaid = mvss.dataareaid
-    LEFT JOIN {{ source('lh_sc_d365','inventsite') }} AS isite ON mvss.assignedsite = isite.siteid
+    LEFT JOIN {{ source('lh_sc_d365', 'inventsite') }} AS isite ON mvss.assignedsite = isite.siteid
         AND isite.dataareaid = vt.dataareaid
-    LEFT JOIN {{ source('lh_sc_d365','inventlocation') }} AS iloc ON mvss.assignedwh = iloc.inventlocationid
+    LEFT JOIN {{ source('lh_sc_d365', 'inventlocation') }} AS iloc ON mvss.assignedwh = iloc.inventlocationid
         AND iloc.dataareaid = vt.dataareaid
         AND iloc.inventlocationtype = '0' -- Ensure the location type is '0'
-    LEFT JOIN {{ source('lh_sc_d365','met_industrykeysetup') }} AS miks ON iloc.metwhsubentity = miks.met_industrykey
+    LEFT JOIN {{ source('lh_sc_d365', 'met_industrykeysetup') }} AS miks ON iloc.metwhsubentity = miks.met_industrykey
     WHERE vt.vendgroup = 'TVBF'
         AND vt.dataareaid IN (1000, 2000)
     ),
 CTE_D365
 AS (
     SELECT 
-        ROW_NUMBER() OVER ( ORDER BY (SELECT NULL)) + (SELECT NewMaxId FROM new_max_id) AS VENDOR_SK AS VENDOR_SK,
+        ROW_NUMBER() OVER ( ORDER BY (SELECT NULL)) + (SELECT NewMaxId FROM new_max_id) AS VENDOR_SK,
         vt.dataareaid AS DATAAREA_ID,
         vt.accountnum AS SUPPLIER_CD,
         dpt.name AS SUPPLIER_NM,
@@ -284,7 +277,7 @@ AS (
         NULL AS ROYAL_SUPP_IND,
         tr.registrationnumber AS CDS_SUP_REG_NUM,
         mvss.itembuyergroupid AS BUYER_NUM,
-        /* New fields from D365 */
+        -- New fields from D365
         --vendtable
         vt.paymtermid AS PAYMENT_DAYS,
         vt.vendgroup AS VEND_ACCOUNT_GRP_CODE,
@@ -407,75 +400,75 @@ AS (
         {{ var('pipeline_name') }} AS CREATED_BY,
         {{ var('pipeline_name') }} AS UPDATED_BY,
         {{ var('source_system_cd_d365') }} AS SOURCE_SYSTEM_CD,
-        NULL AS UPSERT_FLAG
+        NULL AS UPSERT_FLAG,
         ROW_NUMBER() OVER (
             PARTITION BY vt.dataareaid,
             vt.accountnum,
             miks.met_businesspillar,
             mvss.assignedsite ORDER BY mvss.assignedwh 
             ) AS rn
-    FROM {{ source('lh_sc_d365','vendtable')}} AS vt -- Main vendor table
+    FROM {{ source('lh_sc_d365', 'vendtable') }} AS vt -- Main vendor table
         -- Join to get the vendor name; the join condition is corrected in the comment
-    LEFT JOIN {{ source('lh_sc_d365','dirpartytable')}} AS dpt 
+    LEFT JOIN {{ source('lh_sc_d365', 'dirpartytable') }} AS dpt 
         ON vt.party = dpt.recid -- Join on the party ID to get vendor details
         -- Join to get vendor status information
-    LEFT JOIN {{ source('lh_sc_d365','metvendtable')}} AS mvt 
+    LEFT JOIN {{ source('lh_sc_d365', 'metvendtable') }} AS mvt 
         ON vt.accountnum = mvt.accountnum
         AND mvt.dataareaid = vt.dataareaid -- Ensure data area matches
         -- Join to get legal entity attributes; vendlegalentityid is a key but may not be populated
-    LEFT JOIN {{ source('lh_sc_d365','metvendlegalentity')}} AS mvle 
+    LEFT JOIN {{ source('lh_sc_d365', 'metvendlegalentity') }} AS mvle 
         ON mvt.vendlegalentityid = mvle.vendlegalentityid
     -- Join to get the vendor's parent company information
-    LEFT JOIN {{ source('lh_sc_d365','metvendparentcompany')}} AS mvpc 
+    LEFT JOIN {{ source('lh_sc_d365', 'metvendparentcompany') }} AS mvpc 
         ON mvle.vendparentcompany = mvpc.recid
     -- Join to get buyer group information; this may increase row count, check join conditions
-    LEFT JOIN {{ source('lh_sc_d365','metvendsitesettingssetup')}} AS mvss 
+    LEFT JOIN {{ source('lh_sc_d365', 'metvendsitesettingssetup') }} AS mvss 
         ON vt.accountnum = mvss.assignedvendoraccount
         AND vt.dataareaid = mvss.dataareaid
     -- Join to get site and warehouse information to retrieve state and business pillar
-    LEFT JOIN {{ source('lh_sc_d365','inventsite')}} AS isite 
+    LEFT JOIN {{ source('lh_sc_d365', 'inventsite') }} AS isite 
         ON mvss.assignedsite = isite.siteid
         AND isite.dataareaid = vt.dataareaid
-    LEFT JOIN {{ source('lh_sc_d365','inventlocation')}} AS iloc 
+    LEFT JOIN {{ source('lh_sc_d365', 'inventlocation') }} AS iloc 
         ON mvss.assignedwh = iloc.inventlocationid
         AND iloc.dataareaid = vt.dataareaid
         AND iloc.inventlocationtype = '0' -- Ensure the location type is '0'
-    LEFT JOIN {{ source('lh_sc_d365','met_industrykeysetup')}} AS miks 
+    LEFT JOIN {{ source('lh_sc_d365', 'met_industrykeysetup') }} AS miks 
         ON iloc.metwhsubentity = miks.met_industrykey -- Join to get industry key setup
     -- Join to get the primary warehouse address
-    LEFT JOIN {{ source('lh_sc_d365','inventlocationlogisticslocation')}} AS illl 
+    LEFT JOIN {{ source('lh_sc_d365', 'inventlocationlogisticslocation') }} AS illl 
         ON iloc.recid = illl.inventlocation
         AND illl.isprimary = '1' -- Ensure it's the primary address
-    LEFT JOIN {{ source('lh_sc_d365','logisticslocation')}} AS ll 
+    LEFT JOIN {{ source('lh_sc_d365', 'logisticslocation') }} AS ll 
         ON illl.location = ll.recid
         AND ll.ispostaladdress = '1' -- Ensure it's a postal address
-    --LEFT JOIN {{ source('lh_sc_d365','logisticspostaladdress')}} AS lpa 
+    --LEFT JOIN {{ source('lh_sc_d365', 'logisticspostaladdress') }} AS lpa 
     --     ON ll.recid = lpa.location   -- Join to get the postal address details
     --     AND lpa.validfrom <= CURRENT_TIMESTAMP()
     --     AND lpa.validto   >= CURRENT_TIMESTAMP()
-    LEFT JOIN {{ source('lh_sc_d365','dirpartylocation')}} dpl 
+    LEFT JOIN {{ source('lh_sc_d365', 'dirpartylocation') }} AS dpl 
         ON dpl.location = ll.recid -- Updated the join condition 08/09/2025
     -- Join to get tax registration information
-    LEFT JOIN {{ source('lh_sc_d365','taxregistration')}} tr 
+    LEFT JOIN {{ source('lh_sc_d365', 'taxregistration') }} AS tr 
         ON dpl.recid = tr.dirpartylocation
-    LEFT JOIN {{ source('lh_sc_d365','taxregistrationtypeapplicabilityrule')}} trta 
+    LEFT JOIN {{ source('lh_sc_d365', 'taxregistrationtypeapplicabilityrule') }} AS trta 
         ON tr.taxregistrationtypeapplicabilityrule = trta.recid
-    LEFT JOIN {{ source('lh_sc_d365','taxregistrationtype')}} trt 
+    LEFT JOIN {{ source('lh_sc_d365', 'taxregistrationtype') }} AS trt 
         ON trta.taxregistrationtype = trt.recid
         AND trt.taxregstrationtype = 'CDS' -- Filter for CDS registration type
-    LEFT JOIN {{ source('lh_sc_d365','vendgroup')}} AS vgrp 
+    LEFT JOIN {{ source('lh_sc_d365', 'vendgroup') }} AS vgrp 
         ON vt.vendgroup = vgrp.vendgroup
         AND vt.dataareaid = vgrp.dataareaid
-    --LEFT JOIN {{ source('lh_sc_d365','metclaimsetup')}} AS mcs 
+    --LEFT JOIN {{ source('lh_sc_d365', 'metclaimsetup') }} AS mcs 
     --    ON vt.accountnum = mcs.supplier
     --    AND mcs.dataareaid = vt.dataareaid
     LEFT JOIN (
         SELECT 
-            sum(adminfee) AS adminfee,            -- Updated the join condition 08/09/2025
+            SUM(adminfee) AS adminfee,            -- Updated the join condition 08/09/2025
             supplier,
             dataareaid,
             siteid
-        FROM {{ source('lh_sc_d365','metclaimsetup') }}
+        FROM {{ source('lh_sc_d365', 'metclaimsetup') }}
         WHERE IFNULL(siteid,'') <> '' 
         GROUP BY 
             supplier,
@@ -485,15 +478,15 @@ AS (
         ON vt.accountnum = mcs.supplier
         AND mcs.dataareaid = vt.dataareaid
         AND isite.siteid = mcs.siteid
-    LEFT JOIN {{ source('lh_sc_d365','dirpartylocationrole')}} dplr 
+    LEFT JOIN {{ source('lh_sc_d365', 'dirpartylocationrole') }} AS dplr 
         ON dpl.recid = dplr.partylocation
     LEFT JOIN ( -- Broker Phone
         SELECT 
             locator,
             electronicaddressroles,
             location,
-            ROW_NUMBER() OVER (partition by location ORDER BY modifieddatetime desc) as rn
-        FROM {{ source('lh_sc_d365','logisticselectronicaddress')}}
+            ROW_NUMBER() OVER ( partition by location ORDER BY modifieddatetime desc ) as rn
+        FROM {{ source('lh_sc_d365', 'logisticselectronicaddress') }}
         WHERE type = 1
             AND electronicaddressroles = 'Broker'
         ) AS broker_phone 
@@ -505,7 +498,7 @@ AS (
             electronicaddressroles,
             location,
             ROW_NUMBER() OVER (partition by location ORDER BY modifieddatetime desc) as rn
-        FROM {{ source('lh_sc_d365','logisticselectronicaddress')}}
+        FROM {{ source('lh_sc_d365', 'logisticselectronicaddress') }}
         WHERE type = 5
             AND electronicaddressroles = 'Broker'
         ) AS broker_fax 
@@ -517,7 +510,7 @@ AS (
             electronicaddressroles,
             location,
             ROW_NUMBER() OVER (partition by location ORDER BY modifieddatetime desc) as rn
-        FROM {{ source('lh_sc_d365','logisticselectronicaddress')}}
+        FROM {{ source('lh_sc_d365', 'logisticselectronicaddress') }}
         WHERE type = 2
             AND electronicaddressroles = 'Supply Chain'
         ) AS wh_email 
@@ -528,7 +521,7 @@ AS (
             type,
             location,
             ROW_NUMBER() OVER (partition by location ORDER BY modifieddatetime desc) as rn
-        FROM {{ source('lh_sc_d365','logisticselectronicaddress')}}
+        FROM {{ source('lh_sc_d365', 'logisticselectronicaddress') }}
         WHERE electronicaddressroles = 'Remit to'
         ) remit_method ON dpl.location = remit_method.location
         AND remit_method.rn = 1
@@ -696,7 +689,7 @@ AS (
         SOURCE_SYSTEM_CD,
         UPSERT_FLAG,
         cwh.rn
-    FROM {{source('lh_cdm_stg', 'HANA_DIM_SUPPLIER')}} AS hds
+    FROM {{ source('lh_cdm_stg', 'HANA_DIM_SUPPLIER') }} AS hds
     LEFT JOIN CTE_WAREHOUSE AS cwh
         ON cwh.supplier_cd = hds.SUPPLIER_CD
         AND cwh.bus_pillar_cd = hds.BUS_PILLAR_CD
@@ -707,8 +700,7 @@ AS (
 CTE_FINAL
 AS (
     -- Get new records from D365
-    -- SELECT ROW_NUMBER() OVER ( ORDER BY (SELECT NULL)) + (SELECT NewMaxId FROM new_max_id) AS VENDOR_SK,
-    SELECT d.VENDOR_SK,
+    SELECT d.VENDOR_SK as VENDOR_SK,
         d.DATAAREA_ID AS DATAAREA_ID,
         COALESCE(d.SUPPLIER_CD, h.SUPPLIER_CD) AS SUPPLIER_CD,
         COALESCE(d.SUPPLIER_NM, h.SUPPLIER_NM) AS SUPPLIER_NM,
@@ -865,8 +857,8 @@ AS (
         AND d.PILLAR_STATE_CD = h.PILLAR_STATE_CD
         AND d.ASSIGNED_SITE = h.ASSIGNED_SITE
         AND d.ASSIGNED_WH = h.ASSIGNED_WH
-    WHERE (h.SUPPLIER_CD IS NULL
-        AND d.BUS_PILLAR_CD IS NOT NULL)
+    WHERE ( h.SUPPLIER_CD IS NULL
+        AND d.BUS_PILLAR_CD IS NOT NULL )
         OR d.rn <> 1                        -- As the granularity of D365 is onto warehouse level whereas for HANA it is state level, it will results in 1:M relation. We are considering rn > 1 records as new records and assigning SK logic same as new records from D365.
     --
     UNION
@@ -1357,7 +1349,6 @@ AS (
         AND h3.BUS_PILLAR_CD = d.BUS_PILLAR_CD
     WHERE d.SUPPLIER_CD IS NULL
 )
-
 SELECT 
     VENDOR_SK AS vendor_sk,
     DATAAREA_ID AS dataarea_id,
@@ -1499,7 +1490,7 @@ SELECT
     BROKER_PHONE AS broker_phone,
     REMIT_ADVISE_METHOD AS remit_advise_method,
     WAREHOUSE_EMAIL_ADDRESS AS warehouse_email_address,
-    SHA2(CONCAT_WS('||',
+    SHA2( CONCAT_WS('||',
         COALESCE(trim(DATAAREA_ID),'<NULL>'),
         COALESCE(trim(SUPPLIER_NM),'<NULL>'),
         COALESCE(trim(SUPP_STAT_CD),'<NULL>'),

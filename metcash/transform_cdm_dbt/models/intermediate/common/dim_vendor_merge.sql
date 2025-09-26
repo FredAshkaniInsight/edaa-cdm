@@ -3,7 +3,7 @@
         materialized = 'incremental',
         incremental_strategy = 'merge',
         unique_key = ['supplier_cd', 
-                        'dataaread_id', 
+                        'dataarea_id', 
                         'pillar_state_cd', 
                         'bus_pillar_cd', 
                         'assigned_site', 
@@ -186,10 +186,9 @@ scd_update_data AS (
         AND IFNULL(ed.assigned_wh, '') = IFNULL(id.ASSIGNED_WH, '')
         AND ed.active_flag = id.ACTIVE_FLAG
     WHERE id.SOURCE_SYSTEM_CD IN (1, 20)
-        AND COALESCE(ed..vendor_hash_key, '') <> COALESCE(incomingvendor_hash_key, '')
-        AND id.vendor_sk <> ed..vendor_sk
+        AND COALESCE(ed.vendor_hash_key, '') <> COALESCE(id.vendor_hash_key, '')
+        AND id.vendor_sk <> ed.vendor_sk
         AND ed.active_flag = 'Y'
-        AND id.active_flag = 'Y'
         AND id.supplier_cd NOT IN ('1000029') -- Data issue (table metvendlegalentity WHERE vendlegalentityed. = '485657532450727102') giving multiple parent company id
         AND id.supplier_cd IS NOT NULL
 ),
@@ -362,8 +361,6 @@ upsert_data AS (
         AND id.vendor_sk = ed.vendor_sk
         AND id.supplier_cd NOT IN ('1000029')
         AND id.supplier_cd IS NOT NULL
-        AND id.active_flag = 'Y'
-        AND ed.active_flag = 'Y'
 
     UNION
 
@@ -528,8 +525,6 @@ upsert_data AS (
         AND id.vendor_sk = ed.vendor_sk
         AND id.supplier_cd NOT IN ('1000029')
         AND id.supplier_cd IS NOT NULL
-        AND id.active_flag = 'Y'
-        AND ed.active_flag = 'Y'
 ),
 /* INSERT */
 insert_data AS (
@@ -581,7 +576,7 @@ no_change_data AS (
         AND IFNULL(ed.assigned_wh, '') = IFNULL(id.ASSIGNED_WH, '')
         AND ed.active_flag = id.ACTIVE_FLAG
     WHERE id.SOURCE_SYSTEM_CD IN (1, 20)
-        AND WHEN ed.supplier_cd IS NOT NULL
+        AND ed.supplier_cd IS NOT NULL
         AND COALESCE(ed.vendor_hash_key, '') = COALESCE(id.vendor_hash_key, '')
 
     UNION
@@ -591,7 +586,7 @@ no_change_data AS (
     LEFT JOIN existing_data ed
         ON IFNULL(id.vendor_sk, '') = IFNULL(ed.vendor_sk, '')
     WHERE id.SOURCE_SYSTEM_CD NOT IN (1, 20)
-        AND WHEN ed.supplier_cd IS NOT NULL
+        AND ed.supplier_cd IS NOT NULL
         AND COALESCE(ed.vendor_hash_key, '') = COALESCE(id.vendor_hash_key, '')
 ),
 

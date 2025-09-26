@@ -4,7 +4,7 @@
         incremental_strategy = 'merge',
         unique_key = ['vendor_sk',
                     'supplier_cd', 
-                    'dataaread_id', 
+                    'dataarea_id', 
                     'pillar_state_cd', 
                     'bus_pillar_cd', 
                     'assigned_site', 
@@ -21,7 +21,7 @@ WITH incoming_data AS (
 
 existing_data AS (
     SELECT * FROM {{ this }}
-),
+)
 
 SELECT
     id.vendor_sk,
@@ -182,7 +182,15 @@ SELECT
     id.upsert_flag
 FROM incoming_data AS id
 LEFT JOIN existing_data AS ed
-    ON 
-
+    ON ed.vendor_sk = id.vendor_sk
+    AND ed.vendor_sk = id.vendor_sk
+    AND ed.supplier_cd = id.supplier_cd
+    AND ed.dataarea_id = id.dataarea_id
+    AND ed.pillar_state_cd = id.pillar_state_cd
+    AND ed.bus_pillar_cd = id.bus_pillar_cd
+    AND ed.assigned_site = id.assigned_site
+    AND ed.assigned_wh = id.assigned_wh
+    AND ed.vendor_hash_key = id.vendor_hash_key
+    AND ed.active_flag = id.active_flag
 WHERE id.action_type <> 'NOCHANGE'
     --comment to stop syntax error
