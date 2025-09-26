@@ -17,6 +17,7 @@ sources:
       - name: HANA_DIM_PRODUCT_DENORM
       - name: HANA_FCT_PURCHASE_ORDER_LINE_CURRENT
       - name: HANA_FCT_SALES_BEER_DIRECT
+      - name: HANA_FCT_SALES_INVOICE_LINE_ITEM
       - name: PE_REPORT_K48
       - name: FCT_AGG_BUDGET_FOOD
       - name: ALM_DW_FCT_DAILY_BUDGET_ALLOC
