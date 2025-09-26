@@ -2,20 +2,19 @@
     config(
         materialized = 'incremental',
         incremental_strategy = 'merge',
-        unique_key = ['supplier_cd', 'bus_pillar_cd', 'pillar_state_cd', 'vendor_hash_key', 'change_hash_key'],
+        unique_key = ['supplier_cd', 'dataarea_id', 'pillar_state_cd', 'bus_pillar_cd', 'assigned_site', 'assigned_wh', 'vendor_hash_key'],
     )
 }}
 
 WITH fabric_seq_start
 AS (
     SELECT 2000000000 AS FABRICSEQSTART
-    ),
+),
     -- Get the current max ID from the target table
 current_max_id
 AS (
-    SELECT COALESCE(MAX(VENDOR_SK), 0) AS CurrentMaxId
-    FROM {{ this }} 
-    ),
+    SELECT COALESCE(MAX(VENDOR_SK), 0) AS CurrentMaxId FROM {{ this }}
+),
 new_max_id
 AS (
     SELECT CASE 
@@ -25,7 +24,7 @@ AS (
             END AS NewMaxId
     FROM current_max_id c
     CROSS JOIN fabric_seq_start f
-    ),
+),
 CTE_INVOICE
 AS (
     SELECT party,
@@ -44,21 +43,21 @@ AS (
             invlogisticsPostalAddress.city AS city,
             invlogisticsPostalAddress.STATE AS STATE,
             invlogisticsPostalAddress.zipcode AS zipcode
-        FROM {{ source('lh_sc_d365','logisticspostaladdress')}} AS invlogisticsPostalAddress
-        LEFT JOIN {{ source('lh_sc_d365','logisticslocation')}} AS invlocation ON invlocation.recid = invlogisticsPostalAddress.location
-        JOIN {{ source('lh_sc_d365','dirpartylocation')}} AS invpartyLocation ON invpartyLocation.location = invlocation.recid
-        LEFT JOIN {{ source('lh_sc_d365','dirpartylocationrole')}} AS invpartyLocationRole ON invpartyLocationRole.partylocation = invpartyLocation.recid
+        FROM {{ source('lh_sc_d365', 'logisticspostaladdress') }} AS invlogisticsPostalAddress
+        LEFT JOIN {{ source('lh_sc_d365', 'logisticslocation') }} AS invlocation ON invlocation.recid = invlogisticsPostalAddress.location
+        JOIN {{ source('lh_sc_d365', 'dirpartylocation') }} AS invpartyLocation ON invpartyLocation.location = invlocation.recid
+        LEFT JOIN {{ source('lh_sc_d365', 'dirpartylocationrole') }} AS invpartyLocationRole ON invpartyLocationRole.partylocation = invpartyLocation.recid
             AND invpartyLocationRole.locationrole = invpartyLocation.recid
         LEFT JOIN (
             SELECT dplrii.*,
                 llri.name AS llri_name,
                 llri.type AS llri_type
-            FROM {{ source('lh_sc_d365','dirpartylocationrole')}} dplrii
-            INNER JOIN {{ source('lh_sc_d365','logisticslocationrole')}} llri ON llri.recid = dplrii.locationrole
+            FROM {{ source('lh_sc_d365', 'dirpartylocationrole') }} AS dplrii
+            INNER JOIN {{ source('lh_sc_d365', 'logisticslocationrole') }} AS llri ON llri.recid = dplrii.locationrole
                 AND llri.type = 1
             ) dplri ON dplri.partylocation = invpartyLocation.recid
-        WHERE invlogisticsPostalAddress.validfrom <= CURRENT_TIMESTAMP
-            AND invlogisticsPostalAddress.validto >= CURRENT_TIMESTAMP
+        WHERE invlogisticsPostalAddress.validfrom <= CURRENT_TIMESTAMP()
+            AND invlogisticsPostalAddress.validto >= CURRENT_TIMESTAMP()
             AND llri_type = 1
         ) D
     WHERE rn = 1
@@ -81,21 +80,21 @@ AS (
             dlvlogisticsPostalAddress.city AS city,
             dlvlogisticsPostalAddress.state AS state,
             dlvlogisticsPostalAddress.zipcode AS zipcode
-        FROM {{ source('lh_sc_d365','logisticspostaladdress')}} AS dlvlogisticsPostalAddress
-        LEFT JOIN {{ source('lh_sc_d365','logisticslocation')}} AS dlvlocation ON dlvlocation.recid = dlvlogisticsPostalAddress.location
-        JOIN {{ source('lh_sc_d365','dirpartylocation')}} AS dlvpartyLocation ON dlvpartyLocation.location = dlvlocation.recid
-        LEFT JOIN {{ source('lh_sc_d365','dirpartylocationrole')}} AS dlvpartyLocationRole ON dlvpartyLocationRole.partylocation = dlvpartyLocation.recid
+        FROM {{ source('lh_sc_d365', 'logisticspostaladdress') }} AS dlvlogisticsPostalAddress
+        LEFT JOIN {{ source('lh_sc_d365', 'logisticslocation') }} AS dlvlocation ON dlvlocation.recid = dlvlogisticsPostalAddress.location
+        JOIN {{ source('lh_sc_d365', 'dirpartylocation') }} AS dlvpartyLocation ON dlvpartyLocation.location = dlvlocation.recid
+        LEFT JOIN {{ source('lh_sc_d365', 'dirpartylocationrole') }} AS dlvpartyLocationRole ON dlvpartyLocationRole.partylocation = dlvpartyLocation.recid
             AND dlvpartyLocationRole.locationrole = dlvpartyLocation.recid
         LEFT JOIN (
             SELECT dplrii.*,
                 llri.name AS llri_name,
                 llri.type AS llri_type
-            FROM {{ source('lh_sc_d365','dirpartylocationrole')}} dplrii
-            INNER JOIN {{ source('lh_sc_d365','logisticslocationrole')}} llri ON llri.recid = dplrii.locationrole
+            FROM {{ source('lh_sc_d365', 'dirpartylocationrole') }} AS dplrii
+            INNER JOIN {{ source('lh_sc_d365', 'logisticslocationrole') }} AS llri ON llri.recid = dplrii.locationrole
                 AND llri.type = 2
             ) dplri ON dplri.partylocation = dlvpartyLocation.recid
-        WHERE dlvlogisticsPostalAddress.validfrom <= (CURRENT_TIMESTAMP)
-            AND dlvlogisticsPostalAddress.validto >= (CURRENT_TIMESTAMP)
+        WHERE dlvlogisticsPostalAddress.validfrom <= CURRENT_TIMESTAMP()
+            AND dlvlogisticsPostalAddress.validto >= CURRENT_TIMESTAMP()
             AND llri_type = 2
         ) D
     WHERE rn = 1
@@ -105,16 +104,62 @@ AS (
     SELECT DISTINCT il.dataareaid AS DATAAREAID,
         mik.met_businesspillar AS BUS_PILLAR_CD,
         lpa.STATE AS PILLAR_STATE_CD
-    FROM {{ source('lh_sc_d365','inventlocation')}} il
-    LEFT JOIN {{ source('lh_sc_d365','met_industrykeysetup')}} mik ON il.metwhsubentity = mik.met_industrykey
-    LEFT JOIN {{ source('lh_sc_d365','inventlocation')}}logisticslocation illl ON il.recid = illl.inventlocation
-    LEFT JOIN {{ source('lh_sc_d365','logisticslocation')}} ll ON illl.location = ll.recid
-    LEFT JOIN {{ source('lh_sc_d365','logisticspostaladdress')}} lpa ON ll.recid = lpa.location
+    FROM {{ source('lh_sc_d365', 'inventlocation') }} AS il
+    LEFT JOIN {{ source('lh_sc_d365', 'met_industrykeysetup') }} AS mik ON il.metwhsubentity = mik.met_industrykey
+    LEFT JOIN {{ source('lh_sc_d365', 'inventlocationlogisticslocation') }} AS illl ON il.recid = illl.inventlocation
+    LEFT JOIN {{ source('lh_sc_d365', 'logisticslocation') }} AS ll ON illl.location = ll.recid
+    LEFT JOIN {{ source('lh_sc_d365', 'logisticspostaladdress') }} AS lpa ON ll.recid = lpa.location
+        AND lpa.validfrom <= CURRENT_TIMESTAMP()
+        AND lpa.validto   >= CURRENT_TIMESTAMP()
     WHERE mik.met_businesspillar IS NOT NULL
+    ),
+CTE_WAREHOUSE 
+AS (
+SELECT 
+    vt.dataareaid AS dataarea_id,
+    vt.accountnum AS supplier_cd,
+    miks.met_businesspillar AS bus_pillar_cd,
+    CASE 
+        WHEN vt.accountnum LIKE '11%%'
+            THEN 'NSW'
+        WHEN vt.accountnum LIKE '12%%'
+            THEN 'VIC'
+        WHEN vt.accountnum LIKE '13%%'
+            THEN 'QLD'
+        WHEN vt.accountnum LIKE '14%%'
+            THEN 'WA'
+        WHEN vt.accountnum LIKE '15%%'
+            THEN 'SA'
+        WHEN vt.accountnum LIKE '16%%'
+            THEN 'NT'
+        WHEN vt.accountnum LIKE '17%%'
+            THEN 'TAS'
+        WHEN vt.accountnum LIKE '18%%'
+            THEN 'ACT'
+        END AS pillar_statae_cd,
+    mvss.assignedsite AS assigned_site,
+    mvss.assignedwh AS assigned_wh,
+    ROW_NUMBER() OVER (
+        PARTITION BY vt.accountnum,
+        miks.met_businesspillar
+        ORDER BY mvss.assignedwh -- Added to align the granularity of records as the grabularity in D365 is two level below HANA.
+        ) AS rn
+    FROM {{ source('lh_sc_d365', 'vendtable') }} AS vt
+    LEFT JOIN {{ source('lh_sc_d365', 'metvendsitesettingssetup') }} AS mvss ON vt.accountnum = mvss.assignedvendoraccount
+        AND vt.dataareaid = mvss.dataareaid
+    LEFT JOIN {{ source('lh_sc_d365', 'inventsite') }} AS isite ON mvss.assignedsite = isite.siteid
+        AND isite.dataareaid = vt.dataareaid
+    LEFT JOIN {{ source('lh_sc_d365', 'inventlocation') }} AS iloc ON mvss.assignedwh = iloc.inventlocationid
+        AND iloc.dataareaid = vt.dataareaid
+        AND iloc.inventlocationtype = '0' -- Ensure the location type is '0'
+    LEFT JOIN {{ source('lh_sc_d365', 'met_industrykeysetup') }} AS miks ON iloc.metwhsubentity = miks.met_industrykey
+    WHERE vt.vendgroup = 'TVBF'
+        AND vt.dataareaid IN (1000, 2000)
     ),
 CTE_D365
 AS (
-    SELECT NULL AS VENDOR_SK,
+    SELECT 
+        ROW_NUMBER() OVER ( ORDER BY (SELECT NULL)) + (SELECT NewMaxId FROM new_max_id) AS VENDOR_SK,
         vt.dataareaid AS DATAAREA_ID,
         vt.accountnum AS SUPPLIER_CD,
         dpt.name AS SUPPLIER_NM,
@@ -232,7 +277,7 @@ AS (
         NULL AS ROYAL_SUPP_IND,
         tr.registrationnumber AS CDS_SUP_REG_NUM,
         mvss.itembuyergroupid AS BUYER_NUM,
-        /* New fields from D365 */
+        -- New fields from D365
         --vendtable
         vt.paymtermid AS PAYMENT_DAYS,
         vt.vendgroup AS VEND_ACCOUNT_GRP_CODE,
@@ -345,87 +390,138 @@ AS (
         remit_method.type AS REMIT_ADVISE_METHOD,
         wh_email.locator AS WAREHOUSE_EMAIL_ADDRESS,
         --PLATFORM FIELDS
-        NULL AS EFF_START_DT,
-        NULL AS EFF_END_DT,
+        CURRENT_TIMESTAMP() AS EFF_START_DT,
+        {{ var('effective_end_date_default') }} AS EFF_END_DT,
         'Y' AS ACTIVE_FLAG,
         NULL AS CREATED_BATCH_NO,
         NULL AS UPDATED_BATCH_NO,
-        NULL AS CREATED_DT,
-        NULL AS UPDATED_DT,
-        NULL AS CREATED_BY,
-        NULL AS UPDATED_BY,
-        20 AS SOURCE_SYSTEM_CD,
-        NULL AS UPSERT_FLAG
-    FROM {{ source('lh_sc_d365','vendtable')}} AS vt -- Main vendor table
+        CURRENT_TIMESTAMP() AS CREATED_DT,
+        CURRENT_TIMESTAMP() AS UPDATED_DT,
+        {{ var('pipeline_name') }} AS CREATED_BY,
+        {{ var('pipeline_name') }} AS UPDATED_BY,
+        {{ var('source_system_cd_d365') }} AS SOURCE_SYSTEM_CD,
+        NULL AS UPSERT_FLAG,
+        ROW_NUMBER() OVER (
+            PARTITION BY vt.dataareaid,
+            vt.accountnum,
+            miks.met_businesspillar,
+            mvss.assignedsite ORDER BY mvss.assignedwh 
+            ) AS rn
+    FROM {{ source('lh_sc_d365', 'vendtable') }} AS vt -- Main vendor table
         -- Join to get the vendor name; the join condition is corrected in the comment
-    LEFT JOIN {{ source('lh_sc_d365','dirpartytable')}} AS dpt ON vt.party = dpt.recid -- Join on the party ID to get vendor details
+    LEFT JOIN {{ source('lh_sc_d365', 'dirpartytable') }} AS dpt 
+        ON vt.party = dpt.recid -- Join on the party ID to get vendor details
         -- Join to get vendor status information
-    LEFT JOIN {{ source('lh_sc_d365','metvendtable')}} AS mvt ON vt.accountnum = mvt.accountnum
+    LEFT JOIN {{ source('lh_sc_d365', 'metvendtable') }} AS mvt 
+        ON vt.accountnum = mvt.accountnum
         AND mvt.dataareaid = vt.dataareaid -- Ensure data area matches
         -- Join to get legal entity attributes; vendlegalentityid is a key but may not be populated
-    LEFT JOIN {{ source('lh_sc_d365','metvendlegalentity')}} AS mvle ON mvt.vendlegalentityid = mvle.vendlegalentityid
+    LEFT JOIN {{ source('lh_sc_d365', 'metvendlegalentity') }} AS mvle 
+        ON mvt.vendlegalentityid = mvle.vendlegalentityid
     -- Join to get the vendor's parent company information
-    LEFT JOIN {{ source('lh_sc_d365','metvendparentcompany')}} AS mvpc ON mvle.vendparentcompany = mvpc.recid
+    LEFT JOIN {{ source('lh_sc_d365', 'metvendparentcompany') }} AS mvpc 
+        ON mvle.vendparentcompany = mvpc.recid
     -- Join to get buyer group information; this may increase row count, check join conditions
-    LEFT JOIN {{ source('lh_sc_d365','metvendsitesettingssetup')}} AS mvss ON vt.accountnum = mvss.assignedvendoraccount
+    LEFT JOIN {{ source('lh_sc_d365', 'metvendsitesettingssetup') }} AS mvss 
+        ON vt.accountnum = mvss.assignedvendoraccount
         AND vt.dataareaid = mvss.dataareaid
     -- Join to get site and warehouse information to retrieve state and business pillar
-    LEFT JOIN {{ source('lh_sc_d365','inventsite')}} AS isite ON mvss.assignedsite = isite.siteid
-    LEFT JOIN {{ source('lh_sc_d365','inventlocation')}} AS iloc ON mvss.assignedwh = iloc.inventlocationid
+    LEFT JOIN {{ source('lh_sc_d365', 'inventsite') }} AS isite 
+        ON mvss.assignedsite = isite.siteid
+        AND isite.dataareaid = vt.dataareaid
+    LEFT JOIN {{ source('lh_sc_d365', 'inventlocation') }} AS iloc 
+        ON mvss.assignedwh = iloc.inventlocationid
+        AND iloc.dataareaid = vt.dataareaid
         AND iloc.inventlocationtype = '0' -- Ensure the location type is '0'
-    LEFT JOIN {{ source('lh_sc_d365','met_industrykeysetup')}} AS miks ON iloc.metwhsubentity = miks.met_industrykey -- Join to get industry key setup
-        -- Join to get the primary warehouse address
-    LEFT JOIN {{ source('lh_sc_d365','inventlocation')}}logisticslocation AS illl ON iloc.recid = illl.inventlocation
+    LEFT JOIN {{ source('lh_sc_d365', 'met_industrykeysetup') }} AS miks 
+        ON iloc.metwhsubentity = miks.met_industrykey -- Join to get industry key setup
+    -- Join to get the primary warehouse address
+    LEFT JOIN {{ source('lh_sc_d365', 'inventlocationlogisticslocation') }} AS illl 
+        ON iloc.recid = illl.inventlocation
         AND illl.isprimary = '1' -- Ensure it's the primary address
-    LEFT JOIN {{ source('lh_sc_d365','logisticslocation')}} AS ll ON illl.location = ll.recid
+    LEFT JOIN {{ source('lh_sc_d365', 'logisticslocation') }} AS ll 
+        ON illl.location = ll.recid
         AND ll.ispostaladdress = '1' -- Ensure it's a postal address
-    LEFT JOIN {{ source('lh_sc_d365','logisticspostaladdress')}} AS lpa ON ll.recid = lpa.location -- Join to get the postal address details
-        -- Join to get tax registration information
-    LEFT JOIN {{ source('lh_sc_d365','dirpartylocation')}} dpl ON vt.party = dpl.party
-       -- AND dpl.isprimary = 1 -- Ensure it's the primary location
-    LEFT JOIN {{ source('lh_sc_d365','taxregistration')}} tr ON dpl.recid = tr.dirpartylocation
-    LEFT JOIN {{ source('lh_sc_d365','taxregistrationtypeapplicabilityrule')}} trta ON tr.taxregistrationtypeapplicabilityrule = trta.recid
-    LEFT JOIN {{ source('lh_sc_d365','taxregistrationtype')}} trt ON trta.taxregistrationtype = trt.recid
+    --LEFT JOIN {{ source('lh_sc_d365', 'logisticspostaladdress') }} AS lpa 
+    --     ON ll.recid = lpa.location   -- Join to get the postal address details
+    --     AND lpa.validfrom <= CURRENT_TIMESTAMP()
+    --     AND lpa.validto   >= CURRENT_TIMESTAMP()
+    LEFT JOIN {{ source('lh_sc_d365', 'dirpartylocation') }} AS dpl 
+        ON dpl.location = ll.recid -- Updated the join condition 08/09/2025
+    -- Join to get tax registration information
+    LEFT JOIN {{ source('lh_sc_d365', 'taxregistration') }} AS tr 
+        ON dpl.recid = tr.dirpartylocation
+    LEFT JOIN {{ source('lh_sc_d365', 'taxregistrationtypeapplicabilityrule') }} AS trta 
+        ON tr.taxregistrationtypeapplicabilityrule = trta.recid
+    LEFT JOIN {{ source('lh_sc_d365', 'taxregistrationtype') }} AS trt 
+        ON trta.taxregistrationtype = trt.recid
         AND trt.taxregstrationtype = 'CDS' -- Filter for CDS registration type
-    LEFT JOIN {{ source('lh_sc_d365','vendgroup')}} AS vgrp ON vt.vendgroup = vgrp.vendgroup
+    LEFT JOIN {{ source('lh_sc_d365', 'vendgroup') }} AS vgrp 
+        ON vt.vendgroup = vgrp.vendgroup
         AND vt.dataareaid = vgrp.dataareaid
-    LEFT JOIN {{ source('lh_sc_d365','metclaimsetup')}} AS mcs ON vt.accountnum = mcs.supplier
-    LEFT JOIN {{ source('lh_sc_d365','dirpartylocationrole')}} dplr ON dpl.recid = dplr.partylocation
-    LEFT JOIN (                                             -- Broker Phone
-        SELECT locator,
+    --LEFT JOIN {{ source('lh_sc_d365', 'metclaimsetup') }} AS mcs 
+    --    ON vt.accountnum = mcs.supplier
+    --    AND mcs.dataareaid = vt.dataareaid
+    LEFT JOIN (
+        SELECT 
+            SUM(adminfee) AS adminfee,            -- Updated the join condition 08/09/2025
+            supplier,
+            dataareaid,
+            siteid
+        FROM {{ source('lh_sc_d365', 'metclaimsetup') }}
+        WHERE IFNULL(siteid,'') <> '' 
+        GROUP BY 
+            supplier,
+            dataareaid,
+            siteid
+        ) AS mcs 
+        ON vt.accountnum = mcs.supplier
+        AND mcs.dataareaid = vt.dataareaid
+        AND isite.siteid = mcs.siteid
+    LEFT JOIN {{ source('lh_sc_d365', 'dirpartylocationrole') }} AS dplr 
+        ON dpl.recid = dplr.partylocation
+    LEFT JOIN ( -- Broker Phone
+        SELECT 
+            locator,
             electronicaddressroles,
             location,
-            ROW_NUMBER() OVER (partition by location ORDER BY modifieddatetime desc) as rn
-        FROM {{ source('lh_sc_d365','logisticselectronicaddress')}}
+            ROW_NUMBER() OVER ( partition by location ORDER BY modifieddatetime desc ) as rn
+        FROM {{ source('lh_sc_d365', 'logisticselectronicaddress') }}
         WHERE type = 1
             AND electronicaddressroles = 'Broker'
-        ) broker_phone ON dpl.location = broker_phone.location
+        ) AS broker_phone 
+        ON dpl.location = broker_phone.location
         AND broker_phone.rn = 1
-    LEFT JOIN (                                            -- Broker Fax        
-        SELECT locator,
+    LEFT JOIN ( -- Broker Fax        
+        SELECT 
+            locator,
             electronicaddressroles,
             location,
             ROW_NUMBER() OVER (partition by location ORDER BY modifieddatetime desc) as rn
-        FROM {{ source('lh_sc_d365','logisticselectronicaddress')}}
+        FROM {{ source('lh_sc_d365', 'logisticselectronicaddress') }}
         WHERE type = 5
             AND electronicaddressroles = 'Broker'
-        ) broker_fax ON dpl.location = broker_fax.location
+        ) AS broker_fax 
+        ON dpl.location = broker_fax.location
         AND broker_fax.rn = 1
-    LEFT JOIN (                                   -- Warehouse Email Address    
-        SELECT locator,
+    LEFT JOIN ( -- Warehouse Email Address    
+        SELECT 
+            locator,
             electronicaddressroles,
             location,
             ROW_NUMBER() OVER (partition by location ORDER BY modifieddatetime desc) as rn
-        FROM {{ source('lh_sc_d365','logisticselectronicaddress')}}
+        FROM {{ source('lh_sc_d365', 'logisticselectronicaddress') }}
         WHERE type = 2
             AND electronicaddressroles = 'Supply Chain'
-        ) wh_email ON dpl.location = wh_email.location
+        ) AS wh_email 
+        ON dpl.location = wh_email.location
         AND wh_email.rn = 1
-    LEFT JOIN (                              -- Remit Advise Method
-        SELECT type,
+    LEFT JOIN ( -- Remit Advise Method
+        SELECT 
+            type,
             location,
             ROW_NUMBER() OVER (partition by location ORDER BY modifieddatetime desc) as rn
-        FROM {{ source('lh_sc_d365','logisticselectronicaddress')}}
+        FROM {{ source('lh_sc_d365', 'logisticselectronicaddress') }}
         WHERE electronicaddressroles = 'Remit to'
         ) remit_method ON dpl.location = remit_method.location
         AND remit_method.rn = 1
@@ -437,13 +533,13 @@ AS (
     WHERE vt.dataareaid IN (1000, 2000)
         AND vt.vendgroup IN ('ZNIC', 'ZTV1', 'TVBF')
         AND vt.IsDelete IS NULL
-        AND dpl.ispostaladdress =0
-    ),
+        --AND dpl.ispostaladdress = 0
+),
 CTE_HANA
 AS (
     SELECT SUPPLIER_SK AS VENDOR_SK,
         NULL AS DATAAREA_ID, -- Placeholder for DataAreaId, not used in HANA
-        SUPPLIER_CD,
+        hds.SUPPLIER_CD,
         SUPPLIER_NM,
         SUPP_STAT_CD,
         INTERNAL_SUPP_IND,
@@ -501,9 +597,9 @@ AS (
         COUNTRY_FORMAL_NM,
         COMP_CD,
         COMP_NM,
-        BUS_PILLAR_CD,
+        hds.BUS_PILLAR_CD,
         BUS_PILLAR_NM,
-        PILLAR_STATE_CD,
+        hds.PILLAR_STATE_CD,
         PILLAR_STATE_NM,
         PILLAR_STATE_NUM,
         EDI_CD,
@@ -558,8 +654,8 @@ AS (
         NULL AS FA_SETTING,
         NULL AS PO_A_SETTING,
         NULL AS PO_CHNG_SUB_MODE,
-        NULL AS ASSIGNED_SITE,
-        NULL AS ASSIGNED_WH,
+        cwh.assigned_site AS ASSIGNED_SITE,
+        cwh.assigned_wh AS ASSIGNED_WH,
         NULL AS VEND_PARENT_COMPANY_ID,
         NULL AS VEND_LEGAL_ENTITY_NAME,
         NULL AS VEND_LEGAL_ENTITY_ABN,
@@ -591,89 +687,96 @@ AS (
         CREATED_BY,
         UPDATED_BY,
         SOURCE_SYSTEM_CD,
-        UPSERT_FLAG
-    FROM {{source('lh_cdm_stg', 'HANA_DIM_SUPPLIER')}}
+        UPSERT_FLAG,
+        cwh.rn
+    FROM {{ source('lh_cdm_stg', 'HANA_DIM_SUPPLIER') }} AS hds
+    LEFT JOIN CTE_WAREHOUSE AS cwh
+        ON cwh.supplier_cd = hds.SUPPLIER_CD
+        AND cwh.bus_pillar_cd = hds.BUS_PILLAR_CD
+        AND cwh.pillar_statae_cd = hds.PILLAR_STATE_CD
+        AND cwh.rn = 1  -- As the granularity of D365 is onto warehouse level whereas for HANA it is state level, we assign Vendor_SK same as Supplier for the lowest warehouse number (rn =1). 
+    -- WHERE hds.SUPPLIER_CD = '1377250'
     ),
 CTE_FINAL
 AS (
     -- Get new records from D365
-    SELECT ROW_NUMBER() OVER ( ORDER BY (SELECT NULL)) + (SELECT NewMaxId FROM new_max_id) AS VENDOR_SK,
-        d.DATAAREA_ID,
-        d.SUPPLIER_CD,
-        d.SUPPLIER_NM,
-        d.SUPP_STAT_CD,
-        d.INTERNAL_SUPP_IND,
-        d.CONTR_WH_SUPP_IND,
-        d.AAW_SUPP_IND,
-        d.MAIN_ADDRESS_LINE_1_TXT,
-        d.MAIN_ADDRESS_SUBURB_TXT,
-        d.MAIN_ADDRESS_POST_CODE_TXT,
-        d.ORD_PHONE_NUM,
-        d.FAX_NUM,
-        d.ALTERNATE_ADDRESS_LINE_1_TXT,
-        d.ALTERNATE_ADDRESS_SUBURB_TXT,
-        d.ALTERNATE_ADDRESS_POST_CD_TXT,
-        d.PARENT_COMP_NM,
-        d.WS_IND,
-        d.RET_IND,
-        d.SUPP_GRADE_NM,
-        d.SUPP_TYPE_NM,
-        d.DS_METH_NM,
-        d.DELETE_DT,
-        d.SA_CD,
-        d.SA_NM,
-        d.SA_MAIN_ADDRESS_LINE_1_TXT,
-        d.SA_MAIN_ADDRESS_SUBURB_TXT,
-        d.SA_MAIN_ADDRESS_POST_CODE_TXT,
-        d.SA_SUPP_STAT_CD,
-        d.SA_AUTO_MKT_IND,
-        d.SA_FAX_NUM,
-        d.SA_ABN_NUM,
-        d.SA_TFR_BRCH_NUM,
-        d.SA_ACCT_PHONE_NUM,
-        d.SA_CREATE_DT,
-        d.SA_DELETE_DT,
-        d.MAIN_ADDRESS_LINE_2_TXT,
-        d.MAIN_ADDRESS_STATE_TXT,
-        d.MAIN_ADDRESS_COUNTRY_TXT,
-        d.ALTERNATE_ADDRESS_LINE_2_TXT,
-        d.ALTERNATE_ADDRESS_COUNTRY_TXT,
-        d.ALTERNATE_ADDRESS_STATE_TXT,
-        d.SA_MAIN_ADDRESS_LINE_2_TXT,
-        d.SA_MAIN_ADDRESS_COUNTRY_TXT,
-        d.SA_MAIN_ADDRESS_STATE_TXT,
-        d.SUPPLIER_STATUS_EFFECTIVE_DT,
-        d.SUPPLIER_CONVERSION_CD,
-        d.MEGA_SUPPLIER_CD,
-        d.SUPER_SUPPLIER_CD,
-        d.DATA_SUPPLIED_COMPETITOR_IND,
-        d.DATA_SUPPLIED_OWN_IND,
-        d.SUPER_VENDOR_CD,
-        d.SUPER_VENDOR_NM,
-        d.MN_COMP_CD,
-        d.MN_COMP_NM,
-        d.COUNTRY_CD,
-        d.COUNTRY_NM,
-        d.COUNTRY_FORMAL_NM,
-        d.COMP_CD,
-        d.COMP_NM,
-        d.BUS_PILLAR_CD,
-        d.BUS_PILLAR_NM,
-        d.PILLAR_STATE_CD,
-        d.PILLAR_STATE_NM,
-        d.PILLAR_STATE_NUM,
-        d.EDI_CD,
-        d.EDI_OPTN_IND,
-        d.OUTBND_PO_IND,
-        d.PO_FUNC_ACK_IND,
-        d.INBND_PO_ACK_IND,
-        d.ADV_SHP_IND,
-        d.INBND_INV_IND,
-        d.ETRADE_IND,
-        d.EXPR_RCPT_IND,
-        d.ROYAL_SUPP_IND,
-        d.CDS_SUP_REG_NUM,
-        d.BUYER_NUM,
+    SELECT d.VENDOR_SK as VENDOR_SK,
+        d.DATAAREA_ID AS DATAAREA_ID,
+        COALESCE(d.SUPPLIER_CD, h.SUPPLIER_CD) AS SUPPLIER_CD,
+        COALESCE(d.SUPPLIER_NM, h.SUPPLIER_NM) AS SUPPLIER_NM,
+        COALESCE(d.SUPP_STAT_CD, h.SUPP_STAT_CD) AS SUPP_STAT_CD,
+        COALESCE(d.INTERNAL_SUPP_IND, h.INTERNAL_SUPP_IND) AS INTERNAL_SUPP_IND,
+        COALESCE(d.CONTR_WH_SUPP_IND, h.CONTR_WH_SUPP_IND) AS CONTR_WH_SUPP_IND,
+        COALESCE(d.AAW_SUPP_IND, h.AAW_SUPP_IND) AS AAW_SUPP_IND,
+        COALESCE(d.MAIN_ADDRESS_LINE_1_TXT, h.MAIN_ADDRESS_LINE_1_TXT) AS MAIN_ADDRESS_LINE_1_TXT,
+        COALESCE(d.MAIN_ADDRESS_SUBURB_TXT, h.MAIN_ADDRESS_SUBURB_TXT) AS MAIN_ADDRESS_SUBURB_TXT,
+        COALESCE(d.MAIN_ADDRESS_POST_CODE_TXT, h.MAIN_ADDRESS_POST_CODE_TXT) AS MAIN_ADDRESS_POST_CODE_TXT,
+        COALESCE(d.ORD_PHONE_NUM, h.ORD_PHONE_NUM) AS ORD_PHONE_NUM,
+        COALESCE(d.FAX_NUM, h.FAX_NUM) AS FAX_NUM,
+        COALESCE(d.ALTERNATE_ADDRESS_LINE_1_TXT, h.ALTERNATE_ADDRESS_LINE_1_TXT) AS ALTERNATE_ADDRESS_LINE_1_TXT,
+        COALESCE(d.ALTERNATE_ADDRESS_SUBURB_TXT, h.ALTERNATE_ADDRESS_SUBURB_TXT) AS ALTERNATE_ADDRESS_SUBURB_TXT,
+        COALESCE(d.ALTERNATE_ADDRESS_POST_CD_TXT, h.ALTERNATE_ADDRESS_POST_CD_TXT) AS ALTERNATE_ADDRESS_POST_CD_TXT,
+        COALESCE(d.PARENT_COMP_NM, h.PARENT_COMP_NM) AS PARENT_COMP_NM,
+        COALESCE(d.WS_IND, h.WS_IND) AS WS_IND,
+        COALESCE(d.RET_IND, h.RET_IND) AS RET_IND,
+        COALESCE(d.SUPP_GRADE_NM, h.SUPP_GRADE_NM) AS SUPP_GRADE_NM,
+        COALESCE(d.SUPP_TYPE_NM, h.SUPP_TYPE_NM) AS SUPP_TYPE_NM,
+        COALESCE(d.DS_METH_NM, h.DS_METH_NM) AS DS_METH_NM,
+        COALESCE(d.DELETE_DT, h.DELETE_DT) AS DELETE_DT,
+        COALESCE(d.SA_CD, h.SA_CD) AS SA_CD,
+        COALESCE(d.SA_NM, h.SA_NM) AS SA_NM,
+        COALESCE(d.SA_MAIN_ADDRESS_LINE_1_TXT, h.SA_MAIN_ADDRESS_LINE_1_TXT) AS SA_MAIN_ADDRESS_LINE_1_TXT,
+        COALESCE(d.SA_MAIN_ADDRESS_SUBURB_TXT, h.SA_MAIN_ADDRESS_SUBURB_TXT) AS SA_MAIN_ADDRESS_SUBURB_TXT,
+        COALESCE(d.SA_MAIN_ADDRESS_POST_CODE_TXT, h.SA_MAIN_ADDRESS_POST_CODE_TXT) AS SA_MAIN_ADDRESS_POST_CODE_TXT,
+        COALESCE(d.SA_SUPP_STAT_CD, h.SA_SUPP_STAT_CD) AS SA_SUPP_STAT_CD,
+        COALESCE(d.SA_AUTO_MKT_IND, h.SA_AUTO_MKT_IND) AS SA_AUTO_MKT_IND,
+        COALESCE(d.SA_FAX_NUM, h.SA_FAX_NUM) AS SA_FAX_NUM,
+        COALESCE(d.SA_ABN_NUM, h.SA_ABN_NUM) AS SA_ABN_NUM,
+        COALESCE(d.SA_TFR_BRCH_NUM, h.SA_TFR_BRCH_NUM) AS SA_TFR_BRCH_NUM,
+        COALESCE(d.SA_ACCT_PHONE_NUM, h.SA_ACCT_PHONE_NUM) AS SA_ACCT_PHONE_NUM,
+        COALESCE(d.SA_CREATE_DT, h.SA_CREATE_DT) AS SA_CREATE_DT,
+        COALESCE(d.SA_DELETE_DT, h.SA_DELETE_DT) AS SA_DELETE_DT,
+        COALESCE(d.MAIN_ADDRESS_LINE_2_TXT, h.MAIN_ADDRESS_LINE_2_TXT) AS MAIN_ADDRESS_LINE_2_TXT,
+        COALESCE(d.MAIN_ADDRESS_STATE_TXT, h.MAIN_ADDRESS_STATE_TXT) AS MAIN_ADDRESS_STATE_TXT,
+        COALESCE(d.MAIN_ADDRESS_COUNTRY_TXT, h.MAIN_ADDRESS_COUNTRY_TXT) AS MAIN_ADDRESS_COUNTRY_TXT,
+        COALESCE(d.ALTERNATE_ADDRESS_LINE_2_TXT, h.ALTERNATE_ADDRESS_LINE_2_TXT) AS ALTERNATE_ADDRESS_LINE_2_TXT,
+        COALESCE(d.ALTERNATE_ADDRESS_COUNTRY_TXT, h.ALTERNATE_ADDRESS_COUNTRY_TXT) AS ALTERNATE_ADDRESS_COUNTRY_TXT,
+        COALESCE(d.ALTERNATE_ADDRESS_STATE_TXT, h.ALTERNATE_ADDRESS_STATE_TXT) AS ALTERNATE_ADDRESS_STATE_TXT,
+        COALESCE(d.SA_MAIN_ADDRESS_LINE_2_TXT, h.SA_MAIN_ADDRESS_LINE_2_TXT) AS SA_MAIN_ADDRESS_LINE_2_TXT,
+        COALESCE(d.SA_MAIN_ADDRESS_COUNTRY_TXT, h.SA_MAIN_ADDRESS_COUNTRY_TXT) AS SA_MAIN_ADDRESS_COUNTRY_TXT,
+        COALESCE(d.SA_MAIN_ADDRESS_STATE_TXT, h.SA_MAIN_ADDRESS_STATE_TXT) AS SA_MAIN_ADDRESS_STATE_TXT,
+        COALESCE(d.SUPPLIER_STATUS_EFFECTIVE_DT, h.SUPPLIER_STATUS_EFFECTIVE_DT) AS SUPPLIER_STATUS_EFFECTIVE_DT,
+        COALESCE(d.SUPPLIER_CONVERSION_CD, h.SUPPLIER_CONVERSION_CD) AS SUPPLIER_CONVERSION_CD,
+        COALESCE(d.MEGA_SUPPLIER_CD, h.MEGA_SUPPLIER_CD) AS MEGA_SUPPLIER_CD,
+        COALESCE(d.SUPER_SUPPLIER_CD, h.SUPER_SUPPLIER_CD) AS SUPER_SUPPLIER_CD,
+        COALESCE(d.DATA_SUPPLIED_COMPETITOR_IND, h.DATA_SUPPLIED_COMPETITOR_IND) AS DATA_SUPPLIED_COMPETITOR_IND,
+        COALESCE(d.DATA_SUPPLIED_OWN_IND, h.DATA_SUPPLIED_OWN_IND) AS DATA_SUPPLIED_OWN_IND,
+        COALESCE(d.SUPER_VENDOR_CD, h.SUPER_VENDOR_CD) AS SUPER_VENDOR_CD,
+        COALESCE(d.SUPER_VENDOR_NM, h.SUPER_VENDOR_NM) AS SUPER_VENDOR_NM,
+        COALESCE(d.MN_COMP_CD, h.MN_COMP_CD) AS MN_COMP_CD,
+        COALESCE(d.MN_COMP_NM, h.MN_COMP_NM) AS MN_COMP_NM,
+        COALESCE(d.COUNTRY_CD, h.COUNTRY_CD) AS COUNTRY_CD,
+        COALESCE(d.COUNTRY_NM, h.COUNTRY_NM) AS COUNTRY_NM,
+        COALESCE(d.COUNTRY_FORMAL_NM, h.COUNTRY_FORMAL_NM) AS COUNTRY_FORMAL_NM,
+        COALESCE(d.COMP_CD, h.COMP_CD) AS COMP_CD,
+        COALESCE(d.COMP_NM, h.COMP_NM) AS COMP_NM,
+        COALESCE(d.BUS_PILLAR_CD, h.BUS_PILLAR_CD) AS BUS_PILLAR_CD,
+        COALESCE(d.BUS_PILLAR_NM, h.BUS_PILLAR_NM) AS BUS_PILLAR_NM,
+        COALESCE(d.PILLAR_STATE_CD, h.PILLAR_STATE_CD) AS PILLAR_STATE_CD,
+        COALESCE(d.PILLAR_STATE_NM, h.PILLAR_STATE_NM) AS PILLAR_STATE_NM,
+        COALESCE(d.PILLAR_STATE_NUM, h.PILLAR_STATE_NUM) AS PILLAR_STATE_NUM,
+        COALESCE(d.EDI_CD, h.EDI_CD) AS EDI_CD,
+        COALESCE(d.EDI_OPTN_IND, h.EDI_OPTN_IND) AS EDI_OPTN_IND,
+        COALESCE(d.OUTBND_PO_IND, h.OUTBND_PO_IND) AS OUTBND_PO_IND,
+        COALESCE(d.PO_FUNC_ACK_IND, h.PO_FUNC_ACK_IND) AS PO_FUNC_ACK_IND,
+        COALESCE(d.INBND_PO_ACK_IND, h.INBND_PO_ACK_IND) AS INBND_PO_ACK_IND,
+        COALESCE(d.ADV_SHP_IND, h.ADV_SHP_IND) AS ADV_SHP_IND,
+        COALESCE(d.INBND_INV_IND, h.INBND_INV_IND) AS INBND_INV_IND,
+        COALESCE(d.ETRADE_IND, h.ETRADE_IND) AS ETRADE_IND,
+        COALESCE(d.EXPR_RCPT_IND, h.EXPR_RCPT_IND) AS EXPR_RCPT_IND,
+        COALESCE(d.ROYAL_SUPP_IND, h.ROYAL_SUPP_IND) AS ROYAL_SUPP_IND,
+        COALESCE(d.CDS_SUP_REG_NUM, h.CDS_SUP_REG_NUM) AS CDS_SUP_REG_NUM,
+        COALESCE(d.BUYER_NUM, h.BUYER_NUM) AS BUYER_NUM,
         d.PAYMENT_DAYS,
         d.VEND_ACCOUNT_GRP_CODE,
         d.PURCH_POOL_ID,
@@ -685,10 +788,10 @@ AS (
         d.CURRENCY,
         d.DELIVERY_TERM,
         d.HOLD_STATUS,
-        d.DEFAULT_PO_INVENT_LOCATION,
+        d.DEFAULT_PO_INVENT_LOCATION, 
         d.DEFAULT_PO_INVENT_SITE_ID,
         d.PAYMENT_DAY_ID,
-        d.PAYMENT_METHOD,
+        d.PAYMENT_METHOD, 
         d.IS_SMALL_BUSINESS,
         d.VEND_GROUP_NAME,
         d.VEND_STATE_NATIONAL,
@@ -752,164 +855,15 @@ AS (
     LEFT JOIN CTE_HANA h ON d.SUPPLIER_CD = h.SUPPLIER_CD
         AND d.BUS_PILLAR_CD = h.BUS_PILLAR_CD
         AND d.PILLAR_STATE_CD = h.PILLAR_STATE_CD
-    WHERE h.SUPPLIER_CD IS NULL
-        AND d.BUS_PILLAR_CD IS NOT NULL
+        AND d.ASSIGNED_SITE = h.ASSIGNED_SITE
+        AND d.ASSIGNED_WH = h.ASSIGNED_WH
+    WHERE ( h.SUPPLIER_CD IS NULL
+        AND d.BUS_PILLAR_CD IS NOT NULL )
+        OR d.rn <> 1                        -- As the granularity of D365 is onto warehouse level whereas for HANA it is state level, it will results in 1:M relation. We are considering rn > 1 records as new records and assigning SK logic same as new records from D365.
     --
     UNION
     -- Get records that exist in both D365 and HANA and enrich with D365 data
-    SELECT VENDOR_SK,
-        DATAAREA_ID,
-        SUPPLIER_CD,
-        SUPPLIER_NM,
-        SUPP_STAT_CD,
-        INTERNAL_SUPP_IND,
-        CONTR_WH_SUPP_IND,
-        AAW_SUPP_IND,
-        MAIN_ADDRESS_LINE_1_TXT,
-        MAIN_ADDRESS_SUBURB_TXT,
-        MAIN_ADDRESS_POST_CODE_TXT,
-        ORD_PHONE_NUM,
-        FAX_NUM,
-        ALTERNATE_ADDRESS_LINE_1_TXT,
-        ALTERNATE_ADDRESS_SUBURB_TXT,
-        ALTERNATE_ADDRESS_POST_CD_TXT,
-        PARENT_COMP_NM,
-        WS_IND,
-        RET_IND,
-        SUPP_GRADE_NM,
-        SUPP_TYPE_NM,
-        DS_METH_NM,
-        DELETE_DT,
-        SA_CD,
-        SA_NM,
-        SA_MAIN_ADDRESS_LINE_1_TXT,
-        SA_MAIN_ADDRESS_SUBURB_TXT,
-        SA_MAIN_ADDRESS_POST_CODE_TXT,
-        SA_SUPP_STAT_CD,
-        SA_AUTO_MKT_IND,
-        SA_FAX_NUM,
-        SA_ABN_NUM,
-        SA_TFR_BRCH_NUM,
-        SA_ACCT_PHONE_NUM,
-        SA_CREATE_DT,
-        SA_DELETE_DT,
-        MAIN_ADDRESS_LINE_2_TXT,
-        MAIN_ADDRESS_STATE_TXT,
-        MAIN_ADDRESS_COUNTRY_TXT,
-        ALTERNATE_ADDRESS_LINE_2_TXT,
-        ALTERNATE_ADDRESS_COUNTRY_TXT,
-        ALTERNATE_ADDRESS_STATE_TXT,
-        SA_MAIN_ADDRESS_LINE_2_TXT,
-        SA_MAIN_ADDRESS_COUNTRY_TXT,
-        SA_MAIN_ADDRESS_STATE_TXT,
-        SUPPLIER_STATUS_EFFECTIVE_DT,
-        SUPPLIER_CONVERSION_CD,
-        MEGA_SUPPLIER_CD,
-        SUPER_SUPPLIER_CD,
-        DATA_SUPPLIED_COMPETITOR_IND,
-        DATA_SUPPLIED_OWN_IND,
-        SUPER_VENDOR_CD,
-        SUPER_VENDOR_NM,
-        MN_COMP_CD,
-        MN_COMP_NM,
-        COUNTRY_CD,
-        COUNTRY_NM,
-        COUNTRY_FORMAL_NM,
-        COMP_CD,
-        COMP_NM,
-        BUS_PILLAR_CD,
-        BUS_PILLAR_NM,
-        PILLAR_STATE_CD,
-        PILLAR_STATE_NM,
-        PILLAR_STATE_NUM,
-        EDI_CD,
-        EDI_OPTN_IND,
-        OUTBND_PO_IND,
-        PO_FUNC_ACK_IND,
-        INBND_PO_ACK_IND,
-        ADV_SHP_IND,
-        INBND_INV_IND,
-        ETRADE_IND,
-        EXPR_RCPT_IND,
-        ROYAL_SUPP_IND,
-        CDS_SUP_REG_NUM,
-        BUYER_NUM,
-        PAYMENT_DAYS,
-        VEND_ACCOUNT_GRP_CODE,
-        PURCH_POOL_ID,
-        TAX_GROUP,
-        IS_TAX_EXEMPT,
-        CHANGE_REQUEST_ENABLED,
-        ABN,
-        CREDIT_MAX,
-        CURRENCY,
-        DELIVERY_TERM,
-        HOLD_STATUS,
-        DEFAULT_PO_INVENT_LOCATION,
-        DEFAULT_PO_INVENT_SITE_ID,
-        PAYMENT_DAY_ID,
-        PAYMENT_METHOD,
-        IS_SMALL_BUSINESS,
-        VEND_GROUP_NAME,
-        VEND_STATE_NATIONAL,
-        VEND_DELETE_STATUS_CHANGE_DT,
-        VEND_DISTRIBUTION_METHOD,
-        METPAY_FINANCE_TIER,
-        COMPLIANCE_PGM,
-        PROM_CLAIM_TYPE,
-        CREDIT_PAYM_TERM_ID,
-        VEND_PRIVATE_LABEL,
-        PO_SUB_MODE,
-        DEFAULT_BACKORDER_SETTING,
-        DEFAULT_ITEM_COVER_LEAD_TIME,
-        DEFAULT_ITEM_COVER_WH,
-        PO_EMAIL_ADDRESSES,
-        DEFAULT_PLANNED_ORDER_TYPE,
-        ASN_REJECT_EMAIL,
-        ASN_SETTING,
-        E_INVOICE_REJECT_EMAIL,
-        E_INVOICE_SETTING,
-        E_TRADE_SETTING,
-        EXPRESS_RECEIPT_SETTING,
-        FA_SETTING,
-        PO_A_SETTING,
-        PO_CHNG_SUB_MODE,
-        ASSIGNED_SITE,
-        ASSIGNED_WH,
-        VEND_PARENT_COMPANY_ID,
-        VEND_LEGAL_ENTITY_NAME,
-        VEND_LEGAL_ENTITY_ABN,
-        VEND_LEGAL_ENTITY_ACN,
-        VEND_LEGAL_ENTITY_TYPE,
-        VEND_PARENT_COMPANY,
-        VEND_LEGAL_ENTITY_ID,
-        ORDERER_NAME,
-        KPF_NETTING_ACTIVE,
-        KNOWN_AS,
-        NAME_ALIAS,
-        CASE_DEAL_ADMIN_FEE,
-        REMIT_TO_COUNTRY,
-        REMIT_TO_SUBURB,
-        REMIT_TO_STATE,
-        REMIT_TO_POSTCODE,
-        REMIT_TO_STREET,
-        BROKER_FAX,
-        BROKER_PHONE,
-        REMIT_ADVISE_METHOD,
-        WAREHOUSE_EMAIL_ADDRESS,
-        EFF_START_DT,
-        EFF_END_DT,
-        ACTIVE_FLAG,
-        CREATED_BATCH_NO,
-        UPDATED_BATCH_NO,
-        CREATED_DT,
-        UPDATED_DT,
-        CREATED_BY,
-        UPDATED_BY,
-        SOURCE_SYSTEM_CD,
-        UPSERT_FLAG
-    FROM (
-        SELECT h1.VENDOR_SK AS VENDOR_SK,
+    SELECT h1.VENDOR_SK AS VENDOR_SK,
         d1.DATAAREA_ID AS DATAAREA_ID,
         COALESCE(d1.SUPPLIER_CD, h1.SUPPLIER_CD) AS SUPPLIER_CD,
         COALESCE(d1.SUPPLIER_NM, h1.SUPPLIER_NM) AS SUPPLIER_NM,
@@ -1049,30 +1003,28 @@ AS (
         d1.BROKER_PHONE,
         d1.REMIT_ADVISE_METHOD,
         d1.WAREHOUSE_EMAIL_ADDRESS,
-        COALESCE(d1.EFF_START_DT,h1.EFF_START_DT) AS EFF_START_DT,
-        COALESCE(d1.EFF_END_DT, h1.EFF_END_DT) AS EFF_END_DT,
-        COALESCE(d1.ACTIVE_FLAG, h1.ACTIVE_FLAG) AS ACTIVE_FLAG,
-        COALESCE(d1.CREATED_BATCH_NO, h1.CREATED_BATCH_NO) AS CREATED_BATCH_NO,
-        COALESCE(d1.UPDATED_BATCH_NO, h1.UPDATED_BATCH_NO) AS UPDATED_BATCH_NO,
+        h1.EFF_START_DT AS EFF_START_DT,
+        h1.EFF_END_DT AS EFF_END_DT,
+        h1.ACTIVE_FLAG AS ACTIVE_FLAG,
+        h1.CREATED_BATCH_NO AS CREATED_BATCH_NO,
+        h1.UPDATED_BATCH_NO AS UPDATED_BATCH_NO,
         h1.CREATED_DT AS CREATED_DT,
-        CURRENT_TIMESTAMP AS UPDATED_DT,
+        h1.UPDATED_DT AS UPDATED_DT,
         h1.CREATED_BY AS CREATED_BY,
         h1.UPDATED_BY AS UPDATED_BY,
         h1.SOURCE_SYSTEM_CD AS SOURCE_SYSTEM_CD,
-        h1.UPSERT_FLAG AS UPSERT_FLAG,
-        ROW_NUMBER() OVER (
-                PARTITION BY d1.SUPPLIER_CD, d1.BUS_PILLAR_CD, d1.PILLAR_STATE_CD ORDER BY d1.ASSIGNED_WH        -- Added to align the granularity of records as the grabularity in D365 is two level below HANA.
-                ) AS rn
+        h1.UPSERT_FLAG AS UPSERT_FLAG
     FROM CTE_D365 d1
     INNER JOIN (
         SELECT * 
         FROM CTE_HANA
-        WHERE ACTIVE_FLAG = 'Y'
+        WHERE ACTIVE_FLAG = 'Y' AND SOURCE_SYSTEM_CD = 1
         ) h1 ON d1.SUPPLIER_CD = h1.SUPPLIER_CD
         AND d1.BUS_PILLAR_CD = h1.BUS_PILLAR_CD
         AND d1.PILLAR_STATE_CD = h1.PILLAR_STATE_CD
-        )
-        WHERE rn = 1
+        AND d1.ASSIGNED_SITE = h1.ASSIGNED_SITE
+        AND d1.ASSIGNED_WH = h1.ASSIGNED_WH
+        AND d1.rn = 1
     
     UNION
     
@@ -1228,14 +1180,14 @@ AS (
         h2.UPDATED_BY,
         h2.SOURCE_SYSTEM_CD,
         h2.UPSERT_FLAG
-    FROM CTE_D365 d
-    RIGHT JOIN (
+    FROM CTE_D365 d2
+    INNER JOIN (
         SELECT *
         FROM CTE_HANA
-        WHERE ACTIVE_FLAG = 'N'
-        ) h2 ON h2.SUPPLIER_CD = d.SUPPLIER_CD
-        AND d.PILLAR_STATE_CD = h2.PILLAR_STATE_CD
-        AND d.BUS_PILLAR_CD = h2.BUS_PILLAR_CD
+        WHERE ACTIVE_FLAG = 'N' AND SOURCE_SYSTEM_CD = 1
+        ) h2 ON h2.SUPPLIER_CD = d2.SUPPLIER_CD
+        AND d2.PILLAR_STATE_CD = h2.PILLAR_STATE_CD
+        AND d2.BUS_PILLAR_CD = h2.BUS_PILLAR_CD
     
     UNION
     
@@ -1396,7 +1348,7 @@ AS (
         AND h3.PILLAR_STATE_CD = d.PILLAR_STATE_CD
         AND h3.BUS_PILLAR_CD = d.BUS_PILLAR_CD
     WHERE d.SUPPLIER_CD IS NULL
-    )
+)
 SELECT 
     VENDOR_SK AS vendor_sk,
     DATAAREA_ID AS dataarea_id,
@@ -1538,6 +1490,149 @@ SELECT
     BROKER_PHONE AS broker_phone,
     REMIT_ADVISE_METHOD AS remit_advise_method,
     WAREHOUSE_EMAIL_ADDRESS AS warehouse_email_address,
+    SHA2( CONCAT_WS('||',
+        COALESCE(trim(DATAAREA_ID),'<NULL>'),
+        COALESCE(trim(SUPPLIER_NM),'<NULL>'),
+        COALESCE(trim(SUPP_STAT_CD),'<NULL>'),
+        COALESCE(trim(INTERNAL_SUPP_IND),'<NULL>'),
+        COALESCE(trim(CONTR_WH_SUPP_IND),'<NULL>'),
+        COALESCE(trim(AAW_SUPP_IND),'<NULL>'),
+        COALESCE(trim(MAIN_ADDRESS_LINE_1_TXT),'<NULL>'),
+        COALESCE(trim(MAIN_ADDRESS_SUBURB_TXT),'<NULL>'),
+        COALESCE(trim(MAIN_ADDRESS_POST_CODE_TXT),'<NULL>'),
+        COALESCE(trim(ORD_PHONE_NUM),'<NULL>'),
+        COALESCE(trim(FAX_NUM),'<NULL>'),
+        COALESCE(trim(ALTERNATE_ADDRESS_LINE_1_TXT),'<NULL>'),
+        COALESCE(trim(ALTERNATE_ADDRESS_SUBURB_TXT),'<NULL>'),
+        COALESCE(trim(ALTERNATE_ADDRESS_POST_CD_TXT),'<NULL>'),
+        COALESCE(trim(PARENT_COMP_NM),'<NULL>'),
+        COALESCE(trim(WS_IND),'<NULL>'),
+        COALESCE(trim(RET_IND),'<NULL>'),
+        COALESCE(trim(SUPP_GRADE_NM),'<NULL>'),
+        COALESCE(trim(SUPP_TYPE_NM),'<NULL>'),
+        COALESCE(trim(DS_METH_NM),'<NULL>'),
+        COALESCE(trim(DELETE_DT),'<NULL>'),
+        COALESCE(trim(SA_CD),'<NULL>'),
+        COALESCE(trim(SA_NM),'<NULL>'),
+        COALESCE(trim(SA_MAIN_ADDRESS_LINE_1_TXT),'<NULL>'),
+        COALESCE(trim(SA_MAIN_ADDRESS_SUBURB_TXT),'<NULL>'),
+        COALESCE(trim(SA_MAIN_ADDRESS_POST_CODE_TXT),'<NULL>'),
+        COALESCE(trim(SA_SUPP_STAT_CD),'<NULL>'),
+        COALESCE(trim(SA_AUTO_MKT_IND),'<NULL>'),
+        COALESCE(trim(SA_FAX_NUM),'<NULL>'),
+        COALESCE(trim(SA_ABN_NUM),'<NULL>'),
+        COALESCE(trim(SA_TFR_BRCH_NUM),'<NULL>'),
+        COALESCE(trim(SA_ACCT_PHONE_NUM),'<NULL>'),
+        COALESCE(trim(SA_CREATE_DT),'<NULL>'),
+        COALESCE(trim(SA_DELETE_DT),'<NULL>'),
+        COALESCE(trim(MAIN_ADDRESS_LINE_2_TXT),'<NULL>'),
+        COALESCE(trim(MAIN_ADDRESS_STATE_TXT),'<NULL>'),
+        COALESCE(trim(MAIN_ADDRESS_COUNTRY_TXT),'<NULL>'),
+        COALESCE(trim(ALTERNATE_ADDRESS_LINE_2_TXT),'<NULL>'),
+        COALESCE(trim(ALTERNATE_ADDRESS_COUNTRY_TXT),'<NULL>'),
+        COALESCE(trim(ALTERNATE_ADDRESS_STATE_TXT),'<NULL>'),
+        COALESCE(trim(SA_MAIN_ADDRESS_LINE_2_TXT),'<NULL>'),
+        COALESCE(trim(SA_MAIN_ADDRESS_COUNTRY_TXT),'<NULL>'),
+        COALESCE(trim(SA_MAIN_ADDRESS_STATE_TXT),'<NULL>'),
+        COALESCE(trim(SUPPLIER_STATUS_EFFECTIVE_DT),'<NULL>'),
+        COALESCE(trim(SUPPLIER_CONVERSION_CD),'<NULL>'),
+        COALESCE(trim(MEGA_SUPPLIER_CD),'<NULL>'),
+        COALESCE(trim(SUPER_SUPPLIER_CD),'<NULL>'),
+        COALESCE(trim(DATA_SUPPLIED_COMPETITOR_IND),'<NULL>'),
+        COALESCE(trim(DATA_SUPPLIED_OWN_IND),'<NULL>'),
+        COALESCE(trim(SUPER_VENDOR_CD),'<NULL>'),
+        COALESCE(trim(SUPER_VENDOR_NM),'<NULL>'),
+        COALESCE(trim(MN_COMP_CD),'<NULL>'),
+        COALESCE(trim(MN_COMP_NM),'<NULL>'),
+        COALESCE(trim(COUNTRY_CD),'<NULL>'),
+        COALESCE(trim(COUNTRY_NM),'<NULL>'),
+        COALESCE(trim(COUNTRY_FORMAL_NM),'<NULL>'),
+        COALESCE(trim(COMP_CD),'<NULL>'),
+        COALESCE(trim(COMP_NM),'<NULL>'),
+        COALESCE(trim(BUS_PILLAR_CD),'<NULL>'),
+        COALESCE(trim(BUS_PILLAR_NM),'<NULL>'),
+        COALESCE(trim(PILLAR_STATE_CD),'<NULL>'),
+        COALESCE(trim(PILLAR_STATE_NM),'<NULL>'),
+        COALESCE(trim(PILLAR_STATE_NUM),'<NULL>'),
+        COALESCE(trim(EDI_CD),'<NULL>'),
+        COALESCE(trim(EDI_OPTN_IND),'<NULL>'),
+        COALESCE(trim(OUTBND_PO_IND),'<NULL>'),
+        COALESCE(trim(PO_FUNC_ACK_IND),'<NULL>'),
+        COALESCE(trim(INBND_PO_ACK_IND),'<NULL>'),
+        COALESCE(trim(ADV_SHP_IND),'<NULL>'),
+        COALESCE(trim(INBND_INV_IND),'<NULL>'),
+        COALESCE(trim(ETRADE_IND),'<NULL>'),
+        COALESCE(trim(EXPR_RCPT_IND),'<NULL>'),
+        COALESCE(trim(ROYAL_SUPP_IND),'<NULL>'),
+        COALESCE(trim(CDS_SUP_REG_NUM),'<NULL>'),
+        COALESCE(trim(BUYER_NUM),'<NULL>'),
+        COALESCE(trim(PAYMENT_DAYS),'<NULL>'),
+        COALESCE(trim(VEND_ACCOUNT_GRP_CODE),'<NULL>'),
+        COALESCE(trim(PURCH_POOL_ID),'<NULL>'),
+        COALESCE(trim(TAX_GROUP),'<NULL>'),
+        COALESCE(trim(IS_TAX_EXEMPT),'<NULL>'),
+        COALESCE(trim(CHANGE_REQUEST_ENABLED),'<NULL>'),
+        COALESCE(trim(ABN),'<NULL>'),
+        COALESCE(trim(CREDIT_MAX),'<NULL>'),
+        COALESCE(trim(CURRENCY),'<NULL>'),
+        COALESCE(trim(DELIVERY_TERM),'<NULL>'),
+        COALESCE(trim(HOLD_STATUS),'<NULL>'),
+        COALESCE(trim(DEFAULT_PO_INVENT_LOCATION),'<NULL>'),
+        COALESCE(trim(DEFAULT_PO_INVENT_SITE_ID),'<NULL>'),
+        COALESCE(trim(PAYMENT_DAY_ID),'<NULL>'),
+        COALESCE(trim(PAYMENT_METHOD),'<NULL>'),
+        COALESCE(trim(IS_SMALL_BUSINESS),'<NULL>'),
+        COALESCE(trim(VEND_GROUP_NAME),'<NULL>'),
+        COALESCE(trim(VEND_STATE_NATIONAL),'<NULL>'),
+        COALESCE(trim(VEND_DELETE_STATUS_CHANGE_DT),'<NULL>'),
+        COALESCE(trim(VEND_DISTRIBUTION_METHOD),'<NULL>'),
+        COALESCE(trim(METPAY_FINANCE_TIER),'<NULL>'),
+        COALESCE(trim(COMPLIANCE_PGM),'<NULL>'),
+        COALESCE(trim(PROM_CLAIM_TYPE),'<NULL>'),
+        COALESCE(trim(CREDIT_PAYM_TERM_ID),'<NULL>'),
+        COALESCE(trim(VEND_PRIVATE_LABEL),'<NULL>'),
+        COALESCE(trim(PO_SUB_MODE),'<NULL>'),
+        COALESCE(trim(DEFAULT_BACKORDER_SETTING),'<NULL>'),
+        COALESCE(trim(DEFAULT_ITEM_COVER_LEAD_TIME),'<NULL>'),
+        COALESCE(trim(DEFAULT_ITEM_COVER_WH),'<NULL>'),
+        COALESCE(trim(PO_EMAIL_ADDRESSES),'<NULL>'),
+        COALESCE(trim(DEFAULT_PLANNED_ORDER_TYPE),'<NULL>'),
+        COALESCE(trim(ASN_REJECT_EMAIL),'<NULL>'),
+        COALESCE(trim(ASN_SETTING),'<NULL>'),
+        COALESCE(trim(E_INVOICE_REJECT_EMAIL),'<NULL>'),
+        COALESCE(trim(E_INVOICE_SETTING),'<NULL>'),
+        COALESCE(trim(E_TRADE_SETTING),'<NULL>'),
+        COALESCE(trim(EXPRESS_RECEIPT_SETTING),'<NULL>'),
+        COALESCE(trim(FA_SETTING),'<NULL>'),
+        COALESCE(trim(PO_A_SETTING),'<NULL>'),
+        COALESCE(trim(PO_CHNG_SUB_MODE),'<NULL>'),
+        COALESCE(trim(ASSIGNED_SITE),'<NULL>'),
+        COALESCE(trim(ASSIGNED_WH),'<NULL>'),
+        COALESCE(trim(VEND_PARENT_COMPANY_ID),'<NULL>'),
+        COALESCE(trim(VEND_LEGAL_ENTITY_NAME),'<NULL>'),
+        COALESCE(trim(VEND_LEGAL_ENTITY_ABN),'<NULL>'),
+        COALESCE(trim(VEND_LEGAL_ENTITY_ACN),'<NULL>'),
+        COALESCE(trim(VEND_LEGAL_ENTITY_TYPE),'<NULL>'),
+        COALESCE(trim(VEND_PARENT_COMPANY),'<NULL>'),
+        COALESCE(trim(VEND_LEGAL_ENTITY_ID),'<NULL>'),
+        COALESCE(trim(ORDERER_NAME),'<NULL>'),
+        COALESCE(trim(KPF_NETTING_ACTIVE),'<NULL>'),
+        COALESCE(trim(KNOWN_AS),'<NULL>'),
+        COALESCE(trim(NAME_ALIAS),'<NULL>'),
+        COALESCE(trim(CASE_DEAL_ADMIN_FEE),'<NULL>'),
+        COALESCE(trim(REMIT_TO_COUNTRY),'<NULL>'),
+        COALESCE(trim(REMIT_TO_SUBURB),'<NULL>'),
+        COALESCE(trim(REMIT_TO_STATE),'<NULL>'),
+        COALESCE(trim(REMIT_TO_POSTCODE),'<NULL>'),
+        COALESCE(trim(REMIT_TO_STREET),'<NULL>'),
+        COALESCE(trim(BROKER_FAX),'<NULL>'),
+        COALESCE(trim(BROKER_PHONE),'<NULL>'),
+        COALESCE(trim(REMIT_ADVISE_METHOD),'<NULL>'),
+        COALESCE(trim(WAREHOUSE_EMAIL_ADDRESS),'<NULL>'),
+        COALESCE(trim(SOURCE_SYSTEM_CD),'<NULL>'),
+        COALESCE(trim(EFF_START_DT),'<NULL>'),
+        COALESCE(trim(EFF_END_DT),'<NULL>')
+    ), 256) AS vendor_hash_key,
     EFF_START_DT AS eff_start_dt,
     EFF_END_DT AS eff_end_dt,
     ACTIVE_FLAG AS active_flag,
@@ -1548,155 +1643,5 @@ SELECT
     CREATED_BY AS created_by,
     UPDATED_BY AS updated_by,
     SOURCE_SYSTEM_CD AS source_system_cd,
-    UPSERT_FLAG AS upsert_flag,
-    SHA2(CONCAT_WS('||',
-        SUPPLIER_NM,
-        SUPP_STAT_CD,
-        INTERNAL_SUPP_IND,
-        CONTR_WH_SUPP_IND,
-        AAW_SUPP_IND,
-        MAIN_ADDRESS_LINE_1_TXT,
-        MAIN_ADDRESS_SUBURB_TXT,
-        MAIN_ADDRESS_POST_CODE_TXT,
-        ORD_PHONE_NUM,
-        FAX_NUM,
-        ALTERNATE_ADDRESS_LINE_1_TXT,
-        ALTERNATE_ADDRESS_SUBURB_TXT,
-        ALTERNATE_ADDRESS_POST_CD_TXT,
-        PARENT_COMP_NM,
-        WS_IND,
-        RET_IND,
-        SUPP_GRADE_NM,
-        SUPP_TYPE_NM,
-        DS_METH_NM,
-        DELETE_DT,
-        SA_CD,
-        SA_NM,
-        SA_MAIN_ADDRESS_LINE_1_TXT,
-        SA_MAIN_ADDRESS_SUBURB_TXT,
-        SA_MAIN_ADDRESS_POST_CODE_TXT,
-        SA_SUPP_STAT_CD,
-        SA_AUTO_MKT_IND,
-        SA_FAX_NUM,
-        SA_ABN_NUM,
-        SA_TFR_BRCH_NUM,
-        SA_ACCT_PHONE_NUM,
-        SA_CREATE_DT,
-        SA_DELETE_DT,
-        MAIN_ADDRESS_LINE_2_TXT,
-        MAIN_ADDRESS_STATE_TXT,
-        MAIN_ADDRESS_COUNTRY_TXT,
-        ALTERNATE_ADDRESS_LINE_2_TXT,
-        ALTERNATE_ADDRESS_COUNTRY_TXT,
-        ALTERNATE_ADDRESS_STATE_TXT,
-        SA_MAIN_ADDRESS_LINE_2_TXT,
-        SA_MAIN_ADDRESS_COUNTRY_TXT,
-        SA_MAIN_ADDRESS_STATE_TXT,
-        SUPPLIER_STATUS_EFFECTIVE_DT,
-        SUPPLIER_CONVERSION_CD,
-        MEGA_SUPPLIER_CD,
-        SUPER_SUPPLIER_CD,
-        DATA_SUPPLIED_COMPETITOR_IND,
-        DATA_SUPPLIED_OWN_IND,
-        SUPER_VENDOR_CD,
-        SUPER_VENDOR_NM,
-        MN_COMP_CD,
-        MN_COMP_NM,
-        COUNTRY_CD,
-        COUNTRY_NM,
-        COUNTRY_FORMAL_NM,
-        COMP_CD,
-        COMP_NM,
-        BUS_PILLAR_CD,
-        BUS_PILLAR_NM,
-        PILLAR_STATE_CD,
-        PILLAR_STATE_NM,
-        PILLAR_STATE_NUM,
-        EDI_CD,
-        EDI_OPTN_IND,
-        OUTBND_PO_IND,
-        PO_FUNC_ACK_IND,
-        INBND_PO_ACK_IND,
-        ADV_SHP_IND,
-        INBND_INV_IND,
-        ETRADE_IND,
-        EXPR_RCPT_IND,
-        ROYAL_SUPP_IND,
-        CDS_SUP_REG_NUM,
-        BUYER_NUM,
-        PAYMENT_DAYS,
-        VEND_ACCOUNT_GRP_CODE,
-        PURCH_POOL_ID,
-        TAX_GROUP,
-        IS_TAX_EXEMPT,
-        CHANGE_REQUEST_ENABLED,
-        ABN,
-        CREDIT_MAX,
-        CURRENCY,
-        DELIVERY_TERM,
-        HOLD_STATUS,
-        DEFAULT_PO_INVENT_LOCATION,
-        DEFAULT_PO_INVENT_SITE_ID,
-        PAYMENT_DAY_ID,
-        PAYMENT_METHOD,
-        IS_SMALL_BUSINESS,
-        VEND_GROUP_NAME,
-        VEND_STATE_NATIONAL,
-        VEND_DELETE_STATUS_CHANGE_DT,
-        VEND_DISTRIBUTION_METHOD,
-        METPAY_FINANCE_TIER,
-        COMPLIANCE_PGM,
-        PROM_CLAIM_TYPE,
-        CREDIT_PAYM_TERM_ID,
-        VEND_PRIVATE_LABEL,
-        PO_SUB_MODE,
-        DEFAULT_BACKORDER_SETTING,
-        DEFAULT_ITEM_COVER_LEAD_TIME,
-        DEFAULT_ITEM_COVER_WH,
-        PO_EMAIL_ADDRESSES,
-        DEFAULT_PLANNED_ORDER_TYPE,
-        ASN_REJECT_EMAIL,
-        ASN_SETTING,
-        E_INVOICE_REJECT_EMAIL,
-        E_INVOICE_SETTING,
-        E_TRADE_SETTING,
-        EXPRESS_RECEIPT_SETTING,
-        FA_SETTING,
-        PO_A_SETTING,
-        PO_CHNG_SUB_MODE,
-        ASSIGNED_SITE,
-        ASSIGNED_WH,
-        VEND_PARENT_COMPANY_ID,
-        VEND_LEGAL_ENTITY_NAME,
-        VEND_LEGAL_ENTITY_ABN,
-        VEND_LEGAL_ENTITY_ACN,
-        VEND_LEGAL_ENTITY_TYPE,
-        VEND_PARENT_COMPANY,
-        VEND_LEGAL_ENTITY_ID,
-        ORDERER_NAME,
-        KPF_NETTING_ACTIVE,
-        KNOWN_AS,
-        NAME_ALIAS,
-        CASE_DEAL_ADMIN_FEE,
-        REMIT_TO_COUNTRY,
-        REMIT_TO_SUBURB,
-        REMIT_TO_STATE,
-        REMIT_TO_POSTCODE,
-        REMIT_TO_STREET,
-        BROKER_FAX,
-        BROKER_PHONE,
-        REMIT_ADVISE_METHOD,
-        WAREHOUSE_EMAIL_ADDRESS
-    ), 256) AS vendor_hash_key,
-
-    SHA2(CONCAT_WS('||',
-        DATAAREA_ID,
-        SOURCE_SYSTEM_CD,
-        EFF_START_DT,
-        EFF_END_DT
-    ), 256) AS change_hash_key,
-    ROW_NUMBER() OVER (
-            PARTITION BY supplier_cd, pillar_state_cd, bus_pillar_cd, assigned_wh ,dataarea_id, active_flag -- To get latest record for each active_flag
-            ORDER BY updated_dt DESC
-        ) AS rn 
+    UPSERT_FLAG AS upsert_flag
 FROM CTE_FINAL

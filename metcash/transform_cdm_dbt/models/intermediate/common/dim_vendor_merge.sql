@@ -2,12 +2,18 @@
     config(
         materialized = 'incremental',
         incremental_strategy = 'merge',
-        unique_key = ['supplier_cd', 'bus_pillar_cd', 'pillar_state_cd', 'vendor_hash_key', 'change_hash_key'],
+        unique_key = ['supplier_cd', 
+                        'dataarea_id', 
+                        'pillar_state_cd', 
+                        'bus_pillar_cd', 
+                        'assigned_site', 
+                        'assigned_wh',
+                        'vendor_hash_key'],
     )
 }}
 
 WITH incoming_data AS (
-    SELECT * FROM {{ ref('dim_vendor_base') }} WHERE  rn = 1
+    SELECT * FROM {{ ref('dim_vendor_base') }}
 ),
 
 existing_data AS (
@@ -15,29 +21,589 @@ existing_data AS (
     FROM {{ this }}
 ),
 
-scd_comparison AS (
+/* SCD_UPDATE */
+scd_update_data AS (
     SELECT 
-        inc.*,
-        CASE 
-            WHEN ex.supplier_cd IS NULL THEN 'INSERT'
-            WHEN (
-                IFNULL(inc.vendor_hash_key, '') <> IFNULL(ex.vendor_hash_key, '') 
-                OR IFNULL(inc.change_hash_key, '') <> IFNULL(ex.change_hash_key, '')
-            ) THEN 'UPDATE'
-            ELSE 'NOCHANGE'
-        END AS action_type
-    FROM incoming_data inc
-    LEFT JOIN existing_data ex
-        ON IFNULL(inc.supplier_cd, '') = IFNULL(ex.supplier_cd, '')
-        AND IFNULL(inc.dataarea_id, '') = IFNULL(ex.dataarea_id, '')
-        AND IFNULL(inc.pillar_state_cd, '') = IFNULL(ex.pillar_state_cd, '')
-        AND IFNULL(inc.bus_pillar_cd, '') = IFNULL(ex.bus_pillar_cd, '')
-        AND IFNULL(inc.assigned_wh, '') = IFNULL(ex.assigned_wh, '')
-        AND inc.active_flag = ex.active_flag
-        AND inc.active_flag = 'Y'
+        ed.vendor_sk,
+        ed.dataarea_id,
+        ed.supplier_cd,
+        ed.supplier_nm,
+        ed.supp_stat_cd,
+        ed.internal_supp_ind,
+        ed.contr_wh_supp_ind,
+        ed.aaw_supp_ind,
+        ed.main_address_line_1_txt,
+        ed.main_address_suburb_txt,
+        ed.main_address_post_code_txt,
+        ed.ord_phone_num,
+        ed.fax_num,
+        ed.alternate_address_line_1_txt,
+        ed.alternate_address_suburb_txt,
+        ed.alternate_address_post_cd_txt,
+        ed.parent_comp_nm,
+        ed.ws_ind,
+        ed.ret_ind,
+        ed.supp_grade_nm,
+        ed.supp_type_nm,
+        ed.ds_meth_nm,
+        ed.delete_dt,
+        ed.sa_cd,
+        ed.sa_nm,
+        ed.sa_main_address_line_1_txt,
+        ed.sa_main_address_suburb_txt,
+        ed.sa_main_address_post_code_txt,
+        ed.sa_supp_stat_cd,
+        ed.sa_auto_mkt_ind,
+        ed.sa_fax_num,
+        ed.sa_abn_num,
+        ed.sa_tfr_brch_num,
+        ed.sa_acct_phone_num,
+        ed.sa_create_dt,
+        ed.sa_delete_dt,
+        ed.main_address_line_2_txt,
+        ed.main_address_state_txt,
+        ed.main_address_country_txt,
+        ed.alternate_address_line_2_txt,
+        ed.alternate_address_country_txt,
+        ed.alternate_address_state_txt,
+        ed.sa_main_address_line_2_txt,
+        ed.sa_main_address_country_txt,
+        ed.sa_main_address_state_txt,
+        ed.supplier_status_effective_dt,
+        ed.supplier_conversion_cd,
+        ed.mega_supplier_cd,
+        ed.super_supplier_cd,
+        ed.data_supplied_competitor_ind,
+        ed.data_supplied_own_ind,
+        ed.super_vendor_cd,
+        ed.super_vendor_nm,
+        ed.mn_comp_cd,
+        ed.mn_comp_nm,
+        ed.country_cd,
+        ed.country_nm,
+        ed.country_formal_nm,
+        ed.comp_cd,
+        ed.comp_nm,
+        ed.bus_pillar_cd,
+        ed.bus_pillar_nm,
+        ed.pillar_state_cd,
+        ed.pillar_state_nm,
+        ed.pillar_state_num,
+        ed.edi_cd,
+        ed.edi_optn_ind,
+        ed.outbnd_po_ind,
+        ed.po_func_ack_ind,
+        ed.inbnd_po_ack_ind,
+        ed.adv_shp_ind,
+        ed.inbnd_inv_ind,
+        ed.etrade_ind,
+        ed.expr_rcpt_ind,
+        ed.royal_supp_ind,
+        ed.cds_sup_reg_num,
+        ed.buyer_num,
+        ed.payment_days,
+        ed.vend_account_grp_code,
+        ed.purch_pool_id,
+        ed.tax_group,
+        ed.is_tax_exempt,
+        ed.change_request_enabled,
+        ed.abn,
+        ed.credit_max,
+        ed.currency,
+        ed.delivery_term,
+        ed.hold_status,
+        ed.default_po_invent_location,
+        ed.default_po_invent_site_id,
+        ed.payment_day_id,
+        ed.payment_method,
+        ed.is_small_business,
+        ed.vend_group_name,
+        ed.vend_state_national,
+        ed.vend_delete_status_change_dt,
+        ed.vend_distribution_method,
+        ed.metpay_finance_tier,
+        ed.compliance_pgm,
+        ed.prom_claim_type,
+        ed.credit_paym_term_id,
+        ed.vend_private_label,
+        ed.po_sub_mode,
+        ed.default_backorder_setting,
+        ed.default_item_cover_lead_time,
+        ed.default_item_cover_wh,
+        ed.po_email_addresses,
+        ed.default_planned_order_type,
+        ed.asn_reject_email,
+        ed.asn_setting,
+        ed.e_invoice_reject_email,
+        ed.e_invoice_setting,
+        ed.e_trade_setting,
+        ed.express_receipt_setting,
+        ed.fa_setting,
+        ed.po_a_setting,
+        ed.po_chng_sub_mode,
+        ed.assigned_site,
+        ed.assigned_wh,
+        ed.vend_parent_company_id,
+        ed.vend_legal_entity_name,
+        ed.vend_legal_entity_abn,
+        ed.vend_legal_entity_acn,
+        ed.vend_legal_entity_type,
+        ed.vend_parent_company,
+        ed.vend_legal_entity_id,
+        ed.orderer_name,
+        ed.kpf_netting_active,
+        ed.known_as,
+        ed.name_alias,
+        ed.case_deal_admin_fee,
+        ed.remit_to_country,
+        ed.remit_to_suburb,
+        ed.remit_to_state,
+        ed.remit_to_postcode,
+        ed.remit_to_street,
+        ed.broker_fax,
+        ed.broker_phone,
+        ed.remit_advise_method,
+        ed.warehouse_email_address,
+        ed.vendor_hash_key,
+        ed.eff_start_dt,
+        current_timestamp() AS eff_end_dt,
+        'N' AS active_flag,
+        ed.created_batch_no,
+        ed.updated_batch_no,
+        ed.created_dt,
+        current_timestamp() AS updated_dt,
+        ed.created_by,
+        ed.updated_by,
+        ed.source_system_cd,
+        ed.upsert_flag
+    FROM incoming_data id
+    LEFT JOIN existing_data ed 
+        ON IFNULL(ed.supplier_cd, '') = IFNULL(id.SUPPLIER_CD, '')
+        AND IFNULL(ed.dataarea_id, '') = IFNULL(id.DATAAREA_ID, '')
+        AND IFNULL(ed.pillar_state_cd, '') = IFNULL(id.PILLAR_STATE_CD, '')
+        AND IFNULL(ed.bus_pillar_cd, '') = IFNULL(id.BUS_PILLAR_CD, '')
+        AND IFNULL(ed.assigned_site, '') = IFNULL(id.ASSIGNED_SITE, '')
+        AND IFNULL(ed.assigned_wh, '') = IFNULL(id.ASSIGNED_WH, '')
+        AND ed.active_flag = id.ACTIVE_FLAG
+    WHERE id.SOURCE_SYSTEM_CD IN (1, 20)
+        AND COALESCE(ed.vendor_hash_key, '') <> COALESCE(id.vendor_hash_key, '')
+        AND id.vendor_sk <> ed.vendor_sk
+        AND ed.active_flag = 'Y'
+        AND id.supplier_cd NOT IN ('1000029') -- Data issue (table metvendlegalentity WHERE vendlegalentityed. = '485657532450727102') giving multiple parent company id
+        AND id.supplier_cd IS NOT NULL
+),
+/* UPSERT */
+upsert_data AS (
+    SELECT         
+        ed.vendor_sk,
+        ed.dataarea_id,
+        id.supplier_cd,
+        id.supplier_nm,
+        id.supp_stat_cd,
+        id.internal_supp_ind,
+        id.contr_wh_supp_ind,
+        id.aaw_supp_ind,
+        id.main_address_line_1_txt,
+        id.main_address_suburb_txt,
+        id.main_address_post_code_txt,
+        id.ord_phone_num,
+        id.fax_num,
+        id.alternate_address_line_1_txt,
+        id.alternate_address_suburb_txt,
+        id.alternate_address_post_cd_txt,
+        id.parent_comp_nm,
+        id.ws_ind,
+        id.ret_ind,
+        id.supp_grade_nm,
+        id.supp_type_nm,
+        id.ds_meth_nm,
+        id.delete_dt,
+        id.sa_cd,
+        id.sa_nm,
+        id.sa_main_address_line_1_txt,
+        id.sa_main_address_suburb_txt,
+        id.sa_main_address_post_code_txt,
+        id.sa_supp_stat_cd,
+        id.sa_auto_mkt_ind,
+        id.sa_fax_num,
+        id.sa_abn_num,
+        id.sa_tfr_brch_num,
+        id.sa_acct_phone_num,
+        id.sa_create_dt,
+        id.sa_delete_dt,
+        id.main_address_line_2_txt,
+        id.main_address_state_txt,
+        id.main_address_country_txt,
+        id.alternate_address_line_2_txt,
+        id.alternate_address_country_txt,
+        id.alternate_address_state_txt,
+        id.sa_main_address_line_2_txt,
+        id.sa_main_address_country_txt,
+        id.sa_main_address_state_txt,
+        id.supplier_status_effective_dt,
+        id.supplier_conversion_cd,
+        id.mega_supplier_cd,
+        id.super_supplier_cd,
+        id.data_supplied_competitor_ind,
+        id.data_supplied_own_ind,
+        id.super_vendor_cd,
+        id.super_vendor_nm,
+        id.mn_comp_cd,
+        id.mn_comp_nm,
+        id.country_cd,
+        id.country_nm,
+        id.country_formal_nm,
+        id.comp_cd,
+        id.comp_nm,
+        id.bus_pillar_cd,
+        id.bus_pillar_nm,
+        id.pillar_state_cd,
+        id.pillar_state_nm,
+        id.pillar_state_num,
+        id.edi_cd,
+        id.edi_optn_ind,
+        id.outbnd_po_ind,
+        id.po_func_ack_ind,
+        id.inbnd_po_ack_ind,
+        id.adv_shp_ind,
+        id.inbnd_inv_ind,
+        id.etrade_ind,
+        id.expr_rcpt_ind,
+        id.royal_supp_ind,
+        id.cds_sup_reg_num,
+        id.buyer_num,
+        id.payment_days,
+        id.vend_account_grp_code,
+        id.purch_pool_id,
+        id.tax_group,
+        id.is_tax_exempt,
+        id.change_request_enabled,
+        id.abn,
+        id.credit_max,
+        id.currency,
+        id.delivery_term,
+        id.hold_status,
+        id.default_po_invent_location,
+        id.default_po_invent_site_id,
+        id.payment_day_id,
+        id.payment_method,
+        id.is_small_business,
+        id.vend_group_name,
+        id.vend_state_national,
+        id.vend_delete_status_change_dt,
+        id.vend_distribution_method,
+        id.metpay_finance_tier,
+        id.compliance_pgm,
+        id.prom_claim_type,
+        id.credit_paym_term_id,
+        id.vend_private_label,
+        id.po_sub_mode,
+        id.default_backorder_setting,
+        id.default_item_cover_lead_time,
+        id.default_item_cover_wh,
+        id.po_email_addresses,
+        id.default_planned_order_type,
+        id.asn_reject_email,
+        id.asn_setting,
+        id.e_invoice_reject_email,
+        id.e_invoice_setting,
+        id.e_trade_setting,
+        id.express_receipt_setting,
+        id.fa_setting,
+        id.po_a_setting,
+        id.po_chng_sub_mode,
+        id.assigned_site,
+        id.assigned_wh,
+        id.vend_parent_company_id,
+        id.vend_legal_entity_name,
+        id.vend_legal_entity_abn,
+        id.vend_legal_entity_acn,
+        id.vend_legal_entity_type,
+        id.vend_parent_company,
+        id.vend_legal_entity_id,
+        id.orderer_name,
+        id.kpf_netting_active,
+        id.known_as,
+        id.name_alias,
+        id.case_deal_admin_fee,
+        id.remit_to_country,
+        id.remit_to_suburb,
+        id.remit_to_state,
+        id.remit_to_postcode,
+        id.remit_to_street,
+        id.broker_fax,
+        id.broker_phone,
+        id.remit_advise_method,
+        id.warehouse_email_address,
+        id.vendor_hash_key,
+        id.eff_start_dt,
+        id.eff_end_dt,
+        id.active_flag,
+        id.created_batch_no,
+        id.updated_batch_no,
+        id.created_dt,
+        id.updated_dt,
+        id.created_by,
+        id.updated_by,
+        id.source_system_cd,
+        ed.upsert_flag
+    FROM incoming_data id
+    LEFT JOIN existing_data ed 
+        ON IFNULL(ed.supplier_cd, '') = IFNULL(id.SUPPLIER_CD, '')
+        AND IFNULL(ed.dataarea_id, '') = IFNULL(id.DATAAREA_ID, '')
+        AND IFNULL(ed.pillar_state_cd, '') = IFNULL(id.PILLAR_STATE_CD, '')
+        AND IFNULL(ed.bus_pillar_cd, '') = IFNULL(id.BUS_PILLAR_CD, '')
+        AND IFNULL(ed.assigned_site, '') = IFNULL(id.ASSIGNED_SITE, '')
+        AND IFNULL(ed.assigned_wh, '') = IFNULL(id.ASSIGNED_WH, '')
+        AND ed.active_flag = id.ACTIVE_FLAG
+    WHERE id.SOURCE_SYSTEM_CD IN (1, 20)
+        AND COALESCE(ed.vendor_hash_key, '') <> COALESCE(id.vendor_hash_key, '')
+        AND id.vendor_sk = ed.vendor_sk
+        AND id.supplier_cd NOT IN ('1000029')
+        AND id.supplier_cd IS NOT NULL
+
+    UNION
+
+    SELECT
+        ed.vendor_sk,
+        ed.dataarea_id,
+        id.supplier_cd,
+        id.supplier_nm,
+        id.supp_stat_cd,
+        id.internal_supp_ind,
+        id.contr_wh_supp_ind,
+        id.aaw_supp_ind,
+        id.main_address_line_1_txt,
+        id.main_address_suburb_txt,
+        id.main_address_post_code_txt,
+        id.ord_phone_num,
+        id.fax_num,
+        id.alternate_address_line_1_txt,
+        id.alternate_address_suburb_txt,
+        id.alternate_address_post_cd_txt,
+        id.parent_comp_nm,
+        id.ws_ind,
+        id.ret_ind,
+        id.supp_grade_nm,
+        id.supp_type_nm,
+        id.ds_meth_nm,
+        id.delete_dt,
+        id.sa_cd,
+        id.sa_nm,
+        id.sa_main_address_line_1_txt,
+        id.sa_main_address_suburb_txt,
+        id.sa_main_address_post_code_txt,
+        id.sa_supp_stat_cd,
+        id.sa_auto_mkt_ind,
+        id.sa_fax_num,
+        id.sa_abn_num,
+        id.sa_tfr_brch_num,
+        id.sa_acct_phone_num,
+        id.sa_create_dt,
+        id.sa_delete_dt,
+        id.main_address_line_2_txt,
+        id.main_address_state_txt,
+        id.main_address_country_txt,
+        id.alternate_address_line_2_txt,
+        id.alternate_address_country_txt,
+        id.alternate_address_state_txt,
+        id.sa_main_address_line_2_txt,
+        id.sa_main_address_country_txt,
+        id.sa_main_address_state_txt,
+        id.supplier_status_effective_dt,
+        id.supplier_conversion_cd,
+        id.mega_supplier_cd,
+        id.super_supplier_cd,
+        id.data_supplied_competitor_ind,
+        id.data_supplied_own_ind,
+        id.super_vendor_cd,
+        id.super_vendor_nm,
+        id.mn_comp_cd,
+        id.mn_comp_nm,
+        id.country_cd,
+        id.country_nm,
+        id.country_formal_nm,
+        id.comp_cd,
+        id.comp_nm,
+        id.bus_pillar_cd,
+        id.bus_pillar_nm,
+        id.pillar_state_cd,
+        id.pillar_state_nm,
+        id.pillar_state_num,
+        id.edi_cd,
+        id.edi_optn_ind,
+        id.outbnd_po_ind,
+        id.po_func_ack_ind,
+        id.inbnd_po_ack_ind,
+        id.adv_shp_ind,
+        id.inbnd_inv_ind,
+        id.etrade_ind,
+        id.expr_rcpt_ind,
+        id.royal_supp_ind,
+        id.cds_sup_reg_num,
+        id.buyer_num,
+        id.payment_days,
+        id.vend_account_grp_code,
+        id.purch_pool_id,
+        id.tax_group,
+        id.is_tax_exempt,
+        id.change_request_enabled,
+        id.abn,
+        id.credit_max,
+        id.currency,
+        id.delivery_term,
+        id.hold_status,
+        id.default_po_invent_location,
+        id.default_po_invent_site_id,
+        id.payment_day_id,
+        id.payment_method,
+        id.is_small_business,
+        id.vend_group_name,
+        id.vend_state_national,
+        id.vend_delete_status_change_dt,
+        id.vend_distribution_method,
+        id.metpay_finance_tier,
+        id.compliance_pgm,
+        id.prom_claim_type,
+        id.credit_paym_term_id,
+        id.vend_private_label,
+        id.po_sub_mode,
+        id.default_backorder_setting,
+        id.default_item_cover_lead_time,
+        id.default_item_cover_wh,
+        id.po_email_addresses,
+        id.default_planned_order_type,
+        id.asn_reject_email,
+        id.asn_setting,
+        id.e_invoice_reject_email,
+        id.e_invoice_setting,
+        id.e_trade_setting,
+        id.express_receipt_setting,
+        id.fa_setting,
+        id.po_a_setting,
+        id.po_chng_sub_mode,
+        id.assigned_site,
+        id.assigned_wh,
+        id.vend_parent_company_id,
+        id.vend_legal_entity_name,
+        id.vend_legal_entity_abn,
+        id.vend_legal_entity_acn,
+        id.vend_legal_entity_type,
+        id.vend_parent_company,
+        id.vend_legal_entity_id,
+        id.orderer_name,
+        id.kpf_netting_active,
+        id.known_as,
+        id.name_alias,
+        id.case_deal_admin_fee,
+        id.remit_to_country,
+        id.remit_to_suburb,
+        id.remit_to_state,
+        id.remit_to_postcode,
+        id.remit_to_street,
+        id.broker_fax,
+        id.broker_phone,
+        id.remit_advise_method,
+        id.warehouse_email_address,
+        id.vendor_hash_key,
+        id.eff_start_dt,
+        id.eff_end_dt,
+        id.active_flag,
+        id.created_batch_no,
+        id.updated_batch_no,
+        id.created_dt,
+        id.updated_dt,
+        id.created_by,
+        id.updated_by,
+        id.source_system_cd,
+        ed.upsert_flag
+    FROM incoming_data id
+    LEFT JOIN existing_data ed
+        ON IFNULL(id.vendor_sk, '') = IFNULL(ed.vendor_sk, '')
+    WHERE id.SOURCE_SYSTEM_CD NOT IN (1, 20)
+        AND COALESCE(ed.vendor_hash_key, '') <> COALESCE(id.vendor_hash_key, '')
+        AND id.vendor_sk = ed.vendor_sk
+        AND id.supplier_cd NOT IN ('1000029')
+        AND id.supplier_cd IS NOT NULL
+),
+/* INSERT */
+insert_data AS (
+    SELECT id.*
+    FROM incoming_data id
+    LEFT JOIN existing_data ed 
+        ON IFNULL(ed.supplier_cd, '') = IFNULL(id.SUPPLIER_CD, '')
+        AND IFNULL(ed.dataarea_id, '') = IFNULL(id.DATAAREA_ID, '')
+        AND IFNULL(ed.pillar_state_cd, '') = IFNULL(id.PILLAR_STATE_CD, '')
+        AND IFNULL(ed.bus_pillar_cd, '') = IFNULL(id.BUS_PILLAR_CD, '')
+        AND IFNULL(ed.assigned_site, '') = IFNULL(id.ASSIGNED_SITE, '')
+        AND IFNULL(ed.assigned_wh, '') = IFNULL(id.ASSIGNED_WH, '')
+        AND ed.active_flag = id.ACTIVE_FLAG
+    WHERE id.SOURCE_SYSTEM_CD IN (1, 20)
+        AND ed.supplier_cd IS NULL
+
+    UNION
+
+    SELECT id.*
+    FROM incoming_data id
+    LEFT JOIN existing_data ed
+        ON IFNULL(id.vendor_sk, '') = IFNULL(ed.vendor_sk, '')
+    WHERE id.SOURCE_SYSTEM_CD NOT IN (1, 20)
+        AND ed.supplier_cd IS NULL
+),
+/* UPDATE */
+update_data AS (
+    SELECT id.*
+    FROM incoming_data id
+    LEFT JOIN existing_data ed
+        ON IFNULL(id.vendor_sk, '') = IFNULL(ed.vendor_sk, '')
+    WHERE id.SOURCE_SYSTEM_CD NOT IN (1, 20)
+        AND COALESCE(ed.vendor_hash_key, '') <> COALESCE(id.vendor_hash_key, '')
+        AND id.vendor_sk <> ed.vendor_sk
+        AND ed.ACTIVE_FLAG = 'Y'
+        AND id.supplier_cd NOT IN ('1000029') -- Data issue (table metvendlegalentity WHERE vendlegalentityid = '485657532450727102') giving multiple parent company id  
+        AND id.supplier_cd IS NOT NULL
+),
+/* NOCHANGE */
+no_change_data AS (
+    SELECT id.*
+    FROM incoming_data id
+    LEFT JOIN existing_data ed 
+        ON IFNULL(ed.supplier_cd, '') = IFNULL(id.SUPPLIER_CD, '')
+        AND IFNULL(ed.dataarea_id, '') = IFNULL(id.DATAAREA_ID, '')
+        AND IFNULL(ed.pillar_state_cd, '') = IFNULL(id.PILLAR_STATE_CD, '')
+        AND IFNULL(ed.bus_pillar_cd, '') = IFNULL(id.BUS_PILLAR_CD, '')
+        AND IFNULL(ed.assigned_site, '') = IFNULL(id.ASSIGNED_SITE, '')
+        AND IFNULL(ed.assigned_wh, '') = IFNULL(id.ASSIGNED_WH, '')
+        AND ed.active_flag = id.ACTIVE_FLAG
+    WHERE id.SOURCE_SYSTEM_CD IN (1, 20)
+        AND ed.supplier_cd IS NOT NULL
+        AND COALESCE(ed.vendor_hash_key, '') = COALESCE(id.vendor_hash_key, '')
+
+    UNION
+
+    SELECT id.*
+    FROM incoming_data id
+    LEFT JOIN existing_data ed
+        ON IFNULL(id.vendor_sk, '') = IFNULL(ed.vendor_sk, '')
+    WHERE id.SOURCE_SYSTEM_CD NOT IN (1, 20)
+        AND ed.supplier_cd IS NOT NULL
+        AND COALESCE(ed.vendor_hash_key, '') = COALESCE(id.vendor_hash_key, '')
+),
+
+merge_data AS (
+    SELECT *, 'SCD_UPDATE' AS action_type FROM scd_update_data
+    UNION ALL
+    SELECT *, 'UPSERT' AS action_type FROM upsert_data
+    UNION ALL
+    SELECT *, 'INSERT' AS action_type FROM insert_data
+    UNION ALL
+    SELECT *, 'UPDATE' AS action_type FROM update_data
+    UNION ALL
+    SELECT *, 'NOCHANGE' AS action_type FROM no_change_data
 )
 
-SELECT vendor_sk,
+SELECT
+    vendor_sk,
     dataarea_id,
     supplier_cd,
     supplier_nm,
@@ -177,6 +743,7 @@ SELECT vendor_sk,
     broker_phone,
     remit_advise_method,
     warehouse_email_address,
+    vendor_hash_key,
     eff_start_dt,
     eff_end_dt,
     active_flag,
@@ -188,11 +755,6 @@ SELECT vendor_sk,
     updated_by,
     source_system_cd,
     upsert_flag,
-    vendor_hash_key,
-    change_hash_key,
     action_type
-FROM scd_comparison
-WHERE action_type IN ('INSERT', 'UPDATE')
-  AND vendor_sk <> '-1'
-  AND supplier_cd IS NOT NULL 
+FROM merge_data
 

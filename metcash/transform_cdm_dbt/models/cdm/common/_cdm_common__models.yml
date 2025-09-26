@@ -1769,6 +1769,8 @@ models:
         data_type: BIGINT
       - name: warehouse_email_address
         data_type: STRING
+      - name: vendor_hash_key
+        data_type: STRING
       - name: eff_start_dt
         data_type: TIMESTAMP
       - name: eff_end_dt
@@ -1791,10 +1793,6 @@ models:
         data_type: INT
       - name: upsert_flag
         data_type: DECIMAL(10,0)
-      - name: vendor_hash_key
-        data_type: STRING
-      - name: change_hash_key
-        data_type: STRING
   - name: dim_item
     columns:
       - name: item_sk
