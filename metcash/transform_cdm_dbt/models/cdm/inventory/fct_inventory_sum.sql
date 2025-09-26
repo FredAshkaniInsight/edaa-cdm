@@ -11,6 +11,13 @@ WITH inventsum_cte AS (
     FROM {{ source('lh_sc_d365', 'inventsum') }}
     WHERE dataareaid IN (1000, 2000)
 ),
+metinventtable_cte AS (
+    SELECT cigsleevecontents , ivts.*
+      FROM {{ source('lh_sc_d365', 'metinventtable') }} m JOIN inventsum_cte ivts
+        ON m.itemid = ivts.itemid
+       AND m.dataareaid = ivts.dataareaid
+     WHERE m.dataareaid IN (1000, 2000)
+),
 gupitembaseprice_cte AS (
     SELECT * ,  ROW_NUMBER() OVER (PARTITION BY itemid, accountrelation, dataareaid, pricetype ORDER BY createddatetime DESC) AS RankWithinItem
     FROM {{ source('lh_sc_d365', 'gupitembaseprice') }}
@@ -23,7 +30,7 @@ gupitembaseprice_cte AS (
           )
 ),
 dim_item_cte AS (
-    SELECT * , ROW_NUMBER() OVER (PARTITION BY brch_num, product_cd ORDER BY item_sk DESC)AS RankProductItem
+    SELECT * 
     FROM {{ ref('dim_item') }}
     WHERE active_flag = 'Y'
 ),
@@ -50,7 +57,7 @@ SELECT
     item_sk,
     vendor_sk, 
     dataarea_id,
-    invent_location_id,
+    inventlocation_id,
     inventsite_id,
     item_id,
     invent_dim_id,
@@ -68,6 +75,11 @@ SELECT
     pds_cw_reserv_ordered,
     reserv_ordered,
     reserv_physical,
+    '' AS duty_total, -- placeholder for iteration 2
+    on_order_value,
+    total_sticks,
+    on_order_full_case,
+    on_hand_full_cases,
     -- Platform fields
     LEAST(
         COALESCE(sink_modified_on_ivts, TIMESTAMP('1900-01-01')),
@@ -87,7 +99,7 @@ FROM (
         item_sk,
         vendor_sk,
         ivts.dataareaid                                             AS dataarea_id,
-        ivts.inventlocationid                                       AS invent_location_id,
+        ivts.inventlocationid                                       AS inventlocation_id,
         ivts.inventsiteid                                           AS inventsite_id,
         ivts.itemid                                                 AS item_id,
         ivts.inventdimid                                            AS invent_dim_id,
@@ -108,19 +120,25 @@ FROM (
         MAX(ivts.sinkmodifiedon)                                    AS sink_modified_on_ivts,
         MAX(gbp.sinkmodifiedon)                                     AS sink_modified_on_gbp,
         MAX(ivts.isdelete)                                          AS isdelete_ivts,
-        MAX(gbp.isdelete)                                           AS isdelete_gbp
+        MAX(gbp.isdelete)                                           AS isdelete_gbp,
+        SUM(ivts.onorder) * MAX(gbp.price)                          AS on_order_value,
+        (SUM(ivts.physicalinvent) %% MAX(i.item_pack)) * MAX(mt.cigsleevecontents)  AS total_sticks,
+        SUM(ivts.onorder) / MAX(i.item_pack)                        AS on_order_full_case,
+        CAST(SUM(ivts.physicalinvent) / MAX(i.item_pack) AS INT)    AS on_hand_full_cases     
     FROM inventsum_cte ivts
     LEFT JOIN dim_item_cte i
            ON i.brch_num    = ivts.inventlocationid
           AND i.product_cd = ivts.itemid
           AND i.dataareaid = ivts.dataareaid
-          AND RankProductItem = 1 -- Tempory fix until data issue is resolved
     LEFT JOIN gupitembaseprice_cte gbp
            ON gbp.itemid = ivts.itemid
           AND gbp.accountrelation = i.buyfrom_vendor
           AND gbp.dataareaid      = ivts.dataareaid
           AND gbp.dataareaid      = i.dataareaid
           AND RankWithinItem =1 -- Multiple records found with same createddate timestamp or same price with different createddate timestamps
+    LEFT JOIN metinventtable_cte mt
+           ON ivts.inventsiteid   = mt.inventsiteid
+          AND ivts.itemid         = mt.itemid
     LEFT JOIN dim_location_cte l
            ON l.branch_num   = ivts.inventlocationid
           AND l.dataarea_id = ivts.dataareaid

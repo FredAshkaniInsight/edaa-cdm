@@ -146,7 +146,7 @@ final AS (
         mpt.poimpgoodsreadynoltrthandate AS goods_ready_no_later_than,
         mpt.poimplastshipdate AS last_shipment_date,
         itl.inventtransid AS invent_trans_id,
-        LEAST(
+        GREATEST(
             COALESCE(it.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(itl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(pt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
@@ -203,6 +203,8 @@ final AS (
     LEFT JOIN dim_item di 
         ON di.product_cd = pl.itemid
         AND di.brch_num = pt.inventlocationid
+        --AND di.dataareaid = pt.dataareaid
+        AND di.source_system_cd IN (1, 20)
     WHERE IFNULL(it.shipid, '') <> ''
         AND IFNULL(itl.transrefid, '') <> ''
 )

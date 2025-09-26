@@ -104,4 +104,4 @@ SELECT
     mso_brand,
     corporate_brand_type,
     private_label_type
-FROM {{ source('lh_cdm_cmn', 'dim_item_denorm') }}
+FROM {{ source('lh_cdm_cmn', 'dim_product_denorm') }}

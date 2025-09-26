@@ -102,7 +102,9 @@ sources:
       - name: inventitemsalessetup
       - name: vendtable
       - name: inventtransfertable
+      - name: inventtrans
       - name: inventtransferline
+      - name: inventtransorigin
       - name: metinventtransfertableext 
       - name: whsinventtransferline
       - name: metinventtransferline 

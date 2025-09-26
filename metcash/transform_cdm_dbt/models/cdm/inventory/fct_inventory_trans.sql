@@ -46,7 +46,7 @@ purchtable_cte AS (
     WHERE dataareaid IN (1000, 2000)
 ),
 dim_item_cte AS (
-    SELECT * , ROW_NUMBER() OVER (PARTITION BY brch_num, product_cd ORDER BY item_sk DESC)AS RankProductItem
+    SELECT *
     FROM {{ ref('dim_item') }}
     WHERE active_flag = 'Y'
 ),
@@ -133,6 +133,16 @@ SELECT
     inv.pdscwqty                                                        AS pds_cw_qty,
     inv.voucher                                                         AS voucher,
     inv.qty * g.price                                                   AS inventory_value,
+    CASE 
+        WHEN invt.referencecategory = 3 AND inv.statusreceipt = 5 AND inv.dateexpected >= current_timestamp() 
+        THEN inv.qty 
+        ELSE 0
+    END                                                                 AS next_po_order_qty_in_units,
+    CASE 
+        WHEN invt.referencecategory = 3 AND inv.statusreceipt = 5 AND inv.dateexpected >= current_timestamp() 
+        THEN inv.dateexpected 
+        ELSE NULL
+    END                                                                 AS next_po_date,    
     -- Platform fields
     LEAST(
         COALESCE(inv.sinkmodifiedon, TIMESTAMP('1900-01-01')),
@@ -161,7 +171,6 @@ LEFT JOIN dim_item_cte i
       AND i.product_cd = inv.itemid
       AND i.dataareaid = invd.dataareaid
       AND i.dataareaid = inv.dataareaid
-      AND RankProductItem = 1 -- Tempory fix until data issue is resolved
 LEFT JOIN gupitembaseprice_cte g
        ON g.itemid           = inv.itemid
       AND g.accountrelation  = i.buyfrom_vendor

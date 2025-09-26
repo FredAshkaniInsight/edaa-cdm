@@ -358,7 +358,11 @@ models:
         data_type: INT
       - name: duty_unit_tax_amount
         data_type: FLOAT
-        
+      - name: p_year
+        data_type: INT
+      - name: p_month
+        data_type: INT 
+              
   - name: fct_inventory_sum
     columns:
       - name: pk_hash_sk
@@ -377,11 +381,13 @@ models:
         data_type: BIGINT
       - name: dataarea_id
         data_type: STRING
-      - name: invent_location_id
+      - name: inventlocation_id
         data_type: STRING
       - name: inventsite_id
         data_type: STRING
       - name: item_id
+        data_type: STRING
+      - name: invent_dim_id 
         data_type: STRING
       - name: total_stock_on_hand_in_cases
         data_type: FLOAT
@@ -411,6 +417,16 @@ models:
         data_type: STRING
       - name: reserv_physical
         data_type: STRING
+      - name: duty_total
+        date_type: STRING
+      - name: on_order_value
+        data_type: FLOAT
+      - name: total_sticks
+        data_type: FLOAT
+      - name: on_order_full_case
+        data_type: FLOAT
+      - name: on_hand_full_cases
+        data_type: FLOAT
       - name: sink_modified_on
         data_type: TIMESTAMP
       - name: created_dt
@@ -452,6 +468,12 @@ models:
         data_type: STRING
       - name: item_id
         data_type: STRING
+      - name: invent_dim_id
+        data_type: STRING
+      - name: invent_trans_origin
+        data_type: BIGINT
+      - name: rec_id
+        data_type: BIGINT
       - name: invent_location_id
         data_type: STRING
       - name: inventory_value
@@ -480,6 +502,10 @@ models:
         data_type: STRING
       - name: last_po_received_qty_in_units
         data_type: STRING
+      - name: next_po_order_qty_in_units
+        data_type: DECIMAL(38,6)
+      - name: next_po_date
+        data_type: TIMESTAMP
       - name: sink_modified_on
         data_type: TIMESTAMP
       - name: created_dt

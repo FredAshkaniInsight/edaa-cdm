@@ -13,15 +13,21 @@ sources:
       - name: ref_itemcritical_fields
       - name: dim_item
       - name: dim_employee
-      - name: dim_item_cat_denorm
-      - name: dim_item_denorm
-      - name: dim_item_denorm_cds_audit
+      - name: dim_product_cat_denorm
+      - name: dim_product_denorm
+      - name: dim_product_denorm_cds_audit
       - name: dim_product_manager
       - name: dim_product_category
       - name: dim_product_distribution
       - name: ref_ffjitmbp_itm_whs_bal
       - name: ref_stibo_corporateitem
-      - name: ref_stibo_locationitem
+      - name: ref_stibo_locationitem      
+      - name: dim_supplier_denorm
+      - name: dim_supplier_stock_controller
+      - name: ref_pe_ffdcstbp
+      - name: dim_customer_alm_denorm
+      - name: dim_customer_denorm
+      - name: dim_customer_denorm_cds_audit
 
 
   - name: lh_cdm_invtry
@@ -29,6 +35,9 @@ sources:
     schema: dbo
     tables:
       - name: fct_inventory_opn
+      - name: fct_inventory_fin
+      - name: fct_inventory_sum
+      - name: fct_inventory_trans
 
   - name: lh_cdm_dmplan
     database: lh_sc_cdm_dmplan

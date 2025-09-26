@@ -43,3 +43,38 @@ models:
         tests:
           - unique
           - not_null
+  - name: dim_supplier_denorm
+    columns:
+      - name: supplier_sk
+        tests:
+          - unique
+          - not_null
+  - name: dim_supplier_stock_controller
+    columns:
+      - name: stock_controller_supplier_sk
+        tests:
+          - unique
+          - not_null
+  - name: dim_customer_alm_denorm
+    columns:
+      - name: customer_sk
+        tests:
+          - unique
+          - not_null
+  - name: dim_customer_denorm
+    columns:
+      - name: customer_sk
+        tests:
+          - unique
+          - not_null
+  - name: dim_customer_denorm_cds_audit
+    columns:
+      - name: 	customer_sk
+        tests:
+          - unique
+          - not_null
+
+
+
+
+

@@ -6,9 +6,9 @@
     )
 }}
 
-WITH dim_item_denorm AS (
+WITH dim_product_denorm AS (
     SELECT *
-    FROM {{ ref('dim_item_denorm') }}
+    FROM {{ ref('dim_product_denorm') }}
 ),
 
 hana_dim_date AS (
@@ -75,7 +75,7 @@ final AS (
         b.natfin_year_num,
         CAST(DATE_FORMAT(CURRENT_DATE, 'yyyyMMdd') AS INT) AS extract_day_num,
         CURRENT_DATE AS created_dt
-    FROM dim_item_denorm a
+    FROM dim_product_denorm a
     JOIN hana_dim_date b
         ON CAST(CONCAT(YEAR(CURRENT_DATE), '0101') AS INT) = b.date_sk
 )

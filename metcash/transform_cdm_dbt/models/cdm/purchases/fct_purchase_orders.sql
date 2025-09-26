@@ -274,7 +274,7 @@ final AS (
         CAST(IFNULL(pl.qtyordered, 0) AS DECIMAL(18, 2)) * CAST(IFNULL(di.bottle_size, 0) AS DECIMAL(18, 2)) AS extended_literage,
         --NULL AS sticks_in_sales_unit,
         --NULL AS sticks_in_invent_unit,
-        LEAST(
+        GREATEST(
             COALESCE(pt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(pl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(mpl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
@@ -317,8 +317,11 @@ final AS (
     LEFT JOIN dim_vendor dv 
         ON dv.supplier_cd = pt.orderaccount
         AND dv.assigned_wh = pt.inventlocationid
-    LEFT JOIN dim_item di ON di.product_cd = pl.itemid
+    LEFT JOIN dim_item di
+        ON di.product_cd = pl.itemid
         AND di.brch_num = pt.inventlocationid
+        --AND di.dataareaid = pt.dataareaid
+        AND di.source_system_cd IN (1, 20)
     -- WHERE pt.documentstate = 40 -- Confirmed POs     -- Removed the filter to include all POs as per the discussion with BAs and modelling team (27/08/2025)
     WHERE IFNULL(pl.purchid,'') <> ''
 )

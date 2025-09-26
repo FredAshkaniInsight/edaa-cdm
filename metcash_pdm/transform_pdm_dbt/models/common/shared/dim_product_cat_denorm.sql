@@ -21,4 +21,4 @@ SELECT
     private_label_gm,
     pdm_code,
     private_label_pdm
-FROM {{ source('lh_cdm_cmn', 'dim_item_cat_denorm') }}
+FROM {{ source('lh_cdm_cmn', 'dim_product_cat_denorm') }}
