@@ -70,9 +70,15 @@ sources:
       - name: fct_purchase_orders
       - name: fct_purchase_receipts
       - name: fct_purchase_order_line_current
+
     
   - name: lh_cdm_margin
     database: lh_sc_cdm_margin
     schema: dbo
     tables:
+      - name: fct_sales_beer_direct
+      - name: fct_daily_forecast_alloc
+      - name: fct_agg_budget_food
+      - name: fct_daily_budget_alloc
       - name: fct_transfer_orders
+      - name: fct_sales_invoice_details

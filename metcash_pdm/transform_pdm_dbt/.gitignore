@@ -4,3 +4,5 @@ dbt_packages/
 logs/
 profiles*
 user*
+package-lock.yml
+.user.yml
