@@ -1,2 +1,0 @@
-dbt-core==1.10.11
-dbt-fabric @ git+https://github.com/Insight-Services-APAC/APAC-Capability-DAI-DbtFabric.git
