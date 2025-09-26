@@ -37,3 +37,5 @@ models:
         +schema: lh_cdm_margin
       dmplan:
         +schema: lh_cdm_dmplan
+      loyalty:
+        +schema: lh_cdm_loyprm
