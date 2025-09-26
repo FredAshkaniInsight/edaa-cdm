@@ -23,6 +23,7 @@ vars:
 
 models:
   transform_cdm_dbt:
+    +enabled: false
     +file_format: delta
     intermediate:
       +schema: lh_cdm_int
@@ -37,3 +38,6 @@ models:
         +schema: lh_cdm_margin
       dmplan:
         +schema: lh_cdm_dmplan
+      loyalty:
+        +enabled: true
+        +schema: lh_cdm_loyprm

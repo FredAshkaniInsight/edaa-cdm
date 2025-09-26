@@ -50,3 +50,10 @@ sources:
       - name: HANA_DIM_CUSTOMER_ALM_DENORM
       - name: HANA_DIM_CUSTOMER_DENORM
       - name: HANA_DIM_CUSTOMER_DENORM_CDS_AUDIT
+      - name: SF_DIM_Member
+      - name: SF_DIM_PricebookEntry
+      - name: SF_DIM_Product
+      - name: SF_DIM_STORE
+      - name: SF_DIM_Supplier
+      - name: SF_FCT_Loyalty
+      - name: SF_FCT_OrderItem
