@@ -3,12 +3,12 @@ output/
 target/
 /target/
 **/target/
-metcash/transform_cdm/target
+metcash_cdm/transform_cdm/target
 metaextracts/
 logs/
 .env/
-metcash/fabric_workspace_items/transform_cdm_dbt/
-metcash/metadata/
+metcash_cdm/fabric_workspace_items/transform_cdm_dbt/
+metcash_cdm/metadata/
 .vscode/
 *.development.json
 !development.json
