@@ -1,0 +1,676 @@
+version: 2
+models:
+  - name: fct_sales_invoice_details_d365
+    description: "Sales invoice details fact table for D365 source system"
+    columns:
+      - name: pk_hash_sk
+        data_type: string
+        data_tests:
+          - not_null
+          - unique
+      - name: date_sk
+        data_type: bigint
+      - name: location_sk
+        data_type: bigint
+      - name: customer_sk
+        data_type: bigint
+      - name: item_sk
+        data_type: bigint
+      - name: vendor_sk
+        data_type: bigint
+      - name: dataareaid
+        data_type: string
+      - name: order_num
+        data_type: string
+      - name: line_sequence_num
+        data_type: decimal(10,0)
+      - name: invoice_num
+        data_type: string
+      - name: invoice_line_num
+        data_type: string
+      - name: order_origin_cd
+        data_type: string
+      - name: inter_branch_typ
+        data_type: string
+      - name: promotion_price_ind
+        data_type: string
+      - name: cases_supplied_qty
+        data_type: double
+      - name: cost_case_rate
+        data_type: double
+      - name: extended_litreage_qty
+        data_type: double
+      - name: extended_weight_qty
+        data_type: double
+      - name: gross_case_xmt
+        data_type: double
+      - name: gross_ordered_qty
+        data_type: double
+      - name: nett_supplied_qty
+        data_type: double
+      - name: standard_sales_case_qty
+        data_type: double
+      - name: warehouse_sales_xmt
+        data_type: double
+      - name: standard_sales_unit_qty
+        data_type: double
+      - name: broken_case_flg
+        data_type: string
+      - name: invoice_pricing_dt
+        data_type: timestamp
+      - name: cigarette_sleeve_count_qty
+        data_type: double
+      - name: warehouse_cogs_xmt
+        data_type: double
+      - name: banner_group_cd
+        data_type: string
+      - name: extract_day_num
+        data_type: decimal(10,0)
+      - name: fulfillment_cd
+        data_type: string
+      - name: fulfillment_dsc
+        data_type: string
+      - name: invoice_page_num
+        data_type: string
+      - name: invoice_typ
+        data_type: string
+      - name: item_type_cd
+        data_type: string
+      - name: order_typ
+        data_type: string
+      - name: original_order_typ
+        data_type: string
+      - name: original_product_cd
+        data_type: string
+      - name: parcel_buy_group_cd
+        data_type: string
+      - name: qda_bonus_stock_ind
+        data_type: string
+      - name: qda_level_cd
+        data_type: string
+      - name: src_fulfillment_cd
+        data_type: string
+      - name: substitue_product_cd
+        data_type: string
+      - name: underbond_sale_invoice_ind
+        data_type: string
+      - name: actual_deal_rate
+        data_type: double
+      - name: actual_group_allow_amt
+        data_type: double
+      - name: actual_price_override_amt
+        data_type: double
+      - name: actual_promotion_deal_amt
+        data_type: double
+      - name: actual_universal_deal_amt
+        data_type: double
+      - name: adjusted_qty
+        data_type: double
+      - name: available_deal_rate
+        data_type: double
+      - name: base_case_rate
+        data_type: double
+      - name: broken_load_xmt
+        data_type: double
+      - name: cch_vendor_xmt
+        data_type: double
+      - name: claim_vendor_xmt
+        data_type: double
+      - name: deli_weight_sh_qty
+        data_type: double
+      - name: duty_case_rate_amt
+        data_type: double
+      - name: duty_free_cost_case_rate_amt
+        data_type: double
+      - name: duty_per_lt_alcohol_rate_amt
+        data_type: double
+      - name: extended_milk_litreage_qty
+        data_type: double
+      - name: funded_claim_xmt
+        data_type: double
+      - name: gca_claimable_xmt
+        data_type: double
+      - name: gca_non_claimable_xmt
+        data_type: double
+      - name: duty_free_cost_xmt
+        data_type: double
+      - name: gross_case_rate
+        data_type: double
+      - name: group_allowance_amt
+        data_type: double
+      - name: margin_xmt
+        data_type: double
+      - name: milk_levy_xmt
+        data_type: double
+      - name: mpo_allowance_xmt
+        data_type: double
+      - name: units_per_case
+        data_type: double
+      - name: promo_retail_price
+        data_type: double
+      - name: qda_actual_amt
+        data_type: double
+      - name: qda_claimable_amt
+        data_type: double
+      - name: rebate_retail_unit_amt
+        data_type: double
+      - name: rebate_retail_unit_xmt
+        data_type: double
+      - name: recoverable_price_override_amt
+        data_type: double
+      - name: recoverable_promotion_deal_amt
+        data_type: double
+      - name: recoverable_universal_deal_amt
+        data_type: double
+      - name: retail_case_rate
+        data_type: double
+      - name: sco_allowance_xmt
+        data_type: double
+      - name: shorten_buy_income_xmt
+        data_type: double
+      - name: standard_cost_case_rate_amt
+        data_type: double
+      - name: standard_cost_xmt
+        data_type: double
+      - name: strata_markup_amt
+        data_type: double
+      - name: total_cost_xmt
+        data_type: double
+      - name: ullage_rebate_xmt
+        data_type: double
+      - name: ullage_allowance_xmt
+        data_type: double
+      - name: unfunded_claim_xmt
+        data_type: double
+      - name: vendor_price_match_xmt
+        data_type: double
+      - name: wholesale_price_amt
+        data_type: double
+      - name: warehouse_sales_fee_xmt
+        data_type: double
+      - name: standard_units_per_case
+        data_type: double
+      - name: internal_sales_ind
+        data_type: string
+      - name: cds_item_ind
+        data_type: string
+      - name: prod_mat_cd
+        data_type: string
+      - name: prod_mat_nm
+        data_type: string
+      - name: consumer_unit_qty
+        data_type: int
+      - name: price_override_amt
+        data_type: double
+      - name: price_override_cd
+        data_type: string
+      - name: deleted_flg
+        data_type: string
+      - name: orig_ordered_qty
+        data_type: double
+      - name: wet_amt
+        data_type: double
+      - name: gst_amt
+        data_type: double
+      - name: luc_excl_gst_xmt
+        data_type: double
+      - name: fisc_year
+        data_type: int
+      - name: hist_contract_bottler_flg
+        data_type: string
+      - name: cust_account
+        data_type: string
+      - name: invoice_line_number
+        data_type: decimal(10,0)
+      - name: memo_code
+        data_type: string
+      - name: item_substitute_flag
+        data_type: string
+      - name: order_number_line
+        data_type: decimal(10,0)
+      - name: category_code
+        data_type: string
+      - name: order_pricing_code
+        data_type: string
+      - name: extended_catch_weight
+        data_type: double
+      - name: order_line_amount
+        data_type: double
+      - name: invoice_amount
+        data_type: double
+      - name: extended_non_inventory_sales
+        data_type: double
+      - name: is_bonus_item
+        data_type: string
+      - name: met_credit_check_sales_order
+        data_type: string
+      - name: met_sales_order_type
+        data_type: string
+      - name: normal_price
+        data_type: double
+      - name: claim_amount
+        data_type: double
+      - name: sales_created_by
+        data_type: string
+      - name: sales_created_date_time
+        data_type: timestamp
+      - name: currency_code
+        data_type: string
+      - name: customer_ref
+        data_type: string
+      - name: customer_po_ref
+        data_type: string
+      - name: dataarea_id
+        data_type: string
+      - name: event_id
+        data_type: string
+      - name: inter_company_posted
+        data_type: int
+      - name: inter_company_purch_id
+        data_type: string
+      - name: met_route
+        data_type: string
+      - name: met_route_stop
+        data_type: int
+      - name: sales_modified_by
+        data_type: string
+      - name: sales_rep_name
+        data_type: string
+      - name: order_processing_status
+        data_type: string
+      - name: sales_responsible_id
+        data_type: string
+      - name: receipt_date_confirmed
+        data_type: timestamp
+      - name: receipt_date_requested
+        data_type: timestamp
+      - name: sales_name
+        data_type: string
+      - name: sales_status
+        data_type: string
+      - name: shipping_date_confirmed
+        data_type: timestamp
+      - name: shipping_date_requested
+        data_type: timestamp
+      - name: discount_amount
+        data_type: double
+      - name: unit_price
+        data_type: double
+      - name: qty_ordered
+        data_type: double
+      - name: sales_unit
+        data_type: string
+      - name: sales_unit_weight
+        data_type: double
+      - name: sold_units_sales_order
+        data_type: double
+      - name: tax_item_group
+        data_type: string
+      - name: invoice_created_date_time
+        data_type: timestamp
+      - name: transfer_order_number
+        data_type: string
+      - name: substitution_code
+        data_type: int
+      - name: wet_xmt
+        data_type: double
+      - name: gst_xmt
+        data_type: double
+      - name: gst_rate
+        data_type: double
+      - name: wet_rate
+        data_type: double
+      - name: header_line_charges
+        data_type: double
+      - name: line_charge
+        data_type: double
+      - name: extended_gross_sales
+        data_type: double
+      - name: sink_modified_on
+        data_type: timestamp
+      - name: created_dt
+        data_type: timestamp
+      - name: updated_dt
+        data_type: timestamp
+      - name: created_batch_no
+        data_type: int
+      - name: created_by
+        data_type: string
+      - name: updated_batch_no
+        data_type: int
+      - name: updated_by
+        data_type: string
+      - name: source_system_cd
+        data_type: int
+
+  - name: fct_sales_claims_d365
+    columns:
+      - name: pk_hash_sk
+        data_type: string
+        data_tests:
+          - not_null
+          - unique
+      - name: date_sk
+        data_type: bigint
+      - name: location_sk
+        data_type: bigint
+      - name: customer_sk
+        data_type: bigint
+      - name: item_sk
+        data_type: bigint
+      - name: vendor_sk
+        data_type: bigint
+      - name: data_area_id
+        data_type: string
+      - name: sales_line_number
+        data_type: decimal(10,0)
+      - name: claim_dt
+        data_type: timestamp
+      - name: invoice_pricing_dt
+        data_type: timestamp
+      - name: invoice_print_dt
+        data_type: timestamp
+      - name: claim_pricing_ind
+        data_type: string
+      - name: manual_claim_ind
+        data_type: string
+      - name: qda_bonus_stock_ind
+        data_type: string
+      - name: slow_moving_line_ind
+        data_type: string
+      - name: promotion_price_ind
+        data_type: string
+      - name: claim_category_cd
+        data_type: string
+      - name: claim_line_stat_cd
+        data_type: string
+      - name: claim_status_cd
+        data_type: string
+      - name: order_origin_cd
+        data_type: string
+      - name: order_typ
+        data_type: string
+      - name: pricing_unit_cd
+        data_type: string
+      - name: qda_level_cd
+        data_type: string
+      - name: sale_banner_grp_cd
+        data_type: string
+      - name: src_claim_category_cd
+        data_type: string
+      - name: src_claim_line_stat_cd
+        data_type: string
+      - name: src_claim_status_ind
+        data_type: string
+      - name: fulfillment_cd
+        data_type: string
+      - name: claim_num
+        data_type: string
+      - name: invoice_line_num
+        data_type: string
+      - name: invoice_page_num
+        data_type: string
+      - name: claim_line_seq_num
+        data_type: string
+      - name: inter_branch_typ
+        data_type: string
+      - name: invoice_num
+        data_type: string
+      - name: claim_category_dsc
+        data_type: string
+      - name: claim_line_status_dsc
+        data_type: string
+      - name: claim_status_dsc
+        data_type: string
+      - name: invoice_order_type_dsc
+        data_type: string
+      - name: order_origin_dsc
+        data_type: string
+      - name: pricing_unit_dsc
+        data_type: string
+      - name: fulfillment_dsc
+        data_type: string
+      - name: actual_cust_lev_deal_amt
+        data_type: double
+      - name: actual_deal_rate
+        data_type: double
+      - name: actual_group_allow_amt
+        data_type: double
+      - name: actual_price_override_amt
+        data_type: double
+      - name: actual_promotion_deal_amt
+        data_type: double
+      - name: actual_qda_amt
+        data_type: double
+      - name: actual_universal_deal_amt
+        data_type: double
+      - name: base_case_rate
+        data_type: double
+      - name: broken_load_xmt
+        data_type: double
+      - name: cch_vendor_xmt
+        data_type: double
+      - name: claim_xmt
+        data_type: double
+      - name: claim_nwsale_price
+        data_type: double
+      - name: claim_price_amt
+        data_type: double
+      - name: claim_vendor_xmt
+        data_type: double
+      - name: clm_new_price_amt
+        data_type: double
+      - name: cost_price
+        data_type: double
+      - name: cost_xmt
+        data_type: double
+      - name: standard_case_claim_qty
+        data_type: double
+      - name: duty_free_cost_case_rate_amt
+        data_type: double
+      - name: extended_litreage_qty
+        data_type: double
+      - name: extended_milk_litreage_qty
+        data_type: double
+      - name: extended_weight_qty
+        data_type: double
+      - name: funded_claim_xmt
+        data_type: double
+      - name: gca_claimable_xmt
+        data_type: double
+      - name: gca_non_claimable_xmt
+        data_type: double
+      - name: goods_gst_xmt
+        data_type: double
+      - name: gross_case_rate
+        data_type: double
+      - name: gross_case_xmt
+        data_type: double
+      - name: gross_ordered_qty
+        data_type: double
+      - name: group_allowance_amt
+        data_type: double
+      - name: liquor_subsidy_xmt
+        data_type: double
+      - name: list_price_amt
+        data_type: double
+      - name: margin_xmt
+        data_type: double
+      - name: milk_levy_xmt
+        data_type: double
+      - name: mpo_allowance_xmt
+        data_type: double
+      - name: nett_supplied_qty
+        data_type: double
+      - name: recoverable_price_override_amt
+        data_type: double
+      - name: recoverable_promotion_deal_amt
+        data_type: double
+      - name: recoverable_qda_amt
+        data_type: double
+      - name: recoverable_universal_deal_amt
+        data_type: double
+      - name: claim_fee_xmt
+        data_type: double
+      - name: sco_allowance_xmt
+        data_type: double
+      - name: shorten_buy_income_xmt
+        data_type: double
+      - name: standard_cost_case_rate_amt
+        data_type: double
+      - name: strata_markup_amt
+        data_type: double
+      - name: total_cost_xmt
+        data_type: double
+      - name: ullage_rebate_xmt
+        data_type: double
+      - name: ullage_allowance_xmt
+        data_type: double
+      - name: unfunded_claim_xmt
+        data_type: double
+      - name: vendor_price_match_xmt
+        data_type: double
+      - name: wet_xmt
+        data_type: double
+      - name: standard_units_per_case
+        data_type: double
+      - name: standard_unit_claim_qty
+        data_type: double
+      - name: claimed_cogs_xmt
+        data_type: double
+      - name: internal_sales_ind
+        data_type: string
+      - name: cds_include_ind
+        data_type: string
+      - name: broken_case_flg
+        data_type: string
+      - name: price_override_amt
+        data_type: double
+      - name: price_override_cd
+        data_type: string
+      - name: gst_amt
+        data_type: double
+      - name: wet_amt
+        data_type: double
+      - name: hist_contract_bottler_flg
+        data_type: string
+      - name: cigarette_sleeve_count_qty
+        data_type: double
+      - name: cases_claim_qty
+        data_type: double
+      - name: units_per_case
+        data_type: double
+      - name: consumer_unit_qty
+        data_type: double
+      - name: contact
+        data_type: string
+      - name: return_deadline
+        data_type: timestamp
+      - name: claim_broken_load_xmt
+        data_type: double
+      - name: nett_claim_qty
+        data_type: double
+      - name: duty_free_cost_xmt
+        data_type: double
+      - name: cds_item_ind
+        data_type: string
+      - name: prod_mat_cd
+        data_type: string
+      - name: prod_mat_nm
+        data_type: string
+      - name: order_num
+        data_type: string
+      - name: cust_account
+        data_type: string
+      - name: parent_claim_id
+        data_type: string
+      - name: return_reason_code_id
+        data_type: string
+      - name: customer_ref
+        data_type: string
+      - name: sales_name
+        data_type: string
+      - name: invoice_account
+        data_type: string
+      - name: contact_person_id
+        data_type: string
+      - name: do_not_process_flg
+        data_type: string
+      - name: replacement
+        data_type: string
+      - name: upfront_replacement
+        data_type: string
+      - name: original_invoice
+        data_type: string
+      - name: invent_site_id
+        data_type: string
+      - name: invent_location_id
+        data_type: string
+      - name: deduction_id
+        data_type: string
+      - name: created_date_time
+        data_type: timestamp
+      - name: apply_credit_to_exchange
+        data_type: string
+      - name: advance_exchange
+        data_type: string
+      - name: item_id
+        data_type: string
+      - name: item_name
+        data_type: string
+      - name: pds_cw_expected_ret_qty
+        data_type: string
+      - name: expected_ret_qty
+        data_type: string
+      - name: sales_unit
+        data_type: string
+      - name: purchase_wms_factor
+        data_type: string
+      - name: warehouse
+        data_type: string
+      - name: invent_status_id
+        data_type: string
+      - name: original_location_id
+        data_type: string
+      - name: sales_price
+        data_type: string
+      - name: line_net_amount
+        data_type: string
+      - name: pds_cw_qty
+        data_type: string
+      - name: sales_qty
+        data_type: string
+      - name: invent_trans_id_return
+        data_type: string
+      - name: markup_code
+        data_type: string
+      - name: retail_reason_code_id
+        data_type: string
+      - name: customer_delivery_address
+        data_type: string
+      - name: customer_name
+        data_type: string
+      - name: cust_phone
+        data_type: string
+      - name: update_inventory_line_flg
+        data_type: string
+      - name: buy_from_vend_id
+        data_type: string
+      - name: sink_modified_on
+        data_type: timestamp
+      - name: created_by
+        data_type: string
+      - name: updated_by
+        data_type: string
+      - name: created_batch_no
+        data_type: decimal(38,0)
+      - name: extract_day_num
+        data_type: decimal(38,0)
+      - name: updated_batch_no
+        data_type: decimal(38,0)
+      - name: created_dt
+        data_type: timestamp
+      - name: updated_dt
+        data_type: timestamp
+      - name: source_system_cd
+        data_type: int
