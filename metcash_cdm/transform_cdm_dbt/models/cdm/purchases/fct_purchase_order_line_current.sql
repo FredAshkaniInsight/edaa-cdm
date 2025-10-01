@@ -1,0 +1,68 @@
+{{
+    config(
+        materialized='table'
+    )
+}}
+WITH fct_purchase_order_line_current AS (
+    SELECT *
+    FROM {{ source('lh_cdm_stg', 'HANA_FCT_PURCHASE_ORDER_LINE_CURRENT')}}
+)
+SELECT
+    pk_hash_sk,
+    branch_sk,
+    date_ordered_sk,
+    date_po_sent_sk,
+    date_expected_sk,
+    date_expected_new_sk,
+    date_received_sk,
+    po_appointment_date_sk,
+    supplier_sk,
+    internal_supp_ind,
+    product_sk,
+    employee_sk,
+    sub_vendor_sk,
+    warehouse_num,
+    po_num,
+    po_line_num,
+    po_status_dsc,
+    po_status_cd,
+    po_fulfillment_cd,
+    units_ordered_qty,
+    cases_ordered_qty,
+    product_pack_qty,
+    po_ext_weight_qty,
+    po_ext_literage_qty,
+    po_cost_amt,
+    po_cost_xmt,
+    po_gst_xmt,
+    po_off_invoice_allowance_xmt,
+    po_original_ordered_qty,
+    po_original_cost_amt,
+    po_transaction_typ,
+    po_agreed_lead_time,
+    broken_case_flg,
+    po_edi_confirm_flg,
+    po_confirm_flg,
+    poa_confirm_flg,
+    asn_confirm_flg,
+    functional_ack_confirm_flg,
+    inter_branch_type,
+    invoice_num,
+    proforma_num,
+    proforma_line_num,
+    asn_qty,
+    cases_received_qty,
+    units_received_qty,
+    received_item_weight_qty,
+    received_ext_weight_qty,
+    proforma_cost_amt,
+    proforma_cost_xmt,
+    extract_day_num,
+    source_system_cd,
+    source_extract_dt,
+    created_by,
+    created_batch_no,
+    created_dt,
+    final_po_line_num,
+    source_create_dt
+FROM fct_purchase_order_line_current

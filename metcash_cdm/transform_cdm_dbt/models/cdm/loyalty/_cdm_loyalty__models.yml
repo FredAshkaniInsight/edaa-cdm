@@ -1,0 +1,505 @@
+version: 2
+
+models:
+  - name: sf_fct_loyalty
+    columns:
+      - name: loyalty_id
+        data_type: STRING
+      - name: date_sk
+        data_type: STRING
+      - name: store_sk
+        data_type: BIGINT
+      - name: product_sk
+        data_type: BIGINT
+      - name: member_sk
+        data_type: BIGINT
+      - name: loyalty_funding_supplier_sk
+        data_type: BIGINT
+      - name: loyaltystatus
+        data_type: STRING
+      - name: loyaltycreateddate_sk
+        data_type: STRING
+      - name: loyaltylastmodifieddate_sk
+        data_type: STRING
+      - name: loyaltysystemmoddate_sk
+        data_type: STRING
+      - name: loyaltyactivitydate_sk
+        data_type: STRING
+      - name: membernumber
+        data_type: STRING
+      - name: loyaltyjournaltype
+        data_type: STRING
+      - name: loyaltyjournalsubtype
+        data_type: STRING
+      - name: loyaltyqualifyingpoints
+        data_type: DECIMAL(18, 2)
+      - name: loyaltynonqualifyingpoints
+        data_type: DECIMAL(18, 2)
+      - name: loyaltypointchange
+        data_type: DECIMAL(18, 0)
+      - name: loyaltybonuspointsflag
+        data_type: INT
+      - name: loyaltyproducttransaction
+        data_type: INT
+      - name: loyaltyfundedpoints
+        data_type: INT
+      - name: orderid
+        data_type: STRING
+      - name: orderitemsort
+        data_type: BIGINT
+      - name: promotionalflag
+        data_type: BOOLEAN
+      - name: is_deleted_flag
+        data_type: BOOLEAN
+      - name: createddate
+        data_type: TIMESTAMP
+      - name: updateddate
+        data_type: TIMESTAMP
+
+  - name: sf_fct_orderitem
+    columns:
+      - name: date_sk
+        data_type: STRING
+      - name: store_sk
+        data_type: BIGINT
+      - name: product_sk
+        data_type: BIGINT
+      - name: member_sk
+        data_type: BIGINT
+      - name: pricebookentry_sk
+        data_type: BIGINT
+      - name: loyalty_funding_supplier_sk
+        data_type: BIGINT
+      - name: promotionstartdate_sk
+        data_type: BIGINT
+      - name: promotionenddate_sk
+        data_type: BIGINT
+      - name: orderitem_id
+        data_type: STRING
+      - name: itemavailablequantity
+        data_type: DECIMAL(16, 2)
+      - name: itemquantity
+        data_type: DECIMAL(16, 2)
+      - name: itemunitprice
+        data_type: DECIMAL(16, 2)
+      - name: itemlistprice
+        data_type: DECIMAL(16, 2)
+      - name: itemtotalprice
+        data_type: DECIMAL(16, 2)
+      - name: itemloyaltypoints
+        data_type: DECIMAL(16, 2)
+      - name: orderid
+        data_type: STRING
+      - name: orderitemsort
+        data_type: BIGINT
+      - name: externalid
+        data_type: STRING
+      - name: loyaltyprogramname
+        data_type: STRING
+      - name: memberprice
+        data_type: DECIMAL(16, 2)
+      - name: listprice
+        data_type: DECIMAL(16, 2)
+      - name: multibuyflag
+        data_type: BOOLEAN
+      - name: multibuyprice
+        data_type: DECIMAL(16, 2)
+      - name: multibuyquantity
+        data_type: DECIMAL(18, 0)
+      - name: productcode
+        data_type: STRING
+      - name: pricemargin
+        data_type: DECIMAL(16, 2)
+      - name: loyaltystoreflag
+        data_type: BOOLEAN
+      - name: promotionalflag
+        data_type: BOOLEAN
+      - name: is_deleted_flag
+        data_type: BOOLEAN
+      - name: createddate
+        data_type: TIMESTAMP
+      - name: updateddate
+        data_type: TIMESTAMP
+  
+  - name: sf_dim_member
+    columns:
+      - name: member_sk
+        data_type: BIGINT
+      - name: memberid
+        data_type: STRING
+      - name: membershipnumber
+        data_type: STRING
+      - name: membertype
+        data_type: STRING
+      - name: memberdeleted
+        data_type: BOOLEAN
+      - name: enrollmentchannel
+        data_type: STRING
+      - name: statementmethod
+        data_type: STRING
+      - name: statementfrequency
+        data_type: STRING
+      - name: canreceivepromotions
+        data_type: BOOLEAN
+      - name: canreceivepartnerpromotions
+        data_type: BOOLEAN
+      - name: enrollmentdate
+        data_type: DATE
+      - name: membershipenddate
+        data_type: DATE
+      - name: membershiplastrenewaldate
+        data_type: DATE
+      - name: memberstatus
+        data_type: STRING
+      - name: programid
+        data_type: STRING
+      - name: programname
+        data_type: STRING
+      - name: membercreateddate_sk
+        data_type: STRING
+      - name: memberlastmodifieddate_sk
+        data_type: STRING
+      - name: membersystemmoddate_sk
+        data_type: STRING
+      - name: memberlastactivitydate_sk
+        data_type: STRING
+      - name: memberlastvieweddate_sk
+        data_type: STRING
+      - name: memberstatementlastgenerateddate_sk
+        data_type: STRING
+      - name: groupname
+        data_type: STRING
+      - name: membershipautonumber
+        data_type: STRING
+      - name: membereligibleforinactivation
+        data_type: BOOLEAN
+      - name: memberreferralcode
+        data_type: STRING
+      - name: memberhomestorecode
+        data_type: STRING
+      - name: member_home_store_sk
+        data_type: 
+      - name: memberhomestorename
+        data_type: STRING
+      - name: membercbnhomestorepreference
+        data_type: STRING
+      - name: membercbnbeerpreference
+        data_type: STRING
+      - name: membercbnciderpreference
+        data_type: STRING
+      - name: membercbnpremixpreference
+        data_type: STRING
+      - name: membercbnredwinepreference
+        data_type: STRING
+      - name: membercbnsparklingpreference
+        data_type: STRING
+      - name: membercbnspiritspreference
+        data_type: STRING
+      - name: membercbnwhitewinepreference
+        data_type: STRING
+      - name: membertbohomestorepreference
+        data_type: STRING
+      - name: membertbobeerpreference
+        data_type: STRING
+      - name: membertbociderpreference
+        data_type: STRING
+      - name: membertbootherpreference
+        data_type: STRING
+      - name: membertbopremixpreference
+        data_type: STRING
+      - name: membertboredwinepreference
+        data_type: STRING
+      - name: membertbosparklingpreference
+        data_type: STRING
+      - name: membertbospiritspreference
+        data_type: STRING
+      - name: membertbowhitewinepreference
+        data_type: STRING
+      - name: is_deleted_flag
+        data_type: BOOLEAN
+      - name: createddate
+        data_type: TIMESTAMP
+      - name: updateddate
+        data_type: TIMESTAMP
+      - name: pipeline_run_id
+        data_type: STRING
+      - name: is_current_flag
+        data_type: BOOLEAN
+      - name: batch_run_datetime
+        data_type: TIMESTAMP
+      - name: source_system_valid_from_datetime
+        data_type: TIMESTAMP
+      - name: source_system_valid_to_datetime
+        data_type: TIMESTAMP
+  
+  - name: sf_dim_pricebookentry
+    columns:
+      - name: pricebookentry_sk
+        data_type: BIGINT
+      - name: pricebookentryid
+        data_type: STRING
+      - name: pricebookentryname
+        data_type: STRING
+      - name: pricebookid
+        data_type: STRING
+      - name: pricebookname
+        data_type: STRING
+      - name: productid
+        data_type: STRING
+      - name: productcode
+        data_type: STRING
+      - name: productunitprice
+        data_type: DECIMAL(18, 2)
+      - name: productjustarrived
+        data_type: BOOLEAN
+      - name: productmemberprice
+        data_type: DECIMAL(18, 2)
+      - name: productonpromotion
+        data_type: BOOLEAN
+      - name: promotionstartdate_sk
+        data_type: STRING
+      - name: promotionenddate_sk
+        data_type: STRING
+      - name: loyaltyprogramid
+        data_type: STRING
+      - name: loyaltyprogramname
+        data_type: STRING
+      - name: externalid
+        data_type: STRING
+      - name: pricebookentryisactive
+        data_type: BOOLEAN
+      - name: pricebookentryisdeleted
+        data_type: BOOLEAN
+      - name: pricebookentryisarchived
+        data_type: BOOLEAN
+      - name: pricebookentrycreateddate_sk
+        data_type: STRING
+      - name: pricebookentrylastmodifieddate_sk
+        data_type: STRING
+      - name: is_deleted_flag
+        data_type: BOOLEAN
+      - name: createddate
+        data_type: TIMESTAMP
+      - name: updateddate
+        data_type: TIMESTAMP
+      - name: pipeline_run_id
+        data_type: STRING
+      - name: is_current_flag
+        data_type: BOOLEAN
+      - name: batch_run_datetime
+        data_type: TIMESTAMP
+      - name: source_system_valid_from_datetime
+        data_type: TIMESTAMP
+      - name: source_system_valid_to_datetime
+        data_type: TIMESTAMP
+
+  - name: sf_dim_product
+    columns:
+      - name: product_sk
+        data_type: BIGINT
+      - name: productid
+        data_type: STRING
+      - name: productname
+        data_type: STRING
+      - name: productcode
+        data_type: STRING
+      - name: productgtin
+        data_type: STRING
+      - name: productcategory
+        data_type: STRING
+      - name: productsubcategory
+        data_type: STRING
+      - name: productactiveflag
+        data_type: BOOLEAN
+      - name: productcreateddate_sk
+        data_type: STRING
+      - name: productlastmodifieddate_sk
+        data_type: STRING
+      - name: productsystemmoddate_sk
+        data_type: STRING
+      - name: loyaltyproductflag
+        data_type: BOOLEAN
+      - name: loyaltyproductfundingsource_sk
+        data_type: BIGINT
+      - name: loyaltyproductfundingsourcename
+        data_type: STRING
+      - name: loyaltyproductfundingsourcetype
+        data_type: STRING
+      - name: is_deleted_flag
+        data_type: BOOLEAN
+      - name: createddate
+        data_type: TIMESTAMP
+      - name: updateddate
+        data_type: TIMESTAMP
+      - name: pipeline_run_id
+        data_type: STRING
+      - name: is_current_flag
+        data_type: BOOLEAN
+      - name: batch_run_datetime
+        data_type: TIMESTAMP
+      - name: source_system_valid_from_datetime
+        data_type: TIMESTAMP
+      - name: source_system_valid_to_datetime
+        data_type: TIMESTAMP
+  
+  - name: sf_dim_store
+    columns:
+      - name: store_sk
+        data_type: BIGINT
+      - name: storeid
+        data_type: STRING
+      - name: storename
+        data_type: STRING
+      - name: storeparentname
+        data_type: STRING
+      - name: storeaccountnumber
+        data_type: STRING
+      - name: storedescription
+        data_type: STRING
+      - name: storerating
+        data_type: STRING
+      - name: storesite
+        data_type: STRING
+      - name: storecreateddate_sk
+        data_type: STRING
+      - name: storelastmodifieddate_sk
+        data_type: STRING
+      - name: storesystemmoddate_sk
+        data_type: STRING
+      - name: storelastactivitydate_sk
+        data_type: STRING
+      - name: storeexcludedfromrealign
+        data_type: BOOLEAN
+      - name: storepartner
+        data_type: BOOLEAN
+      - name: loyaltystore
+        data_type: BOOLEAN
+      - name: loyaltypartialpoints
+        data_type: BOOLEAN
+      - name: loyaltyfullpoints
+        data_type: BOOLEAN
+      - name: storecustomerportal
+        data_type: BOOLEAN
+      - name: storeaccountsource
+        data_type: STRING
+      - name: storebuspillarcode
+        data_type: STRING
+      - name: storepillarstatecode
+        data_type: STRING
+      - name: storechannelcode
+        data_type: STRING
+      - name: storelocationcode
+        data_type: STRING
+      - name: storetypecode
+        data_type: STRING
+      - name: storecompetitionname
+        data_type: STRING
+      - name: retailsalesrangegroupcode
+        data_type: STRING
+      - name: storebenchmarkgroupcode
+        data_type: STRING
+      - name: storeabnnumber
+        data_type: STRING
+      - name: storecustomernumber
+        data_type: STRING
+      - name: mastercustomeraccountnumber
+        data_type: STRING
+      - name: mastercustomeraccountname
+        data_type: STRING
+      - name: storeactiveflag
+        data_type: STRING
+      - name: storebannergroupcode
+        data_type: STRING
+      - name: storebannergroupname
+        data_type: STRING
+      - name: storeretailm2rangecode
+        data_type: STRING
+      - name: storeretailm2quantity
+        data_type: DECIMAL(8, 0)
+      - name: storeopendate_sk
+        data_type: STRING
+      - name: storecodedate_sk
+        data_type: STRING
+      - name: storeclosed
+        data_type: BOOLEAN
+      - name: igavillagecode
+        data_type: STRING
+      - name: igavillagename
+        data_type: STRING
+      - name: referencebasket
+        data_type: STRING
+      - name: fmmcatalogueversion
+        data_type: STRING
+      - name: is_deleted_flag
+        data_type: BOOLEAN
+      - name: createddate
+        data_type: TIMESTAMP
+      - name: updateddate
+        data_type: TIMESTAMP
+      - name: pipeline_run_id
+        data_type: STRING
+      - name: is_current_flag
+        data_type: BOOLEAN
+      - name: batch_run_datetime
+        data_type: TIMESTAMP
+      - name: source_system_valid_from_datetime
+        data_type: TIMESTAMP
+      - name: source_system_valid_to_datetime
+        data_type: TIMESTAMP
+
+  - name: sf_dim_supplier
+    columns:
+      - name: supplier_sk
+        data_type: BIGINT
+      - name: supplierid
+        data_type: STRING
+      - name: suppliertype
+        data_type: STRING
+      - name: suppliername
+        data_type: STRING
+      - name: supplierparentname
+        data_type: STRING
+      - name: suppliercreateddate_sk
+        data_type: STRING
+      - name: supplierlastmodifieddate_sk
+        data_type: STRING
+      - name: suppliersystemmoddate_sk
+        data_type: STRING
+      - name: supplierlastactivitydate_sk
+        data_type: STRING
+      - name: supplierisexcludedfromrealign
+        data_type: BOOLEAN
+      - name: supplierispartner
+        data_type: BOOLEAN
+      - name: supplierbuyfrom
+        data_type: STRING
+      - name: supplierpayto
+        data_type: STRING
+      - name: supplieriscustomerportal
+        data_type: BOOLEAN
+      - name: supplieraccountsource
+        data_type: STRING
+      - name: suppliertier
+        data_type: STRING
+      - name: supplierbuspillarcode
+        data_type: STRING
+      - name: supplierpillarstatecode
+        data_type: STRING
+      - name: supplieremailaddress
+        data_type: STRING
+      - name: is_deleted_flag
+        data_type: BOOLEAN
+      - name: createddate
+        data_type: TIMESTAMP
+      - name: updateddate
+        data_type: TIMESTAMP
+      - name: pipeline_run_id
+        data_type: STRING
+      - name: is_current_flag
+        data_type: BOOLEAN
+      - name: batch_run_datetime
+        data_type: TIMESTAMP
+      - name: source_system_valid_from_datetime
+        data_type: TIMESTAMP
+      - name: source_system_valid_to_datetime
+        data_type: TIMESTAMP

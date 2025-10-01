@@ -1,0 +1,61 @@
+{{
+    config(
+        materialized = 'table'
+    )
+}}
+
+SELECT
+
+    STORE_SK                                                    AS store_sk,                           
+    StoreId                                                     AS storeid,                            
+    StoreName                                                   AS storename,                          
+    StoreParentName                                             AS storeparentname,                    
+    StoreAccountNumber                                          AS storeaccountnumber,                 
+    StoreDescription                                            AS storedescription,                   
+    StoreRating                                                 AS storerating,                        
+    StoreSite                                                   AS storesite,                          
+    StoreCreatedDate_SK                                         AS storecreateddate_sk,                
+    StoreLastModifiedDate_SK                                    AS storelastmodifieddate_sk,           
+    StoreSystemModDate_SK                                       AS storesystemmoddate_sk,              
+    StoreLastActivityDate_SK                                    AS storelastactivitydate_sk,           
+    StoreExcludedFromRealign                                    AS storeexcludedfromrealign,           
+    StorePartner                                                AS storepartner,                       
+    LoyaltyStore                                                AS loyaltystore,                       
+    LoyaltyPartialPoints                                        AS loyaltypartialpoints,               
+    LoyaltyFullPoints                                           AS loyaltyfullpoints,                  
+    StoreCustomerPortal                                         AS storecustomerportal,                
+    StoreAccountSource                                          AS storeaccountsource,                 
+    StoreBusPillarCode                                          AS storebuspillarcode,                 
+    StorePillarStateCode                                        AS storepillarstatecode,               
+    StoreChannelCode                                            AS storechannelcode,                   
+    StoreLocationCode                                           AS storelocationcode,                  
+    StoreTypeCode                                               AS storetypecode,                      
+    StoreCompetitionName                                        AS storecompetitionname,               
+    RetailSalesRangeGroupCode                                   AS retailsalesrangegroupcode,          
+    StoreBenchmarkGroupCode                                     AS storebenchmarkgroupcode,            
+    StoreABNNumber                                              AS storeabnnumber,                     
+    StoreCustomerNumber                                         AS storecustomernumber,                
+    MasterCustomerAccountNumber                                 AS mastercustomeraccountnumber,        
+    MasterCustomerAccountName                                   AS mastercustomeraccountname,          
+    StoreActiveFlag                                             AS storeactiveflag,                    
+    StoreBannerGroupCode                                        AS storebannergroupcode,               
+    StoreBannerGroupName                                        AS storebannergroupname,               
+    StoreRetailM2RangeCode                                      AS storeretailm2rangecode,             
+    StoreRetailM2Quantity                                       AS storeretailm2quantity,              
+    StoreOpenDate_SK                                            AS storeopendate_sk,                   
+    StoreCodeDate_SK                                            AS storecodedate_sk,                   
+    StoreClosed                                                 AS storeclosed,                        
+    IGAVillageCode                                              AS igavillagecode,                     
+    IGAVillageName                                              AS igavillagename,                     
+    ReferenceBasket                                             AS referencebasket,                    
+    FMMCatalogueVersion                                         AS fmmcatalogueversion,                
+    Is_Deleted_Flag                                             AS is_deleted_flag,                    
+    CreatedDate                                                 AS createddate,                        
+    UpdatedDate                                                 AS updateddate,                        
+    Pipeline_Run_Id                                             AS pipeline_run_id,                    
+    Is_Current_Flag                                             AS is_current_flag,                    
+    Batch_Run_Datetime                                          AS batch_run_datetime,                 
+    Source_System_Valid_From_Datetime                           AS source_system_valid_from_datetime,  
+    Source_System_Valid_To_Datetime                             AS source_system_valid_to_datetime   
+    
+FROM {{ source('lh_cdm_stg', 'SF_DIM_STORE') }}
