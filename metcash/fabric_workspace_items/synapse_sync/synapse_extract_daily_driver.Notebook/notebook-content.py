@@ -276,7 +276,7 @@ import logging
 import uuid
 import time
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from typing import Dict, List, Tuple, Optional, Any
 
 import numpy as np
@@ -330,22 +330,31 @@ nest_asyncio.apply()
 
 # Parse global date params (strings) or apply defaults
 if EXTRACTION_START_DATE is None:
-    EXTRACTION_START_DATE = (datetime.utcnow() - timedelta(days=4)).date()
+    EXTRACTION_START_DATE = (datetime.now(timezone.utc) - timedelta(days=4)).date()
 else:
     EXTRACTION_START_DATE = datetime.strptime(EXTRACTION_START_DATE, "%Y-%m-%d").date()
 
 if EXTRACTION_END_DATE is None:
-    EXTRACTION_END_DATE = datetime.utcnow().date()
+    EXTRACTION_END_DATE = datetime.now(timezone.utc).date()
 else:
     EXTRACTION_END_DATE = datetime.strptime(EXTRACTION_END_DATE, "%Y-%m-%d").date()
 
 # Inject Fabric variables from Variable Library value set
-FABRIC_PIPELINE_ID = "{{varlib:synapse_sync_fabric_pipeline_id}}"
 SYNAPSE_DATASOURCE_NAME = "{{varlib:synapse_datasource_name}}"
 SYNAPSE_DATASOURCE_LOCATION = "{{varlib:synapse_datasource_location}}"
 FABRIC_WORKSPACE_ID = "{{varlib:fabric_deployment_workspace_id}}"
 FABRIC_LAKEHOUSE_ID = "{{varlib:config_lakehouse_id}}"
 FABRIC_ENVIRONMENT = "{{varlib:fabric_environment}}"
+PIPELINE_NAME = "{{varlib:synapse_sync_fabric_pipeline_name}}"
+
+# Resolve pipeline ID by name
+try:
+    FABRIC_PIPELINE_ID = SynapseOrchestrator.resolve_pipeline_id_by_name(
+        FABRIC_WORKSPACE_ID,
+        PIPELINE_NAME,
+    )
+except Exception as e:
+    raise RuntimeError(f"Cannot proceed without valid pipeline ID: {e}") from e
 
 MASTER_EXECUTION_PARAMETERS = {
     "start_date": {
@@ -550,7 +559,7 @@ if work_items and extraction_payloads:
         logger.info("🎉 All extractions completed successfully!")
         print("✅ All daily extractions completed successfully!")
     
-    print(f"\n📊 Daily extraction completed at: {datetime.utcnow()}")
+    print(f"\n📊 Daily extraction completed at: {datetime.now(timezone.utc)}")
     print(f"📋 Master Execution ID: {master_execution_id}")
 else:
     logger.info("No work items to process - Daily extraction completed with no operations")

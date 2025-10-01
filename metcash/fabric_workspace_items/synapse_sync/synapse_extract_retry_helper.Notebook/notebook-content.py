@@ -239,7 +239,7 @@ import logging
 import uuid
 import time
 import random
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional, Any
 from types import SimpleNamespace
 
@@ -291,23 +291,26 @@ nest_asyncio.apply()
 
 
 # Inject Fabric variables from Variable Library value set
-FABRIC_PIPELINE_ID = "{{varlib:synapse_sync_fabric_pipeline_id}}"
 SYNAPSE_DATASOURCE_NAME = "{{varlib:synapse_datasource_name}}"
 SYNAPSE_DATASOURCE_LOCATION = "{{varlib:synapse_datasource_location}}"
 FABRIC_WORKSPACE_ID = "{{varlib:fabric_deployment_workspace_id}}"
 FABRIC_LAKEHOUSE_ID = "{{varlib:config_lakehouse_id}}"
 FABRIC_ENVIRONMENT = "{{varlib:fabric_environment}}"
 
-# Generate retry execution ID
-retry_execution_id = str(uuid.uuid4())
+# Pipeline name for the Synapse extract pipeline (from Variable Library)
+PIPELINE_NAME = "{{varlib:synapse_sync_fabric_pipeline_name}}"
 
-# Retry execution parameters
-RETRY_EXECUTION_PARAMETERS = {
-    "extraction_type": "retry",
-    "target_master_execution_id": MASTER_EXECUTION_ID,
-    "max_retry_attempts": MAX_RETRIES,
-    "retry_timestamp": datetime.utcnow().isoformat()
-}
+# Resolve pipeline ID by name
+try:
+    FABRIC_PIPELINE_ID = SynapseOrchestrator.resolve_pipeline_id_by_name(
+        FABRIC_WORKSPACE_ID,
+        PIPELINE_NAME,
+    )
+except Exception as e:
+    raise RuntimeError(f"Cannot proceed without valid pipeline ID: {e}") from e
+
+# Generate retry master execution ID
+retry_master_execution_id = str(uuid.uuid4())
 
 TRIGGER_TYPE = "Manual-Retry"
 
@@ -351,12 +354,12 @@ logger.info(f"Using datasource: {SYNAPSE_DATASOURCE_NAME}")
 
 # Add markdown content here
 
-# ## Identify failed extractions
+# ## Identify incomplete extractions
 
 # CELL ********************
 
 
-logger.info(f"RETRY HELPER MODE - Retry Execution ID: {retry_execution_id}")
+logger.info(f"RETRY HELPER MODE - Retry Master Execution ID: {retry_master_execution_id}")
 logger.info(f"Target Master Execution ID: {MASTER_EXECUTION_ID or 'Not provided'}")
 logger.info(f"Max Retry Attempts: {MAX_RETRIES}")
 logger.info(f"Max Concurrency: {MAX_CONCURRENCY}")
@@ -365,13 +368,16 @@ logger.info(f"Max Concurrency: {MAX_CONCURRENCY}")
 if not MASTER_EXECUTION_ID:
     raise ValueError("MASTER_EXECUTION_ID is required for retry processing")
 
+# Get original master parameters so retry logs match the original
+ORIGINAL_MASTER_EXECUTION_PARAMETERS = extract_utils.get_master_execution_parameters(MASTER_EXECUTION_ID)
+
 # Get candidate extractions using enhanced utils
-failed_extractions = extract_utils.get_failed_extracts(
+incomplete_extractions = extract_utils.get_incomplete_extracts(
     master_execution_id=MASTER_EXECUTION_ID,
     status_filter=STATUS_FILTER
 )
 
-if not failed_extractions:
+if not incomplete_extractions:
     logger.info("No failed extractions found matching the criteria")
     print("ℹ️  No failed extractions found")
     if MASTER_EXECUTION_ID:
@@ -380,9 +386,8 @@ if not failed_extractions:
         print(f"   - No failures found for execution ID: {MASTER_EXECUTION_ID}")
     print("\n✅ Nothing to retry!")
 else:
-    logger.info(f"Found {len(failed_extractions)} failed extractions for retry")
-    
-    logger.info(f"Found {len(failed_extractions)} candidate extractions for retry")
+    logger.info(f"Found {len(incomplete_extractions)} incomplete extractions for retry")
+    logger.info(f"Found {len(incomplete_extractions)} candidate extractions for retry")
 
 
 
@@ -400,20 +405,14 @@ else:
 # CELL ********************
 
 
-if failed_extractions:
+if incomplete_extractions:
     # Convert failed extractions to work item dicts for retry
     retry_work_items = []
-    for failure in failed_extractions:
-        # Reuse original select if provided; otherwise reconstruct using partition_clause
-        orig_select = failure.get("custom_select_sql")
-        if not orig_select:
-            part = (failure.get("partition_clause") or "").strip()
-            # Ensure partition clause is prefixed with a space when present
-            part = f" {part}" if part else ""
-            orig_select = (
-                f"SELECT * FROM [{failure.get('source_schema_name')}]."
-                f"[{failure.get('source_table_name')}]" + part
-            )
+    for failure in incomplete_extractions:
+        # Honour a true override only: keep custom_select_sql if it existed originally.
+        # Otherwise, omit it and rely on partition_clause to mirror default behaviour.
+        # Keep the custom SELECT only when it was explicitly set in the original run
+        custom_select_sql = (failure.get("custom_select_sql") or "").strip()
         # Derive export_base_dir from original output_path to preserve paths
         export_base_dir = None
         try:
@@ -427,20 +426,23 @@ if failed_extractions:
         except Exception:
             export_base_dir = None
         # Attempt to preserve export path exactness by validating expected output_path
+        # Normalise date fields to strings (align with daily driver behavior)
+        _start_dt = failure.get("extract_start_dt")
+        _end_dt = failure.get("extract_end_dt")
         retry_item = {
             "source_schema_name": failure.get("source_schema_name"),
             "source_table_name": failure.get("source_table_name"),
             "extract_mode": failure.get("extract_mode", "snapshot"),
             "execution_group": failure.get("execution_group", 1),
-            "extract_start_dt": failure.get("extract_start_dt"),
-            "extract_end_dt": failure.get("extract_end_dt"),
+            "extract_start_dt": str(_start_dt) if _start_dt is not None else None,
+            "extract_end_dt": str(_end_dt) if _end_dt is not None else None,
+            # Preserve the original partition clause so default SELECTs match prior run
+            "partition_clause": (failure.get("partition_clause") or ""),
             # Preserve export base dir when recoverable from output_path
             "export_base_dir": export_base_dir,
             "synapse_connection_name": None,
             "single_date_filter": None,
             "date_range_filter": None,
-            # Carry forward the exact query shape used originally
-            "custom_select_sql": orig_select,
             # Provide pipeline id on the work item (varlib-derived)
             "synapse_sync_fabric_pipeline_id": failure.get("synapse_sync_fabric_pipeline_id") or FABRIC_PIPELINE_ID,
             # Prefer var-lib injected values
@@ -448,8 +450,10 @@ if failed_extractions:
             "synapse_datasource_location": failure.get("synapse_datasource_location") or SYNAPSE_DATASOURCE_LOCATION,
             # Run-scoped metadata for logging
             "trigger_type": TRIGGER_TYPE,
-            "master_execution_parameters": RETRY_EXECUTION_PARAMETERS,
+            "master_execution_parameters": ORIGINAL_MASTER_EXECUTION_PARAMETERS,
         }
+        if custom_select_sql:
+            retry_item["custom_select_sql"] = custom_select_sql
         # Validate that the path we would generate matches the failure's path (best-effort)
         try:
             path_components = extract_utils.build_path_components(
@@ -475,7 +479,7 @@ if failed_extractions:
     
     # Display retry summary
     print(f"\n🔄 RETRY PROCESSING SUMMARY")
-    print(f"   Total Candidate Extractions: {len(failed_extractions)}")
+    print(f"   Total Candidate Extractions: {len(incomplete_extractions)}")
     print(f"   Work Items Prepared for Retry: {len(retry_work_items)}")
     print(f"   Max Retry Attempts per Item: {MAX_RETRIES}")
     print(f"   Retry Concurrency: {MAX_CONCURRENCY}")
@@ -496,11 +500,11 @@ if failed_extractions:
 # CELL ********************
 
 
-if failed_extractions:
+if incomplete_extractions:
     # Pre-log retry payloads and map execution IDs (WorkItem carries all metadata)
     extraction_payloads = extract_utils.prepare_extract_payloads(
         work_items=retry_work_items,
-        master_execution_id=retry_execution_id,
+        master_execution_id=retry_master_execution_id,
     )
     execution_id_map = extract_utils.bulk_insert_queued_extracts(extraction_payloads) if extraction_payloads else {}
     external_table_map = {}
@@ -519,6 +523,7 @@ if failed_extractions:
             execution_group=work_item.get("execution_group", 1),
             extract_start_dt=work_item.get("extract_start_dt"),
             extract_end_dt=work_item.get("extract_end_dt"),
+            partition_clause=work_item.get("partition_clause"),
             export_base_dir=work_item.get("export_base_dir"),
             # Pass through SQL and datasource details so CETAS matches original
             custom_select_sql=work_item.get("custom_select_sql"),
@@ -539,7 +544,7 @@ if failed_extractions:
             success, error = await orchestrator.process_extract(
                 wi,
                 None,
-                retry_execution_id,
+                retry_master_execution_id,
                 CONCURRENCY_LIMITER,
                 synapse_sync_fabric_pipeline_id=FABRIC_PIPELINE_ID,
                 workspace_id=FABRIC_WORKSPACE_ID,
@@ -577,7 +582,7 @@ if failed_extractions:
         failed = total - successes
         rate = f"{(successes/total*100):.1f}%" if total else "N/A"
         return {
-            "retry_master_execution_id": retry_execution_id,
+            "retry_master_execution_id": retry_master_execution_id,
             "total_tables": total,
             "successful_retries": successes,
             "failed_retries": failed,

@@ -87,8 +87,8 @@
       "value": "9fda11b4-a69c-4222-9cc1-6ccb7516294f"
     },
     {
-      "name": "synapse_sync_fabric_pipeline_id",
-      "value": "c77eacfb-aeae-44ac-89dc-d15bfa20e10b"
+      "name": "synapse_sync_fabric_pipeline_name",
+      "value": "extract_from_synapse"
     },
     {
       "name": "synapse_datasource_name",
