@@ -50,6 +50,7 @@ models:
         data_type: INT
       - name: active_flag
         data_type: VARCHAR(1)
+
   - name: dim_sub_vendor
     columns:
       - name: sub_vendor_sk
@@ -103,6 +104,7 @@ models:
         data_type: VARCHAR(255)
       - name: source_system_cd
         data_type: INT
+
   - name: dim_warehouse_job
     columns:
       - name: job_sk
@@ -156,6 +158,7 @@ models:
         data_type: VARCHAR(30)
       - name: reported_job_dsc
         data_type: VARCHAR(256)
+
   - name: fct_operational_event
     data_tests:
       - dbt_utils.unique_combination_of_columns:
@@ -394,6 +397,7 @@ models:
         data_type: INT
       - name: atr_emp_sk
         data_type: BIGINT
+
   - name: fct_receipt_compliance
     columns:
       - name: pk_hash_sk
@@ -461,6 +465,7 @@ models:
         data_type: VARCHAR(40)
       - name: udf8
         data_type: VARCHAR(40)
+
   - name: fct_yard_appointment
     columns:
       - name: pk_hash_key
@@ -544,22 +549,33 @@ models:
         data_type: VARCHAR(20)
       - name: original_appointment_dtm
         data_type: TIMESTAMP
-  - name: logistics_gis_operational_compliance
+
+  - name: logistics_gis_operational_compliance_base
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - date_sk
+              - branch_sk
+              - supplier_sk
+              - employee_sk
+              - po_num
+              - appointment_num
     columns:
       - name: date_sk
         data_type: INT
+      - name: formatted_date_sk
+        data_type: VARCHAR(10)
       - name: branch_sk
         data_type: INT
       - name: employee_sk
         data_type: BIGINT
-      - name: product_sk
-        data_type: INT
       - name: supplier_sk
         data_type: INT
+      - name: appointment_branch_po
+        data_type: VARCHAR(78)
       - name: appointment_num
         data_type: VARCHAR(32)
-      - name: checklist_sk
-        data_type: INT
       - name: po_num
         data_type: VARCHAR(32)
       - name: upc_cd
@@ -582,13 +598,21 @@ models:
         data_type: VARCHAR(40)
       - name: udf7
         data_type: VARCHAR(40)
-      - name: udf8
+      - name: temp_check_1
         data_type: VARCHAR(40)
-      - name: compliance_check
-        data_type: VARCHAR(1)
+      - name: temp_check_2
+        data_type: VARCHAR(40)
+      - name: temp_check_3
+        data_type: VARCHAR(40)
+      - name: temp_check_4
+        data_type: VARCHAR(40)
+      - name: temp_check_5
+        data_type: VARCHAR(40)
+      - name: temp_check_6
+        data_type: VARCHAR(40)
+      - name: temp_check_7
+        data_type: VARCHAR(40)
       - name: accept_reject_check
-        data_type: VARCHAR(1)
-      - name: reading_check
         data_type: VARCHAR(1)
       - name: reading_check
         data_type: VARCHAR(1)
@@ -620,97 +644,5 @@ models:
         data_type: VARCHAR(1)
       - name: veh18_chemical_spoil
         data_type: VARCHAR(1)
-  # - name: logistics_gis_operational_compliance_base
-  #   data_tests:
-  #     - dbt_utils.unique_combination_of_columns:
-  #         arguments:
-  #           combination_of_columns:
-  #             - date_sk
-  #             - branch_sk
-  #             - supplier_sk
-  #             - employee_sk
-  #             - po_num
-  #             - appointment_num
-  #   columns:
-  #     - name: date_sk
-  #       data_type: INT
-  #     - name: formatted_date_sk
-  #       data_type: VARCHAR(10)
-  #     - name: branch_sk
-  #       data_type: INT
-  #     - name: employee_sk
-  #       data_type: BIGINT
-  #     - name: supplier_sk
-  #       data_type: INT
-  #     - name: appointment_branch_po
-  #       data_type: VARCHAR(78)
-  #     - name: appointment_num
-  #       data_type: VARCHAR(32)
-  #     - name: po_num
-  #       data_type: VARCHAR(32)
-  #     - name: upc_cd
-  #       data_type: VARCHAR(32)
-  #     - name: sscc_cd
-  #       data_type: VARCHAR(32)
-  #     - name: free_txt
-  #       data_type: VARCHAR(40)
-  #     - name: udf1
-  #       data_type: VARCHAR(40)
-  #     - name: udf2
-  #       data_type: VARCHAR(40)
-  #     - name: udf3
-  #       data_type: VARCHAR(40)
-  #     - name: udf4
-  #       data_type: VARCHAR(40)
-  #     - name: udf5
-  #       data_type: VARCHAR(40)
-  #     - name: udf6
-  #       data_type: VARCHAR(40)
-  #     - name: udf7
-  #       data_type: VARCHAR(40)
-  #     - name: temp_check_1
-  #       data_type: VARCHAR(40)
-  #     - name: temp_check_2
-  #       data_type: VARCHAR(40)
-  #     - name: temp_check_3
-  #       data_type: VARCHAR(40)
-  #     - name: temp_check_4
-  #       data_type: VARCHAR(40)
-  #     - name: temp_check_5
-  #       data_type: VARCHAR(40)
-  #     - name: temp_check_6
-  #       data_type: VARCHAR(40)
-  #     - name: temp_check_7
-  #       data_type: VARCHAR(40)
-  #     - name: accept_reject_check
-  #       data_type: VARCHAR(1)
-  #     - name: reading_check
-  #       data_type: VARCHAR(1)
-  #     - name: truck_check
-  #       data_type: VARCHAR(1)
-  #     - name: truck_check_fail
-  #       data_type: VARCHAR(1)
-  #     - name: non_truck_check
-  #       data_type: VARCHAR(1)
-  #     - name: non_truck_check_fail
-  #       data_type: VARCHAR(1)
-  #     - name: gis1_full_load_rej
-  #       data_type: VARCHAR(1)
-  #     - name: gis2_sel_prod_rej
-  #       data_type: VARCHAR(1)
-  #     - name: gis3_export_rej
-  #       data_type: VARCHAR(1)
-  #     - name: gis4_sel_prod_qrnd
-  #       data_type: VARCHAR(1)
-  #     - name: pal12_damaged
-  #       data_type: VARCHAR(1)
-  #     - name: pal14_load_stability
-  #       data_type: VARCHAR(1)
-  #     - name: qlty1_short_shlflif
-  #       data_type: VARCHAR(1)
-  #     - name: veh16_dirty_odour
-  #       data_type: VARCHAR(1)
-  #     - name: veh17_pest_evidence
-  #       data_type: VARCHAR(1)
-  #     - name: veh18_chemical_spoil
-  #       data_type: VARCHAR(1)
+      - name: haccp_issues
+        data_type: VARCHAR(1)

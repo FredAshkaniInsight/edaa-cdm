@@ -24,7 +24,6 @@ vars:
 
 models:
   transform_cdm_dbt:
-    +enabled: false
     +file_format: delta
     intermediate:
       +schema: lh_cdm_int
@@ -43,4 +42,3 @@ models:
         +schema: lh_cdm_loyprm
       logistics:
         +schema: lh_cdm_logstc
-        +enabled: true
