@@ -551,6 +551,7 @@ models:
         data_type: TIMESTAMP
 
   - name: logistics_gis_operational_compliance_base
+    description: "Modelling table recreated in Fabric"
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:

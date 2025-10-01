@@ -42,3 +42,5 @@ models:
         +schema: lh_cdm_loyprm
       logistics:
         +schema: lh_cdm_logstc
+        logistics_gis_operational_compliance_base:
+          +tags: ["modelling_table"]

@@ -4,6 +4,7 @@
     )
 }}
 --- whole query is port of 'dbo.CTAS_LOGISTICS_GIS_SNAPSHOT_DAILY' stored proc from Synapse
+--- dbt model is tagged as "modelling_table" as this was required for easy identification at a later date
 
 ---------- TEMP3 ----------
 
