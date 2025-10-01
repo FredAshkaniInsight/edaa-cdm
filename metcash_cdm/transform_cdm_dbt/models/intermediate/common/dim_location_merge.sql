@@ -229,7 +229,7 @@ no_change_data AS (
     SELECT id.*
     FROM incoming_data id
     LEFT JOIN existing_data ed
-        ON ed.LOCATION_SK =  id.LOCATION_SK
+        ON ed.LOCATION_SK = id.LOCATION_SK
     WHERE id.SOURCE_SYSTEM_CD NOT IN (1,20)
         AND ed.BRANCH_NUM IS NOT NULL
         AND IFNULL(ed.LOCATION_HASH_KEY, '') = IFNULL(id.LOCATION_HASH_KEY, '')

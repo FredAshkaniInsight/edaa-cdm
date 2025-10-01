@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "lh_cdm_rtscan"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e3a1c2d4-7b8f-4e2a-9c3d-5f6b8a1e2c3d"
+  }
+}
