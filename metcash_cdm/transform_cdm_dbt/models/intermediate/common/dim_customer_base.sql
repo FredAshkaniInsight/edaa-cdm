@@ -2,7 +2,7 @@
     config(
         materialized = 'incremental',
         incremental_strategy = 'merge',
-        unique_key = ['customer_cd', 'customer_hash_key'],
+        unique_key = ['customer_sk', 'customer_cd'],
     )
 }}
 
@@ -494,7 +494,9 @@ FROM  {{ source('lh_sc_d365', 'custtable') }} ct--230590
                     ON era.recid = erav.attribute   
                WHERE era.name in ('Duty Free','Customer Super Group','Store Number','Mail Brochure','PSRP Type','SRP compliance','Control Brands (PRR)')
              ) ertv ON ct.accountnum = ertv.accountnum 
-    WHERE ct.dataareaid in ('1000','2000') --and ct.accountnum='73344022' and ct.dataareaid='2000'
+    WHERE ct.dataareaid in ('1000','2000')  --and ct.accountnum='73344022' and ct.dataareaid='2000'
+        and ct.accountnum not like '99%%'  --internal branch transfer customer from hana has 2 records with different pillar.And 2 records in D365 with 1000 and 2000 causing cartesian join
+
  ) , --230,575
 
 CTE_HANA AS
@@ -1092,16 +1094,21 @@ UNION
         d.RETAILER_CHANNEL_ID AS RETAILER_CHANNEL_ID,
         d.RETAILER_CHANNEL_DESCRIPTION AS RETAILER_CHANNEL_DESCRIPTION,
         d.DUTY_FREE_CUSTOMER_FLAG AS DUTY_FREE_CUSTOMER_FLAG,
-        COALESCE(d.EFF_START_DT, h.EFF_START_DT) AS EFF_START_DT,
-        COALESCE(d.EFF_END_DT, h.EFF_END_DT) AS EFF_END_DT,
-        COALESCE(d.ACTIVE_FLAG, h.ACTIVE_FLAG) AS ACTIVE_FLAG,
-        COALESCE(d.CREATED_BATCH_NO, h.CREATED_BATCH_NO) AS CREATED_BATCH_NO,
-        COALESCE(d.UPDATED_BATCH_NO, h.UPDATED_BATCH_NO) AS UPDATED_BATCH_NO,        
-        d.CREATED_DT AS CREATED_DT,  -- Creation date
-        d.UPDATED_DT AS UPDATED_DT,  -- Last modified date
-        d.CREATED_BY AS CREATED_BY,  -- User who created the record
-        d.UPDATED_BY AS UPDATED_BY,  -- User who last modified the record
-        COALESCE(d.SOURCE_SYSTEM_CD, h.SOURCE_SYSTEM_CD) AS SOURCE_SYSTEM_CD
+
+        h.EFF_START_DT AS EFF_START_DT,
+        h.EFF_END_DT AS EFF_END_DT,
+        --COALESCE(d.ACTIVE_FLAG, h.ACTIVE_FLAG) AS ACTIVE_FLAG,
+        --COALESCE(d.CREATED_BATCH_NO, h.CREATED_BATCH_NO) AS CREATED_BATCH_NO,
+        --COALESCE(d.UPDATED_BATCH_NO, h.UPDATED_BATCH_NO) AS UPDATED_BATCH_NO,
+        h.ACTIVE_FLAG AS ACTIVE_FLAG,
+        h.CREATED_BATCH_NO AS CREATED_BATCH_NO,
+        h.UPDATED_BATCH_NO AS UPDATED_BATCH_NO,  
+        h.CREATED_DT AS CREATED_DT,  -- Creation date
+        h.UPDATED_DT AS UPDATED_DT,  -- Last modified date
+        h.CREATED_BY AS CREATED_BY,  -- User who created the record
+        h.UPDATED_BY AS UPDATED_BY,  -- User who last modified the record
+        --COALESCE(d.SOURCE_SYSTEM_CD, h.SOURCE_SYSTEM_CD) AS SOURCE_SYSTEM_CD
+        h.SOURCE_SYSTEM_CD AS SOURCE_SYSTEM_CD
     FROM CTE_D365 d 
     INNER JOIN (SELECT * FROM CTE_HANA WHERE ACTIVE_FLAG = 'Y' and SOURCE_SYSTEM_CD=1) h
         ON d.CUSTOMER_CD = h.CUSTOMER_CD --229,180

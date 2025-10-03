@@ -18,6 +18,7 @@ platform_manifest_*.yml
 local.json
 _profiles.yml
 
+.DS_STORE*
 # Python
 __pycache__/
 *.py[cod]
