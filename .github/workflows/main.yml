@@ -45,7 +45,6 @@ jobs:
 
       - name: Deploy foundational Fabric resources
         run: |
-          . .venv/bin/activate
           ingen_fab deploy deploy
         env:
           FABRIC_ENVIRONMENT: development
