@@ -50,6 +50,9 @@ jobs:
       - name: Generate dbt Notebooks
         run: ./metcash_cdm/scripts/generate_dbt_notebooks.ps1
         shell: pwsh
+        env:
+          FABRIC_ENVIRONMENT: development
+          FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
      
       - name: Deploy dbt Notebooks to Fabric Workspace
         run: |
