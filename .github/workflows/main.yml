@@ -15,7 +15,7 @@ permissions:
  
 jobs:
   deploy:
-    name: "Deploy Orchestration Solution"
+    name: "Deploy CDM Solution"
     runs-on: ubuntu-latest
     environment: development
    
@@ -34,15 +34,26 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install git+https://github.com/Insight-Services-APAC/Insight_Ingenious_For_Fabric.git
+      
+      - name: Deploy foundational Fabric resources
+        run: |
+          ingen_fab deploy deploy
+        env:
+          FABRIC_ENVIRONMENT: development
+          FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
+
+      - name: Generate dbt Notebooks
+        run: ./metcash_cdm/scripts/generate_dbt_notebooks.ps1
+        shell: pwsh
      
-      # - name: Install dependencies
-      #   run: |
-      #     python -m pip install --upgrade pip
-      #     pip install git+https://github.com/Insight-Services-APAC/Insight_Ingenious_For_Fabric.git
-     
-      # - name: Run Ingen Fab Deploy
-      #   run: |
-      #     ingen_fab deploy deploy
-      #   env:
-      #     FABRIC_ENVIRONMENT: development
-      #     FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
+      - name: Deploy dbt Notebooks to Fabric Workspace
+        run: |
+          ingen_fab deploy deploy
+        env:
+          FABRIC_ENVIRONMENT: development
+          FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
