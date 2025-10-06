@@ -3,7 +3,7 @@ name: 'transform_cdm_dbt'
 version: '1.0.0'
 config-version: 2
 
-profile: 'transform_cdm_dbt'
+profile: 'fabric-spark-testnb'
 
 model-paths: ["models"]
 analysis-paths: ["analyses"]
