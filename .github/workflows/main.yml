@@ -53,11 +53,11 @@ jobs:
       - name: Generate dbt Notebooks
         run: |
           ingen_fab deploy get-metadata --all 
-          yes '' | ingen_fab dbt convert-metadata --dbt-project transform_cdm_dbt 
-          yes '' | ingen_fab dbt exec -- stage run clean --project-dir transform_cdm_dbt
-          yes '' | ingen_fab dbt exec -- stage run build --project-dir transform_cdm_dbt
-          yes '' | ingen_fab dbt exec -- stage run post-scripts --project-dir transform_cdm_dbt
-          yes '' | ingen_fab dbt create-notebooks --dbt-project transform_cdm_dbt
+          yes '' | (ingen_fab dbt convert-metadata --dbt-project transform_cdm_dbt)
+          yes '' | (ingen_fab dbt exec -- stage run clean --project-dir transform_cdm_dbt)
+          yes '' | (ingen_fab dbt exec -- stage run build --project-dir transform_cdm_dbt)
+          yes '' | (ingen_fab dbt exec -- stage run post-scripts --project-dir transform_cdm_dbt)
+          yes '' | (ingen_fab dbt create-notebooks --dbt-project transform_cdm_dbt)
         shell: bash
         env:
           FABRIC_ENVIRONMENT: development
