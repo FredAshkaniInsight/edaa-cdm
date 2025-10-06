@@ -42,7 +42,7 @@ pip install -r requirements.txt
 #### Environment Variables
 ```pwsh
 # Project Location
-$ENV:FABRIC_WORKSPACE_REPO_DIR="./metcash_cdm"
+$ENV:FABRIC_WORKSPACE_REPO_DIR="edaa-cdm\metcash_cdm"
 
 # Target environment
 $ENV:FABRIC_ENVIRONMENT="development"
