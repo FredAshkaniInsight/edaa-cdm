@@ -50,17 +50,23 @@ jobs:
           FABRIC_ENVIRONMENT: development
           FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
 
-      - name: Convert and get metadata
+      - name: Get metadata
         run: |
           # First command doesn't need input
           ingen_fab deploy get-metadata --all 
-          
-          # Use yes with proper buffering for commands that need input
-          yes '' | ingen_fab dbt convert-metadata --dbt-project transform_cdm_dbt          
         shell: bash
         env:
           FABRIC_ENVIRONMENT: development
           FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
+      
+      - name: Convert dbt metadata
+        run: |
+          yes '' | ingen_fab dbt convert-metadata --dbt-project transform_cdm_dbt
+        shell: bash
+        env:
+          FABRIC_ENVIRONMENT: development
+          FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
+      
       - name: Build dbt project
         run: |
           yes ''| ingen_fab dbt exec -- stage run build --project-dir transform_cdm_dbt
