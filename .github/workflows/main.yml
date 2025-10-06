@@ -61,7 +61,7 @@ jobs:
       
       - name: Convert dbt metadata
         run: |
-          yes '' | ingen_fab dbt convert-metadata --dbt-project transform_cdm_dbt
+          yes '' 2>/dev/null | ingen_fab dbt convert-metadata --dbt-project transform_cdm_dbt
         shell: bash
         env:
           FABRIC_ENVIRONMENT: development
@@ -69,7 +69,7 @@ jobs:
       
       - name: Build dbt project
         run: |
-          yes ''| ingen_fab dbt exec -- stage run build --project-dir transform_cdm_dbt
+          yes '' 2>/dev/null | ingen_fab dbt exec -- stage run build --project-dir transform_cdm_dbt
         shell: bash
         env:
           FABRIC_ENVIRONMENT: development
@@ -77,7 +77,7 @@ jobs:
       
       - name: Post dbt scripts
         run: |
-          yes '' | ingen_fab dbt exec -- stage run post-scripts --project-dir transform_cdm_dbt
+          yes '' 2>/dev/null | ingen_fab dbt exec -- stage run post-scripts --project-dir transform_cdm_dbt
         shell: bash
         env:
           FABRIC_ENVIRONMENT: development
@@ -85,7 +85,7 @@ jobs:
       
       - name: Create Fabric Notebooks
         run: |
-          yes '' | ingen_fab dbt create-notebooks --dbt-project transform_cdm_dbt
+          yes '' 2>/dev/null | ingen_fab dbt create-notebooks --dbt-project transform_cdm_dbt
 
       - name: Deploy dbt Notebooks to Fabric Workspace
         run: |
