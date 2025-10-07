@@ -3,7 +3,7 @@ name: 'transform_cdm_dbt'
 version: '1.0.0'
 config-version: 2
 
-profile: 'fabric-spark-testnb'
+profile: 'transform_cdm_dbt'
 
 model-paths: ["models"]
 analysis-paths: ["analyses"]
@@ -40,8 +40,6 @@ models:
         +schema: lh_cdm_dmplan
       loyalty:
         +schema: lh_cdm_loyprm
-      retail:
-        +schema: lh_cdm_rtscan
       logistics:
         +schema: lh_cdm_logstc
         logistics_gis_operational_compliance_base:
