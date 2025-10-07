@@ -1,28 +1,9 @@
 {{
     config(
-        materialized = 'incremental',
-        incremental_strategy = 'merge',
-        unique_key = ['customer_sk', 'customer_cd'],
+        materialized = 'table'
     )
 }}
 
-
-WITH FABRIC_SEQ_START AS (
-  SELECT 2000000000 AS FABRICSEQSTART
-),
--- Get the current max ID from the target table
-CURRENT_MAX_ID AS (
-  SELECT COALESCE(MAX(CUSTOMER_SK), 0) AS CURRENTMAXID FROM {{ this }}
-),
-NEW_MAX_ID AS (
-  SELECT 
-    CASE 
-      WHEN c.CURRENTMAXID < f.FABRICSEQSTART THEN f.FABRICSEQSTART
-      ELSE c.CURRENTMAXID 
-    END AS NEWMAXID
-  FROM CURRENT_MAX_ID c
-  CROSS JOIN FABRIC_SEQ_START f
-),
 
 CTE_DELIVERY AS
 (
@@ -651,11 +632,11 @@ CTE_HANA AS
         SOURCE_SYSTEM_CD
 FROM {{ source('lh_cdm_stg', 'HANA_DIM_CUSTOMER') }}
 ) , --1,198,425
-CTE_FINAL AS
+CTE_D365_ONLY AS
 (
 -- Return Customers that is coming only from D365
 SELECT
-    ROW_NUMBER() OVER ( ORDER BY (SELECT NULL)) + (SELECT NEWMAXID FROM NEW_MAX_ID) AS CUSTOMER_SK,
+    -1 AS CUSTOMER_SK,
     d.STORE_SK,
     d.DATAAREAID,
     d.CUSTOMER_CD,
@@ -867,7 +848,7 @@ SELECT
     d.DUTY_FREE_CUSTOMER_FLAG,
     --CURRENT_TIMESTAMP() 
     CURRENT_TIMESTAMP() AS EFF_START_DT,
-    '9999-12-31' AS EFF_END_DT,
+    {{ var('effective_end_date_default') }} AS EFF_END_DT,
     d.ACTIVE_FLAG,
     d.CREATED_BATCH_NO,
     d.UPDATED_BATCH_NO,
@@ -875,13 +856,16 @@ SELECT
     d.UPDATED_DT,
     d.CREATED_BY,
     d.UPDATED_BY,
-    d.SOURCE_SYSTEM_CD
+    d.SOURCE_SYSTEM_CD,
+    'D365_ONLY' AS record_type
     FROM CTE_D365 d
     LEFT JOIN CTE_HANA h
         ON d.CUSTOMER_CD = h.CUSTOMER_CD
     WHERE h.CUSTOMER_CD IS NULL --1298
+), CTE_ACTIVE_HANA_ENRICHED
+as
+(
 
-UNION 
 -- Get all active customers that exists in hana and d365
     SELECT
         COALESCE(d.CUSTOMER_SK,h.CUSTOMER_SK) AS CUSTOMER_SK,
@@ -1108,7 +1092,8 @@ UNION
         h.CREATED_BY AS CREATED_BY,  -- User who created the record
         h.UPDATED_BY AS UPDATED_BY,  -- User who last modified the record
         --COALESCE(d.SOURCE_SYSTEM_CD, h.SOURCE_SYSTEM_CD) AS SOURCE_SYSTEM_CD
-        h.SOURCE_SYSTEM_CD AS SOURCE_SYSTEM_CD
+        h.SOURCE_SYSTEM_CD AS SOURCE_SYSTEM_CD,
+        'HANA_ACTIVE' AS record_type        
     FROM CTE_D365 d 
     INNER JOIN (SELECT * FROM CTE_HANA WHERE ACTIVE_FLAG = 'Y' and SOURCE_SYSTEM_CD=1) h
         ON d.CUSTOMER_CD = h.CUSTOMER_CD --229,180
@@ -1335,7 +1320,8 @@ SELECT
         h.UPDATED_DT,
         h.CREATED_BY,
         h.UPDATED_BY,
-        h.SOURCE_SYSTEM_CD
+        h.SOURCE_SYSTEM_CD,
+        'HANA_HISTORICAL' AS record_type
     FROM CTE_D365 d 
     INNER JOIN (SELECT * FROM CTE_HANA WHERE ACTIVE_FLAG = 'N' and SOURCE_SYSTEM_CD=1) h
         ON d.CUSTOMER_CD = h.CUSTOMER_CD 
