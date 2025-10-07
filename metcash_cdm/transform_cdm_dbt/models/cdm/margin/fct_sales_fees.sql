@@ -219,4 +219,4 @@ WHERE st.salesstatus = 3
   )
 SELECT *
   FROM final
- WHERE sink_modified_on >= COALESCE((SELECT DATE_SUB(MAX(sink_modified_on), 1) FROM {{ this }}), '1900-01-01')
+ WHERE sink_modified_on > COALESCE((SELECT MAX(sink_modified_on) FROM {{ this }}), '1900-01-01')
