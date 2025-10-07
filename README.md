@@ -61,6 +61,12 @@ ingen_fab init workspace --workspace-name <workspace_name>
 ingen_fab deploy deploy
 ```
 
+#### Install Dependencies
+```pwsh
+# DBT dependencies
+dbt deps --project-dir ".\metcash_cdm\transform_cdm_dbt\"
+```
+
 #### Initialise dbt project
 ```pwsh
 # Generate and convert metadata
