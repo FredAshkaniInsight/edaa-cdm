@@ -43,51 +43,7 @@ jobs:
       - name: Install Microsoft ODBC
         run: sudo ACCEPT_EULA=Y apt-get install msodbcsql18 -y
 
-      - name: Deploy foundational Fabric resources
-        run: |
-          ingen_fab deploy deploy
-        env:
-          FABRIC_ENVIRONMENT: development
-          FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
-
-      - name: Get metadata
-        run: |
-          # First command doesn't need input
-          ingen_fab deploy get-metadata --all 
-        shell: bash
-        env:
-          FABRIC_ENVIRONMENT: development
-          FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
-      
-      - name: Convert dbt metadata
-        run: |
-          yes '' 2>/dev/null | ingen_fab dbt convert-metadata --dbt-project transform_cdm_dbt
-        shell: bash
-        env:
-          FABRIC_ENVIRONMENT: development
-          FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
-      
-      - name: Build dbt project
-        run: |
-          yes '' 2>/dev/null | ingen_fab dbt exec -- stage run build --project-dir transform_cdm_dbt
-        shell: bash
-        env:
-          FABRIC_ENVIRONMENT: development
-          FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
-      
-      - name: Post dbt scripts
-        run: |
-          yes '' 2>/dev/null | ingen_fab dbt exec -- stage run post-scripts --project-dir transform_cdm_dbt
-        shell: bash
-        env:
-          FABRIC_ENVIRONMENT: development
-          FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
-      
-      - name: Create Fabric Notebooks
-        run: |
-          yes '' 2>/dev/null | ingen_fab dbt create-notebooks --dbt-project transform_cdm_dbt
-
-      - name: Deploy dbt Notebooks to Fabric Workspace
+      - name: Deploy CDM solution
         run: |
           ingen_fab deploy deploy
         env:
