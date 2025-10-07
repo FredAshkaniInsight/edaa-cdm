@@ -431,3 +431,67 @@ models:
         data_type: INT
       - name: is_delete
         data_type: BOOLEAN
+  - name: fct_sales_allowance
+    columns:
+      - name: pk_hash_sk
+        data_type: STRING
+        tests:
+          - not_null
+          - unique
+      - name: pk_hash_sk
+        data_type: varchar(32)
+      - name: date_sk
+        data_type: bigint
+      - name: location_sk
+        data_type: bigint
+      - name: customer_sk
+        data_type: bigint
+      - name: vendor_sk
+        data_type: bigint
+      - name: item_sk
+        data_type: bigint
+      - name: data_area_id
+        data_type: varchar(8000)
+      - name: order_num
+        data_type: varchar(8000)
+      - name: order_number_line
+        data_type: bigint
+      - name: allowance_type
+        data_type: varchar(8)
+      - name: component_code
+        data_type: varchar(100)
+      - name: invent_trans_id
+        data_type: varchar(8000)
+      - name: discount_code
+        data_type: varchar(25)
+      - name: deal_type_code
+        data_type: varchar(100)
+      - name: invoice_num
+        data_type: varchar(22)
+      - name: allowance_cd
+        data_type: varchar(8)
+      - name: allowance_dsc
+        data_type: varchar(100)
+      - name: customer_allowance_xmt
+        data_type: float
+      - name: vendor_allowance_xmt
+        data_type: float
+      - name: internal_sales_ind
+        data_type: varchar(8)
+      - name: source_system_cd
+        data_type: varchar(8)
+      - name: component_invoice_indicator
+        data_type: varchar(10)
+      - name: allowance_override
+        data_type: varchar(10)
+      - name: price_component_code
+        data_type: bigint
+      - name: invoice_vendor_flag
+        data_type: varchar(8000)
+      - name: allowance_per_case
+        data_type: varchar(8000)
+      - name: allowance_per_case_passed
+        data_type: varchar(8000)
+      - name: extended_item_allowance_amount
+        data_type: varchar(8000)
+
