@@ -1,4 +1,4 @@
-name: Deploy Ingen Fab
+name: Deploy CDM Solution
  
 on:
   push:
