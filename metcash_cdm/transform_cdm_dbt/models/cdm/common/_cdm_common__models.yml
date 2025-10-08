@@ -596,6 +596,8 @@ models:
         data_type: STRING
       - name: source_system_cd
         data_type: INT
+      - name: upsert_flag
+        data_type: INT
 
   - name: dim_product_denorm
     columns:
