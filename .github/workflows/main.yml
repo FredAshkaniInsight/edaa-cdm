@@ -1,10 +1,7 @@
-name: Deploy Ingen Fab
+name: Deploy CDM Solution
  
 on:
   push:
-    branches:
-      - develop
-  pull_request:
     branches:
       - develop
   workflow_dispatch:
@@ -15,7 +12,7 @@ permissions:
  
 jobs:
   deploy:
-    name: "Deploy Orchestration Solution"
+    name: "Deploy CDM Solution"
     runs-on: ubuntu-latest
     environment: development
    
@@ -34,15 +31,18 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-     
-      # - name: Install dependencies
-      #   run: |
-      #     python -m pip install --upgrade pip
-      #     pip install git+https://github.com/Insight-Services-APAC/Insight_Ingenious_For_Fabric.git
-     
-      # - name: Run Ingen Fab Deploy
-      #   run: |
-      #     ingen_fab deploy deploy
-      #   env:
-      #     FABRIC_ENVIRONMENT: development
-      #     FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
+      
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      
+      - name: Install Microsoft ODBC
+        run: sudo ACCEPT_EULA=Y apt-get install msodbcsql18 -y
+
+      - name: Deploy CDM solution
+        run: |
+          ingen_fab deploy deploy
+        env:
+          FABRIC_ENVIRONMENT: development
+          FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
