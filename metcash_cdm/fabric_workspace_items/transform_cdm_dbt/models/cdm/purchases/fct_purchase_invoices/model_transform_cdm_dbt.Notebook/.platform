@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "model.transform_cdm_dbt.fct_purchase_invoices"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "826a35d2-6767-4c6b-a072-40f23b4c2d0b"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "model.transform_cdm_dbt.ref_locationchamberstoragecapacities"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0678f326-fd2b-4c28-b98e-a4a3f9b0ae02"
+  }
+}

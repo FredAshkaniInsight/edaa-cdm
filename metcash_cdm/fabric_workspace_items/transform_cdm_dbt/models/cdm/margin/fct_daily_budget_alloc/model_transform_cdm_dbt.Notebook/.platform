@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "model.transform_cdm_dbt.fct_daily_budget_alloc"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5bc85c4b-0e88-48b0-a9ec-de71e8d7288a"
+  }
+}
