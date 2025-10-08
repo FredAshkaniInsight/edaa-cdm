@@ -240,7 +240,7 @@ from pyspark.sql.types import (
 
 # CELL ********************
 
-guid="03d5d72c901a"
+guid="09324c4a0826"
 object_name = "001_EDL_insert"
 
 def script_to_execute():
@@ -1446,7 +1446,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "001_EDL_insert","03d5d72c901a")
+du.run_once(script_to_execute, "001_EDL_insert","09324c4a0826")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -1466,7 +1466,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="52fa6e584350"
+guid="bba10f019f51"
 object_name = "002_EDL_MDATA_insert"
 
 def script_to_execute():
@@ -1532,7 +1532,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "002_EDL_MDATA_insert","52fa6e584350")
+du.run_once(script_to_execute, "002_EDL_MDATA_insert","bba10f019f51")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -1552,7 +1552,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="877503fb4dfc"
+guid="04525972ac8f"
 object_name = "003_EDW_insert"
 
 def script_to_execute():
@@ -1738,7 +1738,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "003_EDW_insert","877503fb4dfc")
+du.run_once(script_to_execute, "003_EDW_insert","04525972ac8f")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -1758,7 +1758,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="0ac1b0aa75f0"
+guid="5d1b9ad0ba0d"
 object_name = "004_EDW_MODEL_insert"
 
 def script_to_execute():
@@ -1914,7 +1914,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "004_EDW_MODEL_insert","0ac1b0aa75f0")
+du.run_once(script_to_execute, "004_EDW_MODEL_insert","5d1b9ad0ba0d")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -1934,7 +1934,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="0bf2a5a4c4e7"
+guid="30959b75d264"
 object_name = "005_FOOD_DW_insert"
 
 def script_to_execute():
@@ -2180,7 +2180,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "005_FOOD_DW_insert","0bf2a5a4c4e7")
+du.run_once(script_to_execute, "005_FOOD_DW_insert","30959b75d264")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -2200,7 +2200,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="4341bcbbb71a"
+guid="69f546fb1020"
 object_name = "006_LOGISTICS_insert"
 
 def script_to_execute():
@@ -2251,7 +2251,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "006_LOGISTICS_insert","4341bcbbb71a")
+du.run_once(script_to_execute, "006_LOGISTICS_insert","69f546fb1020")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -2271,7 +2271,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="7be9cbca0b2f"
+guid="6dd893f5343f"
 object_name = "007_REF_insert"
 
 def script_to_execute():
@@ -2427,7 +2427,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "007_REF_insert","7be9cbca0b2f")
+du.run_once(script_to_execute, "007_REF_insert","6dd893f5343f")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")

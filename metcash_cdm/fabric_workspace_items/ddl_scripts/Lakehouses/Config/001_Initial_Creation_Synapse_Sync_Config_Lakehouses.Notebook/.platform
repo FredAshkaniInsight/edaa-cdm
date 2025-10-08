@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
     "type": "Notebook",
-    "displayName": "002_Seed_Synapse_Sync_Extract_Config_Rows_Config_Lakehouses_ddl_scripts"
+    "displayName": "001_Initial_Creation_Synapse_Sync_Config_Lakehouses_ddl_scripts"
   },
   "config": {
     "version": "2.0",
-    "logicalId": "d79c8528-8fac-4101-b206-b0a3ed59e5e3"
+    "logicalId": "9b5c4a10-accd-4039-bad8-a0b6939b4ef2"
   }
 }

@@ -296,8 +296,6 @@ SYNAPSE_DATASOURCE_LOCATION = "{{varlib:synapse_datasource_location}}"
 FABRIC_WORKSPACE_ID = "{{varlib:fabric_deployment_workspace_id}}"
 FABRIC_LAKEHOUSE_ID = "{{varlib:config_lakehouse_id}}"
 FABRIC_ENVIRONMENT = "{{varlib:fabric_environment}}"
-
-# Pipeline name for the Synapse extract pipeline (from Variable Library)
 PIPELINE_NAME = "{{varlib:synapse_sync_fabric_pipeline_name}}"
 
 # Resolve pipeline ID by name
