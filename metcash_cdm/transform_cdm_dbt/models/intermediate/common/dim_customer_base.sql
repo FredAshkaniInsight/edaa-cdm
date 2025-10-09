@@ -5,7 +5,7 @@
 }}
 
 
-CTE_DELIVERY AS
+with CTE_DELIVERY AS
 (
 SELECT 
     party,
@@ -139,7 +139,7 @@ CTE_D365 AS
 SELECT --count(*)
 NULL AS CUSTOMER_SK,
 NULL AS STORE_SK,
-ct.dataareaid AS DATAAREAID,
+ct.dataareaid AS DATAAREA_ID,
 ct.accountnum AS CUSTOMER_CD,
 NULL AS MN_COMP_CD,
 NULL AS MN_COMP_NM,
@@ -638,7 +638,7 @@ CTE_D365_ONLY AS
 SELECT
     -1 AS CUSTOMER_SK,
     d.STORE_SK,
-    d.DATAAREAID,
+    d.DATAAREA_ID,
     d.CUSTOMER_CD,
     d.MN_COMP_CD,
     d.MN_COMP_NM,
@@ -870,7 +870,7 @@ as
     SELECT
         COALESCE(d.CUSTOMER_SK,h.CUSTOMER_SK) AS CUSTOMER_SK,
         COALESCE(d.STORE_SK,h.STORE_SK) AS STORE_SK,
-        d.DATAAREAID AS DATAAREAID,
+        d.DATAAREA_ID AS DATAAREA_ID,
         d.CUSTOMER_CD AS CUSTOMER_CD,
         COALESCE(d.MN_COMP_CD,h.MN_COMP_CD) AS MN_COMP_CD,
         COALESCE(d.MN_COMP_NM,h.MN_COMP_NM) AS MN_COMP_NM,
@@ -1105,7 +1105,7 @@ as
 SELECT
         h.CUSTOMER_SK,
         h.STORE_SK,
-        h.DATAAREAID,
+        h.DATAAREA_ID,
         h.CUSTOMER_CD,
         h.MN_COMP_CD,
         h.MN_COMP_NM,
@@ -1342,7 +1342,7 @@ select --top 10 * --count(*)
 
 CUSTOMER_SK AS customer_sk,
 STORE_SK AS store_sk,
-DATAAREAID AS dataareaid,
+DATAAREA_ID AS dataarea_id,
 CUSTOMER_CD AS customer_cd,
 MN_COMP_CD AS mn_comp_cd,
 MN_COMP_NM AS mn_comp_nm,

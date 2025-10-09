@@ -10,11 +10,11 @@ WITH fabric_seq_start AS (
     SELECT 2000000000 AS fabricseqstart
 ),
 
-/* Get the maximum LOCATION_SK to ensure D365-only records start after HANA IDs */
+/* Get the maximum customer_sk to ensure D365-only records start after HANA IDs */
 current_max_id AS (
-    SELECT COALESCE(MAX(location_sk), 0) AS currentmaxid
+    SELECT COALESCE(MAX(customer_sk), 0) AS currentmaxid
     FROM {{ this }}
-    WHERE location_sk > 0
+    WHERE customer_sk > 0
 ),
 
 new_max_id AS (
@@ -249,7 +249,6 @@ d365_to_hana_transitions AS (
         ed.retailer_channel_id,
         ed.retailer_channel_description,
         ed.duty_free_customer_flag,
-        ed.customer_hash_key,
         ed.eff_start_dt,
         CURRENT_TIMESTAMP() AS eff_end_dt,
         'N' AS active_flag,
@@ -279,7 +278,7 @@ records_to_insert AS (
     SELECT 
         id.customer_sk,
         id.store_sk,
-        id.dataareaid,
+        id.dataarea_id as dataareaid,
         id.customer_cd,
         id.mn_comp_cd,
         id.mn_comp_nm,
@@ -487,7 +486,6 @@ records_to_insert AS (
         id.retailer_channel_id,
         id.retailer_channel_description,
         id.duty_free_customer_flag,
-        id.customer_hash_key,
         id.eff_start_dt,
         id.eff_end_dt,
         id.active_flag,
@@ -511,7 +509,7 @@ records_to_insert AS (
     SELECT 
         ROW_NUMBER() OVER (ORDER BY id.customer_cd) + (SELECT newmaxid FROM new_max_id) AS customer_sk,
         id.store_sk,
-        id.dataareaid,
+        id.dataarea_id as dataareaid,
         id.customer_cd,
         id.mn_comp_cd,
         id.mn_comp_nm,
@@ -719,7 +717,6 @@ records_to_insert AS (
         id.retailer_channel_id,
         id.retailer_channel_description,
         id.duty_free_customer_flag,
-        id.customer_hash_key,
         id.eff_start_dt,
         id.eff_end_dt,
         id.active_flag,
@@ -957,7 +954,6 @@ records_to_update AS (
         retailer_channel_id,
         retailer_channel_description,
         duty_free_customer_flag,
-        customer_hash_key,
         eff_start_dt,
         eff_end_dt,
         active_flag,
@@ -977,7 +973,7 @@ records_to_update AS (
     SELECT 
         id.customer_sk,
         id.store_sk,
-        id.dataareaid,
+        id.dataarea_id as dataareaid,
         id.customer_cd,
         id.mn_comp_cd,
         id.mn_comp_nm,
@@ -1185,7 +1181,6 @@ records_to_update AS (
         id.retailer_channel_id,
         id.retailer_channel_description,
         id.duty_free_customer_flag,
-        id.customer_hash_key,
         id.eff_start_dt,
         id.eff_end_dt,
         id.active_flag,
@@ -1196,9 +1191,12 @@ records_to_update AS (
         id.created_by,
         id.updated_by,
         id.source_system_cd,
-        'I' AS upsert_flag
+        'U' AS upsert_flag
     FROM incoming_data id
+    INNER JOIN existing_data ed
+        ON id.customer_sk = ed.customer_sk
     WHERE id.record_type <> 'D365_ONLY'
+        AND ed.active_flag = 'Y'
 
     UNION ALL
 
@@ -1206,7 +1204,7 @@ records_to_update AS (
     SELECT 
         ed.customer_sk,
         id.store_sk,
-        id.dataareaid,
+        id.dataarea_id as dataareaid,
         id.customer_cd,
         id.mn_comp_cd,
         id.mn_comp_nm,
@@ -1414,7 +1412,6 @@ records_to_update AS (
         id.retailer_channel_id,
         id.retailer_channel_description,
         id.duty_free_customer_flag,
-        id.customer_hash_key,
         id.eff_start_dt,
         id.eff_end_dt,
         id.active_flag,
@@ -1428,7 +1425,7 @@ records_to_update AS (
         'U' AS upsert_flag
     FROM incoming_data id
     INNER JOIN existing_data ed
-        ON id.customer_cd = ed.customer_cd
+        ON id.customer_sk = ed.customer_sk
         AND ed.source_system_cd = {{ var('source_system_cd_d365') }}
     WHERE id.record_type = 'D365_ONLY'
         AND ed.active_flag = 'Y'

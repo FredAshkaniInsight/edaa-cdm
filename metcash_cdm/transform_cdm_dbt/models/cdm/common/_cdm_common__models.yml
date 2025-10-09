@@ -574,8 +574,6 @@ models:
         data_type: STRING
       - name: duty_free_customer_flag
         data_type: BIGINT
-      - name: customer_hash_key
-        data_type: STRING
       - name: eff_start_dt
         data_type: TIMESTAMP
       - name: eff_end_dt
@@ -597,7 +595,7 @@ models:
       - name: source_system_cd
         data_type: INT
       - name: upsert_flag
-        data_type: INT
+        data_type: STRING
 
   - name: dim_product_denorm
     columns:
