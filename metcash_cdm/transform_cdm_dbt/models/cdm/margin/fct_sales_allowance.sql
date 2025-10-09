@@ -33,24 +33,25 @@ select
 
     salesline.linenum AS ORDER_NUMBER_LINE, -- 11018 in "CDL Sales Order & Invoice.xlsx"
 
-    metsaleslinepricecomponentdetail.code AS ALLOWANCE_TYPE, -- 10921
+    metsaleslinepricecomponentdetail.code AS ALLOWANCE_TYPE_CODE, -- 10921
     metsaleslinepricecomponentdetail.component as COMPONENT_CODE, -- ALW-002
     metsaleslinepricecomponentdetail.inventtransid as INVENT_TRANS_ID,
     metsaleslinepricecomponentdetail.pricecoderef as DISCOUNT_CODE, -- 12501
     metsaleslinepricecomponentdetail.reference as DEAL_TYPE_CODE, -- 10930
     -- end grain
 
-    cij.invoiceid as INVOICE_NUM, -- ALW-010, cdl_Sales_Header.InvoiceNumber, NEW-045 in "CDL Sales Order & Invoice.xlsx"
+    cij.invoiceid as INVOICE_ID, -- ALW-010, cdl_Sales_Header.InvoiceNumber, NEW-045 in "CDL Sales Order & Invoice.xlsx"
 
     NULL as ALLOWANCE_CD, -- ALW-011, mapping pending, iteration 2
     NULL as ALLOWANCE_DSC, -- ALW-012, mapping pending, iteration 2
+    NULL as ALLOWANCE_AMOUNT,
 
-    metsaleslinepricecomponentdetail.value as CUSTOMER_ALLOWANCE_XMT, -- 10922
-    metsaleslinepricecomponentdetail.vendorvalue as VENDOR_ALLOWANCE_XMT, -- ALW-003
+    --metsaleslinepricecomponentdetail.value as CUSTOMER_ALLOWANCE_XMT, -- 10922
+    metsaleslinepricecomponentdetail.vendorvalue as VENDOR_ALLOWANCE_AMOUNT, -- ALW-003
 
-    cij.custgroup as INTERNAL_SALES_IND, -- ALW-013, cdl_Sales_Header.InternalSalesFlag, NEW-035 in "CDL Sales Order & Invoice.xlsx"
+    cij.custgroup as INTERNAL_SALES_FLAG, -- ALW-013, cdl_Sales_Header.InternalSalesFlag, NEW-035 in "CDL Sales Order & Invoice.xlsx"
 
-    {{ var('source_system_cd_d365') }} AS SOURCE_SYSTEM_CD,
+    {{ var('source_system_cd_d365') }} AS SOURCE_SYSTEM,
 
     metcomponentcode.cimponentinvoiceindicator as COMPONENT_INVOICE_INDICATOR, -- ALW-001
 
@@ -101,18 +102,19 @@ select
     DATA_AREA_ID as data_area_id,
     ORDER_NUM as order_num,
     ORDER_NUMBER_LINE as order_number_line,
-    ALLOWANCE_TYPE as allowance_type,
+    ALLOWANCE_TYPE_CODE as allowance_type_code,
     COMPONENT_CODE as component_code,
     INVENT_TRANS_ID as invent_trans_id,
     DISCOUNT_CODE as discount_code,
     DEAL_TYPE_CODE as deal_type_code,
-    INVOICE_NUM as invoice_num,
+    INVOICE_ID as invoice_id,
     ALLOWANCE_CD as allowance_cd,
     ALLOWANCE_DSC as allowance_dsc,
-    CUSTOMER_ALLOWANCE_XMT as customer_allowance_xmt,
-    VENDOR_ALLOWANCE_XMT as vendor_allowance_xmt,
-    INTERNAL_SALES_IND as internal_sales_ind,
-    SOURCE_SYSTEM_CD as source_system_cd,
+    ALLOWANCE_AMOUNT as allowance_amount,
+    --CUSTOMER_ALLOWANCE_XMT as customer_allowance_xmt,
+    VENDOR_ALLOWANCE_AMOUNT as vendor_allowance_amount,
+    INTERNAL_SALES_FLAG as internal_sales_flag,
+    SOURCE_SYSTEM as source_system,
     COMPONENT_INVOICE_INDICATOR as component_invoice_indicator,
     ALLOWANCE_OVERRIDE as allowance_override,
     PRICE_COMPONENT_CODE as price_component_code,

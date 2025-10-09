@@ -456,7 +456,7 @@ models:
         data_type: varchar(8000)
       - name: order_number_line
         data_type: bigint
-      - name: allowance_type
+      - name: allowance_type_code
         data_type: varchar(8)
       - name: component_code
         data_type: varchar(100)
@@ -466,19 +466,19 @@ models:
         data_type: varchar(25)
       - name: deal_type_code
         data_type: varchar(100)
-      - name: invoice_num
+      - name: invoice_id
         data_type: varchar(22)
       - name: allowance_cd
         data_type: varchar(8)
       - name: allowance_dsc
         data_type: varchar(100)
-      - name: customer_allowance_xmt
+      - name: allowance_amount
         data_type: float
-      - name: vendor_allowance_xmt
+      - name: vendor_allowance_amount
         data_type: float
-      - name: internal_sales_ind
+      - name: internal_sales_flag
         data_type: varchar(8)
-      - name: source_system_cd
+      - name: source_system
         data_type: varchar(8)
       - name: component_invoice_indicator
         data_type: varchar(10)
