@@ -3153,7 +3153,7 @@ models:
       data_type: STRING
     - name: wa_cds_include_flg
       data_type: char
-  - name: ref_pe_ffdcstbp
+  - name: ref_ffdcstbp
     columns:
     - name: ffdcmpn
       data_type: STRING

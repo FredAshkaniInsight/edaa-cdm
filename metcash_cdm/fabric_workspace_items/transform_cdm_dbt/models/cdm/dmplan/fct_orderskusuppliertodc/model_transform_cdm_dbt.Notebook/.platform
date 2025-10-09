@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "model.transform_cdm_dbt.fct_orderskusuppliertodc"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "41f650a8-2bcf-48aa-ab2d-3034315a6acd"
+  }
+}
