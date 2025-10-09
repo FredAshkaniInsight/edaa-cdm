@@ -42,7 +42,7 @@ pip install -r requirements.txt
 #### Environment Variables
 ```pwsh
 # Project Location
-$ENV:FABRIC_WORKSPACE_REPO_DIR="./metcash"
+$ENV:FABRIC_WORKSPACE_REPO_DIR="./metcash_cdm"
 
 # Target environment
 $ENV:FABRIC_ENVIRONMENT="development"
@@ -59,6 +59,12 @@ ingen_fab init workspace --workspace-name <workspace_name>
 
 # Sync workspace to codebase
 ingen_fab deploy deploy
+```
+
+#### Install Dependencies
+```pwsh
+# DBT dependencies
+dbt deps --project-dir ".\metcash_cdm\transform_cdm_dbt\"
 ```
 
 #### Initialise dbt project
