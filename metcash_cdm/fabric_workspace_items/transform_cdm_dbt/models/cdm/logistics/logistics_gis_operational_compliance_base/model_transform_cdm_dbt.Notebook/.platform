@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "model.transform_cdm_dbt.logistics_gis_operational_compliance_base"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3bd9680d-b14b-4628-8ef0-66e33c3f8384"
+  }
+}

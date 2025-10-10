@@ -160,7 +160,7 @@ models:
       - name: soqcovdur
         data_type: DOUBLE
       - name: orderplacedate
-        data_type: INT
+        data_type: TIMESTAMP
       - name: deliverydate
         data_type: INT
       - name: approvalstatus
@@ -366,7 +366,7 @@ models:
       - name: source_sk
         data_type: LONG
       - name: processdate
-        data_type: INT
+        data_type: TIMESTAMP
       - name: product
         data_type: STRING
       - name: source

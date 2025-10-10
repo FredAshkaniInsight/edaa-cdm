@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "model.transform_cdm_dbt.ref_stibo_corporateitem"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7d204e59-1637-4492-8b23-50e3a2a0039f"
+  }
+}
