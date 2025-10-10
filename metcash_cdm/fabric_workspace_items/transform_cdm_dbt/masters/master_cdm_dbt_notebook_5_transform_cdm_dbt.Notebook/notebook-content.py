@@ -201,7 +201,7 @@ schema = StructType([ # type: ignore
 # Create an empty DataFrame with the defined schema
 failed_results = spark.createDataFrame([], schema=schema) # type: ignore
 # Read the log for this batch execution
-df_execution_log = spark.sql(f"SELECT * FROM Lakehouse.execution_log WHERE batch_id = '{pm_batch_id}' AND master_notebook = '{pm_master_notebook}'") # type: ignore
+df_execution_log = spark.sql(f"SELECT * FROM lh_cdm_cmn.execution_log WHERE batch_id = '{pm_batch_id}' AND master_notebook = '{pm_master_notebook}'") # type: ignore
 if df_execution_log.count() > 0:
     
     # Check if any have not succeeded
@@ -245,14 +245,14 @@ if failed_results.count() == 0:
     new_results = []
     # Use a ThreadPoolExecutor to run the notebooks in parallel
     # Execute the notebooks and collect the results
-    with ThreadPoolExecutor(max_workers=10) as executor: # type: ignore
+    with ThreadPoolExecutor(max_workers=5) as executor: # type: ignore
         new_results = list(executor.map(execute_notebook, notebook_files1)) # type: ignore
 
     # Write the results to the log file
     df_log = spark.createDataFrame(new_results, schema=schema) # type: ignore
     df_log = df_log.withColumn("batch_id", lit(f'{pm_batch_id}')) # type: ignore
     df_log = df_log.withColumn("master_notebook", lit(f'{pm_master_notebook}')) # type: ignore
-    df_log.write.format("delta").mode("append").saveAsTable("Lakehouse.execution_log")
+    df_log.write.format("delta").mode("append").saveAsTable("lh_cdm_cmn.execution_log")
 else:
     print("Failures in previous run_order... supressing execution")
     raise Exception("Failures in previous run_order... supressing execution")

@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
     "type": "Notebook",
-    "displayName": "model.transform_cdm_dbt.pe_report_k49"
+    "displayName": "model.transform_cdm_dbt.ref_product_grade"
   },
   "config": {
     "version": "2.0",
-    "logicalId": "51bc14fa-2be9-437e-b708-9f6c00ada0a6"
+    "logicalId": "4512c8af-d13f-4f93-8abc-a34cf18fff9e"
   }
 }

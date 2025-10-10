@@ -142,7 +142,7 @@ pre_execute_notebook(preexecute_notebook_name)
 
 
 sql = '''
-        create or replace table lh_cdm_cmn.pe_report_k49
+        create or replace table lh_cdm_cmn.ref_product_grade
       as
 SELECT    
     src_file_name,
@@ -212,7 +212,7 @@ mssparkutils.notebook.exit("value string")
 # CELL ********************
 
 # MAGIC %%sql
-# MAGIC         create or replace table lh_cdm_cmn.pe_report_k49
+# MAGIC         create or replace table lh_cdm_cmn.ref_product_grade
 # MAGIC       as
 # MAGIC SELECT    
 # MAGIC     src_file_name,
