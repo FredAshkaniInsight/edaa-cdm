@@ -138,7 +138,7 @@ final AS (
 
         -- Order Fields
         st.salesoriginid AS sales_origin_id,
-        st.custgroup AS banner_group_cd,
+        st.custgroup AS cust_group,
         st.intercompanyorder AS inter_company_order,
         COALESCE(gom_orderprocessingstatus.LocalizedLabel, 'Unknown') AS order_processing_status,
         st.metsalesordertype AS met_sales_order_type,
@@ -198,59 +198,6 @@ final AS (
         msl.purchasewmsfactor AS purchase_wms_factor,
         dpt.name AS sales_rep_name,
         st.salesname AS sales_name,
-
-        -- Iteration 2 fields
-        CAST(NULL AS STRING) AS cds_item_ind,           -- Iteration 2
-        CAST(NULL AS STRING) AS fulfillment_cd,         -- Iteration 2
-        CAST(NULL AS STRING) AS fulfillment_dsc,        -- Iteration 2
-        CAST(NULL AS NUMERIC) AS base_case_rate,        -- Iteration 2
-        CAST(NULL AS NUMERIC) AS broken_load_xmt,       -- Iteration 2
-        CAST(NULL AS NUMERIC) AS claim_vendor_xmt,      -- Iteration 2
-        CAST(NULL AS NUMERIC) AS standard_case_claim_qty, -- Iteration 2
-        CAST(NULL AS NUMERIC) AS funded_claim_xmt,      -- Iteration 2
-        CAST(NULL AS NUMERIC) AS mpo_allowance_xmt,     -- Iteration 2
-        CAST(NULL AS NUMERIC) AS claim_fee_xmt,         -- Iteration 2
-        CAST(NULL AS NUMERIC) AS sco_allowance_xmt,     -- Iteration 2
-        CAST(NULL AS NUMERIC) AS shorten_buy_income_xmt, -- Iteration 2
-        CAST(NULL AS NUMERIC) AS total_cost_xmt,        -- Iteration 2
-        CAST(NULL AS NUMERIC) AS ullage_allowance_xmt,  -- Iteration 2
-        CAST(NULL AS NUMERIC) AS unfunded_claim_xmt,    -- Iteration 2
-        CAST(NULL AS NUMERIC) AS vendor_price_match_xmt, -- Iteration 2
-        CAST(NULL AS NUMERIC) AS standard_unit_claim_qty, -- Iteration 2
-        CAST(NULL AS NUMERIC) AS claimed_cogs_xmt,      -- Iteration 2
-        CAST(NULL AS NUMERIC) AS price_override_amt,    -- Iteration 2
-        CAST(NULL AS STRING) AS price_override_cd,      -- Iteration 2
-        CAST(NULL AS STRING) AS hist_contract_bottler_flg, -- Iteration 2
-        CAST(NULL AS TIMESTAMP) AS return_deadline,     -- Iteration 2
-        CAST(NULL AS STRING) AS markup_code,            -- Iteration 2
-        CAST(NULL AS NUMERIC) AS actual_cost,           -- Iteration 2
-        CAST(NULL AS STRING) AS assignment_number,      -- Iteration 2
-        CAST(NULL AS STRING) AS associated_name,        -- Iteration 2
-        CAST(NULL AS STRING) AS associate_id,           -- Iteration 2
-        CAST(NULL AS NUMERIC) AS broken_case_fee,       -- Iteration 2
-        CAST(NULL AS STRING) AS begin_location,         -- Iteration 2
-        CAST(NULL AS NUMERIC) AS extended_actual_cost,  -- Iteration 2
-        CAST(NULL AS NUMERIC) AS case_qty_allocated,    -- Iteration 2
-        CAST(NULL AS STRING) AS cds_material_description, -- Iteration 2
-        CAST(NULL AS STRING) AS class_code,             -- Iteration 2
-        CAST(NULL AS STRING) AS class_type,             -- Iteration 2
-        CAST(NULL AS STRING) AS credit_code,            -- Iteration 2
-        CAST(NULL AS STRING) AS credit_code_description, -- Iteration 2
-        CAST(NULL AS TIMESTAMP) AS date_authorised,     -- Iteration 2
-        CAST(NULL AS STRING) AS division,               -- Iteration 2
-        CAST(NULL AS STRING) AS end_location,           -- Iteration 2
-        CAST(NULL AS NUMERIC) AS ext_bid_allowance_amt, -- Iteration 2
-        CAST(NULL AS NUMERIC) AS extended_amount,       -- Iteration 2
-        CAST(NULL AS NUMERIC) AS consumer_units_per_tradeable_unit, -- Iteration 2
-        CAST(NULL AS NUMERIC) AS market_cost,           -- Iteration 2
-        CAST(NULL AS STRING) AS order_pricing_code,     -- Iteration 2
-        CAST(NULL AS NUMERIC) AS original_ordered_qty,  -- Iteration 2
-        CAST(NULL AS TIMESTAMP) AS pick_date,           -- Iteration 2
-        CAST(NULL AS STRING) AS pickup_number,          -- Iteration 2
-        CAST(NULL AS STRING) AS pickup_request,         -- Iteration 2
-        CAST(NULL AS STRING) AS claim_return_status,    -- Iteration 2
-        CAST(NULL AS STRING) AS slot_location,          -- Iteration 2
-        CAST(NULL AS STRING) AS original_warehouse_site, -- Iteration 2
 
         -- Invoice Fields
         CASE WHEN cit.linedisc = 0 THEN 'N'
@@ -422,6 +369,7 @@ WHERE sink_modified_on >= COALESCE((SELECT DATE_SUB(MAX(sink_modified_on), 1) FR
 --   - Warehouse -- renamed to InventLocationID in CDL Sales Orders
 --   - WET_XMT -- renamed to line_wet in CDL Sales Invoices
 --   - Division number -- renamed to DataAreaID in CDL Sales Orders/Invoices
+--    Customer Group Code -- not in CDL Sales Orders/Invoices
 --
 -- Not Available:
 --   - CustomerState -- not in CDL Sales Invoices
@@ -429,16 +377,3 @@ WHERE sink_modified_on >= COALESCE((SELECT DATE_SUB(MAX(sink_modified_on), 1) FR
 --   - Allowance perCase -- not in CDL Sales Invoices
 --   - CustomerGroup -- not in CDL Sales Orders/Invoices
 --   - Customer Group Code -- not in CDL Sales Orders/Invoices
---
--- Iteration 2:
---   - OriginalOrderedQty -- iteration 2
---   - OrderPricingCode -- iteration 2
---   - SCO_ALLOWANCE_XMT -- iteration 2
---   - SHORTEN_BUY_INCOME_XMT -- iteration 2
---   - TOTAL_COST_XMT -- iteration 2
---   - ULLAGE_ALLOWANCE_XMT -- iteration 2
---   - VENDOR_PRICE_MATCH_XMT -- iteration 2
---   - PRICE_OVERRIDE_AMT -- iteration 2
---   - ActualCost -- iteration 2
---   - MarketCost -- iteration 2
-

@@ -113,7 +113,7 @@ final AS (
 
         -- Order Fields
         st.salesoriginid AS sales_origin_id,
-        st.custgroup AS banner_group_cd,
+        st.custgroup AS cust_group,
         st.intercompanyorder AS inter_company_order,
         st.currencycode AS currency_code,
         COALESCE(gom_orderprocessingstatus.LocalizedLabel, 'Unknown') AS order_processing_status,

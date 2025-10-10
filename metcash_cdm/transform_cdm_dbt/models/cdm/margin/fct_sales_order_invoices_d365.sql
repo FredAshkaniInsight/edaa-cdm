@@ -135,12 +135,13 @@ final AS (
         cij.invoiceid AS invoice_id,
         cit.linenum AS invoice_line_number,
         cit.linecreationsequencenumber AS invoice_line_sequence_num,
+        cit.qty AS qty_shipped,
 
         -- Order Fields
         COALESCE(gom_salestype.LocalizedLabel, 'Unknown') AS sales_type,
         st.salestype AS sales_type_code,
         st.salesoriginid AS sales_origin_id,
-        st.custgroup AS banner_group_cd,
+        st.custgroup AS cust_group,
         st.intercompanyorder AS inter_company_order,
         st.currencycode AS currency_code,
         COALESCE(gom_orderprocessingstatus.LocalizedLabel, 'Unknown') AS order_processing_status,

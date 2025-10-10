@@ -112,7 +112,7 @@ final AS (
 
         -- Order Fields
         st.salesoriginid AS sales_origin_id,
-        st.custgroup AS banner_group_cd,
+        st.custgroup AS cust_group,
         st.intercompanyorder AS inter_company_order,
         COALESCE(gom_orderprocessingstatus.LocalizedLabel, 'Unknown') AS order_processing_status,
         st.metsalesordertype AS met_sales_order_type,
@@ -138,7 +138,7 @@ final AS (
              ELSE 'Y'
         END AS broken_case_flg,
         sl.qtyordered AS qty_ordered,
-        sl.salesqty AS sold_units_sales_order,
+        sl.salesqty AS sales_qty,
         CASE WHEN sl.pdscwqty = 0 THEN sl.salesqty
              ELSE sl.pdscwqty
         END AS ordered_qty_in_sales_unit,
@@ -171,7 +171,6 @@ final AS (
         msl.purchasewmsfactor AS purchase_wms_factor,
         dpt.name AS sales_rep_name,
         st.salesname AS sales_name,
-        CAST(NULL AS STRING) AS cds_item_ind, -- Iteration 2 missing item field
 
         -- Dates
         st.createddatetime AS sales_created_date_time,

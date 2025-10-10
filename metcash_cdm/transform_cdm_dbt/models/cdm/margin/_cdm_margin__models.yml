@@ -127,7 +127,7 @@ models:
         data_type: bigint
       - name: sales_origin_id
         data_type: string
-      - name: banner_group_cd
+      - name: cust_group
         data_type: string
       - name: inter_company_order
         data_type: bigint
@@ -219,108 +219,6 @@ models:
         data_type: string
       - name: sales_name
         data_type: string
-      - name: cds_item_ind
-        data_type: string
-      - name: fulfillment_cd
-        data_type: string
-      - name: fulfillment_dsc
-        data_type: string
-      - name: base_case_rate
-        data_type: double
-      - name: broken_load_xmt
-        data_type: double
-      - name: claim_vendor_xmt
-        data_type: double
-      - name: standard_case_claim_qty
-        data_type: double
-      - name: funded_claim_xmt
-        data_type: double
-      - name: mpo_allowance_xmt
-        data_type: double
-      - name: claim_fee_xmt
-        data_type: double
-      - name: sco_allowance_xmt
-        data_type: double
-      - name: shorten_buy_income_xmt
-        data_type: double
-      - name: total_cost_xmt
-        data_type: double
-      - name: ullage_allowance_xmt
-        data_type: double
-      - name: unfunded_claim_xmt
-        data_type: double
-      - name: vendor_price_match_xmt
-        data_type: double
-      - name: standard_unit_claim_qty
-        data_type: double
-      - name: claimed_cogs_xmt
-        data_type: double
-      - name: price_override_amt
-        data_type: double
-      - name: price_override_cd
-        data_type: string
-      - name: hist_contract_bottler_flg
-        data_type: string
-      - name: return_deadline
-        data_type: timestamp
-      - name: markup_code
-        data_type: string
-      - name: actual_cost
-        data_type: double
-      - name: assignment_number
-        data_type: string
-      - name: associated_name
-        data_type: string
-      - name: associate_id
-        data_type: string
-      - name: broken_case_fee
-        data_type: double
-      - name: begin_location
-        data_type: string
-      - name: extended_actual_cost
-        data_type: double
-      - name: case_qty_allocated
-        data_type: double
-      - name: cds_material_description
-        data_type: string
-      - name: class_code
-        data_type: string
-      - name: class_type
-        data_type: string
-      - name: credit_code
-        data_type: string
-      - name: credit_code_description
-        data_type: string
-      - name: date_authorised
-        data_type: timestamp
-      - name: division
-        data_type: string
-      - name: end_location
-        data_type: string
-      - name: ext_bid_allowance_amt
-        data_type: double
-      - name: extended_amount
-        data_type: double
-      - name: consumer_units_per_tradeable_unit
-        data_type: double
-      - name: market_cost
-        data_type: double
-      - name: order_pricing_code
-        data_type: string
-      - name: original_ordered_qty
-        data_type: double
-      - name: pick_date
-        data_type: timestamp
-      - name: pickup_number
-        data_type: string
-      - name: pickup_request
-        data_type: string
-      - name: claim_return_status
-        data_type: string
-      - name: slot_location
-        data_type: string
-      - name: original_warehouse_site
-        data_type: string
       - name: promo_line_flag
         data_type: string
       - name: invoice_date
@@ -400,7 +298,7 @@ models:
         data_type: string
       - name: sales_origin_id
         data_type: string
-      - name: banner_group_cd
+      - name: cust_group
         data_type: string
       - name: inter_company_order
         data_type: bigint
@@ -490,8 +388,6 @@ models:
         data_type: string
       - name: sales_name
         data_type: string
-      - name: cds_item_ind
-        data_type: string
       - name: sales_created_date_time
         data_type: timestamp
       - name: sales_modified_date_time
@@ -541,7 +437,7 @@ models:
         data_type: string
       - name: sales_origin_id
         data_type: string
-      - name: banner_group_cd
+      - name: cust_group
         data_type: string
       - name: inter_company_order
         data_type: bigint
@@ -698,7 +594,7 @@ models:
         data_type: bigint
       - name: sales_origin_id
         data_type: string
-      - name: banner_group_cd
+      - name: cust_group
         data_type: string
       - name: inter_company_order
         data_type: bigint
