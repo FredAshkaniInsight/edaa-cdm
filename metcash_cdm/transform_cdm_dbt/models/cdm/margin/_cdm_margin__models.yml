@@ -438,8 +438,6 @@ models:
         tests:
           - not_null
           - unique
-      - name: pk_hash_sk
-        data_type: varchar(32)
       - name: date_sk
         data_type: bigint
       - name: location_sk

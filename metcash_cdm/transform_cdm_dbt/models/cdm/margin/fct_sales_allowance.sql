@@ -1,7 +1,6 @@
 {{
     config(
-        materialized='incremental',
-        incremental_strategy='append'
+        materialized='table'
     )
 }}
 
@@ -44,9 +43,8 @@ select
 
     NULL as ALLOWANCE_CD, -- ALW-011, mapping pending, iteration 2
     NULL as ALLOWANCE_DSC, -- ALW-012, mapping pending, iteration 2
-    NULL as ALLOWANCE_AMOUNT,
 
-    --metsaleslinepricecomponentdetail.value as CUSTOMER_ALLOWANCE_XMT, -- 10922
+    metsaleslinepricecomponentdetail.value as ALLOWANCE_AMOUNT, -- 10922
     metsaleslinepricecomponentdetail.vendorvalue as VENDOR_ALLOWANCE_AMOUNT, -- ALW-003
 
     cij.custgroup as INTERNAL_SALES_FLAG, -- ALW-013, cdl_Sales_Header.InternalSalesFlag, NEW-035 in "CDL Sales Order & Invoice.xlsx"
@@ -93,32 +91,32 @@ where
     salestable.metsalesordertype NOT IN ('CHARGE THROUGH','')
 )
 select 
-    PK_HASH_SK as pk_hash_sk,
-    DATE_SK as date_sk,
-    LOCATION_SK as location_sk,
-    CUSTOMER_SK as customer_sk,
-    VENDOR_SK as vendor_sk,
-    ITEM_SK as item_sk,
-    DATA_AREA_ID as data_area_id,
-    ORDER_NUM as order_num,
-    ORDER_NUMBER_LINE as order_number_line,
-    ALLOWANCE_TYPE_CODE as allowance_type_code,
-    COMPONENT_CODE as component_code,
-    INVENT_TRANS_ID as invent_trans_id,
-    DISCOUNT_CODE as discount_code,
-    DEAL_TYPE_CODE as deal_type_code,
-    INVOICE_ID as invoice_id,
-    ALLOWANCE_CD as allowance_cd,
-    ALLOWANCE_DSC as allowance_dsc,
-    ALLOWANCE_AMOUNT as allowance_amount,
-    --CUSTOMER_ALLOWANCE_XMT as customer_allowance_xmt,
-    VENDOR_ALLOWANCE_AMOUNT as vendor_allowance_amount,
-    INTERNAL_SALES_FLAG as internal_sales_flag,
-    SOURCE_SYSTEM as source_system,
-    COMPONENT_INVOICE_INDICATOR as component_invoice_indicator,
-    ALLOWANCE_OVERRIDE as allowance_override,
-    PRICE_COMPONENT_CODE as price_component_code,
-    INVOICE_VENDOR_FLAG as invoice_vendor_flag,
-    ALLOWANCE_PER_CASE as allowance_per_case,
-    ALLOWANCE_PER_CASE_PASSED as allowance_per_case_passed,
-    EXTENDED_ITEM_ALLOWANCE_AMOUNT as extended_item_allowance_amount
+    ic.PK_HASH_SK as pk_hash_sk,
+    ic.DATE_SK as date_sk,
+    ic.LOCATION_SK as location_sk,
+    ic.CUSTOMER_SK as customer_sk,
+    ic.VENDOR_SK as vendor_sk,
+    ic.ITEM_SK as item_sk,
+    ic.DATA_AREA_ID as data_area_id,
+    ic.ORDER_NUM as order_num,
+    ic.ORDER_NUMBER_LINE as order_number_line,
+    ic.ALLOWANCE_TYPE_CODE as allowance_type_code,
+    ic.COMPONENT_CODE as component_code,
+    ic.INVENT_TRANS_ID as invent_trans_id,
+    ic.DISCOUNT_CODE as discount_code,
+    ic.DEAL_TYPE_CODE as deal_type_code,
+    ic.INVOICE_ID as invoice_id,
+    ic.ALLOWANCE_CD as allowance_cd,
+    ic.ALLOWANCE_DSC as allowance_dsc,
+    ic.ALLOWANCE_AMOUNT as allowance_amount,
+    ic.VENDOR_ALLOWANCE_AMOUNT as vendor_allowance_amount,
+    ic.INTERNAL_SALES_FLAG as internal_sales_flag,
+    ic.SOURCE_SYSTEM as source_system,
+    ic.COMPONENT_INVOICE_INDICATOR as component_invoice_indicator,
+    ic.ALLOWANCE_OVERRIDE as allowance_override,
+    ic.PRICE_COMPONENT_CODE as price_component_code,
+    ic.INVOICE_VENDOR_FLAG as invoice_vendor_flag,
+    ic.ALLOWANCE_PER_CASE as allowance_per_case,
+    ic.ALLOWANCE_PER_CASE_PASSED as allowance_per_case_passed,
+    ic.EXTENDED_ITEM_ALLOWANCE_AMOUNT as extended_item_allowance_amount
+from cte_final ic
