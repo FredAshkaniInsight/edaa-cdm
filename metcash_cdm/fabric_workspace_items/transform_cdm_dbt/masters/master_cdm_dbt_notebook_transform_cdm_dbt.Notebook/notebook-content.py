@@ -90,7 +90,7 @@ import uuid
 # CELL ********************
 
 gv_lakehouse = 'lh_cdm_cmn'
-gv_log_lakehouse = 'Lakehouse'
+gv_log_lakehouse = 'config'
 
 # METADATA ********************
 
