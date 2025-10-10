@@ -182,7 +182,6 @@ CREATE TABLE IF NOT EXISTS lh_cdm_margin.fct_fees_line_d365 (
           charges_method STRING,
           document_status STRING,
           markup_category STRING,
-          component_code STRING,
           code_type_flag_master STRING,
           distribution_fee_type STRING,
           fee_rate STRING,
@@ -290,12 +289,12 @@ SELECT
          WHEN st.metcreditchecksalesorder = 0 THEN 'No'
     END                                         AS credit_ord_flg,
     'FEE'                                       AS fee_or_allowance_flag,
-    pfr.CodeTypeFlag                            AS code_type_flag,
-    pfr.RateCode                                AS rate_code,
-    pfr.RateCodeDescription                     AS rate_code_description,      
+    pfr.Code_Type_Flag                          AS code_type_flag,
+    pfr.Rate_Code                               AS rate_code,
+    pfr.Rate_Code_Description                   AS rate_code_description,      
     mt.value                                    AS fee_amount,
-    pfr.FeeCode                                 AS fee_code,
-    pfr.FeeCodeDescription                      AS fee_code_description,
+    pfr.Fee_Code                                AS fee_code,
+    pfr.Fee_Code_Description                    AS fee_code_description,
     cdl_i.item_type_cd                          AS item_type,
     st.custgroup                                AS customer_group_code,
     CASE WHEN mt.modulecategory = 0 THEN 'Heading'
@@ -327,26 +326,25 @@ SELECT
     gom_cm.localizedlabel                       AS charges_method,
     gom_ds.localizedlabel                       AS document_status,
     gom_mc.localizedlabel                       AS markup_category,
-    NULL                                        AS component_code, -- check this . Missing in new file upload
-    pfr.CodeTypeFlag_Master                     AS code_type_flag_master,
-    pfr.DistributionFeeType                     AS distribution_fee_type,
-    pfr.FeeRate                                 AS fee_rate,
-    pfr.IncludeinSalesFlag                      AS include_in_sales_flag,
-    pfr.IncludeinPriceFlag                      AS include_in_price_flag,
-    pfr.GrossNetWeightFlag                      AS gross_net_weight_flag,
-    pfr.GSTCode                                 AS gst_code,
-    pfr.PriceMatchFeeFlag                       AS price_match_fee_flag,
-    pfr.ExcludeFromMinDelFeeCalc                AS exclude_from_min_del_fee_calc,
-    pfr.VariableRateFlag                        AS variable_rate_flag,
-    pfr.FeeRatableFlag                          AS fee_ratable_flag,
-    pfr.FeeTaxableFlag                          AS fee_taxable_flag,
-    pfr.CodeTypeFlagDescription                 AS code_type_flag_description,
+    pfr.Code_Type_Flag_Master                   AS code_type_flag_master,
+    pfr.Distribution_Fee_Type                   AS distribution_fee_type,
+    pfr.Fee_Rate                                AS fee_rate,
+    pfr.Include_in_Sales_Flag                   AS include_in_sales_flag,
+    pfr.Include_in_Price_Flag                   AS include_in_price_flag,
+    pfr.Gross_Net_Weight_Flag                   AS gross_net_weight_flag,
+    pfr.GST_Code                                AS gst_code,
+    pfr.Price_Match_Fee_Flag                    AS price_match_fee_flag,
+    pfr.Exclude_From_Min_Del_Fee_Calc           AS exclude_from_min_del_fee_calc,
+    pfr.Variable_Rate_Flag                      AS variable_rate_flag,
+    pfr.Fee_Ratable_Flag                        AS fee_ratable_flag,
+    pfr.Fee_Taxable_Flag                        AS fee_taxable_flag,
+    pfr.Code_Type_Flag_Description              AS code_type_flag_description,
     mt.createddatetime                          AS created_dt,
     mt.createdby                                AS created_by,
     GREATEST(
          COALESCE(st.sinkmodifiedon, TIMESTAMP('1900-01-01')),
          COALESCE(sl.sinkmodifiedon, TIMESTAMP('1900-01-01'))
-        )                                       AS sink_modified_on
+        )                                        AS sink_modified_on
 FROM salestable_cte st
 LEFT JOIN salesline_cte sl
        ON st.salesid = sl.salesid
@@ -365,9 +363,9 @@ LEFT JOIN metsaleslinepricecomponent_cte mslpc
        ON sl.inventtransid = mslpc.inventtransid
       AND sl.dataareaid = mslpc.dataareaid
 LEFT JOIN pe_fee_ref_cte pfr
-       ON st.inventlocationid = pfr.LocationId
-      AND mslpc.pricecoderef = pfr.RateCode
-      AND mslpc.feecode = pfr.FeeCode
+       ON st.inventlocationid = pfr.Location_ID
+      AND mslpc.pricecoderef = pfr.Rate_Code
+      AND mslpc.feecode = pfr.Fee_Code
 LEFT JOIN globaloptionsetmetadata_cte gom_cm
        ON gom_cm.entityname = 'markuptrans'
       AND gom_cm.optionsetname = 'metchargesmethod'
@@ -422,8 +420,8 @@ for s in sql.split(';\n'):
 
 
 sql = '''
-    insert into table lh_cdm_margin.fct_fees_line_d365 (date_sk, location_sk, customer_sk, vendor_sk, item_sk, data_area_id, sales_id, sales_line_number, invoice_id, invoice_line_number, credit_ord_flg, fee_or_allowance_flag, code_type_flag, rate_code, rate_code_description, fee_amount, fee_code, fee_code_description, item_type, customer_group_code, module_category, order_type, markup_code, fee_line_num, markup_text, tax_amount, tax_group, item_tax_group, original_charge, original_value, charges_value, is_advanced_line_prorated, auto_charge, broker_contract_fee, is_overridden_line, override_flag, charges_method, document_status, markup_category, component_code, code_type_flag_master, distribution_fee_type, fee_rate, include_in_sales_flag, include_in_price_flag, gross_net_weight_flag, gst_code, price_match_fee_flag, exclude_from_min_del_fee_calc, variable_rate_flag, fee_ratable_flag, fee_taxable_flag, code_type_flag_description, created_dt, created_by, sink_modified_on)
-    select date_sk, location_sk, customer_sk, vendor_sk, item_sk, data_area_id, sales_id, sales_line_number, invoice_id, invoice_line_number, credit_ord_flg, fee_or_allowance_flag, code_type_flag, rate_code, rate_code_description, fee_amount, fee_code, fee_code_description, item_type, customer_group_code, module_category, order_type, markup_code, fee_line_num, markup_text, tax_amount, tax_group, item_tax_group, original_charge, original_value, charges_value, is_advanced_line_prorated, auto_charge, broker_contract_fee, is_overridden_line, override_flag, charges_method, document_status, markup_category, component_code, code_type_flag_master, distribution_fee_type, fee_rate, include_in_sales_flag, include_in_price_flag, gross_net_weight_flag, gst_code, price_match_fee_flag, exclude_from_min_del_fee_calc, variable_rate_flag, fee_ratable_flag, fee_taxable_flag, code_type_flag_description, created_dt, created_by, sink_modified_on from fct_fees_line_d365__dbt_tmp'''
+    insert into table lh_cdm_margin.fct_fees_line_d365 (date_sk, location_sk, customer_sk, vendor_sk, item_sk, data_area_id, sales_id, sales_line_number, invoice_id, invoice_line_number, credit_ord_flg, fee_or_allowance_flag, code_type_flag, rate_code, rate_code_description, fee_amount, fee_code, fee_code_description, item_type, customer_group_code, module_category, order_type, markup_code, fee_line_num, markup_text, tax_amount, tax_group, item_tax_group, original_charge, original_value, charges_value, is_advanced_line_prorated, auto_charge, broker_contract_fee, is_overridden_line, override_flag, charges_method, document_status, markup_category, code_type_flag_master, distribution_fee_type, fee_rate, include_in_sales_flag, include_in_price_flag, gross_net_weight_flag, gst_code, price_match_fee_flag, exclude_from_min_del_fee_calc, variable_rate_flag, fee_ratable_flag, fee_taxable_flag, code_type_flag_description, created_dt, created_by, sink_modified_on)
+    select date_sk, location_sk, customer_sk, vendor_sk, item_sk, data_area_id, sales_id, sales_line_number, invoice_id, invoice_line_number, credit_ord_flg, fee_or_allowance_flag, code_type_flag, rate_code, rate_code_description, fee_amount, fee_code, fee_code_description, item_type, customer_group_code, module_category, order_type, markup_code, fee_line_num, markup_text, tax_amount, tax_group, item_tax_group, original_charge, original_value, charges_value, is_advanced_line_prorated, auto_charge, broker_contract_fee, is_overridden_line, override_flag, charges_method, document_status, markup_category, code_type_flag_master, distribution_fee_type, fee_rate, include_in_sales_flag, include_in_price_flag, gross_net_weight_flag, gst_code, price_match_fee_flag, exclude_from_min_del_fee_calc, variable_rate_flag, fee_ratable_flag, fee_taxable_flag, code_type_flag_description, created_dt, created_by, sink_modified_on from fct_fees_line_d365__dbt_tmp'''
 
 for s in sql.split(';\n'):
     spark.sql(s)
@@ -512,7 +510,6 @@ mssparkutils.notebook.exit("value string")
 # MAGIC           charges_method STRING,
 # MAGIC           document_status STRING,
 # MAGIC           markup_category STRING,
-# MAGIC           component_code STRING,
 # MAGIC           code_type_flag_master STRING,
 # MAGIC           distribution_fee_type STRING,
 # MAGIC           fee_rate STRING,
@@ -615,12 +612,12 @@ mssparkutils.notebook.exit("value string")
 # MAGIC          WHEN st.metcreditchecksalesorder = 0 THEN 'No'
 # MAGIC     END                                         AS credit_ord_flg,
 # MAGIC     'FEE'                                       AS fee_or_allowance_flag,
-# MAGIC     pfr.CodeTypeFlag                            AS code_type_flag,
-# MAGIC     pfr.RateCode                                AS rate_code,
-# MAGIC     pfr.RateCodeDescription                     AS rate_code_description,      
+# MAGIC     pfr.Code_Type_Flag                          AS code_type_flag,
+# MAGIC     pfr.Rate_Code                               AS rate_code,
+# MAGIC     pfr.Rate_Code_Description                   AS rate_code_description,      
 # MAGIC     mt.value                                    AS fee_amount,
-# MAGIC     pfr.FeeCode                                 AS fee_code,
-# MAGIC     pfr.FeeCodeDescription                      AS fee_code_description,
+# MAGIC     pfr.Fee_Code                                AS fee_code,
+# MAGIC     pfr.Fee_Code_Description                    AS fee_code_description,
 # MAGIC     cdl_i.item_type_cd                          AS item_type,
 # MAGIC     st.custgroup                                AS customer_group_code,
 # MAGIC     CASE WHEN mt.modulecategory = 0 THEN 'Heading'
@@ -652,26 +649,25 @@ mssparkutils.notebook.exit("value string")
 # MAGIC     gom_cm.localizedlabel                       AS charges_method,
 # MAGIC     gom_ds.localizedlabel                       AS document_status,
 # MAGIC     gom_mc.localizedlabel                       AS markup_category,
-# MAGIC     NULL                                        AS component_code, -- check this . Missing in new file upload
-# MAGIC     pfr.CodeTypeFlag_Master                     AS code_type_flag_master,
-# MAGIC     pfr.DistributionFeeType                     AS distribution_fee_type,
-# MAGIC     pfr.FeeRate                                 AS fee_rate,
-# MAGIC     pfr.IncludeinSalesFlag                      AS include_in_sales_flag,
-# MAGIC     pfr.IncludeinPriceFlag                      AS include_in_price_flag,
-# MAGIC     pfr.GrossNetWeightFlag                      AS gross_net_weight_flag,
-# MAGIC     pfr.GSTCode                                 AS gst_code,
-# MAGIC     pfr.PriceMatchFeeFlag                       AS price_match_fee_flag,
-# MAGIC     pfr.ExcludeFromMinDelFeeCalc                AS exclude_from_min_del_fee_calc,
-# MAGIC     pfr.VariableRateFlag                        AS variable_rate_flag,
-# MAGIC     pfr.FeeRatableFlag                          AS fee_ratable_flag,
-# MAGIC     pfr.FeeTaxableFlag                          AS fee_taxable_flag,
-# MAGIC     pfr.CodeTypeFlagDescription                 AS code_type_flag_description,
+# MAGIC     pfr.Code_Type_Flag_Master                   AS code_type_flag_master,
+# MAGIC     pfr.Distribution_Fee_Type                   AS distribution_fee_type,
+# MAGIC     pfr.Fee_Rate                                AS fee_rate,
+# MAGIC     pfr.Include_in_Sales_Flag                   AS include_in_sales_flag,
+# MAGIC     pfr.Include_in_Price_Flag                   AS include_in_price_flag,
+# MAGIC     pfr.Gross_Net_Weight_Flag                   AS gross_net_weight_flag,
+# MAGIC     pfr.GST_Code                                AS gst_code,
+# MAGIC     pfr.Price_Match_Fee_Flag                    AS price_match_fee_flag,
+# MAGIC     pfr.Exclude_From_Min_Del_Fee_Calc           AS exclude_from_min_del_fee_calc,
+# MAGIC     pfr.Variable_Rate_Flag                      AS variable_rate_flag,
+# MAGIC     pfr.Fee_Ratable_Flag                        AS fee_ratable_flag,
+# MAGIC     pfr.Fee_Taxable_Flag                        AS fee_taxable_flag,
+# MAGIC     pfr.Code_Type_Flag_Description              AS code_type_flag_description,
 # MAGIC     mt.createddatetime                          AS created_dt,
 # MAGIC     mt.createdby                                AS created_by,
 # MAGIC     GREATEST(
 # MAGIC          COALESCE(st.sinkmodifiedon, TIMESTAMP('1900-01-01')),
 # MAGIC          COALESCE(sl.sinkmodifiedon, TIMESTAMP('1900-01-01'))
-# MAGIC         )                                       AS sink_modified_on
+# MAGIC         )                                        AS sink_modified_on
 # MAGIC FROM salestable_cte st
 # MAGIC LEFT JOIN salesline_cte sl
 # MAGIC        ON st.salesid = sl.salesid
@@ -690,9 +686,9 @@ mssparkutils.notebook.exit("value string")
 # MAGIC        ON sl.inventtransid = mslpc.inventtransid
 # MAGIC       AND sl.dataareaid = mslpc.dataareaid
 # MAGIC LEFT JOIN pe_fee_ref_cte pfr
-# MAGIC        ON st.inventlocationid = pfr.LocationId
-# MAGIC       AND mslpc.pricecoderef = pfr.RateCode
-# MAGIC       AND mslpc.feecode = pfr.FeeCode
+# MAGIC        ON st.inventlocationid = pfr.Location_ID
+# MAGIC       AND mslpc.pricecoderef = pfr.Rate_Code
+# MAGIC       AND mslpc.feecode = pfr.Fee_Code
 # MAGIC LEFT JOIN globaloptionsetmetadata_cte gom_cm
 # MAGIC        ON gom_cm.entityname = 'markuptrans'
 # MAGIC       AND gom_cm.optionsetname = 'metchargesmethod'
@@ -742,8 +738,8 @@ mssparkutils.notebook.exit("value string")
 # CELL ********************
 
 # MAGIC %%sql
-# MAGIC     insert into table lh_cdm_margin.fct_fees_line_d365 (date_sk, location_sk, customer_sk, vendor_sk, item_sk, data_area_id, sales_id, sales_line_number, invoice_id, invoice_line_number, credit_ord_flg, fee_or_allowance_flag, code_type_flag, rate_code, rate_code_description, fee_amount, fee_code, fee_code_description, item_type, customer_group_code, module_category, order_type, markup_code, fee_line_num, markup_text, tax_amount, tax_group, item_tax_group, original_charge, original_value, charges_value, is_advanced_line_prorated, auto_charge, broker_contract_fee, is_overridden_line, override_flag, charges_method, document_status, markup_category, component_code, code_type_flag_master, distribution_fee_type, fee_rate, include_in_sales_flag, include_in_price_flag, gross_net_weight_flag, gst_code, price_match_fee_flag, exclude_from_min_del_fee_calc, variable_rate_flag, fee_ratable_flag, fee_taxable_flag, code_type_flag_description, created_dt, created_by, sink_modified_on)
-# MAGIC     select date_sk, location_sk, customer_sk, vendor_sk, item_sk, data_area_id, sales_id, sales_line_number, invoice_id, invoice_line_number, credit_ord_flg, fee_or_allowance_flag, code_type_flag, rate_code, rate_code_description, fee_amount, fee_code, fee_code_description, item_type, customer_group_code, module_category, order_type, markup_code, fee_line_num, markup_text, tax_amount, tax_group, item_tax_group, original_charge, original_value, charges_value, is_advanced_line_prorated, auto_charge, broker_contract_fee, is_overridden_line, override_flag, charges_method, document_status, markup_category, component_code, code_type_flag_master, distribution_fee_type, fee_rate, include_in_sales_flag, include_in_price_flag, gross_net_weight_flag, gst_code, price_match_fee_flag, exclude_from_min_del_fee_calc, variable_rate_flag, fee_ratable_flag, fee_taxable_flag, code_type_flag_description, created_dt, created_by, sink_modified_on from fct_fees_line_d365__dbt_tmp
+# MAGIC     insert into table lh_cdm_margin.fct_fees_line_d365 (date_sk, location_sk, customer_sk, vendor_sk, item_sk, data_area_id, sales_id, sales_line_number, invoice_id, invoice_line_number, credit_ord_flg, fee_or_allowance_flag, code_type_flag, rate_code, rate_code_description, fee_amount, fee_code, fee_code_description, item_type, customer_group_code, module_category, order_type, markup_code, fee_line_num, markup_text, tax_amount, tax_group, item_tax_group, original_charge, original_value, charges_value, is_advanced_line_prorated, auto_charge, broker_contract_fee, is_overridden_line, override_flag, charges_method, document_status, markup_category, code_type_flag_master, distribution_fee_type, fee_rate, include_in_sales_flag, include_in_price_flag, gross_net_weight_flag, gst_code, price_match_fee_flag, exclude_from_min_del_fee_calc, variable_rate_flag, fee_ratable_flag, fee_taxable_flag, code_type_flag_description, created_dt, created_by, sink_modified_on)
+# MAGIC     select date_sk, location_sk, customer_sk, vendor_sk, item_sk, data_area_id, sales_id, sales_line_number, invoice_id, invoice_line_number, credit_ord_flg, fee_or_allowance_flag, code_type_flag, rate_code, rate_code_description, fee_amount, fee_code, fee_code_description, item_type, customer_group_code, module_category, order_type, markup_code, fee_line_num, markup_text, tax_amount, tax_group, item_tax_group, original_charge, original_value, charges_value, is_advanced_line_prorated, auto_charge, broker_contract_fee, is_overridden_line, override_flag, charges_method, document_status, markup_category, code_type_flag_master, distribution_fee_type, fee_rate, include_in_sales_flag, include_in_price_flag, gross_net_weight_flag, gst_code, price_match_fee_flag, exclude_from_min_del_fee_calc, variable_rate_flag, fee_ratable_flag, fee_taxable_flag, code_type_flag_description, created_dt, created_by, sink_modified_on from fct_fees_line_d365__dbt_tmp
 
 # METADATA ********************
 

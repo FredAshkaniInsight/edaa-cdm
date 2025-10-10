@@ -125,7 +125,7 @@ SELECT
     pfr.Price_Match_Fee_Flag                    AS price_match_fee_flag,
     pfr.Exclude_From_Min_Del_Fee_Calc           AS exclude_from_min_del_fee_calc,
     pfr.Variable_Rate_Flag                      AS variable_rate_flag,
-    pfr.Fee_Retable_Flag                        AS fee_ratable_flag,
+    pfr.Fee_Ratable_Flag                        AS fee_ratable_flag,
     pfr.Fee_Taxable_Flag                        AS fee_taxable_flag,
     pfr.Code_Type_Flag_Description              AS code_type_flag_description,
     mt.createddatetime                          AS created_dt,
