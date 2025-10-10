@@ -120,3 +120,5 @@ sources:
       - name: taxtrans
       - name: inventsum
       - name: gupitembaseprice
+      - name: metsaleslinepricecomponent
+      - name: GlobalOptionsetMetadata

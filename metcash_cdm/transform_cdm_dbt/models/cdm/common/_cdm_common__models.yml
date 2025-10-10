@@ -3772,7 +3772,7 @@ models:
     - name: payment_days
       data_type: STRING
 
-  - name: pe_report_k49
+  - name: ref_product_grade
     columns:
     - name: src_file_name
       data_type: STRING
