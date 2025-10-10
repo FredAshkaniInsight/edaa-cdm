@@ -78,17 +78,14 @@ SELECT
          WHEN st.metcreditchecksalesorder = 0 THEN 'No'
     END                                         AS credit_ord_flg,
     'FEE'                                       AS fee_or_allowance_flag,
-    pfr.code_type_flag                          AS code_type_flag,
-    pfr.rate_code                               AS rate_code,
-    pfr.rate_code_description                   AS rate_code_description,      
-    NULL                                        AS dist_fee_incl,  --Iteration 2
+    pfr.Code_Type_Flag                          AS code_type_flag,
+    pfr.Rate_Code                               AS rate_code,
+    pfr.Rate_Code_Description                   AS rate_code_description,      
     mt.value                                    AS fee_amount,
-    pfr.fee_code                                AS fee_code,
-    pfr.fee_code_description                    AS fee_code_description,
+    pfr.Fee_Code                                AS fee_code,
+    pfr.Fee_Code_Description                    AS fee_code_description,
     cdl_i.item_type_cd                          AS item_type,
     st.custgroup                                AS customer_group_code,
-    NULL                                        AS account_num,    --Iteration 2
-    NULL                                        AS claim_ind,      --Iteration 2
     CASE WHEN mt.modulecategory = 0 THEN 'Heading'
          WHEN mt.modulecategory = 1 THEN 'Line'
     END                                         AS module_category,
@@ -118,29 +115,25 @@ SELECT
     gom_cm.localizedlabel                       AS charges_method,
     gom_ds.localizedlabel                       AS document_status,
     gom_mc.localizedlabel                       AS markup_category,
-    NULL                                        AS calculated_value,   --Iteration 2
-    pfr.location_id                             AS location_id,
-    pfr.component_code                          AS component_code,
-    pfr.code_type_flag_master                   AS code_type_flag_master,
-    pfr.distribution_fee_type                   AS distribution_fee_type,
-    pfr.fee_rate                                AS fee_rate,
-    pfr.include_in_sales_flag                   AS include_in_sales_flag,
-    pfr.include_in_price_flag                   AS include_in_price_flag,
-    pfr.gross_net_weight_flag                   AS gross_net_weight_flag,
-    pfr.gst_code                                AS gst_code,
-    pfr.price_match_fee_flag                    AS price_match_fee_flag,
-    pfr.exclude_from_min_del_fee_calc           AS exclude_from_min_del_fee_calc,
-    pfr.variable_rate_flag                      AS variable_rate_flag,
-    pfr.fee_ratable_flag                        AS fee_ratable_flag,
-    pfr.fee_taxable_flag                        AS fee_taxable_flag,
-    pfr.code_type_flag_description              AS code_type_flag_description,
+    pfr.Code_Type_Flag_Master                   AS code_type_flag_master,
+    pfr.Distribution_Fee_Type                   AS distribution_fee_type,
+    pfr.Fee_Rate                                AS fee_rate,
+    pfr.Include_in_Sales_Flag                   AS include_in_sales_flag,
+    pfr.Include_in_Price_Flag                   AS include_in_price_flag,
+    pfr.Gross_Net_Weight_Flag                   AS gross_net_weight_flag,
+    pfr.GST_Code                                AS gst_code,
+    pfr.Price_Match_Fee_Flag                    AS price_match_fee_flag,
+    pfr.Exclude_From_Min_Del_Fee_Calc           AS exclude_from_min_del_fee_calc,
+    pfr.Variable_Rate_Flag                      AS variable_rate_flag,
+    pfr.Fee_Retable_Flag                        AS fee_ratable_flag,
+    pfr.Fee_Taxable_Flag                        AS fee_taxable_flag,
+    pfr.Code_Type_Flag_Description              AS code_type_flag_description,
+    mt.createddatetime                          AS created_dt,
+    mt.createdby                                AS created_by,
     GREATEST(
          COALESCE(st.sinkmodifiedon, TIMESTAMP('1900-01-01')),
          COALESCE(sl.sinkmodifiedon, TIMESTAMP('1900-01-01'))
-        )                                       AS sink_modified_on,
-    mt.createddatetime                          AS created_dt,
-    mt.createdby                                AS created_by,
-    {{ var('source_system_cd_d365') }}          AS source_system_cd
+        )                                        AS sink_modified_on
 FROM salestable_cte st
 LEFT JOIN salesline_cte sl
        ON st.salesid = sl.salesid
@@ -152,16 +145,16 @@ LEFT JOIN custinvoicetrans_cte cit
        ON cit.inventtransid = sl.inventtransid
       AND cit.dataareaid = sl.dataareaid
 LEFT JOIN markuptrans_cte mt
-       ON mt.tableid = sl.tableid
-      AND mt.recid = sl.recid
+       ON mt.transtableid = sl.tableid
+      AND mt.transrecid = sl.recid
       AND mt.linenum IS NOT NULL
 LEFT JOIN metsaleslinepricecomponent_cte mslpc
        ON sl.inventtransid = mslpc.inventtransid
       AND sl.dataareaid = mslpc.dataareaid
 LEFT JOIN pe_fee_ref_cte pfr
-       ON st.inventlocationid = pfr.location_id
-      AND mslpc.pricecoderef = pfr.rate_code
-      AND mslpc.feecode = pfr.fee_code
+       ON st.inventlocationid = pfr.Location_ID
+      AND mslpc.pricecoderef = pfr.Rate_Code
+      AND mslpc.feecode = pfr.Fee_Code
 LEFT JOIN globaloptionsetmetadata_cte gom_cm
        ON gom_cm.entityname = 'markuptrans'
       AND gom_cm.optionsetname = 'metchargesmethod'

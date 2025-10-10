@@ -48,11 +48,8 @@ SELECT
          WHEN st.metcreditchecksalesorder = 0 THEN 'No'
     END                                         AS credit_ord_flg,
     'FEE'                                       AS fee_or_allowance_flag,   
-    NULL                                        AS dist_fee_incl,  --Iteration 2
     mt.value                                    AS fee_amount,
     st.custgroup                                AS customer_group_code,
-    NULL                                        AS account_num,    --Iteration 2
-    NULL                                        AS claim_ind,      --Iteration 2
     CASE WHEN mt.modulecategory = 0 THEN 'Heading'
          WHEN mt.modulecategory = 1 THEN 'Line'
     END                                         AS module_category,
@@ -82,18 +79,16 @@ SELECT
     gom_cm.localizedlabel                       AS charges_method,
     gom_ds.localizedlabel                       AS document_status,
     gom_mc.localizedlabel                       AS markup_category,
-    NULL                                        AS calculated_value,   --Iteration 2
-    COALESCE(st.sinkmodifiedon, TIMESTAMP('1900-01-01'))   AS sink_modified_on,
     mt.createddatetime                          AS created_dt,
     mt.createdby                                AS created_by,
-    {{ var('source_system_cd_d365') }}          AS source_system_cd
+    COALESCE(st.sinkmodifiedon, TIMESTAMP('1900-01-01'))   AS sink_modified_on
 FROM salestable_cte st
 LEFT JOIN custinvoicejour_cte cij
        ON cij.salesid = st.salesid
       AND cij.dataareaid = st.dataareaid
 LEFT JOIN markuptrans_cte mt
-       ON mt.tableid = sl.tableid
-      AND mt.recid = sl.recid
+       ON mt.transtableid = st.tableid
+      AND mt.transrecid = st.recid
       AND mt.linenum IS NOT NULL
 LEFT JOIN globaloptionsetmetadata_cte gom_cm
        ON gom_cm.entityname = 'markuptrans'
