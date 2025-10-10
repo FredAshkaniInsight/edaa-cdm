@@ -108,24 +108,18 @@ final AS (
         -- Keys
         st.dataareaid AS data_area_id,
         st.salesid AS sales_id,
-        sl.linenum AS order_line_number,
+        sl.linenum AS order_number_line,
         sl.inventtransid AS invent_trans_id,
 
         -- Order Fields
         st.salesoriginid AS sales_origin_id,
-        st.custgroup AS cust_group,
         st.intercompanyorder AS inter_company_order,
         st.currencycode AS currency_code,
         COALESCE(gom_orderprocessingstatus.LocalizedLabel, 'Unknown') AS order_processing_status,
-        mst.orderprocessingstatus AS order_processing_status_code,
         COALESCE(gom_salesstatus.LocalizedLabel, 'Unknown') AS sales_status,
-        st.salesstatus AS sales_status_code,
         st.custaccount AS cust_account,
         st.customerref AS customer_ref,
-        st.deliverypostaladdress AS customer_delivery_address,
-        st.contactpersonid AS contact_person_id,
         st.invoiceaccount AS invoice_account,
-        sl.itemid AS item_id,
         sl.salescategory AS category_code,
         sl.salesunit AS sales_unit,
         CASE WHEN msl.substitutioncode = 0 THEN 'N'
@@ -137,7 +131,7 @@ final AS (
         END AS is_bonus_item,
         CASE WHEN sl.metbrokencaseforclaims = 0 THEN 'N'
              ELSE 'Y'
-        END AS broken_case_flg,
+        END AS broken_case_flag,
         sl.qtyordered AS qty_ordered,
         sl.salesqty AS sold_units_sales_order,
         CASE WHEN sl.pdscwqty = 0 THEN sl.salesqty
@@ -160,17 +154,9 @@ final AS (
         st.metroute AS met_route,
         st.metroutestopnum AS met_route_stop,
         msl.transferordernumber AS transfer_order_number,
-        st.inventlocationid AS invent_location_id,
-        st.inventsiteid AS invent_site_id,
-        idm.inventstatusid AS invent_status_id,
-        idm.wmslocationid AS original_location_id,
-        st.mcrorderstopped AS do_not_process_flg,
         st.metcreditchecksalesorder AS met_credit_check_sales_order,
         st.metsalesordertype AS met_sales_order_type,
         mst.eventid AS event_id,
-        st.tamdeductionid AS deduction_id,
-        sl.sourcingvendaccount AS buy_from_vend_id,
-        msl.purchasewmsfactor AS purchase_wms_factor,
         hw.personnelnumber AS sales_responsible_id,
         dpt.name AS sales_rep_name,
         st.salesname AS sales_name,

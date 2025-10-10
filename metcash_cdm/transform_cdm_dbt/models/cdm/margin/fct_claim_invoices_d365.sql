@@ -162,7 +162,7 @@ final AS (
         END AS item_substitute_flag,
         CASE WHEN sl.metbrokencaseforclaims = 0 THEN 'N'
              ELSE 'Y'
-        END AS broken_case_flg,
+        END AS broken_case_flag,
         sl.qtyordered AS qty_ordered,
         sl.salesqty AS sales_qty,
         CASE WHEN sl.pdscwqty = 0 THEN sl.salesqty

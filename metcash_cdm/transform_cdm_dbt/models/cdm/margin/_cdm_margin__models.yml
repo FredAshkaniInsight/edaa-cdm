@@ -159,7 +159,7 @@ models:
         data_type: string
       - name: item_substitute_flag
         data_type: string
-      - name: broken_case_flg
+      - name: broken_case_flag
         data_type: string
       - name: qty_ordered
         data_type: decimal(38,6)
@@ -330,7 +330,7 @@ models:
         data_type: string
       - name: item_substitute_flag
         data_type: string
-      - name: broken_case_flg
+      - name: broken_case_flag
         data_type: string
       - name: qty_ordered
         data_type: decimal(38,6)
@@ -431,13 +431,11 @@ models:
         data_type: string
       - name: sales_id
         data_type: string
-      - name: order_line_number
+      - name: order_number_line
         data_type: decimal(38,16)
       - name: invent_trans_id
         data_type: string
       - name: sales_origin_id
-        data_type: string
-      - name: cust_group
         data_type: string
       - name: inter_company_order
         data_type: bigint
@@ -445,23 +443,13 @@ models:
         data_type: string
       - name: order_processing_status
         data_type: string
-      - name: order_processing_status_code
-        data_type: bigint
       - name: sales_status
         data_type: string
-      - name: sales_status_code
-        data_type: bigint
       - name: cust_account
         data_type: string
       - name: customer_ref
         data_type: string
-      - name: customer_delivery_address
-        data_type: bigint
-      - name: contact_person_id
-        data_type: string
       - name: invoice_account
-        data_type: string
-      - name: item_id
         data_type: string
       - name: category_code
         data_type: bigint
@@ -473,7 +461,7 @@ models:
         data_type: bigint
       - name: is_bonus_item
         data_type: string
-      - name: broken_case_flg
+      - name: broken_case_flag
         data_type: string
       - name: qty_ordered
         data_type: decimal(38,6)
@@ -499,28 +487,12 @@ models:
         data_type: bigint
       - name: transfer_order_number
         data_type: string
-      - name: invent_location_id
-        data_type: string
-      - name: invent_site_id
-        data_type: string
-      - name: invent_status_id
-        data_type: string
-      - name: original_location_id
-        data_type: string
-      - name: do_not_process_flg
-        data_type: bigint
       - name: met_credit_check_sales_order
         data_type: bigint
       - name: met_sales_order_type
         data_type: string
       - name: event_id
         data_type: string
-      - name: deduction_id
-        data_type: string
-      - name: buy_from_vend_id
-        data_type: string
-      - name: purchase_wms_factor
-        data_type: decimal(38,6)
       - name: sales_responsible_id
         data_type: string
       - name: sales_rep_name
@@ -578,7 +550,7 @@ models:
         data_type: string
       - name: sales_id
         data_type: string
-      - name: order_line_number
+      - name: order_number_line
         data_type: decimal(38,16)
       - name: invent_trans_id
         data_type: string
@@ -588,13 +560,9 @@ models:
         data_type: decimal(38,16)
       - name: invoice_line_sequence_num
         data_type: bigint
-      - name: sales_type
-        data_type: string
-      - name: sales_type_code
-        data_type: bigint
+      - name: qty_shipped
+        data_type: decimal(38,6)
       - name: sales_origin_id
-        data_type: string
-      - name: cust_group
         data_type: string
       - name: inter_company_order
         data_type: bigint
@@ -602,25 +570,15 @@ models:
         data_type: string
       - name: order_processing_status
         data_type: string
-      - name: order_processing_status_code
-        data_type: bigint
       - name: sales_status
         data_type: string
-      - name: sales_status_code
-        data_type: bigint
       - name: cust_account
         data_type: string
       - name: customer_ref
         data_type: string
       - name: customer_po_ref
         data_type: string
-      - name: customer_delivery_address
-        data_type: bigint
-      - name: contact_person_id
-        data_type: string
       - name: invoice_account
-        data_type: string
-      - name: item_id
         data_type: string
       - name: category_code
         data_type: bigint
@@ -632,7 +590,7 @@ models:
         data_type: bigint
       - name: is_bonus_item
         data_type: string
-      - name: broken_case_flg
+      - name: broken_case_flag
         data_type: string
       - name: qty_ordered
         data_type: decimal(38,6)
@@ -658,28 +616,12 @@ models:
         data_type: bigint
       - name: transfer_order_number
         data_type: string
-      - name: invent_location_id
-        data_type: string
-      - name: invent_site_id
-        data_type: string
-      - name: invent_status_id
-        data_type: string
-      - name: original_location_id
-        data_type: string
-      - name: do_not_process_flg
-        data_type: bigint
       - name: met_credit_check_sales_order
         data_type: bigint
       - name: met_sales_order_type
         data_type: string
       - name: event_id
         data_type: string
-      - name: deduction_id
-        data_type: string
-      - name: buy_from_vend_id
-        data_type: string
-      - name: purchase_wms_factor
-        data_type: decimal(38,6)
       - name: sales_responsible_id
         data_type: string
       - name: sales_rep_name
