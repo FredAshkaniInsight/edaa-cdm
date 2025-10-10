@@ -172,11 +172,11 @@ CREATE TABLE IF NOT EXISTS lh_cdm_exreg.fct_excise_register_trans (
           duty_development_rate decimal(38,6),
           statistical_code varchar(8000),
           tarrif_item_code varchar(8000),
-          custom_excise bigint,
+          custom_excise char(1),
           nat_3040 bigint,
           alcohol_strength decimal(38,6),
           duty_lal decimal(38,6),
-          beer_allowance bigint,
+          beer_allowance varchar(10),
           item_name varchar(8000),
           qty_ordered decimal(38,6),
           qty_received decimal(38,6),
@@ -347,7 +347,6 @@ dim_customer AS (
 dim_date AS (
     SELECT *
     FROM lh_cdm_cmn.dim_date
-    WHERE active_flag = 'Y'
 ),
 final AS (
     SELECT
@@ -404,16 +403,16 @@ final AS (
         st.CustAccount                  AS customer_number,
         it.CreatedDateTime              AS creation_date,
         it.CreatedBy                    AS user_id,
+        -- Platform fields
         LEAST(
         COALESCE(meit.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(mere.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(mesds.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(mit.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(mdcoo.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(mticb.vspj_sinkmodifiedon, TIMESTAMP('1900-01-01')),
+        COALESCE(mticb.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(mtic.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(erpt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(vpst.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(miios.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(invd.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(rit.sinkmodifiedon, TIMESTAMP('1900-01-01')),
@@ -685,11 +684,11 @@ mssparkutils.notebook.exit("value string")
 # MAGIC           duty_development_rate decimal(38,6),
 # MAGIC           statistical_code varchar(8000),
 # MAGIC           tarrif_item_code varchar(8000),
-# MAGIC           custom_excise bigint,
+# MAGIC           custom_excise char(1),
 # MAGIC           nat_3040 bigint,
 # MAGIC           alcohol_strength decimal(38,6),
 # MAGIC           duty_lal decimal(38,6),
-# MAGIC           beer_allowance bigint,
+# MAGIC           beer_allowance varchar(10),
 # MAGIC           item_name varchar(8000),
 # MAGIC           qty_ordered decimal(38,6),
 # MAGIC           qty_received decimal(38,6),
@@ -855,7 +854,6 @@ mssparkutils.notebook.exit("value string")
 # MAGIC dim_date AS (
 # MAGIC     SELECT *
 # MAGIC     FROM lh_cdm_cmn.dim_date
-# MAGIC     WHERE active_flag = 'Y'
 # MAGIC ),
 # MAGIC final AS (
 # MAGIC     SELECT
@@ -912,16 +910,16 @@ mssparkutils.notebook.exit("value string")
 # MAGIC         st.CustAccount                  AS customer_number,
 # MAGIC         it.CreatedDateTime              AS creation_date,
 # MAGIC         it.CreatedBy                    AS user_id,
+# MAGIC         -- Platform fields
 # MAGIC         LEAST(
 # MAGIC         COALESCE(meit.sinkmodifiedon, TIMESTAMP('1900-01-01')),
 # MAGIC         COALESCE(mere.sinkmodifiedon, TIMESTAMP('1900-01-01')),
 # MAGIC         COALESCE(mesds.sinkmodifiedon, TIMESTAMP('1900-01-01')),
 # MAGIC         COALESCE(mit.sinkmodifiedon, TIMESTAMP('1900-01-01')),
 # MAGIC         COALESCE(mdcoo.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-# MAGIC         COALESCE(mticb.vspj_sinkmodifiedon, TIMESTAMP('1900-01-01')),
+# MAGIC         COALESCE(mticb.sinkmodifiedon, TIMESTAMP('1900-01-01')),
 # MAGIC         COALESCE(mtic.sinkmodifiedon, TIMESTAMP('1900-01-01')),
 # MAGIC         COALESCE(erpt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-# MAGIC         COALESCE(vpst.sinkmodifiedon, TIMESTAMP('1900-01-01')),
 # MAGIC         COALESCE(miios.sinkmodifiedon, TIMESTAMP('1900-01-01')),
 # MAGIC         COALESCE(invd.sinkmodifiedon, TIMESTAMP('1900-01-01')),
 # MAGIC         COALESCE(rit.sinkmodifiedon, TIMESTAMP('1900-01-01')),
