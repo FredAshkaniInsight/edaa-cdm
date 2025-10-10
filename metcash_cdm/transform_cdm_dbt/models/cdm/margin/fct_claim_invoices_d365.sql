@@ -164,7 +164,7 @@ final AS (
              ELSE 'Y'
         END AS broken_case_flg,
         sl.qtyordered AS qty_ordered,
-        sl.salesqty AS sold_units_sales_order,
+        sl.salesqty AS sales_qty,
         CASE WHEN sl.pdscwqty = 0 THEN sl.salesqty
              ELSE sl.pdscwqty
         END AS ordered_qty_in_sales_unit,

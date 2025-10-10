@@ -163,7 +163,7 @@ models:
         data_type: string
       - name: qty_ordered
         data_type: decimal(38,6)
-      - name: sold_units_sales_order
+      - name: sales_qty
         data_type: decimal(38,6)
       - name: ordered_qty_in_sales_unit
         data_type: decimal(38,6)
@@ -334,7 +334,7 @@ models:
         data_type: string
       - name: qty_ordered
         data_type: decimal(38,6)
-      - name: sold_units_sales_order
+      - name: sales_qty
         data_type: decimal(38,6)
       - name: ordered_qty_in_sales_unit
         data_type: decimal(38,6)
