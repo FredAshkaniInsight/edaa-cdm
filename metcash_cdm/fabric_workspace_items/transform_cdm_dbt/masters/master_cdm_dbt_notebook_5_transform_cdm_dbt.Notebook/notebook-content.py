@@ -245,7 +245,7 @@ if failed_results.count() == 0:
     new_results = []
     # Use a ThreadPoolExecutor to run the notebooks in parallel
     # Execute the notebooks and collect the results
-    with ThreadPoolExecutor(max_workers=5) as executor: # type: ignore
+    with ThreadPoolExecutor(max_workers=10) as executor: # type: ignore
         new_results = list(executor.map(execute_notebook, notebook_files1)) # type: ignore
 
     # Write the results to the log file
