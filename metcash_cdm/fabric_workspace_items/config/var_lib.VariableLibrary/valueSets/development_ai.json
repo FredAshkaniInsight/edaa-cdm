@@ -12,7 +12,7 @@
     },
     {
       "name": "config_workspace_name",
-      "value": "EDAA_CDM_MAIN_DEV_001"
+      "value": "EDAA_CDM_DEV_017"
     },
     {
       "name": "config_workspace_id",
@@ -28,7 +28,7 @@
     },
     {
       "name": "config_lakehouse_id",
-      "value": "ab7ac6d5-e135-4228-88f8-b15662ab32a5"
+      "value": "1d8cfa02-b420-44d3-a495-c3adbf710c27"
     },
     {
       "name": "config_wh_warehouse_name",
