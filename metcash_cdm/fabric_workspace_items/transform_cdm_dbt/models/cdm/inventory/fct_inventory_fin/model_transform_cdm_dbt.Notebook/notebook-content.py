@@ -363,7 +363,8 @@ SELECT
     SUB_VENDOR_CODE                   AS sub_vendor_code,
     STOCK_CONTROLLER_CODE             AS stock_controller_code
 FROM
-    lh_cdm_stg.HANA_FCT_INVENTORY_FIN'''
+    lh_cdm_stg.HANA_FCT_INVENTORY_FIN
+WHERE UPDATED_DT > (SELECT COALESCE(MAX(updated_dt), '1900-01-01') FROM lh_cdm_invtry.fct_inventory_fin)'''
 
 for s in sql.split(';\n'):
     spark.sql(s)
@@ -752,6 +753,7 @@ mssparkutils.notebook.exit("value string")
 # MAGIC     STOCK_CONTROLLER_CODE             AS stock_controller_code
 # MAGIC FROM
 # MAGIC     lh_cdm_stg.HANA_FCT_INVENTORY_FIN
+# MAGIC WHERE UPDATED_DT > (SELECT COALESCE(MAX(updated_dt), '1900-01-01') FROM lh_cdm_invtry.fct_inventory_fin)
 
 # METADATA ********************
 

@@ -392,7 +392,8 @@ SELECT
     ASSIGNMENT_STD_TIM               AS assignment_std_tim,
     ATR_EMP_CD                       AS atr_emp_cd,
     ATR_EMP_SK                       AS atr_emp_sk
-FROM lh_cdm_stg.HANA_FCT_OPERATIONAL_EVENT'''
+FROM lh_cdm_stg.HANA_FCT_OPERATIONAL_EVENT
+WHERE UPDATED_DT > (SELECT COALESCE(MAX(updated_dt), '1900-01-01') FROM lh_cdm_logstc.fct_operational_event)'''
 
 for s in sql.split(';\n'):
     spark.sql(s)
@@ -827,6 +828,7 @@ mssparkutils.notebook.exit("value string")
 # MAGIC     ATR_EMP_CD                       AS atr_emp_cd,
 # MAGIC     ATR_EMP_SK                       AS atr_emp_sk
 # MAGIC FROM lh_cdm_stg.HANA_FCT_OPERATIONAL_EVENT
+# MAGIC WHERE UPDATED_DT > (SELECT COALESCE(MAX(updated_dt), '1900-01-01') FROM lh_cdm_logstc.fct_operational_event)
 
 # METADATA ********************
 

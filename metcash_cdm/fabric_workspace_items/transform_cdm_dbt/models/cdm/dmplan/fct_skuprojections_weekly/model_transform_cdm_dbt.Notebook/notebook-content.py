@@ -230,7 +230,8 @@ SELECT
     ExpOH             AS expoh,
     CreatedDt         AS createddt,
     UpdatedDt         AS updateddt
-FROM lh_cdm_stg.BY_FCT_SkuProjections_Weekly'''
+FROM lh_cdm_stg.BY_FCT_SkuProjections_Weekly
+WHERE UpdatedDt > (SELECT COALESCE(MAX(updateddt), '1900-01-01') FROM lh_cdm_dmplan.fct_skuprojections_weekly)'''
 
 for s in sql.split(';\n'):
     spark.sql(s)
@@ -428,6 +429,7 @@ mssparkutils.notebook.exit("value string")
 # MAGIC     CreatedDt         AS createddt,
 # MAGIC     UpdatedDt         AS updateddt
 # MAGIC FROM lh_cdm_stg.BY_FCT_SkuProjections_Weekly
+# MAGIC WHERE UpdatedDt > (SELECT COALESCE(MAX(updateddt), '1900-01-01') FROM lh_cdm_dmplan.fct_skuprojections_weekly)
 
 # METADATA ********************
 

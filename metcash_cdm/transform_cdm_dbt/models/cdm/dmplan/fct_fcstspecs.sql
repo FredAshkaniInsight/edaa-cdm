@@ -25,3 +25,4 @@ SELECT
     CreatedDt       AS createddt,
     UpdatedDt       AS updateddt
 FROM {{ source('lh_cdm_stg', 'BY_FCT_FcstSpecs') }}
+WHERE UpdatedDt > (SELECT COALESCE(MAX(updateddt), '1900-01-01') FROM {{ this }})

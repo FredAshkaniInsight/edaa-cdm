@@ -196,7 +196,8 @@ SELECT
     PromoPrice      AS promoprice,
     CreatedDt       AS createddt,
     UpdatedDt       AS updateddt
-FROM lh_cdm_stg.BY_FCT_FcstSpecs'''
+FROM lh_cdm_stg.BY_FCT_FcstSpecs
+WHERE UpdatedDt > (SELECT COALESCE(MAX(updateddt), '1900-01-01') FROM lh_cdm_dmplan.fct_fcstspecs)'''
 
 for s in sql.split(';\n'):
     spark.sql(s)
@@ -345,6 +346,7 @@ mssparkutils.notebook.exit("value string")
 # MAGIC     CreatedDt       AS createddt,
 # MAGIC     UpdatedDt       AS updateddt
 # MAGIC FROM lh_cdm_stg.BY_FCT_FcstSpecs
+# MAGIC WHERE UpdatedDt > (SELECT COALESCE(MAX(updateddt), '1900-01-01') FROM lh_cdm_dmplan.fct_fcstspecs)
 
 # METADATA ********************
 

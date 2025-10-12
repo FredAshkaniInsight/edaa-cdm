@@ -346,8 +346,9 @@ SELECT
     SHIPPER_CASE_COST_AMT         AS shipper_case_cost_amt,
     P_YEAR                        AS p_year,
     P_MONTH                       AS p_month
-FROM 
-    lh_cdm_stg.HANA_FCT_INVENTORY_OPN'''
+FROM
+    lh_cdm_stg.HANA_FCT_INVENTORY_OPN
+WHERE UPDATED_DT > (SELECT COALESCE(MAX(updated_dt), '1900-01-01') FROM lh_cdm_invtry.fct_inventory_opn)'''
 
 for s in sql.split(';\n'):
     spark.sql(s)
@@ -683,8 +684,9 @@ mssparkutils.notebook.exit("value string")
 # MAGIC     SHIPPER_CASE_COST_AMT         AS shipper_case_cost_amt,
 # MAGIC     P_YEAR                        AS p_year,
 # MAGIC     P_MONTH                       AS p_month
-# MAGIC FROM 
+# MAGIC FROM
 # MAGIC     lh_cdm_stg.HANA_FCT_INVENTORY_OPN
+# MAGIC WHERE UPDATED_DT > (SELECT COALESCE(MAX(updated_dt), '1900-01-01') FROM lh_cdm_invtry.fct_inventory_opn)
 
 # METADATA ********************
 

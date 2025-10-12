@@ -233,57 +233,47 @@ for s in sql.split(';\n'):
 
 sql = '''
     create or replace temporary view fct_retail_sales_alm__dbt_tmp as
-WITH incoming_data AS (
-    SELECT *
-    FROM lh_cdm_stg.HANA_FCT_RETAIL_SALES_ALM
-),
-existing_data AS (
-    SELECT *
-    FROM lh_cdm_cmn.fct_retail_sales_alm
-)
 SELECT
-    id.transaction_line_num,
-    id.transaction_num,
-    id.date_sk,
-    id.product_sk,
-    id.store_sk,
-    id.retail_location_sk,
-    id.branch_sk,
-    id.retail_product_sk,
-    id.supplier_sk,
-    id.time_sk,
-    id.sales_qty,
-    id.retail_price_incl_gst_amt,
-    id.sales_gst_xmt,
-    id.sales_excl_gst_xmt,
-    id.sales_incl_gst_xmt,
-    id.unit_cost_incl_gst_amt,
-    id.cost_incl_gst_xmt,
-    id.cost_excl_gst_xmt,
-    id.pack_qty,
-    id.litres_unit_qty,
-    id.litres_qty,
-    id.sales_rounding_amt,
-    id.sales_discount_amt,
-    id.extract_dtm,
-    id.receipt_dt,
-    id.transaction_tim,
-    id.retail_location_cd,
-    id.promotional_ind,
-    id.source_system_cd,
-    id.created_batch_no,
-    id.updated_batch_no,
-    id.created_by,
-    id.updated_by,
-    id.created_dt,
-    id.updated_dt,
-    id.pk_hash_sk,
-    id.fisc_year,
-    id.rec_hash_sk
-FROM incoming_data as id
-LEFT JOIN existing_data as ed
-    ON ed.pk_hash_sk = id.pk_hash_sk
-WHERE IFNULL(ed.rec_hash_sk, '') != IFNULL(id.rec_hash_sk, '')'''
+    transaction_line_num,
+    transaction_num,
+    date_sk,
+    product_sk,
+    store_sk,
+    retail_location_sk,
+    branch_sk,
+    retail_product_sk,
+    supplier_sk,
+    time_sk,
+    sales_qty,
+    retail_price_incl_gst_amt,
+    sales_gst_xmt,
+    sales_excl_gst_xmt,
+    sales_incl_gst_xmt,
+    unit_cost_incl_gst_amt,
+    cost_incl_gst_xmt,
+    cost_excl_gst_xmt,
+    pack_qty,
+    litres_unit_qty,
+    litres_qty,
+    sales_rounding_amt,
+    sales_discount_amt,
+    extract_dtm,
+    receipt_dt,
+    transaction_tim,
+    retail_location_cd,
+    promotional_ind,
+    source_system_cd,
+    created_batch_no,
+    updated_batch_no,
+    created_by,
+    updated_by,
+    created_dt,
+    updated_dt,
+    pk_hash_sk,
+    fisc_year,
+    rec_hash_sk
+FROM lh_cdm_stg.HANA_FCT_RETAIL_SALES_ALM
+WHERE updated_dt > COALESCE((SELECT MAX(updated_dt) FROM lh_cdm_cmn.fct_retail_sales_alm), '1900-01-01')'''
 
 for s in sql.split(';\n'):
     spark.sql(s)
@@ -467,57 +457,47 @@ mssparkutils.notebook.exit("value string")
 
 # MAGIC %%sql
 # MAGIC     create or replace temporary view fct_retail_sales_alm__dbt_tmp as
-# MAGIC WITH incoming_data AS (
-# MAGIC     SELECT *
-# MAGIC     FROM lh_cdm_stg.HANA_FCT_RETAIL_SALES_ALM
-# MAGIC ),
-# MAGIC existing_data AS (
-# MAGIC     SELECT *
-# MAGIC     FROM lh_cdm_cmn.fct_retail_sales_alm
-# MAGIC )
 # MAGIC SELECT
-# MAGIC     id.transaction_line_num,
-# MAGIC     id.transaction_num,
-# MAGIC     id.date_sk,
-# MAGIC     id.product_sk,
-# MAGIC     id.store_sk,
-# MAGIC     id.retail_location_sk,
-# MAGIC     id.branch_sk,
-# MAGIC     id.retail_product_sk,
-# MAGIC     id.supplier_sk,
-# MAGIC     id.time_sk,
-# MAGIC     id.sales_qty,
-# MAGIC     id.retail_price_incl_gst_amt,
-# MAGIC     id.sales_gst_xmt,
-# MAGIC     id.sales_excl_gst_xmt,
-# MAGIC     id.sales_incl_gst_xmt,
-# MAGIC     id.unit_cost_incl_gst_amt,
-# MAGIC     id.cost_incl_gst_xmt,
-# MAGIC     id.cost_excl_gst_xmt,
-# MAGIC     id.pack_qty,
-# MAGIC     id.litres_unit_qty,
-# MAGIC     id.litres_qty,
-# MAGIC     id.sales_rounding_amt,
-# MAGIC     id.sales_discount_amt,
-# MAGIC     id.extract_dtm,
-# MAGIC     id.receipt_dt,
-# MAGIC     id.transaction_tim,
-# MAGIC     id.retail_location_cd,
-# MAGIC     id.promotional_ind,
-# MAGIC     id.source_system_cd,
-# MAGIC     id.created_batch_no,
-# MAGIC     id.updated_batch_no,
-# MAGIC     id.created_by,
-# MAGIC     id.updated_by,
-# MAGIC     id.created_dt,
-# MAGIC     id.updated_dt,
-# MAGIC     id.pk_hash_sk,
-# MAGIC     id.fisc_year,
-# MAGIC     id.rec_hash_sk
-# MAGIC FROM incoming_data as id
-# MAGIC LEFT JOIN existing_data as ed
-# MAGIC     ON ed.pk_hash_sk = id.pk_hash_sk
-# MAGIC WHERE IFNULL(ed.rec_hash_sk, '') != IFNULL(id.rec_hash_sk, '')
+# MAGIC     transaction_line_num,
+# MAGIC     transaction_num,
+# MAGIC     date_sk,
+# MAGIC     product_sk,
+# MAGIC     store_sk,
+# MAGIC     retail_location_sk,
+# MAGIC     branch_sk,
+# MAGIC     retail_product_sk,
+# MAGIC     supplier_sk,
+# MAGIC     time_sk,
+# MAGIC     sales_qty,
+# MAGIC     retail_price_incl_gst_amt,
+# MAGIC     sales_gst_xmt,
+# MAGIC     sales_excl_gst_xmt,
+# MAGIC     sales_incl_gst_xmt,
+# MAGIC     unit_cost_incl_gst_amt,
+# MAGIC     cost_incl_gst_xmt,
+# MAGIC     cost_excl_gst_xmt,
+# MAGIC     pack_qty,
+# MAGIC     litres_unit_qty,
+# MAGIC     litres_qty,
+# MAGIC     sales_rounding_amt,
+# MAGIC     sales_discount_amt,
+# MAGIC     extract_dtm,
+# MAGIC     receipt_dt,
+# MAGIC     transaction_tim,
+# MAGIC     retail_location_cd,
+# MAGIC     promotional_ind,
+# MAGIC     source_system_cd,
+# MAGIC     created_batch_no,
+# MAGIC     updated_batch_no,
+# MAGIC     created_by,
+# MAGIC     updated_by,
+# MAGIC     created_dt,
+# MAGIC     updated_dt,
+# MAGIC     pk_hash_sk,
+# MAGIC     fisc_year,
+# MAGIC     rec_hash_sk
+# MAGIC FROM lh_cdm_stg.HANA_FCT_RETAIL_SALES_ALM
+# MAGIC WHERE updated_dt > COALESCE((SELECT MAX(updated_dt) FROM lh_cdm_cmn.fct_retail_sales_alm), '1900-01-01')
 
 # METADATA ********************
 

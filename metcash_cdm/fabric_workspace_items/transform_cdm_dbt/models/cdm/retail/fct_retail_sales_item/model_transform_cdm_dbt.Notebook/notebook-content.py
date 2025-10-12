@@ -238,62 +238,52 @@ for s in sql.split(';\n'):
 
 sql = '''
     create or replace temporary view fct_retail_sales_item__dbt_tmp as
-WITH incoming_data AS (
-    SELECT *
-    FROM lh_cdm_stg.HANA_FCT_RETAIL_SALES_ITEM
-),
-existing_data AS (
-    SELECT *
-    FROM lh_cdm_cmn.fct_retail_sales_item
-)
 SELECT
-    id.pk_hash_sk,
-    id.date_sk,
-    id.transaction_dt,
-    id.store_sk,
-    id.basket_number,
-    id.till_number,
-    id.item_seq_num,
-    id.loyalty_card_no,
-    id.gtin_cd,
-    id.product_sk,
-    id.store_item_cd,
-    id.store_item_dsc,
-    id.sales_qty,
-    id.sales_excl_gst_xmt,
-    id.retail_price_excl_gst_amt,
-    id.sales_incl_gst_xmt,
-    id.cost_excl_gst_xmt,
-    id.cost_incl_gst_xmt,
-    id.gross_profit_excl_gst,
-    id.gross_profit_incl_gst,
-    id.cost_excl_gst_normalized,
-    id.promotion_ind,
-    id.rec_hash_key,
-    id.created_dt,
-    id.created_batch_no,
-    id.created_by,
-    id.updated_dt,
-    id.updated_batch_no,
-    id.updated_by,
-    id.source_system_cd,
-    id.fisc_yearperiod,
-    id.price_match_sk,
-    id.pm_programe_sk,
-    id.retail_price_incl_gst_amt,
-    id.gst_rate,
-    id.dq_flg,
-    id.price_compliance_flg,
-    id.store_department_cd,
-    id.store_department_nm,
-    id.pm_retail_price,
-    id.disc_amt_excl_gst,
-    id.earn_points,
-    id.store_extract_id
-FROM incoming_data as id
-LEFT JOIN existing_data as ed
-    ON ed.pk_hash_sk = id.pk_hash_sk
-WHERE IFNULL(ed.rec_hash_key, '') != IFNULL(id.rec_hash_key, '')'''
+    pk_hash_sk,
+    date_sk,
+    transaction_dt,
+    store_sk,
+    basket_number,
+    till_number,
+    item_seq_num,
+    loyalty_card_no,
+    gtin_cd,
+    product_sk,
+    store_item_cd,
+    store_item_dsc,
+    sales_qty,
+    sales_excl_gst_xmt,
+    retail_price_excl_gst_amt,
+    sales_incl_gst_xmt,
+    cost_excl_gst_xmt,
+    cost_incl_gst_xmt,
+    gross_profit_excl_gst,
+    gross_profit_incl_gst,
+    cost_excl_gst_normalized,
+    promotion_ind,
+    rec_hash_key,
+    created_dt,
+    created_batch_no,
+    created_by,
+    updated_dt,
+    updated_batch_no,
+    updated_by,
+    source_system_cd,
+    fisc_yearperiod,
+    price_match_sk,
+    pm_programe_sk,
+    retail_price_incl_gst_amt,
+    gst_rate,
+    dq_flg,
+    price_compliance_flg,
+    store_department_cd,
+    store_department_nm,
+    pm_retail_price,
+    disc_amt_excl_gst,
+    earn_points,
+    store_extract_id
+FROM lh_cdm_stg.HANA_FCT_RETAIL_SALES_ITEM
+WHERE updated_dt > (SELECT COALESCE(MAX(updated_dt), '1900-01-01') FROM lh_cdm_cmn.fct_retail_sales_item)'''
 
 for s in sql.split(';\n'):
     spark.sql(s)
@@ -338,7 +328,9 @@ sql = '''
             cost_excl_gst_normalized = DBT_INTERNAL_SOURCE.cost_excl_gst_normalized,
             promotion_ind = DBT_INTERNAL_SOURCE.promotion_ind,
             rec_hash_key = DBT_INTERNAL_SOURCE.rec_hash_key,
+            created_dt = DBT_INTERNAL_SOURCE.created_dt,
             created_batch_no = DBT_INTERNAL_SOURCE.created_batch_no,
+            created_by = DBT_INTERNAL_SOURCE.created_by,
             updated_dt = DBT_INTERNAL_SOURCE.updated_dt,
             updated_batch_no = DBT_INTERNAL_SOURCE.updated_batch_no,
             updated_by = DBT_INTERNAL_SOURCE.updated_by,
@@ -487,62 +479,52 @@ mssparkutils.notebook.exit("value string")
 
 # MAGIC %%sql
 # MAGIC     create or replace temporary view fct_retail_sales_item__dbt_tmp as
-# MAGIC WITH incoming_data AS (
-# MAGIC     SELECT *
-# MAGIC     FROM lh_cdm_stg.HANA_FCT_RETAIL_SALES_ITEM
-# MAGIC ),
-# MAGIC existing_data AS (
-# MAGIC     SELECT *
-# MAGIC     FROM lh_cdm_cmn.fct_retail_sales_item
-# MAGIC )
 # MAGIC SELECT
-# MAGIC     id.pk_hash_sk,
-# MAGIC     id.date_sk,
-# MAGIC     id.transaction_dt,
-# MAGIC     id.store_sk,
-# MAGIC     id.basket_number,
-# MAGIC     id.till_number,
-# MAGIC     id.item_seq_num,
-# MAGIC     id.loyalty_card_no,
-# MAGIC     id.gtin_cd,
-# MAGIC     id.product_sk,
-# MAGIC     id.store_item_cd,
-# MAGIC     id.store_item_dsc,
-# MAGIC     id.sales_qty,
-# MAGIC     id.sales_excl_gst_xmt,
-# MAGIC     id.retail_price_excl_gst_amt,
-# MAGIC     id.sales_incl_gst_xmt,
-# MAGIC     id.cost_excl_gst_xmt,
-# MAGIC     id.cost_incl_gst_xmt,
-# MAGIC     id.gross_profit_excl_gst,
-# MAGIC     id.gross_profit_incl_gst,
-# MAGIC     id.cost_excl_gst_normalized,
-# MAGIC     id.promotion_ind,
-# MAGIC     id.rec_hash_key,
-# MAGIC     id.created_dt,
-# MAGIC     id.created_batch_no,
-# MAGIC     id.created_by,
-# MAGIC     id.updated_dt,
-# MAGIC     id.updated_batch_no,
-# MAGIC     id.updated_by,
-# MAGIC     id.source_system_cd,
-# MAGIC     id.fisc_yearperiod,
-# MAGIC     id.price_match_sk,
-# MAGIC     id.pm_programe_sk,
-# MAGIC     id.retail_price_incl_gst_amt,
-# MAGIC     id.gst_rate,
-# MAGIC     id.dq_flg,
-# MAGIC     id.price_compliance_flg,
-# MAGIC     id.store_department_cd,
-# MAGIC     id.store_department_nm,
-# MAGIC     id.pm_retail_price,
-# MAGIC     id.disc_amt_excl_gst,
-# MAGIC     id.earn_points,
-# MAGIC     id.store_extract_id
-# MAGIC FROM incoming_data as id
-# MAGIC LEFT JOIN existing_data as ed
-# MAGIC     ON ed.pk_hash_sk = id.pk_hash_sk
-# MAGIC WHERE IFNULL(ed.rec_hash_key, '') != IFNULL(id.rec_hash_key, '')
+# MAGIC     pk_hash_sk,
+# MAGIC     date_sk,
+# MAGIC     transaction_dt,
+# MAGIC     store_sk,
+# MAGIC     basket_number,
+# MAGIC     till_number,
+# MAGIC     item_seq_num,
+# MAGIC     loyalty_card_no,
+# MAGIC     gtin_cd,
+# MAGIC     product_sk,
+# MAGIC     store_item_cd,
+# MAGIC     store_item_dsc,
+# MAGIC     sales_qty,
+# MAGIC     sales_excl_gst_xmt,
+# MAGIC     retail_price_excl_gst_amt,
+# MAGIC     sales_incl_gst_xmt,
+# MAGIC     cost_excl_gst_xmt,
+# MAGIC     cost_incl_gst_xmt,
+# MAGIC     gross_profit_excl_gst,
+# MAGIC     gross_profit_incl_gst,
+# MAGIC     cost_excl_gst_normalized,
+# MAGIC     promotion_ind,
+# MAGIC     rec_hash_key,
+# MAGIC     created_dt,
+# MAGIC     created_batch_no,
+# MAGIC     created_by,
+# MAGIC     updated_dt,
+# MAGIC     updated_batch_no,
+# MAGIC     updated_by,
+# MAGIC     source_system_cd,
+# MAGIC     fisc_yearperiod,
+# MAGIC     price_match_sk,
+# MAGIC     pm_programe_sk,
+# MAGIC     retail_price_incl_gst_amt,
+# MAGIC     gst_rate,
+# MAGIC     dq_flg,
+# MAGIC     price_compliance_flg,
+# MAGIC     store_department_cd,
+# MAGIC     store_department_nm,
+# MAGIC     pm_retail_price,
+# MAGIC     disc_amt_excl_gst,
+# MAGIC     earn_points,
+# MAGIC     store_extract_id
+# MAGIC FROM lh_cdm_stg.HANA_FCT_RETAIL_SALES_ITEM
+# MAGIC WHERE updated_dt > (SELECT COALESCE(MAX(updated_dt), '1900-01-01') FROM lh_cdm_cmn.fct_retail_sales_item)
 
 # METADATA ********************
 
@@ -582,7 +564,9 @@ mssparkutils.notebook.exit("value string")
 # MAGIC             cost_excl_gst_normalized = DBT_INTERNAL_SOURCE.cost_excl_gst_normalized,
 # MAGIC             promotion_ind = DBT_INTERNAL_SOURCE.promotion_ind,
 # MAGIC             rec_hash_key = DBT_INTERNAL_SOURCE.rec_hash_key,
+# MAGIC             created_dt = DBT_INTERNAL_SOURCE.created_dt,
 # MAGIC             created_batch_no = DBT_INTERNAL_SOURCE.created_batch_no,
+# MAGIC             created_by = DBT_INTERNAL_SOURCE.created_by,
 # MAGIC             updated_dt = DBT_INTERNAL_SOURCE.updated_dt,
 # MAGIC             updated_batch_no = DBT_INTERNAL_SOURCE.updated_batch_no,
 # MAGIC             updated_by = DBT_INTERNAL_SOURCE.updated_by,

@@ -208,7 +208,8 @@ SELECT
     NewLineInd       AS newlineind,
     CreatedDt        AS createddt,
     UpdatedDt        AS updateddt
-FROM lh_cdm_stg.BY_FCT_FcstPerfStatic'''
+FROM lh_cdm_stg.BY_FCT_FcstPerfStatic
+WHERE UpdatedDt > (SELECT COALESCE(MAX(updateddt), '1900-01-01') FROM lh_cdm_dmplan.fct_fcstperfstatic)'''
 
 for s in sql.split(';\n'):
     spark.sql(s)
@@ -375,6 +376,7 @@ mssparkutils.notebook.exit("value string")
 # MAGIC     CreatedDt        AS createddt,
 # MAGIC     UpdatedDt        AS updateddt
 # MAGIC FROM lh_cdm_stg.BY_FCT_FcstPerfStatic
+# MAGIC WHERE UpdatedDt > (SELECT COALESCE(MAX(updateddt), '1900-01-01') FROM lh_cdm_dmplan.fct_fcstperfstatic)
 
 # METADATA ********************
 
