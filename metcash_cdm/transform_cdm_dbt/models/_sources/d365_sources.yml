@@ -123,3 +123,5 @@ sources:
       - name: globaloptionsetmetadata
       - name: mcrreturnsalestable
       - name: retailsalesline
+      - name: metsaleslinepricecomponent
+      - name: GlobalOptionsetMetadata

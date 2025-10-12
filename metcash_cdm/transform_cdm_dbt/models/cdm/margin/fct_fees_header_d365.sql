@@ -1,0 +1,120 @@
+{{
+    config(
+        materialized='incremental',
+        incremental_strategy='append'
+    )
+}}
+
+WITH salestable_cte AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'salestable') }}
+),
+custinvoicejour_cte AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'custinvoicejour') }}
+),
+markuptrans_cte AS (
+    SELECT *
+     FROM {{ source('lh_sc_d365', 'markuptrans') }} 
+),
+globaloptionsetmetadata_cte AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'GlobalOptionsetMetadata') }}
+),
+dim_customer_cte AS (
+    SELECT *
+    FROM {{ ref('dim_customer') }}
+    WHERE active_flag = 'Y'
+),
+dim_location_cte AS (
+    SELECT *
+    FROM {{ ref('dim_location') }}
+    WHERE active_flag = 'Y'
+),
+dim_date_cte AS (
+    SELECT *
+    FROM {{ ref('dim_date') }}
+),
+final AS(
+SELECT
+    NULL                                        AS pk_hash_sk,
+    cdl_d.date_sk                               AS date_sk,
+    cdl_l.location_sk                           AS location_sk,
+    cdl_c.customer_sk                           AS customer_sk,
+    st.dataareaid                               AS data_area_id,
+    st.salesid                                  AS sales_id,
+    cij.invoiceid                               AS invoice_id,
+    CASE WHEN st.metcreditchecksalesorder = 1 THEN 'Yes'
+         WHEN st.metcreditchecksalesorder = 0 THEN 'No'
+    END                                         AS credit_ord_flg,
+    'FEE'                                       AS fee_or_allowance_flag,   
+    mt.value                                    AS fee_amount,
+    st.custgroup                                AS customer_group_code,
+    CASE WHEN mt.modulecategory = 0 THEN 'Heading'
+         WHEN mt.modulecategory = 1 THEN 'Line'
+    END                                         AS module_category,
+    st.salestype                                AS order_type,
+    mt.markupcode                               AS markup_code,
+    mt.linenum                                  AS fee_line_num,
+    mt.txt                                      AS markup_text,
+    mt.taxamount                                AS tax_amount,
+    mt.taxgroup                                 AS tax_group,
+    mt.taxitemgroup                             AS item_tax_group,
+    mt.mcroriginalmiscchargevalue               AS original_charge,
+    mt.previousoverriddenfieldvalue             AS original_value,
+    mt.previousvalue                            AS charges_value,
+    mt.isadvancedlineprorated                   AS is_advanced_line_prorated,
+    CASE WHEN mt.isautocharge = 1 THEN 'Yes'
+         WHEN mt.isautocharge = 0 THEN 'No'
+    END                                         AS auto_charge,
+    CASE WHEN mt.mcrbrokercontractfee = 1 THEN 'Yes'
+         WHEN mt.mcrbrokercontractfee = 0 THEN 'No'
+    END                                         AS broker_contract_fee,
+    CASE WHEN mt.isoverriddenline = 1 THEN 'Yes'
+         WHEN mt.isoverriddenline = 0 THEN 'No'
+    END                                         AS is_overridden_line,
+    CASE WHEN mt.mcrmiscchargeoverride = 1 THEN 'Yes'
+         WHEN mt.mcrmiscchargeoverride = 0 THEN 'No'
+    END                                         AS override_flag,
+    gom_cm.localizedlabel                       AS charges_method,
+    gom_ds.localizedlabel                       AS document_status,
+    gom_mc.localizedlabel                       AS markup_category,
+    mt.createddatetime                          AS created_dt,
+    mt.createdby                                AS created_by,
+    COALESCE(st.sinkmodifiedon, TIMESTAMP('1900-01-01'))   AS sink_modified_on
+FROM salestable_cte st
+LEFT JOIN custinvoicejour_cte cij
+       ON cij.salesid = st.salesid
+      AND cij.dataareaid = st.dataareaid
+LEFT JOIN markuptrans_cte mt
+       ON mt.transtableid = st.tableid
+      AND mt.transrecid = st.recid
+      AND mt.linenum IS NOT NULL
+LEFT JOIN globaloptionsetmetadata_cte gom_cm
+       ON gom_cm.entityname = 'markuptrans'
+      AND gom_cm.optionsetname = 'metchargesmethod'
+      AND gom_cm.option = mt.metchargesmethod
+LEFT JOIN globaloptionsetmetadata_cte gom_ds
+       ON gom_ds.entityname = 'markuptrans'
+      AND gom_ds.optionsetname = 'documentstatus'
+      AND gom_ds.option = mt.documentstatus
+LEFT JOIN globaloptionsetmetadata_cte gom_mc
+       ON gom_mc.entityname = 'markuptrans'
+      AND gom_mc.optionsetname = 'markupcategory'
+      AND gom_mc.option = mt.markupcategory
+LEFT JOIN dim_customer_cte cdl_c
+       ON st.custaccount = cdl_c.customer_cd
+      AND st.inventlocationid = cdl_c.warehouse
+      AND cdl_c.dataareaid = st.dataareaid
+LEFT JOIN dim_location_cte cdl_l
+       ON cdl_l.branch_num = st.inventlocationid
+      AND cdl_l.dataarea_id = st.dataareaid
+LEFT JOIN dim_date_cte cdl_d
+       ON cdl_d.greg_date = cij.invoicedate
+WHERE st.salesstatus = 3
+  AND st.metsalesordertype IS NOT NULL
+  AND st.metsalesordertype NOT IN ('CHARGE THROUGH', '')
+  )
+SELECT *
+  FROM final
+ WHERE sink_modified_on > COALESCE((SELECT MAX(sink_modified_on) FROM {{ this }}), '1900-01-01')
