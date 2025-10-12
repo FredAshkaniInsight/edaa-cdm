@@ -660,7 +660,7 @@ models:
         data_type: decimal(38,6)
       - name: line_wet
         data_type: decimal(38,6)
-      - name: internal_sales_flag
+      - name: internal_flag
         data_type: string
       - name: inter_company_posted
         data_type: bigint

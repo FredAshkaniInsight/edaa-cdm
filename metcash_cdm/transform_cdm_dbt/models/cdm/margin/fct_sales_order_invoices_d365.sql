@@ -242,7 +242,7 @@ final AS (
          WHERE ttrans.inventtransid = cit.inventtransid
            AND ttrans.dataareaid = cit.dataareaid
            AND tt.taxaccountgroup = 'WET'), 0) AS line_wet,
-        CASE cij.custgroup WHEN 'MT11' THEN 'Y' ELSE 'N' END AS internal_sales_flag,
+        CASE cij.custgroup WHEN 'MT11' THEN 'Y' ELSE 'N' END AS internal_flag,
         cij.intercompanyposted AS inter_company_posted,
         cij.intercompanypurchid AS inter_company_purch_id,
         cit.metlitres AS extended_litres,
