@@ -267,7 +267,7 @@ SELECT
     on_order_full_case,
     on_hand_full_cases,
     -- Platform fields
-    LEAST(
+    GREATEST(
         COALESCE(sink_modified_on_ivts, TIMESTAMP('1900-01-01')),
         COALESCE(sink_modified_on_gbp, TIMESTAMP('1900-01-01'))
     )                                                                 AS sink_modified_on,
@@ -533,7 +533,7 @@ mssparkutils.notebook.exit("value string")
 # MAGIC     on_order_full_case,
 # MAGIC     on_hand_full_cases,
 # MAGIC     -- Platform fields
-# MAGIC     LEAST(
+# MAGIC     GREATEST(
 # MAGIC         COALESCE(sink_modified_on_ivts, TIMESTAMP('1900-01-01')),
 # MAGIC         COALESCE(sink_modified_on_gbp, TIMESTAMP('1900-01-01'))
 # MAGIC     )                                                                 AS sink_modified_on,
