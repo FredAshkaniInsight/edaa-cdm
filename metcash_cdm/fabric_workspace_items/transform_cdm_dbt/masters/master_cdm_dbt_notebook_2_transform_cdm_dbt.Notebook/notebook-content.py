@@ -99,7 +99,7 @@ import os
 
 # CELL ********************
 
-notebook_files1 = ['model.transform_cdm_dbt.dim_customer', 'model.transform_cdm_dbt.dim_employee', 'model.transform_cdm_dbt.dim_item_merge', 'model.transform_cdm_dbt.dim_location', 'model.transform_cdm_dbt.dim_vendor', 'test.transform_cdm_dbt.dbt_utils_unique_combination_of_columns_logistics_gis_operational_compliance_base_date_sk__branch_sk__supplier_sk__employee_sk__po_num__appointment_num.d7db1c4c36'] # type: ignore
+notebook_files1 = ['model.transform_cdm_dbt.dim_employee', 'model.transform_cdm_dbt.dim_item_merge', 'model.transform_cdm_dbt.dim_location', 'model.transform_cdm_dbt.dim_vendor', 'test.transform_cdm_dbt.dbt_utils_unique_combination_of_columns_logistics_gis_operational_compliance_base_date_sk__branch_sk__supplier_sk__employee_sk__po_num__appointment_num.d7db1c4c36', 'test.transform_cdm_dbt.not_null_dim_customer_customer_sk.69b9dd095b', 'test.transform_cdm_dbt.unique_dim_customer_customer_sk.c225f6f263'] # type: ignore
 run_order1 = 2 # type: ignore
 
 # Define a function to execute a notebook and return the results
@@ -245,7 +245,7 @@ if failed_results.count() == 0:
     new_results = []
     # Use a ThreadPoolExecutor to run the notebooks in parallel
     # Execute the notebooks and collect the results
-    with ThreadPoolExecutor(max_workers=10) as executor: # type: ignore
+    with ThreadPoolExecutor(max_workers=5) as executor: # type: ignore
         new_results = list(executor.map(execute_notebook, notebook_files1)) # type: ignore
 
     # Write the results to the log file

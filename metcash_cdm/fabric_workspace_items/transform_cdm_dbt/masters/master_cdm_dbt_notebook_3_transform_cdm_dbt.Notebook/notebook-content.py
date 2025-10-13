@@ -99,7 +99,7 @@ import os
 
 # CELL ********************
 
-notebook_files1 = ['model.transform_cdm_dbt.dim_item', 'model.transform_cdm_dbt.fct_fees_header_d365', 'test.transform_cdm_dbt.not_null_dim_customer_customer_sk.69b9dd095b', 'test.transform_cdm_dbt.not_null_dim_location_location_sk.f3da9bec1e', 'test.transform_cdm_dbt.not_null_dim_vendor_vendor_sk.cd7b679a91', 'test.transform_cdm_dbt.unique_dim_customer_customer_sk.c225f6f263', 'test.transform_cdm_dbt.unique_dim_location_location_sk.83d52ea12d', 'test.transform_cdm_dbt.unique_dim_vendor_vendor_sk.3064cae6a4'] # type: ignore
+notebook_files1 = ['model.transform_cdm_dbt.dim_item', 'model.transform_cdm_dbt.fct_fees_header_d365', 'test.transform_cdm_dbt.not_null_dim_location_location_sk.f3da9bec1e', 'test.transform_cdm_dbt.not_null_dim_vendor_vendor_sk.cd7b679a91', 'test.transform_cdm_dbt.unique_dim_location_location_sk.83d52ea12d', 'test.transform_cdm_dbt.unique_dim_vendor_vendor_sk.3064cae6a4'] # type: ignore
 run_order1 = 3 # type: ignore
 
 # Define a function to execute a notebook and return the results
@@ -245,7 +245,7 @@ if failed_results.count() == 0:
     new_results = []
     # Use a ThreadPoolExecutor to run the notebooks in parallel
     # Execute the notebooks and collect the results
-    with ThreadPoolExecutor(max_workers=10) as executor: # type: ignore
+    with ThreadPoolExecutor(max_workers=5) as executor: # type: ignore
         new_results = list(executor.map(execute_notebook, notebook_files1)) # type: ignore
 
     # Write the results to the log file
