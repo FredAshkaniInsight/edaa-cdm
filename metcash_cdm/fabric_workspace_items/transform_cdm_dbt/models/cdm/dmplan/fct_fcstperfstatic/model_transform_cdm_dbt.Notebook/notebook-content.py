@@ -143,8 +143,8 @@ pre_execute_notebook(preexecute_notebook_name)
 
 sql = '''
 CREATE TABLE IF NOT EXISTS lh_cdm_dmplan.fct_fcstperfstatic (
-          product_sk LONG,
-          location_sk LONG,
+          product_sk BIGINT,
+          location_sk BIGINT,
           dmdunit STRING,
           dmdgroup STRING,
           loc STRING,
@@ -315,8 +315,8 @@ mssparkutils.notebook.exit("value string")
 
 # MAGIC %%sql
 # MAGIC CREATE TABLE IF NOT EXISTS lh_cdm_dmplan.fct_fcstperfstatic (
-# MAGIC           product_sk LONG,
-# MAGIC           location_sk LONG,
+# MAGIC           product_sk BIGINT,
+# MAGIC           location_sk BIGINT,
 # MAGIC           dmdunit STRING,
 # MAGIC           dmdgroup STRING,
 # MAGIC           loc STRING,
