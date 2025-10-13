@@ -431,7 +431,7 @@ models:
         data_type: INT
       - name: is_delete
         data_type: BOOLEAN
-  - name: fct_sales_allowance
+  - name: fct_allowance
     columns:
       - name: pk_hash_sk
         data_type: STRING
@@ -450,22 +450,32 @@ models:
         data_type: bigint
       - name: data_area_id
         data_type: varchar(8000)
+      - name: invoice_date
+        data_type: timestamp
+      - name: customer_account
+        data_type: varchar(50)
+      - name: warehouse_id
+        data_type: varchar(10)
       - name: order_num
         data_type: varchar(8000)
       - name: order_number_line
         data_type: bigint
-      - name: allowance_type_code
-        data_type: varchar(8)
-      - name: component_code
-        data_type: varchar(100)
+      - name: invoice_id
+        data_type: varchar(22)
+      - name: item_id
+        data_type: varchar(22)
+      - name: vendor_id
+        data_type: varchar(22)
       - name: invent_trans_id
         data_type: varchar(8000)
+      - name: component_code
+        data_type: varchar(100)
+      - name: allowance_type_code
+        data_type: varchar(8)
       - name: discount_code
         data_type: varchar(25)
       - name: deal_type_code
         data_type: varchar(100)
-      - name: invoice_id
-        data_type: varchar(22)
       - name: allowance_cd
         data_type: varchar(8)
       - name: allowance_dsc
@@ -492,4 +502,6 @@ models:
         data_type: varchar(8000)
       - name: extended_item_allowance_amount
         data_type: varchar(8000)
+      - name: sink_modified_on
+        data_type: timestamp
 
