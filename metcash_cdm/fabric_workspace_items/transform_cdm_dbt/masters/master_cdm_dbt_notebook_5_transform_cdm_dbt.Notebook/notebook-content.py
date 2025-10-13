@@ -99,7 +99,7 @@ import os
 
 # CELL ********************
 
-notebook_files1 = ['model.transform_cdm_dbt.dim_product_cat_denorm', 'model.transform_cdm_dbt.dim_product_denorm_cds_audit', 'model.transform_cdm_dbt.fct_sales_invoice_details', 'test.transform_cdm_dbt.not_null_dim_product_denorm_product_sk.ecabd67cc2', 'test.transform_cdm_dbt.not_null_fct_inventory_sum_pk_hash_sk.68217d8809', 'test.transform_cdm_dbt.not_null_fct_inventory_trans_pk_hash_sk.8cdaa39175', 'test.transform_cdm_dbt.not_null_fct_purchase_asns_pk_hash_sk.4b9cfd499c', 'test.transform_cdm_dbt.not_null_fct_purchase_imports_pk_hash_sk.74cd485018', 'test.transform_cdm_dbt.not_null_fct_purchase_invoices_pk_hash_sk.4632e76fd9', 'test.transform_cdm_dbt.not_null_fct_purchase_orders_pk_hash_sk.c4a578f175', 'test.transform_cdm_dbt.not_null_fct_purchase_receipts_pk_hash_sk.aa061cd675', 'test.transform_cdm_dbt.not_null_fct_sales_invoice_details_d365_pk_hash_sk.686c1dbbf3', 'test.transform_cdm_dbt.not_null_fct_transfer_orders_pk_hash_sk.a0f989e687', 'test.transform_cdm_dbt.unique_dim_product_denorm_product_sk.81039e9792', 'test.transform_cdm_dbt.unique_fct_inventory_sum_pk_hash_sk.e19362c994', 'test.transform_cdm_dbt.unique_fct_inventory_trans_pk_hash_sk.cbef0a0250', 'test.transform_cdm_dbt.unique_fct_purchase_asns_pk_hash_sk.b88bf44590', 'test.transform_cdm_dbt.unique_fct_purchase_imports_pk_hash_sk.4d9737a62d', 'test.transform_cdm_dbt.unique_fct_purchase_invoices_pk_hash_sk.809d354b47', 'test.transform_cdm_dbt.unique_fct_purchase_orders_pk_hash_sk.c9af42282c', 'test.transform_cdm_dbt.unique_fct_purchase_receipts_pk_hash_sk.9abe3c053c', 'test.transform_cdm_dbt.unique_fct_sales_invoice_details_d365_pk_hash_sk.bca64c3022', 'test.transform_cdm_dbt.unique_fct_transfer_orders_pk_hash_sk.74afbc5a5d'] # type: ignore
+notebook_files1 = ['model.transform_cdm_dbt.dim_product_cat_denorm', 'model.transform_cdm_dbt.dim_product_denorm_cds_audit', 'model.transform_cdm_dbt.fct_sales_invoice_details', 'test.transform_cdm_dbt.not_null_dim_product_denorm_product_sk.ecabd67cc2', 'test.transform_cdm_dbt.not_null_fct_excise_register_trans_pk_hash_sk.23b32ce259', 'test.transform_cdm_dbt.not_null_fct_inventory_sum_pk_hash_sk.68217d8809', 'test.transform_cdm_dbt.not_null_fct_inventory_trans_pk_hash_sk.8cdaa39175', 'test.transform_cdm_dbt.not_null_fct_purchase_asns_pk_hash_sk.4b9cfd499c', 'test.transform_cdm_dbt.not_null_fct_purchase_imports_pk_hash_sk.74cd485018', 'test.transform_cdm_dbt.not_null_fct_purchase_invoices_pk_hash_sk.4632e76fd9', 'test.transform_cdm_dbt.not_null_fct_purchase_orders_pk_hash_sk.c4a578f175', 'test.transform_cdm_dbt.not_null_fct_purchase_receipts_pk_hash_sk.aa061cd675', 'test.transform_cdm_dbt.not_null_fct_sales_invoice_details_d365_pk_hash_sk.686c1dbbf3', 'test.transform_cdm_dbt.not_null_fct_transfer_orders_pk_hash_sk.a0f989e687', 'test.transform_cdm_dbt.unique_dim_product_denorm_product_sk.81039e9792', 'test.transform_cdm_dbt.unique_fct_excise_register_trans_pk_hash_sk.02e3669416', 'test.transform_cdm_dbt.unique_fct_inventory_sum_pk_hash_sk.e19362c994', 'test.transform_cdm_dbt.unique_fct_inventory_trans_pk_hash_sk.cbef0a0250', 'test.transform_cdm_dbt.unique_fct_purchase_asns_pk_hash_sk.b88bf44590', 'test.transform_cdm_dbt.unique_fct_purchase_imports_pk_hash_sk.4d9737a62d', 'test.transform_cdm_dbt.unique_fct_purchase_invoices_pk_hash_sk.809d354b47', 'test.transform_cdm_dbt.unique_fct_purchase_orders_pk_hash_sk.c9af42282c', 'test.transform_cdm_dbt.unique_fct_purchase_receipts_pk_hash_sk.9abe3c053c', 'test.transform_cdm_dbt.unique_fct_sales_invoice_details_d365_pk_hash_sk.bca64c3022', 'test.transform_cdm_dbt.unique_fct_transfer_orders_pk_hash_sk.74afbc5a5d'] # type: ignore
 run_order1 = 5 # type: ignore
 
 # Define a function to execute a notebook and return the results
@@ -201,7 +201,7 @@ schema = StructType([ # type: ignore
 # Create an empty DataFrame with the defined schema
 failed_results = spark.createDataFrame([], schema=schema) # type: ignore
 # Read the log for this batch execution
-df_execution_log = spark.sql(f"SELECT * FROM lh_cdm_cmn.execution_log WHERE batch_id = '{pm_batch_id}' AND master_notebook = '{pm_master_notebook}'") # type: ignore
+df_execution_log = spark.sql(f"SELECT * FROM config.execution_log WHERE batch_id = '{pm_batch_id}' AND master_notebook = '{pm_master_notebook}'") # type: ignore
 if df_execution_log.count() > 0:
     
     # Check if any have not succeeded
@@ -252,7 +252,7 @@ if failed_results.count() == 0:
     df_log = spark.createDataFrame(new_results, schema=schema) # type: ignore
     df_log = df_log.withColumn("batch_id", lit(f'{pm_batch_id}')) # type: ignore
     df_log = df_log.withColumn("master_notebook", lit(f'{pm_master_notebook}')) # type: ignore
-    df_log.write.format("delta").mode("append").saveAsTable("lh_cdm_cmn.execution_log")
+    df_log.write.format("delta").mode("append").saveAsTable("config.execution_log")
 else:
     print("Failures in previous run_order... supressing execution")
     raise Exception("Failures in previous run_order... supressing execution")
