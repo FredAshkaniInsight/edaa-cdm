@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "test.transform_cdm_dbt.dbt_utils_unique_combination_of_columns_logistics_gis_operational_compliance_base_date_sk__branch_sk__supplier_sk__employee_sk__po_num__appointment_num.d7db1c4c36"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2d16e6ed-07d8-4a1d-bd34-f191ed62592f"
+  }
+}

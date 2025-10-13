@@ -99,7 +99,7 @@ import os
 
 # CELL ********************
 
-notebook_files1 = ['model.transform_cdm_dbt.dim_product_denorm', 'model.transform_cdm_dbt.fct_excise_register_trans', 'model.transform_cdm_dbt.fct_inventory_sum', 'model.transform_cdm_dbt.fct_inventory_trans', 'model.transform_cdm_dbt.fct_purchase_asns', 'model.transform_cdm_dbt.fct_purchase_imports', 'model.transform_cdm_dbt.fct_purchase_invoices', 'model.transform_cdm_dbt.fct_purchase_orders', 'model.transform_cdm_dbt.fct_purchase_receipts', 'model.transform_cdm_dbt.fct_sales_invoice_details_d365', 'model.transform_cdm_dbt.fct_transfer_orders', 'test.transform_cdm_dbt.not_null_dim_item_item_sk.107a9f1645', 'test.transform_cdm_dbt.unique_dim_item_item_sk.422df3de27'] # type: ignore
+notebook_files1 = ['model.transform_cdm_dbt.dim_product_denorm', 'model.transform_cdm_dbt.fct_excise_register_trans', 'model.transform_cdm_dbt.fct_fees_line_d365', 'model.transform_cdm_dbt.fct_inventory_sum', 'model.transform_cdm_dbt.fct_inventory_trans', 'model.transform_cdm_dbt.fct_purchase_asns', 'model.transform_cdm_dbt.fct_purchase_imports', 'model.transform_cdm_dbt.fct_purchase_invoices', 'model.transform_cdm_dbt.fct_purchase_orders', 'model.transform_cdm_dbt.fct_purchase_receipts', 'model.transform_cdm_dbt.fct_sales_invoice_details_d365', 'model.transform_cdm_dbt.fct_transfer_orders', 'test.transform_cdm_dbt.not_null_dim_item_item_sk.107a9f1645', 'test.transform_cdm_dbt.unique_dim_item_item_sk.422df3de27'] # type: ignore
 run_order1 = 4 # type: ignore
 
 # Define a function to execute a notebook and return the results

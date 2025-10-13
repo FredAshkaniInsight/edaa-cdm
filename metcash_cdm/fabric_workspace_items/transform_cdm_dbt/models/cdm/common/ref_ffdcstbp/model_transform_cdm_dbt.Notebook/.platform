@@ -6,6 +6,10 @@
   },
   "config": {
     "version": "2.0",
+<<<<<<< HEAD
     "logicalId": "d28eb27d-eed5-45af-b39c-197a48b7c532"
+=======
+    "logicalId": "1c7b36e3-ac23-4613-8957-7f2d8039fed2"
+>>>>>>> develop
   }
 }

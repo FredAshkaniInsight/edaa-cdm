@@ -125,3 +125,5 @@ sources:
       - name: metexcisesitedutysetup
       - name: metdutycountryoforigin
       - name: mettariffitemcode
+      - name: metsaleslinepricecomponent
+      - name: GlobalOptionsetMetadata
