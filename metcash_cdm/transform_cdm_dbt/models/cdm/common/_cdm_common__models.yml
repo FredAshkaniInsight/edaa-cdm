@@ -599,7 +599,7 @@ models:
 
   - name: dim_product_denorm
     columns:
-    - name: product_sk
+    - name: item_sk
       data_type: bigint
       tests:
         - not_null
@@ -3723,7 +3723,8 @@ models:
       data_type: TIMESTAMP
     - name: source_system_cd
       data_type: int
-  - name: hana_dim_supplier_denorm
+
+  - name: dim_supplier_denorm
     columns:
     - name: supplier_sk
       data_type: bigint
