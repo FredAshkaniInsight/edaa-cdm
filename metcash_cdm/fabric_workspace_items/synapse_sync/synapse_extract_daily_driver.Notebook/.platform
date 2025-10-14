@@ -2,10 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
     "type": "Notebook",
-    "displayName": "00_all_warehouses_orchestrator_ddl_scripts"
+    "displayName": "Synapse Extract Daily Driver",
+    "description": "TODO"
   },
   "config": {
     "version": "2.0",
-    "logicalId": "184ab5af-304f-47eb-9b40-fb0174cfa7a3"
+    "logicalId": "dd0a7b8a-4a36-4c0e-b011-209413b7355b"
   }
 }

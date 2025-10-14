@@ -4,15 +4,14 @@
 
 # META {
 # META   "kernel_info": {
-# META     "name": "jupyter",
-# META     "jupyter_kernel_name": "python3.11"
+# META     "name": "synapse_pyspark",
+# META     "display_name": "PySpark (Synapse)"
 # META   },
 # META   "language_info": {
-# META     "name": "python"
+# META     "name": "python",
+# META     "language_group": "synapse_pyspark"
 # META   }
 # META }
-
-
 
 # MARKDOWN ********************
 
@@ -22,10 +21,8 @@
 # PARAMETERS CELL ********************
 
 
-
-# Default parameters  
+# Default parameters
 # Add default parameters here
-
 
 
 
@@ -33,7 +30,7 @@
 
 # META {
 # META   "language": "python",
-# META   "language_group": "jupyter_python"
+# META   "language_group": "synapse_pyspark"
 # META }
 
 # MARKDOWN ********************
@@ -56,16 +53,15 @@ if "notebookutils" in sys.modules:
     sys.path.insert(0, mount_path)
 
     
-    # Python environment - no spark session needed
-    spark = None
+    # PySpark environment - spark session should be available
     
 else:
     print("NotebookUtils not available, assumed running in local mode.")
-    from ingen_fab.python_libs.python.notebook_utils_abstraction import (
+    from ingen_fab.python_libs.pyspark.notebook_utils_abstraction import (
         NotebookUtilsFactory,
     )
     notebookutils = NotebookUtilsFactory.create_instance()
-    
+        
     spark = None
     
     mount_path = None
@@ -152,46 +148,19 @@ if run_mode == "fabric":
 
 if run_mode == "local":
     from ingen_fab.python_libs.common.config_utils import *
-    from ingen_fab.python_libs.python.lakehouse_utils import lakehouse_utils
-    from ingen_fab.python_libs.python.ddl_utils import ddl_utils
-    from ingen_fab.python_libs.python.notebook_utils_abstraction import NotebookUtilsFactory
-    from ingen_fab.python_libs.python.sql_templates import SQLTemplates
-    from ingen_fab.python_libs.python.warehouse_utils import warehouse_utils
-    from ingen_fab.python_libs.python.pipeline_utils import PipelineUtils
+    from ingen_fab.python_libs.pyspark.lakehouse_utils import lakehouse_utils
+    from ingen_fab.python_libs.pyspark.ddl_utils import ddl_utils
+    from ingen_fab.python_libs.pyspark.notebook_utils_abstraction import NotebookUtilsFactory
     notebookutils = NotebookUtilsFactory.create_instance() 
 else:
     files_to_load = [
         "ingen_fab/python_libs/common/config_utils.py",
-        "ingen_fab/python_libs/python/lakehouse_utils.py",
-        "ingen_fab/python_libs/python/ddl_utils.py",
-        "ingen_fab/python_libs/python/notebook_utils_abstraction.py",
-        "ingen_fab/python_libs/python/sql_templates.py",
-        "ingen_fab/python_libs/python/warehouse_utils.py",
-        "ingen_fab/python_libs/python/pipeline_utils.py"
+        "ingen_fab/python_libs/pyspark/lakehouse_utils.py",
+        "ingen_fab/python_libs/pyspark/ddl_utils.py",
+        "ingen_fab/python_libs/pyspark/notebook_utils_abstraction.py"
     ]
 
     load_python_modules_from_path(mount_path, files_to_load)
-
-
-
-# METADATA ********************
-
-# META {
-# META   "language": "python"
-# META }
-# MARKDOWN ********************
-
-# Add markdown content here
-
-# ## ⚙️ Configuration Settings
-
-# CELL ********************
-
-
-# variableLibraryInjectionStart: var_lib
-
-
-# variableLibraryInjectionEnd: var_lib
 
 
 
@@ -209,20 +178,32 @@ else:
 # CELL ********************
 
 
-target_lakehouse_config_prefix = "Config_WH"
+target_lakehouse_config_prefix = "Config"
 configs: ConfigsObject = get_configs_as_object()
-target_warehouse_id = get_config_value(f"{target_lakehouse_config_prefix.lower()}_warehouse_id")
+target_lakehouse_id = get_config_value(f"{target_lakehouse_config_prefix.lower()}_lakehouse_id")
 target_workspace_id = get_config_value(f"{target_lakehouse_config_prefix.lower()}_workspace_id")
+
+target_lakehouse = lakehouse_utils(
+    target_workspace_id=target_workspace_id,
+    target_lakehouse_id=target_lakehouse_id,
+    spark=spark  # Pass the Spark session if available
+)
 
 du = ddl_utils(
     target_workspace_id=target_workspace_id,
-    target_warehouse_id=target_warehouse_id,
-    notebookutils=notebookutils
+    target_lakehouse_id=target_lakehouse_id,
+    spark=spark  # Pass the Spark session if available
 )
 
-wu = warehouse_utils(
-    target_workspace_id=target_workspace_id,
-    target_warehouse_id=target_warehouse_id
+from pyspark.sql.types import (
+    DateType,
+    DoubleType,
+    IntegerType,
+    LongType,
+    StringType,
+    StructField,
+    StructType,
+    TimestampType
 )
 
 
@@ -250,28 +231,54 @@ wu = warehouse_utils(
 
 # META {
 # META   "language": "python",
-# META   "language_group": "jupyter_python"
+# META   "language_group": "synapse_pyspark"
 # META }
 
 # MARKDOWN ********************
 
-# ## 𝄜 Cell for 000_config_schema_create.sql
+# ## 📄 Cell for 001_synapse_extract_objects_create.py
 
 # CELL ********************
 
-guid = "9aa8562d7879"
-def work():
-    sql = """
+guid="1a169df1290d"
+object_name = "001_synapse_extract_objects_create"
 
-CREATE SCHEMA config;
+def script_to_execute():
+    # Configuration table for synapse extract objects - Lakehouse version
+    
+    # Define schema for the table
+    schema = StructType([
+        StructField("synapse_connection_name", StringType(), False),
+        StructField("source_schema_name", StringType(), False),
+        StructField("source_table_name", StringType(), False),
+        StructField("export_base_dir", StringType(), True),
+        StructField("extract_mode", StringType(), False),
+        StructField("single_date_filter", StringType(), True),
+        StructField("date_range_filter", StringType(), True),
+        StructField("custom_select_sql", StringType(), True),
+        StructField("execution_group", IntegerType(), False),
+        StructField("active_yn", StringType(), False),
+        # Pipeline/datasource now inferred from varlib; keep nullable in config
+        StructField("synapse_sync_fabric_pipeline_id", StringType(), True),
+        StructField("synapse_datasource_name", StringType(), True),
+        StructField("synapse_datasource_location", StringType(), True)
+    ])
+    
+    target_lakehouse.create_table(
+        table_name="synapse_extract_objects",
+        schema=schema,
+        mode="overwrite",
+        options={
+            "parquet.vorder.default": "true",
+            "overwriteSchema": "true"
+        }
+    )
+    
 
+du.run_once(script_to_execute, "001_synapse_extract_objects_create","1a169df1290d")
 
-
-    """
-
-    wu.execute_query(wu.get_connection(), sql)
-
-du.run_once(work,"000_config_schema_create", guid)
+def script_to_execute():
+    print("Script block is empty. No action taken.")
 
 
 
@@ -279,45 +286,66 @@ du.run_once(work,"000_config_schema_create", guid)
 
 # META {
 # META   "language": "python",
-# META   "language_group": "jupyter_python"
+# META   "language_group": "synapse_pyspark"
 # META }
 
 # MARKDOWN ********************
 
-# ## 𝄜 Cell for 001_config_parquet_loads_create.sql
+# ## 📄 Cell for 002_synapse_extract_run_log_create.py
 
 # CELL ********************
 
-guid = "a3151021862f"
-def work():
-    sql = """
+guid="b7f755d78f7e"
+object_name = "002_synapse_extract_run_log_create"
 
+def script_to_execute():
+    # Log table for synapse extract run log - Lakehouse version
+    
+    # Define schema for the table
+    schema = StructType([
+        StructField("master_execution_id", StringType(), True),
+        StructField("execution_id", StringType(), True),
+        StructField("pipeline_job_id", StringType(), True),
+        StructField("execution_group", IntegerType(), True),
+        StructField("master_execution_parameters", StringType(), True),
+        StructField("trigger_type", StringType(), True),
+        StructField("synapse_sync_fabric_pipeline_id", StringType(), True),
+        StructField("synapse_datasource_name", StringType(), True),
+        StructField("synapse_datasource_location", StringType(), True),
+        StructField("source_schema_name", StringType(), True),
+        StructField("source_table_name", StringType(), True),
+        StructField("extract_mode", StringType(), True),
+        StructField("extract_start_dt", DateType(), True),
+        StructField("extract_end_dt", DateType(), True),
+        StructField("partition_clause", StringType(), True),
+        StructField("custom_select_sql", StringType(), True),
+        StructField("output_path", StringType(), True),
+        StructField("extract_file_name", StringType(), True),
+        StructField("external_table", StringType(), True),
+        StructField("start_timestamp", TimestampType(), True),
+        StructField("end_timestamp", TimestampType(), True),
+        StructField("duration_sec", DoubleType(), True),
+        StructField("status", StringType(), True),
+        StructField("error_messages", StringType(), True),
+        StructField("end_timestamp_int", LongType(), True)
+    ])
+    
+    target_lakehouse.create_table(
+        table_name="synapse_extract_run_log",
+        schema=schema,
+        mode="overwrite",
+        partition_by=["master_execution_id"],
+        options={
+            "parquet.vorder.default": "true",
+            "overwriteSchema": "true"
+        }
+    )
+    
 
-CREATE TABLE config.config_parquet_loads (
-    cfg_target_lakehouse_workspace_id VARCHAR(300) NOT NULL,
-    cfg_target_lakehouse_id VARCHAR(300) NOT NULL,
-    target_partition_columns VARCHAR(300) NOT NULL,
-    target_sort_columns VARCHAR(300) NOT NULL,
-    target_replace_where VARCHAR(300) NOT NULL,
-    cfg_source_lakehouse_workspace_id VARCHAR(300) NOT NULL,
-    cfg_source_lakehouse_id VARCHAR(300) NOT NULL,
-    cfg_source_file_path VARCHAR(300) NOT NULL,
-    source_file_path VARCHAR(300) NOT NULL,
-    source_file_name VARCHAR(300) NOT NULL,
-    cfg_legacy_synapse_connection_name VARCHAR(300) NOT NULL,
-    synapse_source_schema_name VARCHAR(300) NOT NULL,
-    synapse_source_table_name VARCHAR(300) NOT NULL,
-    synapse_partition_clause VARCHAR(1000) NOT NULL,
-    execution_group INT NOT NULL,
-    active_yn VARCHAR(1) NOT NULL
-);
+du.run_once(script_to_execute, "002_synapse_extract_run_log_create","b7f755d78f7e")
 
-
-    """
-
-    wu.execute_query(wu.get_connection(), sql)
-
-du.run_once(work,"001_config_parquet_loads_create", guid)
+def script_to_execute():
+    print("Script block is empty. No action taken.")
 
 
 
@@ -327,36 +355,19 @@ du.run_once(work,"001_config_parquet_loads_create", guid)
 # METADATA ********************
 
 # META {
-# META   "language": "python"
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
 # META }
-# MARKDOWN ********************
 
-# Add markdown content here
+# MARKDOWN ********************
 
 # ## 📇 Print the execution log
 
 # CELL ********************
 
 
+
 du.print_log() 
-
-
-
-# METADATA ********************
-
-# META {
-# META   "language": "python"
-# META }
-# MARKDOWN ********************
-
-# Add markdown content here
-
-# ## ✔️ If we make it to the end return a successful result
-
-# CELL ********************
-
-
-notebookutils.notebook.exit("success")
 
 
 
@@ -365,6 +376,26 @@ notebookutils.notebook.exit("success")
 
 # META {
 # META   "language": "python",
-# META   "language_group": "jupyter_python"
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# MARKDOWN ********************
+
+# ## ✔️ If we make it to the end return a successful result
+
+# CELL ********************
+
+
+
+notebookutils.mssparkutils.notebook.exit("success")
+
+
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
 # META }
 

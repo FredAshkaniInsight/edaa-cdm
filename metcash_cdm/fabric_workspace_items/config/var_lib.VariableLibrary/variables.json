@@ -164,6 +164,24 @@
       "value": ""
     },
     {
+      "name": "synapse_sync_fabric_pipeline_name",
+      "note": "The name of the executing Fabric pipeline for synapse sync operations.",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "synapse_datasource_name",
+      "note": "The name of the Synapse datasource.",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "synapse_datasource_location",
+      "note": "The location of the Synapse datasource.",
+      "type": "String",
+      "value": ""
+    },
+    {
       "name": "peextract_workspace_id",
       "note": "GUID of the workspace containing PE extract tables.",
       "type": "String",
