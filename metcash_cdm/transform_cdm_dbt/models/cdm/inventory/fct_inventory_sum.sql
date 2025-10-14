@@ -81,7 +81,7 @@ SELECT
     on_order_full_case,
     on_hand_full_cases,
     -- Platform fields
-    LEAST(
+    GREATEST(
         COALESCE(sink_modified_on_ivts, TIMESTAMP('1900-01-01')),
         COALESCE(sink_modified_on_gbp, TIMESTAMP('1900-01-01'))
     )                                                                 AS sink_modified_on,

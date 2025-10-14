@@ -7,7 +7,7 @@ metcash_cdm/transform_cdm/target
 metaextracts/
 logs/
 .env/
-# metcash_cdm/fabric_workspace_items/transform_cdm_dbt/
+metcash_cdm/fabric_workspace_items/transform_cdm_dbt/
 metcash_cdm/metadata/
 .vscode/
 *.development.json
@@ -17,6 +17,7 @@ platform_manifest_*.yml
 .user.yml
 local.json
 _profiles.yml
+package-lock.yml
 
 .DS_STORE*
 # Python

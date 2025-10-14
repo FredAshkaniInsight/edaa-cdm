@@ -120,3 +120,10 @@ sources:
       - name: taxtrans
       - name: inventsum
       - name: gupitembaseprice
+      - name: metexciseinformationtable
+      - name: metexciseregisterentry
+      - name: metexcisesitedutysetup
+      - name: metdutycountryoforigin
+      - name: mettariffitemcode
+      - name: metsaleslinepricecomponent
+      - name: GlobalOptionsetMetadata
