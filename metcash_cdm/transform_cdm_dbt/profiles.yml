@@ -1,19 +1,19 @@
 transform_cdm_dbt:
   outputs:
-    project_target:
+    dev:
       authentication: CLI
       connect_retries: 0
       connect_timeout: 10
       endpoint: https://api.fabric.microsoft.com/v1
       lakehouse: lh_cdm_cmn
       lakehousedatapath: /lakehouse
-      lakehouseid: ""
+      lakehouseid: ''
       log_lakehouse: lh_cdm_cmn
       method: livy
       retry_all: true
       schema: dbo
       threads: 10
       type: fabricsparknb
-      workspaceid: ""
-      workspacename: ""
-  target: project_target
+      workspaceid: ''
+      workspacename: EDAA_CDM_MAIN_DEV_001
+  target: dev

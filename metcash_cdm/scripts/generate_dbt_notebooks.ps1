@@ -1,5 +1,5 @@
 # Generate and convert metadata
-# ingen_fab deploy get-metadata --all 
+ingen_fab deploy get-metadata --all
 
 ingen_fab dbt convert-metadata --dbt-project transform_cdm_dbt --skip-profile-confirmation
 

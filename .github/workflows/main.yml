@@ -59,6 +59,7 @@ jobs:
         env:
           FABRIC_ENVIRONMENT: development
           FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
+          DBT_PROFILES_DIR: metcash_cdm/transform_cdm_dbt
 
       - name: Deploy dbt notebooks
         run: |
