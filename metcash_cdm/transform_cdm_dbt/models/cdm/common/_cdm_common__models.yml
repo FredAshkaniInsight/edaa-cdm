@@ -3810,3 +3810,740 @@ models:
       data_type: INT
     - name: p_month
       data_type: INT
+  
+  - name: ref_supplieritem
+    columns:
+    - name: id
+      data_type: BIGINT
+    - name: name
+      data_type: STRING
+    - name: parent_id
+      data_type: STRING
+    - name: object_type_name
+      data_type: STRING
+    - name: attr_itemnumber
+      data_type: INT
+    - name: attr_fullitemdescription
+      data_type: STRING
+    - name: attr_itemdescription
+      data_type: STRING
+    - name: attr_paytosupplierid
+      data_type: STRING
+    - name: attr_paytosuppliername
+      data_type: STRING
+    - name: attr_ptspdetails
+      data_type: STRING
+    - name: attr_supplieritemstatus
+      data_type: STRING
+    - name: attr_packsize
+      data_type: INT
+    - name: attr_outergtin
+      data_type: BIGINT
+    - name: attr_innergtin
+      data_type: BIGINT
+    - name: attr_consumergtin
+      data_type: BIGINT
+    - name: attr_intrangewithalm
+      data_type: STRING
+    - name: attr_intrangewithccc
+      data_type: STRING
+    - name: attr_intrangewithcsd
+      data_type: STRING
+    - name: attr_intalmstates
+      data_type: STRING
+    - name: attr_intcccstates
+      data_type: STRING
+    - name: attr_intstatescsd
+      data_type: STRING
+    - name: attr_rangewithalm
+      data_type: STRING
+    - name: attr_rangewithccc
+      data_type: STRING
+    - name: attr_rangewithcsd
+      data_type: STRING
+    - name: attr_rangewithiga
+      data_type: STRING
+    - name: attr_almstates
+      data_type: STRING
+    - name: attr_cccstates
+      data_type: STRING
+    - name: attr_igastates
+      data_type: STRING
+    - name: attr_deletionreason
+      data_type: STRING
+    - name: attr_item_price_eff_dt
+      data_type: TIMESTAMP
+    - name: attr_proformacost
+      data_type: STRING
+    - name: attr_marketcost
+      data_type: STRING
+    - name: attr_act_mktspreadcalccode
+      data_type: STRING
+    - name: attr_act_mktspreadcalcrate
+      data_type: STRING
+    - name: attr_gstrate
+      data_type: STRING
+    - name: attr_newlinesrp
+      data_type: STRING
+    - name: attr_listpricevariation
+      data_type: STRING
+    - name: attr_itemdelete_status_dt
+      data_type: TIMESTAMP
+    - name: attr_cdslevy_dollar_perunit_act
+      data_type: DECIMAL(18,4)
+    - name: attr_additionalphrase
+      data_type: STRING
+    - name: attr_additivename
+      data_type: STRING
+    - name: attr_alcoholstrength_percentage
+      data_type: DECIMAL(18,4)
+    - name: attr_allergenstatement
+      data_type: STRING
+    - name: attr_allergentype
+      data_type: STRING
+    - name: attr_area_appelationname
+      data_type: STRING
+    - name: attr_australiancontent_percentage
+      data_type: INT
+    - name: attr_cartonsperlayer_ti
+      data_type: INT
+    - name: attr_productregistration_num
+      data_type: STRING
+    - name: attr_cdslevyenddate
+      data_type: TIMESTAMP
+    - name: attr_materialtype
+      data_type: STRING
+    - name: attr_cigssleevecontents
+      data_type: INT
+    - name: attr_item_consumer_dim_dt
+      data_type: STRING
+    - name: attr_item_consumer_dim_gross_wt
+      data_type: STRING
+    - name: attr_consumergstexempt
+      data_type: STRING
+    - name: attr_item_consumer_dim_ht
+      data_type: STRING
+    - name: attr_item_consumer_dim_net_wt
+      data_type: STRING
+    - name: attr_item_consumer_pack_form
+      data_type: STRING
+    - name: attr_item_consumer_dim_width
+      data_type: STRING
+    - name: attr_containerdeposititem_ind
+      data_type: STRING
+    - name: attr_countryoforigin_duty
+      data_type: STRING
+    - name: attr_countryoforiginitem_ind
+      data_type: STRING
+    - name: attr_dangerousgoodsclass
+      data_type: STRING
+    - name: attr_dangerousgoodspackgrp
+      data_type: STRING
+    - name: attr_dngrsgoodsshpngname
+      data_type: STRING
+    - name: attr_dangerousgoodssubrisk
+      data_type: STRING
+    - name: attr_dangerousgoodsunno
+      data_type: STRING
+    - name: attr_dietcertificate
+      data_type: STRING
+    - name: attr_dispatchlimitrule
+      data_type: STRING
+    - name: attr_distributionnotes
+      data_type: STRING
+    - name: attr_emscodefireschedule
+      data_type: STRING
+    - name: attr_emscodespillageschd
+      data_type: STRING
+    - name: attr_excisable_customs
+      data_type: STRING
+    - name: attr_expectedavgweeklysales
+      data_type: INT
+    - name: attr_firstorderquantity
+      data_type: INT
+    - name: attr_firstpromobrochure_ind
+      data_type: STRING
+    - name: attr_firstpromodate
+      data_type: TIMESTAMP
+    - name: attr_flashpointdegreecelsius
+      data_type: INT
+    - name: attr_flashpointoperand
+      data_type: STRING
+    - name: attr_flashpointtext
+      data_type: STRING
+    - name: attr_flashpointtype
+      data_type: STRING
+    - name: attr_gs1errormsg
+      data_type: STRING
+    - name: attr_isgs1item
+      data_type: STRING
+    - name: attr_hazardousidentifier
+      data_type: STRING
+    - name: attr_hazardouspacktype
+      data_type: STRING
+    - name: attr_hazardousunitsize
+      data_type: DECIMAL(18,4)
+    - name: attr_hazardousunittype
+      data_type: STRING
+    - name: attr_heac
+      data_type: STRING
+    - name: attr_importedgoodflag
+      data_type: STRING
+    - name: attr_ingredientstatement
+      data_type: STRING
+    - name: attr_autoinitatesitems
+      data_type: STRING
+    - name: attr_item_inner_dim_dt
+      data_type: STRING
+    - name: attr_item_inner_dim_gross_wt
+      data_type: STRING
+    - name: attr_item_inner_dim_ht
+      data_type: STRING
+    - name: attr_item_inner_dim_net_wt
+      data_type: STRING
+    - name: attr_item_inner_pack_form
+      data_type: STRING
+    - name: attr_item_inner_pack_mat
+      data_type: STRING
+    - name: attr_item_inner_dim_width
+      data_type: STRING
+    - name: attr_wb_locationranged
+      data_type: STRING
+    - name: attr_isdangerous_or_hazardousgoods_item
+      data_type: STRING
+    - name: attr_issingleuseplasticitem
+      data_type: STRING
+    - name: attr_itembrand
+      data_type: STRING
+    - name: attr_itemdistributionmethod
+      data_type: STRING
+    - name: attr_itemmarkfordelete_dt
+      data_type: TIMESTAMP
+    - name: attr_itemsrangedinexternalsystemsonly
+      data_type: STRING
+    - name: attr_subrangeimpactedsitem
+      data_type: STRING
+    - name: attr_itemsubbrand
+      data_type: STRING
+    - name: attr_countryoforigin
+      data_type: STRING
+    - name: attr_labellinglogo
+      data_type: STRING
+    - name: attr_layers_hi
+      data_type: INT
+    - name: attr_leadtime
+      data_type: STRING
+    - name: attr_linkeditemnumber
+      data_type: INT
+    - name: attr_locations_ranged
+      data_type: STRING
+    - name: attr_loc_ranged_at_supplier
+      data_type: STRING
+    - name: attr_locations_rangeextension
+      data_type: STRING
+    - name: attr_marinepollutant
+      data_type: STRING
+    - name: attr_marketsegment
+      data_type: STRING
+    - name: attr_maximumshelflife
+      data_type: STRING
+    - name: attr_maxtemperature
+      data_type: INT
+    - name: attr_minimumorderquantity
+      data_type: INT
+    - name: attr_multi_pack_liquor
+      data_type: STRING
+    - name: attr_multi_pack_tobbaco
+      data_type: STRING
+    - name: attr_netcontent
+      data_type: STRING
+    - name: attr_cdslevy_dollar_perunit_nsw
+      data_type: DECIMAL(18,4)
+    - name: attr_noofchildcodeforliquor
+      data_type: INT
+    - name: attr_noofchildcodefortobacco
+      data_type: INT
+    - name: attr_masterpack
+      data_type: INT
+    - name: attr_item_outer_dim_dt
+      data_type: STRING
+    - name: attr_item_outer_dim_gross_wt
+      data_type: STRING
+    - name: attr_item_outer_dim_ht
+      data_type: STRING
+    - name: attr_item_outer_dim_net_wt
+      data_type: STRING
+    - name: attr_item_outer_pack_form
+      data_type: STRING
+    - name: attr_item_outer_pack_mat
+      data_type: STRING
+    - name: attr_item_outer_dim_width
+      data_type: STRING
+    - name: attr_packagingdesc
+      data_type: STRING
+    - name: attr_packedstatement
+      data_type: STRING
+    - name: attr_poisonousbyinhalation
+      data_type: STRING
+    - name: attr_pre_packitem
+      data_type: STRING
+    - name: attr_preventreinstate
+      data_type: STRING
+    - name: attr_privatelabel_ind
+      data_type: STRING
+    - name: attr_proddietclaim
+      data_type: STRING
+    - name: attr_prodmethodclaim
+      data_type: STRING
+    - name: attr_prodstarrating
+      data_type: DECIMAL(18,4)
+    - name: attr_productname
+      data_type: STRING
+    - name: attr_prodnutritionalclaim
+      data_type: STRING
+    - name: attr_purchasingitemavailabledate
+      data_type: STRING
+    - name: attr_cdslevy_dollar_perunit_qld
+      data_type: DECIMAL(18,4)
+    - name: attr_randomweight
+      data_type: STRING
+    - name: attr_receivinglimit
+      data_type: STRING
+    - name: attr_retailpacksize
+      data_type: INT
+    - name: attr_retailunit_lucpack
+      data_type: INT
+    - name: attr_msdsexpirydate
+      data_type: TIMESTAMP
+    - name: attr_msdsissuedate
+      data_type: TIMESTAMP
+    - name: attr_msdsrequired
+      data_type: STRING
+    - name: attr_msdsuploaddate
+      data_type: STRING
+    - name: attr_shlflifeaftrthwd
+      data_type: STRING
+    - name: attr_hasshelflifeinfo_ind
+      data_type: STRING
+    - name: attr_skipconsumergtin
+      data_type: STRING
+    - name: attr_standardcost
+      data_type: STRING
+    - name: attr_submissionstatustm
+      data_type: STRING
+    - name: attr_subrangeid
+      data_type: INT
+    - name: attr_subrangestatustm
+      data_type: STRING
+    - name: attr_vendoritemnumber
+      data_type: STRING
+    - name: attr_supplierabsorbinglevy
+      data_type: STRING
+    - name: attr_price_suppliercomments
+      data_type: STRING
+    - name: attr_supplieritemnumber
+      data_type: BIGINT
+    - name: attr_targetinstoredate
+      data_type: STRING
+    - name: attr_tariffcode
+      data_type: STRING
+    - name: attr_temp_locations_ranged
+      data_type: STRING
+    - name: attr_underbondproduct_ind
+      data_type: STRING
+    - name: attr_valueforduty
+      data_type: STRING
+    - name: attr_rangeextension
+      data_type: STRING
+    - name: attr_cdslevy_dollar_perunit_wa
+      data_type: DECIMAL(18,4)
+    - name: attr_wetrate
+      data_type: STRING
+    - name: attr_haspackedondateinfo_ind
+      data_type: STRING
+    - name: attr_vintageyearnumber
+      data_type: TIMESTAMP
+    - name: attr_trdmgrassignee
+      data_type: STRING
+    - name: attr_item_igaprice_eff_dt
+      data_type: STRING
+    - name: attr_bulkintiatedate
+      data_type: TIMESTAMP
+    - name: attr_catchweight
+      data_type: STRING
+    - name: attr_commonsrpflag
+      data_type: STRING
+    - name: attr_item_consumer_pckg_tare_wt
+      data_type: STRING
+    - name: attr_countryoforigin_statement
+      data_type: STRING
+    - name: attr_cpiind
+      data_type: STRING
+    - name: attr_curt_sp_name
+      data_type: STRING
+    - name: attr_currentworkflowqueue
+      data_type: STRING
+    - name: attr_dispatchlimit
+      data_type: STRING
+    - name: attr_governanceapprovaldate
+      data_type: STRING
+    - name: attr_gp
+      data_type: STRING
+    - name: attr_itemendstatusdate
+      data_type: STRING
+    - name: attr_mdgcomments
+      data_type: STRING
+    - name: metcash_amend_requested
+      data_type: STRING
+    - name: attr_receiveddate_mcdisc
+      data_type: STRING
+    - name: attr_currentusername_newline
+      data_type: STRING
+    - name: attr_receiveddate_newline
+      data_type: TIMESTAMP
+    - name: attr_usertype_newline
+      data_type: STRING
+    - name: attr_ordersplitcategorycode
+      data_type: STRING
+    - name: attr_item_outer_wd_pack_config
+      data_type: STRING
+    - name: attr_perm_dispatchlimit
+      data_type: STRING
+    - name: attr_perm_receivinglimit
+      data_type: STRING
+    - name: attr_supplieractivitylogid
+      data_type: STRING
+    - name: attr_pricechangetm
+      data_type: STRING
+    - name: attr_action_pricechange
+      data_type: STRING
+    - name: attr_currentusername_pricechange
+      data_type: STRING
+    - name: attr_currentworkflowcycleid
+      data_type: STRING
+    - name: attr_receiveddate_pricechange
+      data_type: TIMESTAMP
+    - name: attr_usertype_pricechange
+      data_type: STRING
+    - name: attr_priority
+      data_type: STRING
+    - name: attr_suppliergln
+      data_type: BIGINT
+    - name: attr_currentusername_sidisc
+      data_type: STRING
+    - name: attr_receiveddate_sidisc
+      data_type: TIMESTAMP
+    - name: attr_usertype_sidisc
+      data_type: STRING
+    - name: attr_suppliersubmissiondetailsamend
+      data_type: TIMESTAMP
+    - name: attr_suppliersubmissiondetailspricing
+      data_type: TIMESTAMP
+    - name: attr_supptoinnerloc
+      data_type: STRING
+    - name: attr_supptoinnerloc_itemnumber
+      data_type: INT
+    - name: attr_supptoloc
+      data_type: STRING
+    - name: attr_supptoouterloc
+      data_type: STRING
+    - name: attr_supptoouterrloc_itemnumber
+      data_type: INT
+    - name: attr_suppliertopillarstate
+      data_type: STRING
+    - name: attr_temp_dispatchlimit
+      data_type: STRING
+    - name: attr_temp_receivinglimit
+      data_type: STRING
+    - name: attr_temp_receivinglimitdt
+      data_type: STRING
+    - name: attr_hazardousunitmeasure
+      data_type: STRING
+    - name: attr_catmgrcomments
+      data_type: STRING
+    - name: attr_disc_tmcomments
+      data_type: STRING
+    - name: attr_price_tmcomments
+      data_type: STRING
+    - name: supplier_link
+      data_type: STRING
+    - name: supplier_item_to_location_item_product_reference_id
+      data_type: STRING
+    - name: supplier_item_to_location_item_product_reference_description
+      data_type: STRING
+    - name: supplier_item_to_inner_location_item_product_reference_id
+      data_type: STRING
+    - name: supplier_item_to_inner_location_item_product_reference_description
+      data_type: STRING
+    - name: supplier_item_to_outer_location_item_product_reference_id
+      data_type: STRING
+    - name: supplier_item_to_outer_location_item_product_reference_description
+      data_type: STRING
+    - name: supplier_item_to_corporate_item_product_reference_id
+      data_type: STRING
+    - name: supplier_item_to_corporate_item_product_reference_description
+      data_type: STRING
+    - name: supplier_item_to_inner_corporate_item_product_reference_id
+      data_type: STRING
+    - name: supplier_item_to_inner_corporate_item_product_reference_description
+      data_type: STRING
+    - name: supplier_item_to_outer_corporate_item_product_reference_id
+      data_type: STRING
+    - name: supplier_item_to_outer_corporate_item_product_reference_description
+      data_type: STRING
+    - name: prepack_change_itm_to_itm_product_reference_id
+      data_type: STRING
+    - name: prepack_change_itm_to_itm_product_reference_description
+      data_type: STRING
+    - name: supplier_item_to_msc_subcommodity
+      data_type: STRING
+    - name: supplier_item_to_supplier_item_price_external_old_product_reference_id
+      data_type: STRING
+    - name: supplier_item_to_supplier_item_price_external_old_product_reference_description
+      data_type: STRING
+    - name: supplier_item_to_supplier_item_price_internal_old_product_reference_id
+      data_type: STRING
+    - name: supplier_item_to_supplier_item_price_internal_old_product_reference_description
+      data_type: STRING
+    - name: supplier_item_to_pillarstate_classification_reference_id
+      data_type: STRING
+    - name: supplier_item_to_pillarstate_classification_reference_description
+      data_type: STRING
+    - name: msc_national_private_label_mgr_link_classification_reference_id
+      data_type: STRING
+    - name: msc_national_private_label_mgr_link_classification_reference_description
+      data_type: STRING
+    - name: msc_national_trade_mgr_for_food_link_classification_reference_id
+      data_type: STRING
+    - name: msc_national_trade_mgr_for_food_link_classification_reference_description
+      data_type: STRING
+    - name: msc_national_trade_mgr_for_liquor_link_classification_reference_id
+      data_type: STRING
+    - name: msc_national_trade_mgr_for_liquor_link_classification_reference_description
+      data_type: STRING
+    - name: attr_currentactionpricechange
+      data_type: STRING
+    - name: attr_dq_itemdescription
+      data_type: STRING
+    - name: attr_dq_netcontent
+      data_type: STRING
+    - name: attr_dq_privatelabel_ind
+      data_type: STRING
+    - name: attr_dq_masterpack
+      data_type: STRING
+    - name: attr_dq_packsize_and_retailunitluc
+      data_type: STRING
+    - name: attr_dq_retailpacksize
+      data_type: STRING
+    - name: attr_dq_gstcode
+      data_type: STRING
+    - name: attr_dq_metcashitemtype
+      data_type: STRING
+    - name: attr_dq_mlc_ccc
+      data_type: STRING
+    - name: attr_dq_mlc_csd
+      data_type: STRING
+    - name: attr_dq_mlc_iga_ec
+      data_type: STRING
+    - name: attr_dq_mlc_iga_sa
+      data_type: STRING
+    - name: attr_dq_mlc_iga_wa
+      data_type: STRING
+    - name: attr_dq_msc
+      data_type: STRING
+    - name: attr_dq_buyfromsupplierid
+      data_type: STRING
+    - name: attr_dq_paytosuppliername
+      data_type: STRING
+    - name: attr_dq_gp_perct
+      data_type: STRING
+    - name: attr_dq_po_listcost
+      data_type: STRING
+    - name: attr_dq_srp
+      data_type: STRING
+    - name: attr_dq_productregistration_num
+      data_type: STRING
+    - name: attr_dq_cdslevy_dollar_perunit
+      data_type: STRING
+    - name: attr_dq_cdsmaterialtype
+      data_type: STRING
+    - name: attr_dq_rangingprohibiteditem
+      data_type: STRING
+    - name: attr_dq_countryoforiginitem_ind
+      data_type: STRING
+    - name: attr_dq_bvreport_attached
+      data_type: STRING
+    - name: attr_dq_sds_attached
+      data_type: STRING
+    - name: attr_dq_compostable_cert
+      data_type: STRING
+    - name: attr_dq_comments
+      data_type: STRING
+    - name: attr_currentactionworkflow
+      data_type: STRING
+    - name: attr_action_amend
+      data_type: STRING
+    - name: attr_workflowrejectioncount
+      data_type: INT
+    - name: attr_currnewamendwordflowcycleid
+      data_type: STRING
+    - name: attr_importbasepurchaseprice
+      data_type: STRING
+    - name: attr_currencycode
+      data_type: STRING
+    - name: attr_currencycode_listcost
+      data_type: STRING
+    - name: consumer_bvr_asset_reference_name
+      data_type: STRING
+    - name: country_of_origin_certificate_asset_reference_name
+      data_type: STRING
+    - name: free_trade_agreement_asset_reference_name
+      data_type: STRING
+    - name: head_of_trade_priority_approval_email_attachment_asset_reference_name
+      data_type: STRING
+    - name: image_2_asset_reference_name
+      data_type: STRING
+    - name: image_3_asset_reference_name
+      data_type: STRING
+    - name: inner_bvr_asset_reference_name
+      data_type: STRING
+    - name: outer_bvr_asset_reference_name
+      data_type: STRING
+    - name: primary_product_image_asset_reference_name
+      data_type: STRING
+    - name: product_image_asset_reference_name
+      data_type: STRING
+    - name: safety_data_sheet_asset_reference_name
+      data_type: STRING
+    - name: single_use_plastic_certificate_asset_reference_name
+      data_type: STRING
+    - name: attr_suppliersubmissionuser
+      data_type: STRING
+    - name: attr_suppliersubmissiondate
+      data_type: TIMESTAMP
+    - name: attr_tmapprovaluser
+      data_type: STRING
+    - name: attr_tmapprovaldate
+      data_type: TIMESTAMP
+    - name: attr_preferencerule
+      data_type: STRING
+    - name: attr_preferencescheme
+      data_type: STRING
+    - name: attr_ui_msc_department
+      data_type: STRING
+    - name: attr_ui_msc_category
+      data_type: STRING
+    - name: attr_ui_msc_commodity
+      data_type: STRING
+    - name: attr_ui_msc_subcommodity
+      data_type: STRING
+    - name: attr_createitem_worktype_latest
+      data_type: STRING
+    - name: attr_dietaryclaims
+      data_type: STRING
+    - name: attr_environmentalclaim
+      data_type: STRING
+    - name: attr_marketingmessage
+      data_type: STRING
+    - name: attr_nutritionalclaim
+      data_type: STRING
+    - name: attr_warningstatement
+      data_type: STRING
+    - name: attr_cons_rcmnd_use
+      data_type: STRING
+    - name: attr_cons_strg_instructions
+      data_type: STRING
+    - name: attr_cons_usg_instruction
+      data_type: STRING
+    - name: attr_prep_cons_precautions
+      data_type: STRING
+    - name: attr_preparationinstructions
+      data_type: STRING
+    - name: attr_preparationtype
+      data_type: STRING
+    - name: attr_allergenstatement2
+      data_type: STRING
+    - name: attr_ingredientstatement2
+      data_type: STRING
+    - name: attr_alrgn_lvl_containment_code
+      data_type: STRING
+    - name: attr_allergentypecode
+      data_type: STRING
+    - name: attr_nutrient_basis_qty
+      data_type: STRING
+    - name: attr_preparationstate
+      data_type: STRING
+    - name: attr_prepareddescription
+      data_type: STRING
+    - name: attr_servingsize
+      data_type: STRING
+    - name: attr_nutrient_basis_qty_per100g
+      data_type: STRING
+    - name: attr_preparationstate_per100g
+      data_type: STRING
+    - name: attr_prep_dscptn_per100g
+      data_type: STRING
+    - name: attr_daily_val_intake_ptg
+      data_type: STRING
+    - name: attr_nutrient_mnt_pcsn_code_per100g
+      data_type: STRING
+    - name: attr_nutrient_mnt_pcsn_code
+      data_type: STRING
+    - name: attr_nutrient_qty_per100g
+      data_type: STRING
+    - name: attr_nutrientquantity
+      data_type: STRING
+    - name: attr_nutrienttypecode
+      data_type: STRING
+    - name: attr_awards
+      data_type: STRING
+    - name: attr_foodmatching
+      data_type: STRING
+    - name: attr_occasion
+      data_type: STRING
+    - name: attr_producttags
+      data_type: STRING
+    - name: attr_alcoholrange
+      data_type: STRING
+    - name: attr_closuretype
+      data_type: STRING
+    - name: attr_countryoforiginliquor
+      data_type: STRING
+    - name: attr_flavour
+      data_type: STRING
+    - name: attr_liquorage
+      data_type: STRING
+    - name: attr_liquorstyle
+      data_type: STRING
+    - name: attr_regionoforiginsuppitem
+      data_type: STRING
+    - name: attr_standarddrinks
+      data_type: STRING
+    - name: attr_stateoforigin
+      data_type: STRING
+    - name: attr_grapevarietalsuppitem
+      data_type: STRING
+    - name: attr_winebody
+      data_type: STRING
+    - name: attr_winestyle
+      data_type: STRING
+    - name: attr_releasedate
+      data_type: STRING
+    - name: datalakemodified_datetime
+      data_type: TIMESTAMP
+    - name: dml_action
+      data_type: STRING
+    - name: recid
+      data_type: INT
+    - name: pipeline_run_id
+      data_type: STRING
+    - name: is_delete_flag
+      data_type: BOOLEAN
+    - name: is_current_flag
+      data_type: BOOLEAN
+    - name: batch_run_datetime
+      data_type: TIMESTAMP
+    - name: source_system_valid_from_datetime
+      data_type: TIMESTAMP
+    - name: source_system_valid_to_datetime
+      data_type: TIMESTAMP

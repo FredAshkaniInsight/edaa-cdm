@@ -72,3 +72,4 @@ sources:
       - name: HANA_FCT_RECEIPT_COMPLIANCE
       - name: HANA_FCT_YARD_APPOINTMENT
       - name: PE_REPORT_K49
+      - name: STIBO_SupplierItem
