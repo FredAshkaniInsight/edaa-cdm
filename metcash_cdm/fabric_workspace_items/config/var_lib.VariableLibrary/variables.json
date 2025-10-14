@@ -182,6 +182,12 @@
       "value": ""
     },
     {
+      "name": "synapse_connection_id",
+      "note": "The GUID of the Synapse connection.",
+      "type": "String",
+      "value": ""
+    },
+    {
       "name": "peextract_workspace_id",
       "note": "GUID of the workspace containing PE extract tables.",
       "type": "String",

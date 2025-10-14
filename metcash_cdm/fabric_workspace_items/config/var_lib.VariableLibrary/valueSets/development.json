@@ -99,6 +99,10 @@
       "value": "abfss://synapse-exports@eimuatg2lake.dfs.core.windows.net"
     },
     {
+      "name": "synapse_connection_id",
+      "value": "47778386-2020-42f7-999f-6a41281016ec"
+    },
+    {
       "name": "peextract_workspace_id",
       "value": "1887f571-e235-4fa1-9280-85f1399d33f0"
     },

@@ -67,10 +67,13 @@
             }
           ],
           "scriptBlockExecutionTimeout": "02:00:00",
-          "database": "EIM_EDW_PROD_COPY_CURRENT"
+          "database": {
+            "value": "@pipeline().libraryVariables.var_lib_synapse_datasource_name",
+            "type": "Expression"
+          }
         },
         "externalReferences": {
-          "connection": "6bb15919-fddf-4432-b00e-13af5b6875a9"
+          "connection": "@pipeline().libraryVariables.var_lib_synapse_connection_id"
         }
       }
     ],
@@ -84,6 +87,20 @@
       "parquet_file_path": {
         "type": "string"
       }
-    }
+    },
+    "libraryVariables": {
+      "var_lib_synapse_connection_id": {
+        "type": "String",
+        "variableName": "synapse_connection_id",
+        "libraryName": "var_lib"
+      },
+      "var_lib_synapse_datasource_name": {
+        "type": "String",
+        "variableName": "synapse_datasource_name",
+        "libraryName": "var_lib"
+      }
+    },
+    "lastModifiedByObjectId": "e2a32a3b-0c20-46f9-88a9-e7946e8871f0",
+    "lastPublishTime": "2025-10-14T08:15:47Z"
   }
 }
