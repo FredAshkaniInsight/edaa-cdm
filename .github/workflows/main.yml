@@ -44,7 +44,23 @@ jobs:
       - name: Install Microsoft ODBC
         run: sudo ACCEPT_EULA=Y apt-get install msodbcsql18 -y
 
-      - name: Deploy CDM solution
+      - name: Deploy non-dbt artifacts
+        run: |
+          ingen_fab deploy deploy
+        env:
+          FABRIC_ENVIRONMENT: development
+          FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
+          WORKSPACE_MANIFEST_LOCATION: config_lakehouse
+
+      - name: Generate dbt notebooks
+        run: |
+          .\metcash_cdm\scripts\generate_dbt_notebooks.ps1
+        shell: pwsh
+        env:
+          FABRIC_ENVIRONMENT: development
+          FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
+
+      - name: Deploy dbt notebooks
         run: |
           ingen_fab deploy deploy
         env:
