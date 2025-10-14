@@ -17,7 +17,6 @@ platform_manifest_*.yml
 .user.yml
 local.json
 _profiles.yml
-package-lock.yml
 
 .DS_STORE*
 # Python
@@ -30,7 +29,6 @@ env/
 venv/
 .venv
 .user
-
 
 # Environment files
 .env
