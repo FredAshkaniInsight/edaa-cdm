@@ -432,7 +432,7 @@ models:
       - name: is_delete
         data_type: BOOLEAN
 
-  - name: fct_fees_line_d365
+  - name: fct_line_fees
     columns:
     - name: date_sk
       data_type: BIGINT
@@ -545,7 +545,7 @@ models:
     - name: sink_modified_on
       data_type: TIMESTAMP
 
-  - name: fct_fees_header_d365
+  - name: fct_header_fees
     columns:
     - name: date_sk
       data_type: BIGINT
