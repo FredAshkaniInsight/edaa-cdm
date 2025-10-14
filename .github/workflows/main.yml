@@ -52,6 +52,11 @@ jobs:
           FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
           WORKSPACE_MANIFEST_LOCATION: config_lakehouse
 
+      - name: Install dbt dependencies
+        run: |
+          dbt deps
+        working-directory: ./metcash_cdm/transform_cdm_dbt
+        
       - name: Generate dbt notebooks
         run: |
           .\metcash_cdm\scripts\generate_dbt_notebooks.ps1
