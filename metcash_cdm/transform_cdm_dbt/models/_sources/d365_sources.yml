@@ -123,5 +123,10 @@ sources:
       - name: globaloptionsetmetadata
       - name: mcrreturnsalestable
       - name: retailsalesline
+      - name: metexciseinformationtable
+      - name: metexciseregisterentry
+      - name: metexcisesitedutysetup
+      - name: metdutycountryoforigin
+      - name: mettariffitemcode
       - name: metsaleslinepricecomponent
       - name: GlobalOptionsetMetadata

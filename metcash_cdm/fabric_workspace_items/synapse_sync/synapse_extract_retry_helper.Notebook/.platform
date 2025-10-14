@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "Synapse Extract Retry Helper",
+    "description": "TODO"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cfb280a6-fcab-4905-82aa-2974446992aa"
+  }
+}

@@ -29,7 +29,6 @@ venv/
 .venv
 .user
 
-
 # Environment files
 .env
 .env.*

@@ -1,2 +1,2 @@
 git+https://github.com/Insight-Services-APAC/APAC-Capability-DAI-DbtFabricSparkNb.git
-git+https://github.com/Insight-Services-APAC/Insight_Ingenious_For_Fabric.git
+git+https://github.com/Insight-Services-APAC/Insight_Ingenious_For_Fabric.git@dev/baher
