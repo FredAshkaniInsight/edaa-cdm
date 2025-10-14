@@ -329,7 +329,7 @@ SELECT
         ELSE NULL
     END                                                                 AS next_po_date,    
     -- Platform fields
-    LEAST(
+    GREATEST(
         COALESCE(inv.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(invt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(invd.sinkmodifiedon, TIMESTAMP('1900-01-01')),
@@ -668,7 +668,7 @@ mssparkutils.notebook.exit("value string")
 # MAGIC         ELSE NULL
 # MAGIC     END                                                                 AS next_po_date,    
 # MAGIC     -- Platform fields
-# MAGIC     LEAST(
+# MAGIC     GREATEST(
 # MAGIC         COALESCE(inv.sinkmodifiedon, TIMESTAMP('1900-01-01')),
 # MAGIC         COALESCE(invt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
 # MAGIC         COALESCE(invd.sinkmodifiedon, TIMESTAMP('1900-01-01')),

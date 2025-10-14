@@ -123,3 +123,10 @@ sources:
       - name: metsaleslinepricecomponent
       - name: metsaleslinepricecomponentdetail
       - name: metcomponentcode
+      - name: metexciseinformationtable
+      - name: metexciseregisterentry
+      - name: metexcisesitedutysetup
+      - name: metdutycountryoforigin
+      - name: mettariffitemcode
+      - name: metsaleslinepricecomponent
+      - name: GlobalOptionsetMetadata

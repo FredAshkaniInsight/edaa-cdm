@@ -1,0 +1,14 @@
+[
+{
+  "name": "PE_FEE_REF",
+  "path": "/Tables",
+  "target": {
+    "type": "OneLake",
+    "oneLake": {
+      "path": "Tables/PE_FEE_REF",
+      "itemId": "$(/**/var_lib/peextract_lakehouse_id)",
+      "workspaceId": "$(/**/var_lib/peextract_workspace_id)"
+      }
+  }
+}
+]
