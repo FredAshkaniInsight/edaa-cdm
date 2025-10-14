@@ -1,0 +1,111 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "Delete data",
+        "type": "Delete",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "datasetSettings": {
+            "annotations": [],
+            "type": "Binary",
+            "typeProperties": {
+              "location": {
+                "type": "AzureBlobFSLocation",
+                "folderPath": {
+                  "value": "@pipeline().parameters.parquet_file_path",
+                  "type": "Expression"
+                },
+                "fileSystem": "synapse-exports"
+              }
+            },
+            "externalReferences": {
+              "connection": "@pipeline().libraryVariables.var_lib_synapse_datasource_connection_id"
+            }
+          },
+          "enableLogging": false,
+          "storeSettings": {
+            "type": "AzureBlobFSReadSettings",
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          }
+        }
+      },
+      {
+        "name": "Execute Script",
+        "type": "Script",
+        "dependsOn": [
+          {
+            "activity": "Delete data",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "scripts": [
+            {
+              "type": "Query",
+              "text": {
+                "value": "@{pipeline().parameters.script_content}",
+                "type": "Expression"
+              }
+            }
+          ],
+          "scriptBlockExecutionTimeout": "02:00:00",
+          "database": {
+            "value": "@pipeline().libraryVariables.var_lib_synapse_datasource_name",
+            "type": "Expression"
+          }
+        },
+        "externalReferences": {
+          "connection": "@pipeline().libraryVariables.var_lib_synapse_connection_id"
+        }
+      }
+    ],
+    "parameters": {
+      "script_content": {
+        "type": "string"
+      },
+      "table_schema_and_name": {
+        "type": "string"
+      },
+      "parquet_file_path": {
+        "type": "string"
+      }
+    },
+    "libraryVariables": {
+      "var_lib_synapse_connection_id": {
+        "type": "String",
+        "variableName": "synapse_connection_id",
+        "libraryName": "var_lib"
+      },
+      "var_lib_synapse_datasource_name": {
+        "type": "String",
+        "variableName": "synapse_datasource_name",
+        "libraryName": "var_lib"
+      },
+      "var_lib_synapse_datasource_connection_id": {
+        "type": "String",
+        "variableName": "synapse_datasource_connection_id",
+        "libraryName": "var_lib"
+      }
+    },
+    "lastModifiedByObjectId": "e2a32a3b-0c20-46f9-88a9-e7946e8871f0",
+    "lastPublishTime": "2025-10-14T08:15:47Z"
+  }
+}

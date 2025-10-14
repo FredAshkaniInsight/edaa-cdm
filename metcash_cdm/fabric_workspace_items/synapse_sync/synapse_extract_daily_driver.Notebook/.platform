@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+<<<<<<<< HEAD:metcash_cdm/fabric_workspace_items/transform_cdm_dbt/models/cdm/common/ref_supplieritem/model_transform_cdm_dbt.Notebook/.platform
+    "displayName": "model.transform_cdm_dbt.ref_supplieritem"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2840ed13-b40d-4987-b4ec-5f5d3f573866"
+========
+    "displayName": "Synapse Extract Daily Driver",
+    "description": "TODO"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "dd0a7b8a-4a36-4c0e-b011-209413b7355b"
+>>>>>>>> origin/develop:metcash_cdm/fabric_workspace_items/synapse_sync/synapse_extract_daily_driver.Notebook/.platform
+  }
+}
