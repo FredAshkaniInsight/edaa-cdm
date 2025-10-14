@@ -144,7 +144,7 @@ SELECT
         ELSE NULL
     END                                                                 AS next_po_date,    
     -- Platform fields
-    LEAST(
+    GREATEST(
         COALESCE(inv.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(invt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(invd.sinkmodifiedon, TIMESTAMP('1900-01-01')),
