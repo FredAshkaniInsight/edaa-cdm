@@ -450,21 +450,11 @@ models:
         data_type: bigint
       - name: data_area_id
         data_type: varchar(8000)
-      - name: invoice_date
-        data_type: timestamp
-      - name: customer_account
-        data_type: varchar(50)
-      - name: warehouse_id
-        data_type: varchar(10)
       - name: order_num
         data_type: varchar(8000)
       - name: order_number_line
         data_type: bigint
       - name: invoice_id
-        data_type: varchar(22)
-      - name: item_id
-        data_type: varchar(22)
-      - name: vendor_id
         data_type: varchar(22)
       - name: invent_trans_id
         data_type: varchar(8000)
@@ -476,10 +466,6 @@ models:
         data_type: varchar(25)
       - name: deal_type_code
         data_type: varchar(100)
-      - name: allowance_cd
-        data_type: varchar(8)
-      - name: allowance_dsc
-        data_type: varchar(100)
       - name: allowance_amount
         data_type: float
       - name: vendor_allowance_amount
@@ -488,20 +474,18 @@ models:
         data_type: varchar(8)
       - name: source_system
         data_type: varchar(8)
+      - name: created_by
+        data_type: varchar(100)
+      - name: created_dt
+        data_type: timestamp
+      - name: created_batch_no
+        data_type: varchar(100)
       - name: component_invoice_indicator
         data_type: varchar(10)
       - name: allowance_override
         data_type: varchar(10)
       - name: price_component_code
         data_type: bigint
-      - name: invoice_vendor_flag
-        data_type: varchar(8000)
-      - name: allowance_per_case
-        data_type: varchar(8000)
-      - name: allowance_per_case_passed
-        data_type: varchar(8000)
-      - name: extended_item_allowance_amount
-        data_type: varchar(8000)
       - name: sink_modified_on
         data_type: timestamp
 
