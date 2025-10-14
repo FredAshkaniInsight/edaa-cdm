@@ -182,6 +182,12 @@
       "value": ""
     },
     {
+      "name": "synapse_datasource_connection_id",
+      "note": "The GUID of the Synapse Data Lake connection.",
+      "type": "String",
+      "value": ""
+    },
+    {
       "name": "synapse_connection_id",
       "note": "The GUID of the Synapse connection.",
       "type": "String",

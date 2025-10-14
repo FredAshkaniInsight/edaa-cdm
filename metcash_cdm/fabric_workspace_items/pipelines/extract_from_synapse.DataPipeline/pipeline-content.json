@@ -27,7 +27,7 @@
               }
             },
             "externalReferences": {
-              "connection": "a9b75688-7564-48dd-b8f6-900711b4e061"
+              "connection": "@pipeline().libraryVariables.var_lib_synapse_datasource_connection_id"
             }
           },
           "enableLogging": false,
@@ -97,6 +97,11 @@
       "var_lib_synapse_datasource_name": {
         "type": "String",
         "variableName": "synapse_datasource_name",
+        "libraryName": "var_lib"
+      },
+      "var_lib_synapse_datasource_connection_id": {
+        "type": "String",
+        "variableName": "synapse_datasource_connection_id",
         "libraryName": "var_lib"
       }
     },
