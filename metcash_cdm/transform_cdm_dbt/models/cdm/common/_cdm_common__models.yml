@@ -3811,6 +3811,14 @@ models:
       data_type: INT
     - name: p_month
       data_type: INT
+
+  - name: dim_timeperiod_group
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - group
+              - timeperiod
   
   - name: ref_supplieritem
     columns:
