@@ -86,5 +86,6 @@ SELECT
     SHIPPER_CASE_COST_AMT         AS shipper_case_cost_amt,
     P_YEAR                        AS p_year,
     P_MONTH                       AS p_month
-FROM 
-    {{ source('lh_cdm_stg', 'HANA_FCT_INVENTORY_OPN') }};
+FROM
+    {{ source('lh_cdm_stg', 'HANA_FCT_INVENTORY_OPN') }}
+WHERE UPDATED_DT > (SELECT COALESCE(MAX(updated_dt), '1900-01-01') FROM {{ this }})

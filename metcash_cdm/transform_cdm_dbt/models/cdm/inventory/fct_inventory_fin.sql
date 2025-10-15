@@ -108,3 +108,4 @@ SELECT
     STOCK_CONTROLLER_CODE             AS stock_controller_code
 FROM
     {{ source('lh_cdm_stg', 'HANA_FCT_INVENTORY_FIN') }}
+WHERE UPDATED_DT > (SELECT COALESCE(MAX(updated_dt), '1900-01-01') FROM {{ this }})

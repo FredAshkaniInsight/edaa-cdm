@@ -58,6 +58,7 @@ sources:
       - name: SF_DIM_Supplier
       - name: SF_FCT_Loyalty
       - name: SF_FCT_OrderItem
+      - name: HANA_FCT_SALES_CLAIM_LINE_ITEM
       - name: HANA_FCT_SALES_LINE_FEES
       - name: HANA_DIM_RETAIL_LOCATION
       - name: HANA_DIM_RETAIL_PRODUCT
