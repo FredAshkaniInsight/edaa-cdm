@@ -59,7 +59,7 @@ retailsalesline AS (
 
 globaloptionsetmetadata AS (
     SELECT *
-    FROM {{ source('lh_sc_d365', 'globaloptionsetmetadata') }}
+    FROM {{ source('lh_sc_d365', 'GlobalOptionsetMetadata') }}
 ),
 
 markuptrans AS (
