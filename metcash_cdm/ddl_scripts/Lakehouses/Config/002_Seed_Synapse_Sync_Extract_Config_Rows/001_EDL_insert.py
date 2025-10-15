@@ -1171,6 +1171,21 @@ data = [
         "synapse_datasource_name": None,
         "synapse_datasource_location": None,
     },
+    {
+        "synapse_connection_name": "EIMUATG2LAKE",
+        "source_schema_name": "EDL",
+        "source_table_name": "HANA_DIM_SUPPLIER_STOCK_CONTROLLER",
+        "export_base_dir": "exports",
+        "extract_mode": "snapshot",
+        "single_date_filter": None,
+        "date_range_filter": None,
+        "custom_select_sql": None,
+        "execution_group": 2,
+        "active_yn": "Y",
+        "synapse_sync_fabric_pipeline_id": None,
+        "synapse_datasource_name": None,
+        "synapse_datasource_location": None,
+    },
 ]
 
 # Define schema for the table
