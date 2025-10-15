@@ -130,46 +130,40 @@ final AS (
         -- Keys
         cij.dataareaid AS data_area_id,
         st.salesid AS sales_id,
-        sl.linenum AS order_line_number,
+        sl.linenum AS order_number_line,
         sl.inventtransid AS invent_trans_id,
         cij.invoiceid AS invoice_id,
         cit.linenum AS invoice_line_number,
         cit.linecreationsequencenumber AS invoice_line_sequence_num,
+        cit.qty AS qty_shipped,
 
         -- Order Fields
         st.salesoriginid AS sales_origin_id,
-        st.custgroup AS cust_group,
         st.intercompanyorder AS inter_company_order,
+        st.currencycode AS currency_code,
         COALESCE(gom_orderprocessingstatus.LocalizedLabel, 'Unknown') AS order_processing_status,
-        st.metsalesordertype AS met_sales_order_type,
-        st.metcreditchecksalesorder AS met_credit_check_sales_order,
-        st.metroute AS met_route,
-        COALESCE((SELECT SUM(value)
-         FROM markuptrans mt
-         WHERE mt.transtableid = st.tableid
-           AND mt.transrecid = st.recid
-           AND mt.dataareaid = st.dataareaid), 0) AS header_line_charges,
+        COALESCE(gom_salesstatus.LocalizedLabel, 'Unknown') AS sales_status,
         st.custaccount AS cust_account,
-        st.customerref AS customer_ref,
-        st.deliverypostaladdress AS customer_delivery_address,
-        st.contactpersonid AS contact_person_id,
+        cij.customerref AS customer_ref,
+        st.customerref AS customer_po_ref,
         st.invoiceaccount AS invoice_account,
-        sl.itemid AS item_id,
         sl.salescategory AS category_code,
         sl.salesunit AS sales_unit,
         CASE WHEN msl.substitutioncode = 0 THEN 'N'
              ELSE 'Y'
         END AS item_substitute_flag,
+        msl.substitutioncode AS substitution_code,
+        CASE WHEN sl.isfreeitemline = 0 THEN 'N'
+             WHEN sl.isfreeitemline = 1 THEN 'Y'
+        END AS is_bonus_item,
         CASE WHEN sl.metbrokencaseforclaims = 0 THEN 'N'
              ELSE 'Y'
         END AS broken_case_flag,
         sl.qtyordered AS qty_ordered,
-        sl.salesqty AS sales_qty,
+        sl.salesqty AS sold_units_sales_order,
         CASE WHEN sl.pdscwqty = 0 THEN sl.salesqty
              ELSE sl.pdscwqty
         END AS ordered_qty_in_sales_unit,
-        sl.expectedretqty AS expected_ret_qty,
-        sl.pdscwexpectedretqty AS pds_cw_expected_ret_qty,
         sl.salesprice AS unit_price,
         sl.lineamount AS order_line_amount,
         COALESCE((SELECT SUM(value)
@@ -177,25 +171,20 @@ final AS (
          WHERE mt.transtableid = sl.tableid
            AND mt.transrecid = sl.recid
            AND mt.dataareaid = sl.dataareaid), 0) AS line_charge,
-        st.inventlocationid AS invent_location_id,
-        st.inventsiteid AS invent_site_id,
-        idm.inventstatusid AS invent_status_id,
-        idm.wmslocationid AS original_location_id,
-        st.returnitemnum AS return_number,
-        st.returnreasoncodeid AS return_reason_code_id,
-        sl.returnstatus AS return_status,
-        sl.inventtransidreturn AS invent_trans_id_return,
-        sl.returndispositioncodeid AS update_inventory_line_flg,
-        mst.parentclaimid AS parent_claim_id,
-        mst.originalinvoice AS original_invoice,
-        st.returnreplacementid AS replacement,
-        st.returnreplacementcreated AS upfront_replacement,
-        mrst.applycredittoexchange AS apply_credit_to_exchange,
-        mrst.advanceexchange AS advance_exchange,
-        st.mcrorderstopped AS do_not_process_flg,
-        st.tamdeductionid AS deduction_id,
-        sl.sourcingvendaccount AS buy_from_vend_id,
-        msl.purchasewmsfactor AS purchase_wms_factor,
+        COALESCE((SELECT SUM(value)
+         FROM markuptrans mt
+         WHERE mt.transtableid = st.tableid
+           AND mt.transrecid = st.recid
+           AND mt.dataareaid = st.dataareaid), 0) AS header_line_charges,
+        msl.valueofduty AS case_inventory_price_including_duty,
+        msl.salesunitweight AS sales_unit_weight,
+        st.metroute AS met_route,
+        st.metroutestopnum AS met_route_stop,
+        msl.transferordernumber AS transfer_order_number,
+        st.metcreditchecksalesorder AS met_credit_check_sales_order,
+        st.metsalesordertype AS met_sales_order_type,
+        mst.eventid AS event_id,
+        hw.personnelnumber AS sales_responsible_id,
         dpt.name AS sales_rep_name,
         st.salesname AS sales_name,
 
@@ -205,16 +194,21 @@ final AS (
         END AS promo_line_flag,
         cij.invoicedate AS invoice_date,
         cij.invoiceamount AS invoice_amount,
+        cit.metgrossweight AS gross_weight,
+        cit.lineamount + cit.taxamount AS line_amount_incl_tax,
         CASE WHEN cit.pdscwqty = 0 THEN cit.qty
              ELSE cit.pdscwqty
         END AS invoiced_qty,
-        cit.metlitres AS extended_litres,
-        cit.metgrossweight AS gross_weight,
-        cit.lineamount + cit.taxamount AS line_amount_incl_tax,
         CASE WHEN cit.salesunit = 'EA' THEN 0
              ELSE cit.qty
         END AS standard_case_qty,
+        cit.lineamount AS invoice_line_amount,
+        CASE WHEN cit.pdscwqty <> 0 THEN cit.pdscwqty
+             WHEN cit.salesunit = 'EA' THEN cit.qty
+             ELSE 0
+        END AS standard_unit_qty,
         cit.pdscwqty AS extended_catch_weight,
+        cit.lineamount AS extended_non_inventory_sales,
         cit.taxitemgroup AS tax_item_group,
         (SELECT MAX(ttrans.taxvalue)
          FROM taxtrans ttrans
@@ -232,6 +226,14 @@ final AS (
          WHERE ttrans.inventtransid = cit.inventtransid
            AND ttrans.dataareaid = cit.dataareaid
            AND tt.taxaccountgroup = 'GST'), 0) AS line_gst,
+        (SELECT MAX(ttrans.taxvalue)
+         FROM taxtrans ttrans
+         JOIN taxtable tt
+           ON ttrans.taxcode = tt.taxcode
+           AND ttrans.dataareaid = tt.dataareaid
+         WHERE ttrans.inventtransid = cit.inventtransid
+           AND ttrans.dataareaid = cit.dataareaid
+           AND tt.taxaccountgroup = 'WET') AS wet_rate,
         COALESCE((SELECT SUM(ttrans.taxamount)
          FROM taxtrans ttrans
          JOIN taxtable tt
@@ -240,12 +242,22 @@ final AS (
          WHERE ttrans.inventtransid = cit.inventtransid
            AND ttrans.dataareaid = cit.dataareaid
            AND tt.taxaccountgroup = 'WET'), 0) AS line_wet,
-        CASE cij.custgroup WHEN 'MT11' THEN 'Y' ELSE 'N' END AS internal_sales_flag,
+        CASE cij.custgroup WHEN 'MT11' THEN 'Y' ELSE 'N' END AS internal_flag,
+        cij.intercompanyposted AS inter_company_posted,
+        cij.intercompanypurchid AS inter_company_purch_id,
+        cit.metlitres AS extended_litres,
+        cit.discamount AS discount_amount,
         cit.qty * COALESCE(di.cigs_sleeve_contents, 0) AS cig_sleeve_qty,
+        cit.inventqty * COALESCE(di.standard_cost_per_retailer_case, 0) AS line_cogs_amount,
 
         -- Dates
+        cij.createddatetime AS invoice_created_date_time,
         st.createddatetime AS sales_created_date_time,
         st.modifieddatetime AS sales_modified_date_time,
+        st.receiptdaterequested AS receipt_date_requested,
+        st.receiptdateconfirmed AS receipt_date_confirmed,
+        st.shippingdaterequested AS shipping_date_requested,
+        st.shippingdateconfirmed AS shipping_date_confirmed,
 
         -- User Tracking
         st.createdby AS sales_created_by,
@@ -257,12 +269,6 @@ final AS (
             COALESCE(sl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(msl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(mst.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(lpa.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(mrst.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(idm.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(hw.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(dpt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(rsl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(cij.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(cit.sinkmodifiedon, TIMESTAMP('1900-01-01'))
         ) AS sink_modified_on,
@@ -306,74 +312,31 @@ final AS (
         ON gom_salesstatus.entityname = 'salestable'
         AND gom_salesstatus.optionsetname = 'salesstatus'
         AND gom_salesstatus.option = st.salesstatus
-    LEFT JOIN globaloptionsetmetadata gom_salestype
-        ON gom_salestype.entityname = 'salestable'
-        AND gom_salestype.optionsetname = 'salestype'
-        AND gom_salestype.option = st.salestype
     LEFT JOIN globaloptionsetmetadata gom_orderprocessingstatus
         ON gom_orderprocessingstatus.entityname = 'metsalestable'
         AND gom_orderprocessingstatus.optionsetname = 'orderprocessingstatus'
         AND gom_orderprocessingstatus.option = mst.orderprocessingstatus
     LEFT JOIN dim_location dl
         ON dl.branch_num = st.inventlocationid
+        AND dl.dataarea_id = cij.dataareaid
     LEFT JOIN dim_customer dc
         ON dc.customer_cd = st.custaccount
         AND dc.warehouse = st.inventlocationid
         AND dc.dataareaid = st.dataareaid
     LEFT JOIN dim_item di
-        ON di.product_cd = sl.itemid
-        AND di.brch_num = st.inventlocationid
+        ON di.product_cd = cit.itemid
+        AND di.brch_num = cij.inventlocationid
         AND di.source_system_cd IN (1, 20)
     LEFT JOIN dim_vendor dv
         ON dv.supplier_cd = sl.sourcingvendaccount
         AND dv.assigned_wh = st.inventlocationid
     WHERE st.dataareaid IN ('1000', '2000')
-        AND st.salestype = 4  -- Claims/Returns only
-        AND st.salesstatus = 3  -- Invoiced only
-        AND st.metsalesordertype IS NOT NULL -- No missing order types (bad data)
+        AND st.salesstatus = 3 -- Invoiced only
+        AND st.salestype = 3  -- Sales orders only
+        AND st.metsalesordertype IS NOT NULL -- No missing order types
         AND st.metsalesordertype NOT IN ('CHARGE THROUGH', '') -- No charge through orders
 )
 
 SELECT *
 FROM final
 WHERE sink_modified_on >= COALESCE((SELECT DATE_SUB(MAX(sink_modified_on), 1) FROM {{ this }}), '1900-01-01')
-
--- TODO: Add missing columns
---
--- Product Attributes, should these come from masters instead?
---   - DealItemID
---   - ItemName
---   - ItemSize
---   - ItemType
---   - ItemTradeShowFlag
---   - CDS Material Type
---   - CDSItemFlag
---   - Sales Item Pack
---   - SubrangeDesc
---   - SubrangeId
---   - CategoryDescription
-
--- 
--- Customer Attributes, should this come from masters instead?
---   - CustomerName
---   - IsInternalCustomer
---
--- Mapping Issues:
---
--- Renamed (already available with different names):
---   - SalesPrice -- renamed to unit_price in CDL Sales Invoices
---   - LineNetAmount -- renamed to order_line_amount
---   - PdsCWQty -- renamed to extended_catch_weight in CDL Sales Invoices
---   - SalesQty -- renamed to sold_units_sales_order in CDL Sales Invoices
---   - SalesLineNumber -- renamed to OrderLineNumber in CDL Sales Orders
---   - Warehouse -- renamed to InventLocationID in CDL Sales Orders
---   - WET_XMT -- renamed to line_wet in CDL Sales Invoices
---   - Division number -- renamed to DataAreaID in CDL Sales Orders/Invoices
---    Customer Group Code -- not in CDL Sales Orders/Invoices
---
--- Not Available:
---   - CustomerState -- not in CDL Sales Invoices
---   - Allowance Amount -- not in CDL Sales Invoices
---   - Allowance perCase -- not in CDL Sales Invoices
---   - CustomerGroup -- not in CDL Sales Orders/Invoices
---   - Customer Group Code -- not in CDL Sales Orders/Invoices

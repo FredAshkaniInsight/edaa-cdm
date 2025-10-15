@@ -67,6 +67,26 @@ markuptrans AS (
     FROM {{ source('lh_sc_d365', 'markuptrans') }}
 ),
 
+custinvoicejour AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'custinvoicejour') }}
+),
+
+custinvoicetrans AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'custinvoicetrans') }}
+),
+
+taxtrans AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'taxtrans') }}
+),
+
+taxtable AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'taxtable') }}
+),
+
 dim_location AS (
     SELECT *
     FROM {{ ref('dim_location') }}
@@ -94,21 +114,27 @@ dim_vendor AS (
 final AS (
     SELECT
         {{ generate_hash_key([
-            'st.dataareaid',
-            'sl.inventtransid'
+            'cij.dataareaid',
+            'cij.invoiceid',
+            'cit.linenum',
+            'cit.linecreationsequencenumber'
         ]) }} AS pk_hash_sk,
 
-        {{ generate_date_surrogate_key('st.createddatetime') }} AS date_sk,
+        -- Surrogate Keys
+        {{ generate_date_surrogate_key('cij.invoicedate') }} AS date_sk,
         COALESCE(dl.location_sk, -1) AS location_sk,
         COALESCE(dc.customer_sk, -1) AS customer_sk,
         COALESCE(di.item_sk, -1) AS item_sk,
         COALESCE(dv.vendor_sk, -1) AS vendor_sk,
 
         -- Keys
-        st.dataareaid AS data_area_id,
+        cij.dataareaid AS data_area_id,
         st.salesid AS sales_id,
         sl.linenum AS order_line_number,
         sl.inventtransid AS invent_trans_id,
+        cij.invoiceid AS invoice_id,
+        cit.linenum AS invoice_line_number,
+        cit.linecreationsequencenumber AS invoice_line_sequence_num,
 
         -- Order Fields
         st.salesoriginid AS sales_origin_id,
@@ -144,6 +170,7 @@ final AS (
         END AS ordered_qty_in_sales_unit,
         sl.expectedretqty AS expected_ret_qty,
         sl.pdscwexpectedretqty AS pds_cw_expected_ret_qty,
+        sl.salesprice AS unit_price,
         sl.lineamount AS order_line_amount,
         COALESCE((SELECT SUM(value)
          FROM markuptrans mt
@@ -172,6 +199,50 @@ final AS (
         dpt.name AS sales_rep_name,
         st.salesname AS sales_name,
 
+        -- Invoice Fields
+        CASE WHEN cit.linedisc = 0 THEN 'N'
+             WHEN cit.linedisc = 1 THEN 'Y'
+        END AS promo_line_flag,
+        cij.invoicedate AS invoice_date,
+        cij.invoiceamount AS invoice_amount,
+        CASE WHEN cit.pdscwqty = 0 THEN cit.qty
+             ELSE cit.pdscwqty
+        END AS invoiced_qty,
+        cit.metlitres AS extended_litres,
+        cit.metgrossweight AS gross_weight,
+        cit.lineamount + cit.taxamount AS line_amount_incl_tax,
+        CASE WHEN cit.salesunit = 'EA' THEN 0
+             ELSE cit.qty
+        END AS standard_case_qty,
+        cit.pdscwqty AS extended_catch_weight,
+        cit.taxitemgroup AS tax_item_group,
+        (SELECT MAX(ttrans.taxvalue)
+         FROM taxtrans ttrans
+         JOIN taxtable tt
+           ON ttrans.taxcode = tt.taxcode
+           AND ttrans.dataareaid = tt.dataareaid
+         WHERE ttrans.inventtransid = cit.inventtransid
+           AND ttrans.dataareaid = cit.dataareaid
+           AND tt.taxaccountgroup = 'GST') AS gst_rate,
+        COALESCE((SELECT SUM(ttrans.taxamount)
+         FROM taxtrans ttrans
+         JOIN taxtable tt
+           ON ttrans.taxcode = tt.taxcode
+           AND ttrans.dataareaid = tt.dataareaid
+         WHERE ttrans.inventtransid = cit.inventtransid
+           AND ttrans.dataareaid = cit.dataareaid
+           AND tt.taxaccountgroup = 'GST'), 0) AS line_gst,
+        COALESCE((SELECT SUM(ttrans.taxamount)
+         FROM taxtrans ttrans
+         JOIN taxtable tt
+           ON ttrans.taxcode = tt.taxcode
+           AND ttrans.dataareaid = tt.dataareaid
+         WHERE ttrans.inventtransid = cit.inventtransid
+           AND ttrans.dataareaid = cit.dataareaid
+           AND tt.taxaccountgroup = 'WET'), 0) AS line_wet,
+        CASE cij.custgroup WHEN 'MT11' THEN 'Y' ELSE 'N' END AS internal_sales_flag,
+        cit.qty * COALESCE(di.cigs_sleeve_contents, 0) AS cig_sleeve_qty,
+
         -- Dates
         st.createddatetime AS sales_created_date_time,
         st.modifieddatetime AS sales_modified_date_time,
@@ -186,12 +257,8 @@ final AS (
             COALESCE(sl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(msl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(mst.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(lpa.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(mrst.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(idm.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(hw.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(dpt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(rsl.sinkmodifiedon, TIMESTAMP('1900-01-01'))
+            COALESCE(cij.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+            COALESCE(cit.sinkmodifiedon, TIMESTAMP('1900-01-01'))
         ) AS sink_modified_on,
         CURRENT_TIMESTAMP() AS created_dt,
         CURRENT_TIMESTAMP() AS updated_dt,
@@ -209,6 +276,14 @@ final AS (
     JOIN metsalestable mst
         ON mst.salestable = st.recid
         AND mst.dataareaid = st.dataareaid
+    JOIN custinvoicejour cij
+        ON cij.salesid = st.salesid
+        AND cij.dataareaid = st.dataareaid
+    JOIN custinvoicetrans cit
+        ON cit.invoiceid = cij.invoiceid
+        AND cit.salesid = cij.salesid
+        AND cit.dataareaid = cij.dataareaid
+        AND cit.inventtransid = sl.inventtransid
     LEFT JOIN logisticspostaladdress lpa
         ON st.deliverypostaladdress = lpa.recid
     LEFT JOIN mcrreturnsalestable mrst
@@ -246,9 +321,10 @@ final AS (
     LEFT JOIN dim_vendor dv
         ON dv.supplier_cd = sl.sourcingvendaccount
         AND dv.assigned_wh = st.inventlocationid
-    WHERE st.salestype = 4  -- Claims/Returns only
-        AND st.dataareaid IN ('1000', '2000')
-        AND st.metsalesordertype IS NOT NULL -- No missing order types
+    WHERE st.dataareaid IN ('1000', '2000')
+        AND st.salestype = 4  -- Claims/Returns only
+        AND st.salesstatus = 3  -- Invoiced only
+        AND st.metsalesordertype IS NOT NULL -- No missing order types (bad data)
         AND st.metsalesordertype NOT IN ('CHARGE THROUGH', '') -- No charge through orders
 )
 

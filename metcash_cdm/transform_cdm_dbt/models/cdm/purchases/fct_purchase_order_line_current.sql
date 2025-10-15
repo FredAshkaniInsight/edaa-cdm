@@ -1,11 +1,14 @@
 {{
     config(
-        materialized='table'
+        materialized='incremental',
+        incremental_strategy='merge',
+        unique_key='pk_hash_sk'
     )
 }}
 WITH fct_purchase_order_line_current AS (
     SELECT *
     FROM {{ source('lh_cdm_stg', 'HANA_FCT_PURCHASE_ORDER_LINE_CURRENT')}}
+    WHERE created_dt > COALESCE((SELECT MAX(created_dt) FROM {{ this }}), '1900-01-01')
 )
 SELECT
     pk_hash_sk,

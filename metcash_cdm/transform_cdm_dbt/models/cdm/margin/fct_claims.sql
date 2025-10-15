@@ -98,7 +98,6 @@ final AS (
             'sl.inventtransid'
         ]) }} AS pk_hash_sk,
 
-        -- Surrogate Keys
         {{ generate_date_surrogate_key('st.createddatetime') }} AS date_sk,
         COALESCE(dl.location_sk, -1) AS location_sk,
         COALESCE(dc.customer_sk, -1) AS customer_sk,
@@ -108,66 +107,74 @@ final AS (
         -- Keys
         st.dataareaid AS data_area_id,
         st.salesid AS sales_id,
-        sl.linenum AS order_number_line,
+        sl.linenum AS order_line_number,
         sl.inventtransid AS invent_trans_id,
 
         -- Order Fields
         st.salesoriginid AS sales_origin_id,
+        st.custgroup AS cust_group,
         st.intercompanyorder AS inter_company_order,
-        st.currencycode AS currency_code,
         COALESCE(gom_orderprocessingstatus.LocalizedLabel, 'Unknown') AS order_processing_status,
-        COALESCE(gom_salesstatus.LocalizedLabel, 'Unknown') AS sales_status,
+        st.metsalesordertype AS met_sales_order_type,
+        st.metcreditchecksalesorder AS met_credit_check_sales_order,
+        st.metroute AS met_route,
+        COALESCE((SELECT SUM(value)
+         FROM markuptrans mt
+         WHERE mt.transtableid = st.tableid
+           AND mt.transrecid = st.recid
+           AND mt.dataareaid = st.dataareaid), 0) AS header_line_charges,
         st.custaccount AS cust_account,
         st.customerref AS customer_ref,
+        st.deliverypostaladdress AS customer_delivery_address,
+        st.contactpersonid AS contact_person_id,
         st.invoiceaccount AS invoice_account,
+        sl.itemid AS item_id,
         sl.salescategory AS category_code,
         sl.salesunit AS sales_unit,
         CASE WHEN msl.substitutioncode = 0 THEN 'N'
              ELSE 'Y'
         END AS item_substitute_flag,
-        msl.substitutioncode AS substitution_code,
-        CASE WHEN sl.isfreeitemline = 0 THEN 'N'
-             WHEN sl.isfreeitemline = 1 THEN 'Y'
-        END AS is_bonus_item,
         CASE WHEN sl.metbrokencaseforclaims = 0 THEN 'N'
              ELSE 'Y'
         END AS broken_case_flag,
         sl.qtyordered AS qty_ordered,
-        sl.salesqty AS sold_units_sales_order,
+        sl.salesqty AS sales_qty,
         CASE WHEN sl.pdscwqty = 0 THEN sl.salesqty
              ELSE sl.pdscwqty
         END AS ordered_qty_in_sales_unit,
-        sl.salesprice AS unit_price,
+        sl.expectedretqty AS expected_ret_qty,
+        sl.pdscwexpectedretqty AS pds_cw_expected_ret_qty,
         sl.lineamount AS order_line_amount,
         COALESCE((SELECT SUM(value)
          FROM markuptrans mt
          WHERE mt.transtableid = sl.tableid
            AND mt.transrecid = sl.recid
            AND mt.dataareaid = sl.dataareaid), 0) AS line_charge,
-        COALESCE((SELECT SUM(value)
-         FROM markuptrans mt
-         WHERE mt.transtableid = st.tableid
-           AND mt.transrecid = st.recid
-           AND mt.dataareaid = st.dataareaid), 0) AS header_line_charges,
-        msl.valueofduty AS case_inventory_price_including_duty,
-        msl.salesunitweight AS sales_unit_weight,
-        st.metroute AS met_route,
-        st.metroutestopnum AS met_route_stop,
-        msl.transferordernumber AS transfer_order_number,
-        st.metcreditchecksalesorder AS met_credit_check_sales_order,
-        st.metsalesordertype AS met_sales_order_type,
-        mst.eventid AS event_id,
-        hw.personnelnumber AS sales_responsible_id,
+        st.inventlocationid AS invent_location_id,
+        st.inventsiteid AS invent_site_id,
+        idm.inventstatusid AS invent_status_id,
+        idm.wmslocationid AS original_location_id,
+        st.returnitemnum AS return_number,
+        st.returnreasoncodeid AS return_reason_code_id,
+        sl.returnstatus AS return_status,
+        sl.inventtransidreturn AS invent_trans_id_return,
+        sl.returndispositioncodeid AS update_inventory_line_flg,
+        mst.parentclaimid AS parent_claim_id,
+        mst.originalinvoice AS original_invoice,
+        st.returnreplacementid AS replacement,
+        st.returnreplacementcreated AS upfront_replacement,
+        mrst.applycredittoexchange AS apply_credit_to_exchange,
+        mrst.advanceexchange AS advance_exchange,
+        st.mcrorderstopped AS do_not_process_flg,
+        st.tamdeductionid AS deduction_id,
+        sl.sourcingvendaccount AS buy_from_vend_id,
+        msl.purchasewmsfactor AS purchase_wms_factor,
         dpt.name AS sales_rep_name,
         st.salesname AS sales_name,
 
         -- Dates
         st.createddatetime AS sales_created_date_time,
         st.modifieddatetime AS sales_modified_date_time,
-        st.receiptdaterequested AS receipt_date_requested,
-        st.receiptdateconfirmed AS receipt_date_confirmed,
-        st.shippingdaterequested AS shipping_date_requested,
-        st.shippingdateconfirmed AS shipping_date_confirmed,
 
         -- User Tracking
         st.createdby AS sales_created_by,
@@ -178,13 +185,7 @@ final AS (
             COALESCE(st.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(sl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(msl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(mst.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(lpa.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(mrst.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(idm.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(hw.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(dpt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(rsl.sinkmodifiedon, TIMESTAMP('1900-01-01'))
+            COALESCE(mst.sinkmodifiedon, TIMESTAMP('1900-01-01'))
         ) AS sink_modified_on,
         CURRENT_TIMESTAMP() AS created_dt,
         CURRENT_TIMESTAMP() AS updated_dt,
@@ -228,7 +229,6 @@ final AS (
         AND gom_orderprocessingstatus.option = mst.orderprocessingstatus
     LEFT JOIN dim_location dl
         ON dl.branch_num = st.inventlocationid
-        AND dl.dataarea_id = st.dataareaid
     LEFT JOIN dim_customer dc
         ON dc.customer_cd = st.custaccount
         AND dc.warehouse = st.inventlocationid
@@ -240,8 +240,8 @@ final AS (
     LEFT JOIN dim_vendor dv
         ON dv.supplier_cd = sl.sourcingvendaccount
         AND dv.assigned_wh = st.inventlocationid
-    WHERE st.dataareaid IN ('1000', '2000')
-        AND st.salestype = 3  -- Sales orders only
+    WHERE st.salestype = 4  -- Claims/Returns only
+        AND st.dataareaid IN ('1000', '2000')
         AND st.metsalesordertype IS NOT NULL -- No missing order types
         AND st.metsalesordertype NOT IN ('CHARGE THROUGH', '') -- No charge through orders
 )
