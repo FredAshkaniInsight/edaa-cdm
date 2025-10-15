@@ -4,9 +4,9 @@ models:
   - name: fct_fcstspecs
     columns:
       - name: location_sk
-        data_type: LONG
+        data_type: BIGINT
       - name: product_sk
-        data_type: LONG
+        data_type: BIGINT
       - name: loc
         data_type: STRING
       - name: dmdgroup
@@ -40,9 +40,9 @@ models:
   - name: fct_fcstperfstatic
     columns:
       - name: product_sk
-        data_type: LONG
+        data_type: BIGINT
       - name: location_sk
-        data_type: LONG
+        data_type: BIGINT
       - name: dmdunit
         data_type: STRING
       - name: dmdgroup
@@ -88,11 +88,11 @@ models:
   - name: fct_orderskudctodc
     columns:
       - name: product_sk
-        data_type: LONG
+        data_type: BIGINT
       - name: source_location_sk
-        data_type: LONG
+        data_type: BIGINT
       - name: dest_location_sk
-        data_type: LONG
+        data_type: BIGINT
       - name: loadid
         data_type: STRING
       - name: item
@@ -128,11 +128,11 @@ models:
   - name: fct_orderskusuppliertodc
     columns:
       - name: location_sk
-        data_type: LONG
+        data_type: BIGINT
       - name: product_sk
-        data_type: LONG
+        data_type: BIGINT
       - name: supplier_sk
-        data_type: LONG
+        data_type: BIGINT
       - name: loadid
         data_type: STRING
       - name: item
@@ -176,11 +176,11 @@ models:
   - name: fct_skuprojections_daily
     columns:
       - name: source_sk
-        data_type: LONG
+        data_type: BIGINT
       - name: product_sk
-        data_type: LONG
+        data_type: BIGINT
       - name: location_sk
-        data_type: LONG
+        data_type: BIGINT
       - name: item
         data_type: STRING
       - name: loc
@@ -258,11 +258,11 @@ models:
   - name: fct_skuprojections_weekly
     columns:
       - name: location_sk
-        data_type: LONG
+        data_type: BIGINT
       - name: product_sk
-        data_type: LONG
+        data_type: BIGINT
       - name: source_sk
-        data_type: LONG
+        data_type: BIGINT
       - name: item
         data_type: STRING
       - name: loc
@@ -328,9 +328,9 @@ models:
   - name: fct_skuspecifications
     columns:
       - name: product_sk
-        data_type: LONG
+        data_type: BIGINT
       - name: location_sk
-        data_type: LONG
+        data_type: BIGINT
       - name: processdate
         data_type: INT
       - name: loc
@@ -360,13 +360,13 @@ models:
   - name: fct_sourcingspecifications
     columns:
       - name: product_sk
-        data_type: LONG
+        data_type: BIGINT
       - name: location_sk
-        data_type: LONG
+        data_type: BIGINT
       - name: source_sk
-        data_type: LONG
+        data_type: BIGINT
       - name: processdate
-        data_type: TIMESTAMP
+        data_type: INT
       - name: product
         data_type: STRING
       - name: source
@@ -488,7 +488,7 @@ models:
       - name: createddt
         data_type: TIMESTAMP
       - name: location_sk
-        data_type: LONG
+        data_type: BIGINT
   - name: ref_mediatype
     columns:
       - name: mediapriority
@@ -502,7 +502,7 @@ models:
   - name: ref_portfoliomapping
     columns:
       - name: ref_sk
-        data_type: LONG
+        data_type: BIGINT
       - name: msc_section_cd
         data_type: STRING
       - name: msc_category_cd

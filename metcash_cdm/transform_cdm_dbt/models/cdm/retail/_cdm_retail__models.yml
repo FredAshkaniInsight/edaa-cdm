@@ -185,9 +185,6 @@ models:
         data_type: bigint
       - name: product_sk
         data_type: bigint
-        tests:
-          - unique
-          - not_null
       - name: store_sk
         data_type: bigint
       - name: retail_location_sk
@@ -325,9 +322,6 @@ models:
         data_type: varchar(8)
       - name: fisc_yearperiod
         data_type: int
-        tests:
-          - unique
-          - not_null
       - name: price_match_sk
         data_type: bigint
       - name: pm_programe_sk

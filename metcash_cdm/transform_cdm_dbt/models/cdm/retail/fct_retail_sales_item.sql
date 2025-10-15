@@ -2,68 +2,55 @@
     materialized = 'incremental',
     incremental_strategy = 'merge',
     unique_key = ['pk_hash_sk'],
-    merge_exclude_columns=['created_dt', 'created_by'],
     pre_hook = [
        "SET spark.sql.legacy.parquet.datetimeRebaseModeInWrite = LEGACY",
        "SET spark.sql.legacy.parquet.datetimeRebaseModeInRead = LEGACY"
      ]
 ) }}
 
-WITH incoming_data AS (
-    SELECT *
-    FROM {{ source('lh_cdm_stg', 'HANA_FCT_RETAIL_SALES_ITEM')}}
-),
-
-existing_data AS (
-    SELECT *
-    FROM {{ this }}
-)
-
 SELECT
-    id.pk_hash_sk,
-    id.date_sk,
-    id.transaction_dt,
-    id.store_sk,
-    id.basket_number,
-    id.till_number,
-    id.item_seq_num,
-    id.loyalty_card_no,
-    id.gtin_cd,
-    id.product_sk,
-    id.store_item_cd,
-    id.store_item_dsc,
-    id.sales_qty,
-    id.sales_excl_gst_xmt,
-    id.retail_price_excl_gst_amt,
-    id.sales_incl_gst_xmt,
-    id.cost_excl_gst_xmt,
-    id.cost_incl_gst_xmt,
-    id.gross_profit_excl_gst,
-    id.gross_profit_incl_gst,
-    id.cost_excl_gst_normalized,
-    id.promotion_ind,
-    id.rec_hash_key,
-    id.created_dt,
-    id.created_batch_no,
-    id.created_by,
-    id.updated_dt,
-    id.updated_batch_no,
-    id.updated_by,
-    id.source_system_cd,
-    id.fisc_yearperiod,
-    id.price_match_sk,
-    id.pm_programe_sk,
-    id.retail_price_incl_gst_amt,
-    id.gst_rate,
-    id.dq_flg,
-    id.price_compliance_flg,
-    id.store_department_cd,
-    id.store_department_nm,
-    id.pm_retail_price,
-    id.disc_amt_excl_gst,
-    id.earn_points,
-    id.store_extract_id
-FROM incoming_data as id
-LEFT JOIN existing_data as ed
-    ON ed.pk_hash_sk = id.pk_hash_sk
-WHERE IFNULL(ed.rec_hash_key, '') != IFNULL(id.rec_hash_key, '')
+    pk_hash_sk,
+    date_sk,
+    transaction_dt,
+    store_sk,
+    basket_number,
+    till_number,
+    item_seq_num,
+    loyalty_card_no,
+    gtin_cd,
+    product_sk,
+    store_item_cd,
+    store_item_dsc,
+    sales_qty,
+    sales_excl_gst_xmt,
+    retail_price_excl_gst_amt,
+    sales_incl_gst_xmt,
+    cost_excl_gst_xmt,
+    cost_incl_gst_xmt,
+    gross_profit_excl_gst,
+    gross_profit_incl_gst,
+    cost_excl_gst_normalized,
+    promotion_ind,
+    rec_hash_key,
+    created_dt,
+    created_batch_no,
+    created_by,
+    updated_dt,
+    updated_batch_no,
+    updated_by,
+    source_system_cd,
+    fisc_yearperiod,
+    price_match_sk,
+    pm_programe_sk,
+    retail_price_incl_gst_amt,
+    gst_rate,
+    dq_flg,
+    price_compliance_flg,
+    store_department_cd,
+    store_department_nm,
+    pm_retail_price,
+    disc_amt_excl_gst,
+    earn_points,
+    store_extract_id
+FROM {{ source('lh_cdm_stg', 'HANA_FCT_RETAIL_SALES_ITEM')}}
+WHERE updated_dt > (SELECT COALESCE(MAX(updated_dt), '1900-01-01') FROM {{ this }})

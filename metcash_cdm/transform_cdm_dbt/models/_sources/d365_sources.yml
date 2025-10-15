@@ -123,6 +123,9 @@ sources:
       - name: metsaleslinepricecomponent
       - name: metsaleslinepricecomponentdetail
       - name: metcomponentcode
+      - name: globaloptionsetmetadata
+      - name: mcrreturnsalestable
+      - name: retailsalesline
       - name: metexciseinformationtable
       - name: metexciseregisterentry
       - name: metexcisesitedutysetup

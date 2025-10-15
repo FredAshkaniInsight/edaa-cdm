@@ -283,6 +283,7 @@ models:
         data_type: STRING
       - name: action_type
         data_type: STRING
+
   - name: dim_customer_base
     config:
       pre_hook: 

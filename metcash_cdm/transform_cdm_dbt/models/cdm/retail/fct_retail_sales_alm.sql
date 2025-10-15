@@ -9,56 +9,44 @@
      ]
 ) }}
 
-WITH incoming_data AS (
-    SELECT *
-    FROM {{ source('lh_cdm_stg', 'HANA_FCT_RETAIL_SALES_ALM')}}
-),
-
-existing_data AS (
-    SELECT *
-    FROM {{ this }}
-)
-
 SELECT
-    id.transaction_line_num,
-    id.transaction_num,
-    id.date_sk,
-    id.product_sk,
-    id.store_sk,
-    id.retail_location_sk,
-    id.branch_sk,
-    id.retail_product_sk,
-    id.supplier_sk,
-    id.time_sk,
-    id.sales_qty,
-    id.retail_price_incl_gst_amt,
-    id.sales_gst_xmt,
-    id.sales_excl_gst_xmt,
-    id.sales_incl_gst_xmt,
-    id.unit_cost_incl_gst_amt,
-    id.cost_incl_gst_xmt,
-    id.cost_excl_gst_xmt,
-    id.pack_qty,
-    id.litres_unit_qty,
-    id.litres_qty,
-    id.sales_rounding_amt,
-    id.sales_discount_amt,
-    id.extract_dtm,
-    id.receipt_dt,
-    id.transaction_tim,
-    id.retail_location_cd,
-    id.promotional_ind,
-    id.source_system_cd,
-    id.created_batch_no,
-    id.updated_batch_no,
-    id.created_by,
-    id.updated_by,
-    id.created_dt,
-    id.updated_dt,
-    id.pk_hash_sk,
-    id.fisc_year,
-    id.rec_hash_sk
-FROM incoming_data as id
-LEFT JOIN existing_data as ed
-    ON ed.pk_hash_sk = id.pk_hash_sk
-WHERE IFNULL(ed.rec_hash_sk, '') != IFNULL(id.rec_hash_sk, '')
+    transaction_line_num,
+    transaction_num,
+    date_sk,
+    product_sk,
+    store_sk,
+    retail_location_sk,
+    branch_sk,
+    retail_product_sk,
+    supplier_sk,
+    time_sk,
+    sales_qty,
+    retail_price_incl_gst_amt,
+    sales_gst_xmt,
+    sales_excl_gst_xmt,
+    sales_incl_gst_xmt,
+    unit_cost_incl_gst_amt,
+    cost_incl_gst_xmt,
+    cost_excl_gst_xmt,
+    pack_qty,
+    litres_unit_qty,
+    litres_qty,
+    sales_rounding_amt,
+    sales_discount_amt,
+    extract_dtm,
+    receipt_dt,
+    transaction_tim,
+    retail_location_cd,
+    promotional_ind,
+    source_system_cd,
+    created_batch_no,
+    updated_batch_no,
+    created_by,
+    updated_by,
+    created_dt,
+    updated_dt,
+    pk_hash_sk,
+    fisc_year,
+    rec_hash_sk
+FROM {{ source('lh_cdm_stg', 'HANA_FCT_RETAIL_SALES_ALM')}}
+WHERE updated_dt > COALESCE((SELECT MAX(updated_dt) FROM {{ this }}), '1900-01-01')
