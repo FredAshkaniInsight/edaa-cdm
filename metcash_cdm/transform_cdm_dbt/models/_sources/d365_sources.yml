@@ -120,6 +120,9 @@ sources:
       - name: taxtrans
       - name: inventsum
       - name: gupitembaseprice
+      - name: globaloptionsetmetadata
+      - name: mcrreturnsalestable
+      - name: retailsalesline
       - name: metexciseinformationtable
       - name: metexciseregisterentry
       - name: metexcisesitedutysetup
