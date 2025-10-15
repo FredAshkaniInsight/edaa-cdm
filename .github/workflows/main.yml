@@ -51,6 +51,13 @@ jobs:
           FABRIC_ENVIRONMENT: development
           FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
           WORKSPACE_MANIFEST_LOCATION: config_lakehouse
+          
+      - name: Upload python libs
+        run: |
+          ingen_fab deploy upload-python-libs
+        env:
+          FABRIC_ENVIRONMENT: development
+          FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
 
       - name: Install dbt dependencies
         run: |
