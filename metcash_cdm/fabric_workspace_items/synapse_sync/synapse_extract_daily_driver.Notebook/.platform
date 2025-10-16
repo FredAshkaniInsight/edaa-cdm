@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "Synapse Extract Daily Driver",
+    "description": "Main orchestration notebook for automated daily and historical Synapse data extractions."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9049c437-b205-49e2-8337-b5005d6375ad"
+  }
+}
