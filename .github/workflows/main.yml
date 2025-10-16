@@ -51,7 +51,7 @@ jobs:
           FABRIC_ENVIRONMENT: development
           FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
           WORKSPACE_MANIFEST_LOCATION: config_lakehouse
-          
+
       - name: Upload python libs
         run: |
           ingen_fab deploy upload-python-libs
@@ -73,7 +73,14 @@ jobs:
           FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
           DBT_PROFILES_DIR: metcash_cdm/transform_cdm_dbt
 
-      - name: Deploy dbt notebooks
+      - name: Generate ddl notebooks
+        run: |
+          ingen_fab ddl compile
+        env:
+          FABRIC_ENVIRONMENT: development
+          FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
+
+      - name: Deploy notebooks
         run: |
           ingen_fab deploy deploy
         env:
