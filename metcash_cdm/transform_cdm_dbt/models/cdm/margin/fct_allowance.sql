@@ -100,7 +100,8 @@ select distinct
     end as ALLOWANCE_OVERRIDE, -- 11108
 
     metcomponentcode.pricecomponent as PRICE_COMPONENT_CODE, -- ALW-004
-    salestable.SinkModifiedOn as sink_modified_on
+    salestable.SinkModifiedOn as sink_modified_on,
+    (COALESCE(salestable.isdelete, false) OR COALESCE(salesline.isdelete, false) OR COALESCE(cij.isdelete, false) OR COALESCE(cit.isdelete, false)) AS is_deleted
 
 from {{ source('lh_sc_d365', 'salestable') }}
 left join {{ source('lh_sc_d365', 'salesline') }} 
@@ -165,5 +166,6 @@ select
     ic.COMPONENT_INVOICE_INDICATOR as component_invoice_indicator,
     ic.ALLOWANCE_OVERRIDE as allowance_override,
     ic.PRICE_COMPONENT_CODE as price_component_code,
-    ic.sink_modified_on
+    ic.sink_modified_on,
+    ic.is_deleted
 from cte_final ic

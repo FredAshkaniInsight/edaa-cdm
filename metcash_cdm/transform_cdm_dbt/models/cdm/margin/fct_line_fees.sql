@@ -133,7 +133,8 @@ SELECT
     GREATEST(
          COALESCE(st.sinkmodifiedon, TIMESTAMP('1900-01-01')),
          COALESCE(sl.sinkmodifiedon, TIMESTAMP('1900-01-01'))
-        )                                        AS sink_modified_on
+        )                                        AS sink_modified_on,
+    (COALESCE(st.isdelete, false) OR COALESCE(sl.isdelete, false) OR COALESCE(cij.isdelete, false) OR COALESCE(cit.isdelete, false)) AS is_deleted
 FROM salestable_cte st
 LEFT JOIN salesline_cte sl
        ON st.salesid = sl.salesid

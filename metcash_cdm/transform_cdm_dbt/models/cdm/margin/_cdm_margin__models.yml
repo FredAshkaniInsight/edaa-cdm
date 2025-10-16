@@ -57,6 +57,8 @@ models:
         data_type: bigint
       - name: sink_modified_on
         data_type: timestamp
+      - name: is_deleted
+        data_type: boolean
 
   - name: fct_claim_invoices
     description: "Claim invoices fact table from D365"
@@ -234,6 +236,8 @@ models:
         data_type: string
       - name: source_system_cd
         data_type: int
+      - name: is_deleted
+        data_type: boolean
 
   - name: fct_claims
     description: "Claims fact table from D365"
@@ -373,6 +377,8 @@ models:
         data_type: string
       - name: source_system_cd
         data_type: int
+      - name: is_deleted
+        data_type: boolean
 
   - name: fct_sales_orders
     description: "Sales orders fact table from D365"
@@ -492,6 +498,8 @@ models:
         data_type: string
       - name: source_system_cd
         data_type: int
+      - name: is_deleted
+        data_type: boolean
 
   - name: fct_sales_order_invoices
     description: "Sales order invoices fact table from D365"
@@ -669,7 +677,9 @@ models:
         data_type: string
       - name: source_system_cd
         data_type: int
-        
+      - name: is_deleted
+        data_type: boolean
+
   - name: fct_transfer_orders
     columns:
       - name: pk_hash_sk
@@ -759,7 +769,7 @@ models:
         data_type: VARCHAR(40)
       - name: source_system_cd
         data_type: INT
-      - name: is_delete
+      - name: is_deleted
         data_type: BOOLEAN
 
   - name: fct_line_fees
@@ -874,6 +884,8 @@ models:
       data_type: STRING
     - name: sink_modified_on
       data_type: TIMESTAMP
+    - name: is_deleted
+      data_type: BOOLEAN
 
   - name: fct_header_fees
     columns:
@@ -941,6 +953,8 @@ models:
       data_type: STRING
     - name: sink_modified_on
       data_type: TIMESTAMP
+    - name: is_deleted
+      data_type: BOOLEAN
 
   - name: fct_sales_line_fees
     columns:

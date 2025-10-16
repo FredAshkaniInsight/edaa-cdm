@@ -184,7 +184,8 @@ final AS (
         CURRENT_TIMESTAMP() AS updated_dt,
         {{ var('platform_created_by_default') }} AS created_by,
         {{ var('platform_created_by_default') }} AS updated_by,
-        {{ var('source_system_cd_d365') }} AS source_system_cd
+        {{ var('source_system_cd_d365') }} AS source_system_cd,
+        (COALESCE(st.isdelete, false) OR COALESCE(sl.isdelete, false)) AS is_deleted
 
     FROM salestable st
     JOIN salesline sl

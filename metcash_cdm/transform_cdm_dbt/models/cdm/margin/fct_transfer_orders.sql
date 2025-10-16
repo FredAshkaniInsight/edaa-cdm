@@ -122,7 +122,7 @@ final AS (
         {{ var('platform_created_by_default') }} AS created_by,
         {{ var('platform_created_by_default') }} AS updated_by,
         {{ var('source_system_cd_d365') }} AS source_system_cd,
-        itt.IsDelete as is_delete
+        (COALESCE(itt.isdelete, false) OR COALESCE(itl.isdelete, false)) AS is_deleted
     FROM inventtransfertable AS itt
     LEFT JOIN inventtransferline as itl ON itl.TransferId = itt.TransferId
         AND itl.dataareaid = itt.dataareaid

@@ -8,6 +8,7 @@ metaextracts/
 logs/
 .env/
 metcash_cdm/metadata/
+metcash_cdm/fabric_workspace_items/transform_cdm_dbt/
 .vscode/
 *.development.json
 !development.json
