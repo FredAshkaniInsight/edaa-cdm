@@ -152,7 +152,7 @@
       "value": ""
     },
     {
-      "name": "d365_fablink_workspace_id",
+      "name": "d365_fablink_workspaceid",
       "note": "GUID of the workspace containing D365 tables.",
       "type": "String",
       "value": ""
@@ -194,7 +194,7 @@
       "value": ""
     },
     {
-      "name": "peextract_workspace_id",
+      "name": "peextract_workspaceid",
       "note": "GUID of the workspace containing PE extract tables.",
       "type": "String",
       "value": ""
