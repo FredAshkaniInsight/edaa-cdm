@@ -83,9 +83,7 @@ final AS (
         COALESCE(di.item_sk, -1) AS item_sk,
         COALESCE(dd_rec.date_sk, -1) AS receipt_date_sk,
         COALESCE(dd_shp.date_sk, -1) AS ship_date_sk,
-        -- TODO: Uncomment when dim_customer duplicate issue is resolved
-        --COALESCE(dc.customer_sk, -1) AS customer_sk,
-        NULL as customer_sk,
+        COALESCE(dc.customer_sk, -1) AS customer_sk,
         itt.recid AS record_id,
         itt.ShipDate AS ship_date,
         itt.ReceiveDate AS receive_date,
@@ -163,11 +161,10 @@ final AS (
         ON dd_rec.GREG_DATE = itl.receivedate
     LEFT JOIN dim_date AS dd_shp
         ON dd_shp.GREG_DATE = itl.shipdate
---    TODO: Uncomment when dim_customer duplicate issue is resolved
---    LEFT JOIN dim_customer AS dc
---        ON dc.customer_cd = mitte.InternalCustomer
---        AND dc.dataareaid = itt.dataareaid
---        AND dc.brch_num = itt.InventLocationIdTo
+   LEFT JOIN dim_customer AS dc
+       ON dc.customer_cd = mitte.InternalCustomer
+       AND dc.dataareaid = itt.dataareaid
+       AND dc.source_system_cd IN (1, 20)
     WHERE itt.TransferStatus = 2 -- created = 0, shipped = 1, received = 2
 )
 

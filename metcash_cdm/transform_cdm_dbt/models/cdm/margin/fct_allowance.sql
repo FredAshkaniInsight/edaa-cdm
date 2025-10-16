@@ -123,8 +123,9 @@ left join {{ source('lh_sc_d365', 'custinvoicetrans') }} cit
 left join {{ source('lh_sc_d365', 'inventdim') }}
     on inventdim.inventdimid = salesline.inventdimid
 
-LEFT JOIN dim_customer cdl_c on salestable.custaccount = cdl_c.CUSTOMER_CD and
-          salestable.inventlocationid = cdl_c.WAREHOUSE
+LEFT JOIN dim_customer cdl_c on salestable.custaccount = cdl_c.CUSTOMER_CD
+          AND cdl_c.dataareaid = salestable.dataareaid
+          AND cdl_c.source_system_cd IN (1, 20)
 LEFT JOIN dim_item cdl_i on cij.inventlocationid = cdl_i.BRCH_NUM and
           salesline.itemid = cdl_i.PRODUCT_CD
 LEFT JOIN dim_location cdl_l on cdl_l.BRANCH_NUM = cij.inventlocationid

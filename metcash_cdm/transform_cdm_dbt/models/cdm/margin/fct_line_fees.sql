@@ -169,8 +169,8 @@ LEFT JOIN globaloptionsetmetadata_cte gom_mc
       AND gom_mc.option = mt.markupcategory
 LEFT JOIN dim_customer_cte cdl_c
        ON st.custaccount = cdl_c.customer_cd
-      AND st.inventlocationid = cdl_c.warehouse
       AND cdl_c.dataareaid = st.dataareaid
+      AND cdl_c.source_system_cd IN (1, 20)
 LEFT JOIN dim_item_cte cdl_i
        ON cij.inventlocationid = cdl_i.brch_num
       AND cit.itemid = cdl_i.product_cd

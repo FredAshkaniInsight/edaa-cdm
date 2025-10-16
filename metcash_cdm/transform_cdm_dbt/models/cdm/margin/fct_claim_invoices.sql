@@ -312,8 +312,8 @@ final AS (
         ON dl.branch_num = st.inventlocationid
     LEFT JOIN dim_customer dc
         ON dc.customer_cd = st.custaccount
-        AND dc.warehouse = st.inventlocationid
         AND dc.dataareaid = st.dataareaid
+        AND dc.source_system_cd IN (1, 20)
     LEFT JOIN dim_item di
         ON di.product_cd = sl.itemid
         AND di.brch_num = st.inventlocationid
