@@ -63,11 +63,11 @@ dim_vendor_cte AS (
 ),
 final AS(
 SELECT
-    NULL                                        AS pk_hash_sk,
-    cdl_d.date_sk                               AS date_sk,
-    cdl_l.location_sk                           AS location_sk,
-    cdl_c.customer_sk                           AS customer_sk,
-    cdl_v.vendor_sk                             AS vendor_sk,
+    NULL                                        AS pk_hash_sk, -- Granularity not confirmed my modellers
+    COALESCE(cdl_d.date_sk , -1)                AS date_sk,
+    COALESCE(cdl_l.location_sk , -1)            AS location_sk,
+    COALESCE(cdl_c.customer_sk , -1)            AS customer_sk,
+    COALESCE(cdl_v.vendor_sk  , -1)             AS vendor_sk,
     sl.itemid                                   AS item_sk,
     st.dataareaid                               AS data_area_id,
     st.salesid                                  AS sales_id,
@@ -76,7 +76,7 @@ SELECT
     cit.linenum                                 AS invoice_line_number,
     CASE WHEN st.metcreditchecksalesorder = 1 THEN 'Yes'
          WHEN st.metcreditchecksalesorder = 0 THEN 'No'
-    END                                         AS credit_ord_flg,
+    END                                         AS credit_ord_flag,
     'FEE'                                       AS fee_or_allowance_flag,
     pfr.Code_Type_Flag                          AS code_type_flag,
     pfr.Rate_Code                               AS rate_code,
@@ -128,13 +128,23 @@ SELECT
     pfr.Fee_Ratable_Flag                        AS fee_ratable_flag,
     pfr.Fee_Taxable_Flag                        AS fee_taxable_flag,
     pfr.Code_Type_Flag_Description              AS code_type_flag_description,
-    mt.createddatetime                          AS created_dt,
-    mt.createdby                                AS created_by,
+    mt.createddatetime                          AS erp_created_dt,
+    mt.createdby                                AS erp_created_by,
     GREATEST(
          COALESCE(st.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-         COALESCE(sl.sinkmodifiedon, TIMESTAMP('1900-01-01'))
-        )                                        AS sink_modified_on,
-    (COALESCE(st.isdelete, false) OR COALESCE(sl.isdelete, false) OR COALESCE(cij.isdelete, false) OR COALESCE(cit.isdelete, false)) AS is_deleted
+         COALESCE(sl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+         COALESCE(cij.sinkmodifiedon, TIMESTAMP('1900-01-01')),  
+         COALESCE(cit.sinkmodifiedon, TIMESTAMP('1900-01-01')),              
+         COALESCE(mt.sinkmodifiedon, TIMESTAMP('1900-01-01'))        
+        )                                       AS sink_modified_on,
+    CURRENT_TIMESTAMP()                         AS created_dt,
+    CURRENT_TIMESTAMP()                         AS updated_dt,
+    {{ var('platform_created_by_default')}}     AS created_by,
+    {{ var('platform_created_by_default') }}    AS updated_by,
+    {{ var('source_system_cd_d365') }}          AS source_system_cd,
+    (COALESCE(st.isdelete, false) 
+     OR COALESCE(sl.isdelete, false)
+     OR COALESCE(mt.isdelete, false))           AS is_deleted
 FROM salestable_cte st
 LEFT JOIN salesline_cte sl
        ON st.salesid = sl.salesid

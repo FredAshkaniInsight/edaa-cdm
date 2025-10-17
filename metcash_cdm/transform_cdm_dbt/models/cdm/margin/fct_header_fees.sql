@@ -37,16 +37,21 @@ dim_date_cte AS (
 ),
 final AS(
 SELECT
-    NULL                                        AS pk_hash_sk,
-    cdl_d.date_sk                               AS date_sk,
-    cdl_l.location_sk                           AS location_sk,
-    cdl_c.customer_sk                           AS customer_sk,
+    {{ generate_hash_key([
+            'st.dataareaid',
+            'st.salesid',
+            'cij.invoiceid',
+            'mt.linenum'
+        ]) }}                                   AS pk_hash_sk,
+    COALESCE(cdl_d.date_sk , -1)                AS date_sk,
+    COALESCE(cdl_l.location_sk , -1)            AS location_sk,
+    COALESCE(cdl_c.customer_sk , -1)            AS customer_sk,
     st.dataareaid                               AS data_area_id,
     st.salesid                                  AS sales_id,
     cij.invoiceid                               AS invoice_id,
     CASE WHEN st.metcreditchecksalesorder = 1 THEN 'Yes'
          WHEN st.metcreditchecksalesorder = 0 THEN 'No'
-    END                                         AS credit_ord_flg,
+    END                                         AS credit_ord_flag,
     'FEE'                                       AS fee_or_allowance_flag,   
     mt.value                                    AS fee_amount,
     st.custgroup                                AS customer_group_code,
@@ -79,11 +84,21 @@ SELECT
     gom_cm.localizedlabel                       AS charges_method,
     gom_ds.localizedlabel                       AS document_status,
     gom_mc.localizedlabel                       AS markup_category,
-    mt.createddatetime                          AS created_dt,
-    mt.createdby                                AS created_by,
-    COALESCE(st.sinkmodifiedon, TIMESTAMP('1900-01-01'))   AS sink_modified_on,
-    (COALESCE(st.isdelete, false) OR COALESCE(cij.isdelete, false)) AS is_deleted
-FROM salestable_cte st
+    mt.createddatetime                          AS erp_created_dt,
+    mt.createdby                                AS erp_created_by,
+    GREATEST(
+         COALESCE(st.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+         COALESCE(cij.sinkmodifiedon, TIMESTAMP('1900-01-01')),        
+         COALESCE(mt.sinkmodifiedon, TIMESTAMP('1900-01-01'))        
+        )                                       AS sink_modified_on,
+    CURRENT_TIMESTAMP()                         AS created_dt,
+    CURRENT_TIMESTAMP()                         AS updated_dt,
+    {{ var('platform_created_by_default')}}     AS created_by,
+    {{ var('platform_created_by_default') }}    AS updated_by,
+    {{ var('source_system_cd_d365') }}          AS source_system_cd,
+    (COALESCE(st.isdelete, false) 
+     OR COALESCE(mt.isdelete, false))           AS is_deleted
+     FROM salestable_cte st
 LEFT JOIN custinvoicejour_cte cij
        ON cij.salesid = st.salesid
       AND cij.dataareaid = st.dataareaid

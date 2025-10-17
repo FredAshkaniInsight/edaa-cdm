@@ -50,7 +50,5 @@ SELECT
     hdr_fee_ind          AS hdr_fee_ind,
     branch_num           AS branch_num,
     customer_cd          AS customer_cd,
-    fisc_year            AS fisc_year,
-    p_year               AS p_year,
-    p_month              AS p_month
+    fisc_year            AS fisc_year
 FROM  {{ source('lh_cdm_stg', 'HANA_FCT_SALES_LINE_FEES')}} 
