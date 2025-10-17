@@ -1,4 +1,5 @@
 transform_cdm_dbt:
+  target: dev
   outputs:
     dev:
       authentication: CLI
@@ -12,8 +13,25 @@ transform_cdm_dbt:
       method: livy
       retry_all: true
       schema: dbo
-      threads: 10
+      threads: 15
       type: fabricsparknb
       workspaceid: ''
       workspacename: EDAA_CDM_MAIN_DEV_001
-  target: dev
+    session:
+      authentication: CLI
+      connect_retries: 0
+      connect_timeout: 10
+      endpoint: https://api.fabric.microsoft.com/v1
+      lakehouseid: 80592e42-525a-4899-9490-5fd1eeb0a95d
+      workspaceid: 59610d23-1a5b-47f7-a925-2beae4f7a7d8
+      lakehouse: lh_cdm_cmn
+      log_lakehouse: lh_cdm_cmn
+      method: session
+      retry_all: true
+      schema: dbo
+      spark_config:
+        conf:
+          spark.native.enabled: 'true'
+        name: test
+      threads: 15
+      type: fabricspark

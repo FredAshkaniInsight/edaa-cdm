@@ -12,5 +12,7 @@ ECHO 'Y' | ingen_fab dbt exec --skip-profile-confirmation -- stage run build --p
 # Generate Fabric notebooks to prepare for deployment
 ECHO 'Y' | ingen_fab dbt exec --skip-profile-confirmation -- stage run post-scripts --project-dir transform_cdm_dbt --profiles-dir transform_cdm_dbt/profiles
 
+ECHO 'Y' | ingen_fab dbt exec --skip-profile-confirmation -- stage run upload-artifacts --project-dir transform_cdm_dbt --profiles-dir transform_cdm_dbt/profiles
+
 # Create Fabric notebook to be deployed to workspace
 ingen_fab dbt create-notebooks --dbt-project transform_cdm_dbt  --skip-profile-confirmation

@@ -59,6 +59,13 @@ jobs:
           FABRIC_ENVIRONMENT: development
           FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
 
+      - name: Upload dbt project
+        run: |
+          ingen_fab deploy upload-dbt-project --dbt-project transform_cdm_dbt/
+        env:
+          FABRIC_ENVIRONMENT: development
+          FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
+
       - name: Install dbt dependencies
         run: |
           dbt deps
