@@ -1,23 +1,13 @@
 {{
     config(
         materialized='incremental',
-        incremental_strategy='append'
+        unique_key='pk_hash_sk',
+        incremental_strategy='merge',
+        merge_exclude_columns=['created_dt', 'created_by']
     )
 }}
 
-WITH wm AS (
-    SELECT
-        --COALESCE(
-        --    MAX(CASE WHEN source_system <> {{ var('source_system_cd_d365') }} THEN created_dt END),
-        --    TIMESTAMP('1900-01-01')
-        --) AS wm_hana_created_dt,
-        COALESCE(
-            MAX(CASE WHEN source_system = {{ var('source_system_cd_d365') }} THEN sink_modified_on END),
-            TIMESTAMP('1900-01-01')
-        ) AS wm_d365_sink_mod
-    FROM {{ this }}
-),
-
+WITH 
 dim_location AS (
     SELECT *
     FROM {{ ref('dim_location') }}
@@ -88,8 +78,10 @@ select distinct
     cij.custgroup as INTERNAL_SALES_FLAG, -- ALW-013, cdl_Sales_Header.InternalSalesFlag, NEW-035 in "CDL Sales Order & Invoice.xlsx"
 
     {{ var('source_system_cd_d365') }} AS SOURCE_SYSTEM,
-    NULL as CREATED_BY,
-    NULL as CREATED_DT,
+    {{ var('platform_created_by_default') }} as CREATED_BY,
+    {{ var('platform_created_by_default') }} as UPDATED_BY,
+    CURRENT_TIMESTAMP() as CREATED_DT,
+    CURRENT_TIMESTAMP() AS UPDATED_DT,
     NULL as CREATED_BATCH_NO,
 
     metcomponentcode.cimponentinvoiceindicator as COMPONENT_INVOICE_INDICATOR, -- ALW-001
@@ -100,7 +92,16 @@ select distinct
     end as ALLOWANCE_OVERRIDE, -- 11108
 
     metcomponentcode.pricecomponent as PRICE_COMPONENT_CODE, -- ALW-004
-    salestable.SinkModifiedOn as sink_modified_on,
+    GREATEST(
+        COALESCE(salestable.SinkModifiedOn, TIMESTAMP('1900-01-01')),
+        COALESCE(salesline.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+        COALESCE(metsaleslinepricecomponent.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+        COALESCE(metsaleslinepricecomponentdetail.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+        COALESCE(metcomponentcode.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+        COALESCE(cij.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+        COALESCE(cit.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+        COALESCE(inventdim.sinkmodifiedon, TIMESTAMP('1900-01-01'))
+    ) AS sink_modified_on,
     (COALESCE(salestable.isdelete, false) OR COALESCE(salesline.isdelete, false) OR COALESCE(cij.isdelete, false) OR COALESCE(cit.isdelete, false)) AS is_deleted
 
 from {{ source('lh_sc_d365', 'salestable') }}
@@ -138,7 +139,6 @@ where
     and salestable.metsalesordertype is not null
     and salestable.metsalesordertype NOT IN ('CHARGE THROUGH','')
     and metsaleslinepricecomponentdetail.component is not null
-    and salestable.SinkModifiedOn > (select wm_d365_sink_mod from wm)
 )
 select 
     ic.PK_HASH_SK as pk_hash_sk,
@@ -159,13 +159,16 @@ select
     ic.ALLOWANCE_AMOUNT as allowance_amount,
     ic.VENDOR_ALLOWANCE_AMOUNT as vendor_allowance_amount,
     ic.INTERNAL_SALES_FLAG as internal_sales_flag,
-    ic.SOURCE_SYSTEM as source_system,
-    ic.CREATED_BY as created_by,
-    ic.CREATED_DT as created_dt,
-    ic.CREATED_BATCH_NO as created_batch_no,
     ic.COMPONENT_INVOICE_INDICATOR as component_invoice_indicator,
     ic.ALLOWANCE_OVERRIDE as allowance_override,
     ic.PRICE_COMPONENT_CODE as price_component_code,
+    ic.SOURCE_SYSTEM as source_system,
+    ic.CREATED_BY as created_by,
+    ic.UPDATED_BY as updated_by,
+    ic.CREATED_DT as created_dt,
+    ic.UPDATED_DT as updated_dt,
+    ic.CREATED_BATCH_NO as created_batch_no,
     ic.sink_modified_on,
     ic.is_deleted
 from cte_final ic
+where ic.sink_modified_on >= COALESCE((SELECT DATE_SUB(MAX(sink_modified_on), 1) FROM {{ this }}), '1900-01-01')
