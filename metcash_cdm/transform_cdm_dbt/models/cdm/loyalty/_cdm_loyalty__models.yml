@@ -4,33 +4,44 @@ models:
   - name: sf_fct_loyalty
     columns:
       - name: loyalty_id
-        data_type: STRING
+        data_type: VARCHAR(18)
+        tests:
+          - not_null
+          - unique
       - name: date_sk
-        data_type: STRING
+        data_type: BIGINT
       - name: store_sk
         data_type: BIGINT
+        tests:
+          - not_null
       - name: product_sk
         data_type: BIGINT
+        tests:
+          - not_null
       - name: member_sk
         data_type: BIGINT
+        tests:
+          - not_null
       - name: loyalty_funding_supplier_sk
         data_type: BIGINT
+        tests:
+          - not_null
       - name: loyaltystatus
-        data_type: STRING
+        data_type: VARCHAR(40)
       - name: loyaltycreateddate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: loyaltylastmodifieddate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: loyaltysystemmoddate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: loyaltyactivitydate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: membernumber
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: loyaltyjournaltype
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: loyaltyjournalsubtype
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: loyaltyqualifyingpoints
         data_type: DECIMAL(18, 2)
       - name: loyaltynonqualifyingpoints
@@ -39,12 +50,18 @@ models:
         data_type: DECIMAL(18, 0)
       - name: loyaltybonuspointsflag
         data_type: INT
+        tests:
+          - not_null
       - name: loyaltyproducttransaction
         data_type: INT
+        tests:
+          - not_null
       - name: loyaltyfundedpoints
         data_type: INT
+        tests:
+          - not_null
       - name: orderid
-        data_type: STRING
+        data_type: VARCHAR(18)
       - name: orderitemsort
         data_type: BIGINT
       - name: promotionalflag
@@ -57,25 +74,47 @@ models:
         data_type: TIMESTAMP
 
   - name: sf_fct_orderitem
+    data_tests:
+    - dbt_utils.unique_combination_of_columns:
+        arguments:
+          combination_of_columns:
+            - orderitem_id
+            - orderitemsort
     columns:
       - name: date_sk
-        data_type: STRING
+        data_type: BIGINT
+        tests:
+          - not_null
       - name: store_sk
         data_type: BIGINT
+        tests:
+          - not_null
       - name: product_sk
         data_type: BIGINT
+        tests:
+          - not_null
       - name: member_sk
         data_type: BIGINT
+        tests:
+          - not_null
       - name: pricebookentry_sk
         data_type: BIGINT
+        tests:
+          - not_null
       - name: loyalty_funding_supplier_sk
         data_type: BIGINT
+        tests:
+          - not_null
       - name: promotionstartdate_sk
         data_type: BIGINT
+        tests:
+          - not_null
       - name: promotionenddate_sk
         data_type: BIGINT
+        tests:
+          - not_null
       - name: orderitem_id
-        data_type: STRING
+        data_type: VARCHAR(18)
       - name: itemavailablequantity
         data_type: DECIMAL(16, 2)
       - name: itemquantity
@@ -89,13 +128,13 @@ models:
       - name: itemloyaltypoints
         data_type: DECIMAL(16, 2)
       - name: orderid
-        data_type: STRING
+        data_type: VARCHAR(18)
       - name: orderitemsort
         data_type: BIGINT
       - name: externalid
-        data_type: STRING
+        data_type: VARCHAR(18)
       - name: loyaltyprogramname
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: memberprice
         data_type: DECIMAL(16, 2)
       - name: listprice
@@ -107,7 +146,7 @@ models:
       - name: multibuyquantity
         data_type: DECIMAL(18, 0)
       - name: productcode
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: pricemargin
         data_type: DECIMAL(16, 2)
       - name: loyaltystoreflag
@@ -125,20 +164,23 @@ models:
     columns:
       - name: member_sk
         data_type: BIGINT
+        tests:
+          - not_null
+          - unique
       - name: memberid
-        data_type: STRING
+        data_type: VARCHAR(18)
       - name: membershipnumber
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: membertype
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: memberdeleted
         data_type: BOOLEAN
       - name: enrollmentchannel
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: statementmethod
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: statementfrequency
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: canreceivepromotions
         data_type: BOOLEAN
       - name: canreceivepartnerpromotions
@@ -150,71 +192,71 @@ models:
       - name: membershiplastrenewaldate
         data_type: DATE
       - name: memberstatus
-        data_type: STRING
+        data_type: VARCHAR(40)
       - name: programid
-        data_type: STRING
+        data_type: VARCHAR(18)
       - name: programname
-        data_type: STRING
+        data_type: VARCHAR(1300)
       - name: membercreateddate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: memberlastmodifieddate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: membersystemmoddate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: memberlastactivitydate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: memberlastvieweddate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: memberstatementlastgenerateddate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: groupname
-        data_type: STRING
+        data_type: VARCHAR(80)
       - name: membershipautonumber
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: membereligibleforinactivation
         data_type: BOOLEAN
       - name: memberreferralcode
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: memberhomestorecode
-        data_type: STRING
+        data_type: VARCHAR(1300)
       - name: member_home_store_sk
         data_type: 
       - name: memberhomestorename
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: membercbnhomestorepreference
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: membercbnbeerpreference
-        data_type: STRING
+        data_type: VARCHAR(4099)
       - name: membercbnciderpreference
-        data_type: STRING
+        data_type: VARCHAR(4099)
       - name: membercbnpremixpreference
-        data_type: STRING
+        data_type: VARCHAR(4099)
       - name: membercbnredwinepreference
-        data_type: STRING
+        data_type: VARCHAR(4099)
       - name: membercbnsparklingpreference
-        data_type: STRING
+        data_type: VARCHAR(4099)
       - name: membercbnspiritspreference
-        data_type: STRING
+        data_type: VARCHAR(4099)
       - name: membercbnwhitewinepreference
-        data_type: STRING
+        data_type: VARCHAR(4099)
       - name: membertbohomestorepreference
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: membertbobeerpreference
-        data_type: STRING
+        data_type: VARCHAR(4099)
       - name: membertbociderpreference
-        data_type: STRING
+        data_type: VARCHAR(4099)
       - name: membertbootherpreference
-        data_type: STRING
+        data_type: VARCHAR(4099)
       - name: membertbopremixpreference
-        data_type: STRING
+        data_type: VARCHAR(4099)
       - name: membertboredwinepreference
-        data_type: STRING
+        data_type: VARCHAR(4099)
       - name: membertbosparklingpreference
-        data_type: STRING
+        data_type: VARCHAR(4099)
       - name: membertbospiritspreference
-        data_type: STRING
+        data_type: VARCHAR(4099)
       - name: membertbowhitewinepreference
-        data_type: STRING
+        data_type: VARCHAR(4099)
       - name: is_deleted_flag
         data_type: BOOLEAN
       - name: createddate
@@ -222,7 +264,7 @@ models:
       - name: updateddate
         data_type: TIMESTAMP
       - name: pipeline_run_id
-        data_type: STRING
+        data_type: VARCHAR(4000)
       - name: is_current_flag
         data_type: BOOLEAN
       - name: batch_run_datetime
@@ -236,18 +278,21 @@ models:
     columns:
       - name: pricebookentry_sk
         data_type: BIGINT
+        tests:
+          - not_null
+          - unique
       - name: pricebookentryid
-        data_type: STRING
+        data_type: VARCHAR(18)
       - name: pricebookentryname
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: pricebookid
-        data_type: STRING
+        data_type: VARCHAR(18)
       - name: pricebookname
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: productid
-        data_type: STRING
+        data_type: VARCHAR(18)
       - name: productcode
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: productunitprice
         data_type: DECIMAL(18, 2)
       - name: productjustarrived
@@ -257,15 +302,15 @@ models:
       - name: productonpromotion
         data_type: BOOLEAN
       - name: promotionstartdate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: promotionenddate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: loyaltyprogramid
-        data_type: STRING
+        data_type: VARCHAR(18)
       - name: loyaltyprogramname
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: externalid
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: pricebookentryisactive
         data_type: BOOLEAN
       - name: pricebookentryisdeleted
@@ -273,9 +318,9 @@ models:
       - name: pricebookentryisarchived
         data_type: BOOLEAN
       - name: pricebookentrycreateddate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: pricebookentrylastmodifieddate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: is_deleted_flag
         data_type: BOOLEAN
       - name: createddate
@@ -283,7 +328,7 @@ models:
       - name: updateddate
         data_type: TIMESTAMP
       - name: pipeline_run_id
-        data_type: STRING
+        data_type: VARCHAR(4000)
       - name: is_current_flag
         data_type: BOOLEAN
       - name: batch_run_datetime
@@ -297,34 +342,37 @@ models:
     columns:
       - name: product_sk
         data_type: BIGINT
+        tests:
+          - not_null
+          - unique
       - name: productid
-        data_type: STRING
+        data_type: VARCHAR(18)
       - name: productname
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: productcode
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: productgtin
-        data_type: STRING
+        data_type: VARCHAR(60)
       - name: productcategory
-        data_type: STRING
+        data_type: VARCHAR(200)
       - name: productsubcategory
-        data_type: STRING
+        data_type: VARCHAR(200)
       - name: productactiveflag
         data_type: BOOLEAN
       - name: productcreateddate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: productlastmodifieddate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: productsystemmoddate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: loyaltyproductflag
         data_type: BOOLEAN
       - name: loyaltyproductfundingsource_sk
         data_type: BIGINT
       - name: loyaltyproductfundingsourcename
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: loyaltyproductfundingsourcetype
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: is_deleted_flag
         data_type: BOOLEAN
       - name: createddate
@@ -332,7 +380,7 @@ models:
       - name: updateddate
         data_type: TIMESTAMP
       - name: pipeline_run_id
-        data_type: STRING
+        data_type: VARCHAR(4000)
       - name: is_current_flag
         data_type: BOOLEAN
       - name: batch_run_datetime
@@ -346,28 +394,31 @@ models:
     columns:
       - name: store_sk
         data_type: BIGINT
+        tests:
+          - not_null 
+          - unique
       - name: storeid
-        data_type: STRING
+        data_type: VARCHAR(18)
       - name: storename
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: storeparentname
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: storeaccountnumber
-        data_type: STRING
+        data_type: VARCHAR(40)
       - name: storedescription
-        data_type: STRING
+        data_type: VARCHAR(8000)
       - name: storerating
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: storesite
-        data_type: STRING
+        data_type: VARCHAR(80)
       - name: storecreateddate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: storelastmodifieddate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: storesystemmoddate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: storelastactivitydate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: storeexcludedfromrealign
         data_type: BOOLEAN
       - name: storepartner
@@ -381,55 +432,55 @@ models:
       - name: storecustomerportal
         data_type: BOOLEAN
       - name: storeaccountsource
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: storebuspillarcode
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: storepillarstatecode
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: storechannelcode
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: storelocationcode
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: storetypecode
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: storecompetitionname
-        data_type: STRING
+        data_type: VARCHAR(4099)
       - name: retailsalesrangegroupcode
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: storebenchmarkgroupcode
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: storeabnnumber
-        data_type: STRING
+        data_type: VARCHAR(14)
       - name: storecustomernumber
-        data_type: STRING
+        data_type: VARCHAR(15)
       - name: mastercustomeraccountnumber
-        data_type: STRING
+        data_type: VARCHAR(1300)
       - name: mastercustomeraccountname
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: storeactiveflag
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: storebannergroupcode
-        data_type: STRING
+        data_type: VARCHAR(8)
       - name: storebannergroupname
-        data_type: STRING
+        data_type: VARCHAR(60)
       - name: storeretailm2rangecode
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: storeretailm2quantity
         data_type: DECIMAL(8, 0)
       - name: storeopendate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: storecodedate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: storeclosed
         data_type: BOOLEAN
       - name: igavillagecode
-        data_type: STRING
+        data_type: VARCHAR(16)
       - name: igavillagename
-        data_type: STRING
+        data_type: VARCHAR(80)
       - name: referencebasket
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: fmmcatalogueversion
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: is_deleted_flag
         data_type: BOOLEAN
       - name: createddate
@@ -437,7 +488,7 @@ models:
       - name: updateddate
         data_type: TIMESTAMP
       - name: pipeline_run_id
-        data_type: STRING
+        data_type: VARCHAR(4000)
       - name: is_current_flag
         data_type: BOOLEAN
       - name: batch_run_datetime
@@ -451,42 +502,45 @@ models:
     columns:
       - name: supplier_sk
         data_type: BIGINT
+        tests:
+          - not_null
+          - unique
       - name: supplierid
-        data_type: STRING
+        data_type: VARCHAR(18)
       - name: suppliertype
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: suppliername
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: supplierparentname
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: suppliercreateddate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: supplierlastmodifieddate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: suppliersystemmoddate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: supplierlastactivitydate_sk
-        data_type: STRING
+        data_type: VARCHAR(30)
       - name: supplierisexcludedfromrealign
         data_type: BOOLEAN
       - name: supplierispartner
         data_type: BOOLEAN
       - name: supplierbuyfrom
-        data_type: STRING
+        data_type: VARCHAR(60)
       - name: supplierpayto
-        data_type: STRING
+        data_type: VARCHAR(60)
       - name: supplieriscustomerportal
         data_type: BOOLEAN
       - name: supplieraccountsource
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: suppliertier
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: supplierbuspillarcode
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: supplierpillarstatecode
-        data_type: STRING
+        data_type: VARCHAR(255)
       - name: supplieremailaddress
-        data_type: STRING
+        data_type: VARCHAR(80)
       - name: is_deleted_flag
         data_type: BOOLEAN
       - name: createddate
@@ -494,7 +548,7 @@ models:
       - name: updateddate
         data_type: TIMESTAMP
       - name: pipeline_run_id
-        data_type: STRING
+        data_type: VARCHAR(4000)
       - name: is_current_flag
         data_type: BOOLEAN
       - name: batch_run_datetime
