@@ -30,6 +30,24 @@
 # META   "language_group": "synapse_pyspark"
 # META }
 
+# MARKDOWN ********************
+
+# ## 📋 Parameters
+
+# PARAMETERS CELL ********************
+
+# Default parameters
+dbt_command = "build"
+dbt_select = ""
+dbt_exclude = ""
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
 # CELL ********************
 
 %pip install -q --no-warn-conflicts git+https://github.com/aitil-insight/dbt-fabricsparksession.git
@@ -77,11 +95,19 @@ dbtRunnerResult = dbt.invoke(cli_args)
 # CELL ********************
 
 cli_args = [
-    "build",
+    dbt_command,
     "--project-dir", dbt_project_dir,
     "--profiles-dir", dbt_profiles_dir,
     "--target", "session",
 ]
+
+# Add select option if provided
+if dbt_select:
+    cli_args.extend(["--select", dbt_select])
+
+# Add exclude option if provided
+if dbt_exclude:
+    cli_args.extend(["--exclude", dbt_exclude])
 
 dbt = dbtRunner()
 
