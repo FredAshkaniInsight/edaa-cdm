@@ -205,7 +205,7 @@ final AS (
         it.CreatedDateTime              AS creation_date,
         it.CreatedBy                    AS user_id,
         -- Platform fields
-        LEAST(
+        GREATEST(
         COALESCE(meit.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(mere.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(mesds.sinkmodifiedon, TIMESTAMP('1900-01-01')),

@@ -92,7 +92,7 @@ models:
       - name: vendor_id
         data_type: varchar(8000)
       - name: customer_number
-        data_type: TIMESTAMP
+        data_type: varchar(8000)
       - name: creation_date
         data_type: TIMESTAMP
       - name: user_id
