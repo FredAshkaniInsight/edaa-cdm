@@ -38,9 +38,9 @@ dim_vendor AS (
 ),
 
 
-cte_final AS
+cte_main AS
 (
-select distinct
+select 
     {{ generate_hash_key([
             'metsaleslinepricecomponentdetail.pricecoderef',
             'metsaleslinepricecomponentdetail.code',
@@ -77,7 +77,7 @@ select distinct
 
     cij.custgroup as INTERNAL_SALES_FLAG, -- ALW-013, cdl_Sales_Header.InternalSalesFlag, NEW-035 in "CDL Sales Order & Invoice.xlsx"
 
-    {{ var('source_system_cd_d365') }} AS SOURCE_SYSTEM,
+    {{ var('source_system_cd_d365') }} AS SOURCE_SYSTEM_CD,
     {{ var('platform_created_by_default') }} as CREATED_BY,
     {{ var('platform_created_by_default') }} as UPDATED_BY,
     CURRENT_TIMESTAMP() as CREATED_DT,
@@ -139,7 +139,8 @@ where
     and salestable.metsalesordertype is not null
     and salestable.metsalesordertype NOT IN ('CHARGE THROUGH','')
     and metsaleslinepricecomponentdetail.component is not null
-)
+), cte_final
+(
 select 
     ic.PK_HASH_SK as pk_hash_sk,
     ic.DATE_SK as date_sk,
@@ -162,13 +163,18 @@ select
     ic.COMPONENT_INVOICE_INDICATOR as component_invoice_indicator,
     ic.ALLOWANCE_OVERRIDE as allowance_override,
     ic.PRICE_COMPONENT_CODE as price_component_code,
-    ic.SOURCE_SYSTEM as source_system,
+    ic.SOURCE_SYSTEM_CD as source_system_cd,
     ic.CREATED_BY as created_by,
     ic.UPDATED_BY as updated_by,
     ic.CREATED_DT as created_dt,
     ic.UPDATED_DT as updated_dt,
     ic.CREATED_BATCH_NO as created_batch_no,
     ic.sink_modified_on,
-    ic.is_deleted
-from cte_final ic
-where ic.sink_modified_on >= COALESCE((SELECT DATE_SUB(MAX(sink_modified_on), 1) FROM {{ this }}), '1900-01-01')
+    ic.is_deleted,
+    row_number () over (PARTITION BY ic.PK_HASH_SK ORDER BY ic.sink_modified_on DESC) as rownum
+from cte_main ic
+)
+select * from cte_final
+where sink_modified_on >= COALESCE((SELECT DATE_SUB(MAX(sink_modified_on), 1) FROM {{ this }}), '1900-01-01')
+and rownum = 1
+--comment to prevent errors

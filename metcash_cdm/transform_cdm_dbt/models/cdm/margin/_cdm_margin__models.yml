@@ -47,7 +47,7 @@ models:
         data_type: STRING
       - name: price_component_code
         data_type: bigint
-      - name: source_system
+      - name: source_system_cd
         data_type: STRING
       - name: created_by
         data_type: STRING
