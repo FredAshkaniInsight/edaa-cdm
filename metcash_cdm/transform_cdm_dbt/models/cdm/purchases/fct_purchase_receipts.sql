@@ -67,6 +67,9 @@ final AS (
         vpst.deliverydate AS delivery_date,
         vpst.origpurchid AS orig_purch_id,
         vpst.packingslipid AS packing_slip_id,
+        vpst.inventtransid AS invent_trans_id,
+        CONCAT(vpsj.dataareaid,vpst.inventtransid) AS trans_rec_id,  -- DN 21/10/2025 added
+	    vpst.recid AS recid, -- DN 21/10/2025 added
         vpst.pdscwqty AS pds_cw_qty_rec,
         vpst.pdscwremain AS pds_cw_remain,
         vpst.purchaselinelinenumber AS purchase_line_line_number,
@@ -86,7 +89,6 @@ final AS (
             ELSE NULL
         END AS delivery_status,
         idim.inventlocationid AS invent_location_id,
-        vpst.inventtransid AS invent_trans_id,
         vpsj.orderaccount AS order_account,
         vpst.itemid AS item_id,
         vpst.linenum AS line_number,

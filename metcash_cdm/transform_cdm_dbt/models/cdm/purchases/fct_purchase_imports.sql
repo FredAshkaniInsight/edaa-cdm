@@ -105,6 +105,9 @@ final AS (
         it.shipstatusid AS voyage_status,
         pt.purchid AS purch_id,
         pt.inventlocationid AS invent_location_id,
+        CONCAT(it.dataareaid,itl.inventtransid) AS trans_rec_id,  -- DN 21/10/2025 added
+	    itl.recid AS recid, -- DN 21/10/2025 added
+        itl.inventtransid AS invent_trans_id,
         pt.orderaccount AS order_account,
         pl.itemid AS item_id,
         pt.currencycode AS currency_code,
@@ -145,7 +148,6 @@ final AS (
         pl.itmstatusid AS itm_status_id,
         mpt.poimpgoodsreadynoltrthandate AS goods_ready_no_later_than,
         mpt.poimplastshipdate AS last_shipment_date,
-        itl.inventtransid AS invent_trans_id,
         GREATEST(
             COALESCE(it.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(itl.sinkmodifiedon, TIMESTAMP('1900-01-01')),

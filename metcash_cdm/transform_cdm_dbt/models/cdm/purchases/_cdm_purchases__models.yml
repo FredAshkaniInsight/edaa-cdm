@@ -167,6 +167,10 @@ models:
         data_type: BIGINT
       - name: item_id
         data_type: STRING
+      - name: trans_rec_id
+        data_type: STRING
+      - name: recid
+        data_type: BIGINT
       - name: order_account
         data_type: STRING
       - name: invent_location_id
@@ -274,6 +278,10 @@ models:
         data_type: DATE
       - name: item_id
         data_type: STRING
+      - name: trans_rec_id
+        data_type: STRING
+      - name: recid
+        data_type: BIGINT
       - name: order_account
         data_type: STRING
       - name: invent_location_id
@@ -465,6 +473,12 @@ models:
         data_type: STRING
       - name: invent_location_id
         data_type: STRING
+      - name: trans_rec_id
+        data_type: STRING
+      - name: recid
+        data_type: BIGINT
+      - name: invent_trans_id
+        data_type: STRING
       - name: order_account
         data_type: STRING
       - name: item_id
@@ -545,8 +559,6 @@ models:
         data_type: TIMESTAMP
       - name: last_shipment_date
         data_type: TIMESTAMP
-      - name: invent_trans_id
-        data_type: STRING
       - name: sink_modified_on
         data_type: TIMESTAMP
       - name: created_dt
@@ -720,6 +732,12 @@ models:
         data_type: STRING
       - name: packing_slip_id
         data_type: STRING
+      - name: invent_trans_id
+        data_type: STRING
+      - name: trans_rec_id
+        data_type: STRING
+      - name: recid
+        data_type: BIGINT
       - name: pds_cw_qty_rec
         data_type: DECIMAL(38,6)
       - name: pds_cw_remain
@@ -741,8 +759,6 @@ models:
       - name: delivery_status
         data_type: STRING
       - name: invent_location_id
-        data_type: STRING
-      - name: invent_trans_id
         data_type: STRING
       - name: order_account
         data_type: STRING

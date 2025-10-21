@@ -148,6 +148,8 @@ final AS (
         pl.linenumber AS line_number,
         DATE(pl.createddatetime) AS po_line_created_date,
         pl.itemid AS item_id,
+        CONCAT(pt.dataareaid,pl.inventtransid) AS trans_rec_id,  -- DN 21/10/2025 added
+	    pl.recid AS recid, -- DN 21/10/2025 added
         pt.orderaccount AS order_account,
         pt.inventlocationid AS invent_location_id,
         ptvL.deliverydate AS expected_delivery_date, -- latest version per PO (ptv_latest)

@@ -66,6 +66,8 @@ final AS (
         vit.inventtransid AS invent_trans_id,
         vit.purchaselinelinenumber AS purchase_line_line_number,
         vit.itemid AS item_id,
+        CONCAT(vij.dataareaid,vit.inventtransid) AS trans_rec_id,  -- DN 21/10/2025 added
+        vit.recid AS recid, -- DN 21/10/2025 added
         vij.orderaccount AS order_account,
         id.inventlocationid AS invent_location_id,
         vit.qty AS qty_purch_units_inv,
