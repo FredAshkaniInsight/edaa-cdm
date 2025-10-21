@@ -47,8 +47,10 @@ models:
         data_type: STRING
       - name: price_component_code
         data_type: bigint
-      - name: source_system_cd
+      - name: created_batch_no
         data_type: STRING
+      - name: sink_modified_on
+        data_type: timestamp
       - name: created_by
         data_type: STRING
       - name: updated_by
@@ -57,10 +59,8 @@ models:
         data_type: timestamp
       - name: updated_dt
         data_type: timestamp
-      - name: created_batch_no
+      - name: source_system_cd
         data_type: STRING
-      - name: sink_modified_on
-        data_type: timestamp
       - name: is_deleted
         data_type: boolean
 
