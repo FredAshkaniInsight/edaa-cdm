@@ -6,15 +6,15 @@
 
 SELECT
 
-    SUPPLIER_SK                                                     AS supplier_sk,                        
-    SupplierId                                                      AS supplierid,                         
-    SupplierType                                                    AS suppliertype,                       
-    SupplierName                                                    AS suppliername,                       
-    SupplierParentName                                              AS supplierparentname,                 
+    SUPPLIER_SK                                                     AS supplier_sk,
     SupplierCreatedDate_SK                                          AS suppliercreateddate_sk,             
     SupplierLastModifiedDate_SK                                     AS supplierlastmodifieddate_sk,        
     SupplierSystemModDate_SK                                        AS suppliersystemmoddate_sk,           
-    SupplierLastActivityDate_SK                                     AS supplierlastactivitydate_sk,        
+    SupplierLastActivityDate_SK                                     AS supplierlastactivitydate_sk,                        
+    SupplierId                                                      AS supplierid,                         
+    SupplierType                                                    AS suppliertype,                       
+    SupplierName                                                    AS suppliername,                       
+    SupplierParentName                                              AS supplierparentname,                   
     SupplierIsExcludedFromRealign                                   AS supplierisexcludedfromrealign,      
     SupplierIsPartner                                               AS supplierispartner,                  
     SupplierBuyFrom                                                 AS supplierbuyfrom,                    

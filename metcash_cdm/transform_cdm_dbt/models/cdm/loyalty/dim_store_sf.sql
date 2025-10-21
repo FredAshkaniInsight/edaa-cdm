@@ -1,23 +1,26 @@
 {{
     config(
-        materialized = 'table'
+        materialized = 'table',
+        alias = 'dim_store'
     )
 }}
 
 SELECT
 
-    STORE_SK                                                    AS store_sk,                           
+    STORE_SK                                                    AS store_sk,
+    StoreCreatedDate_SK                                         AS storecreateddate_sk,                
+    StoreLastModifiedDate_SK                                    AS storelastmodifieddate_sk,           
+    StoreSystemModDate_SK                                       AS storesystemmoddate_sk,              
+    StoreLastActivityDate_SK                                    AS storelastactivitydate_sk,
+    StoreOpenDate_SK                                            AS storeopendate_sk,                   
+    StoreCodeDate_SK                                            AS storecodedate_sk,                               
     StoreId                                                     AS storeid,                            
     StoreName                                                   AS storename,                          
     StoreParentName                                             AS storeparentname,                    
     StoreAccountNumber                                          AS storeaccountnumber,                 
     StoreDescription                                            AS storedescription,                   
     StoreRating                                                 AS storerating,                        
-    StoreSite                                                   AS storesite,                          
-    StoreCreatedDate_SK                                         AS storecreateddate_sk,                
-    StoreLastModifiedDate_SK                                    AS storelastmodifieddate_sk,           
-    StoreSystemModDate_SK                                       AS storesystemmoddate_sk,              
-    StoreLastActivityDate_SK                                    AS storelastactivitydate_sk,           
+    StoreSite                                                   AS storesite,                                    
     StoreExcludedFromRealign                                    AS storeexcludedfromrealign,           
     StorePartner                                                AS storepartner,                       
     LoyaltyStore                                                AS loyaltystore,                       
@@ -41,9 +44,7 @@ SELECT
     StoreBannerGroupCode                                        AS storebannergroupcode,               
     StoreBannerGroupName                                        AS storebannergroupname,               
     StoreRetailM2RangeCode                                      AS storeretailm2rangecode,             
-    StoreRetailM2Quantity                                       AS storeretailm2quantity,              
-    StoreOpenDate_SK                                            AS storeopendate_sk,                   
-    StoreCodeDate_SK                                            AS storecodedate_sk,                   
+    StoreRetailM2Quantity                                       AS storeretailm2quantity,                              
     StoreClosed                                                 AS storeclosed,                        
     IGAVillageCode                                              AS igavillagecode,                     
     IGAVillageName                                              AS igavillagename,                     

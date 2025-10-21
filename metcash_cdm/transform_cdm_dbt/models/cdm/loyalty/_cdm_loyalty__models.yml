@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: sf_fct_loyalty
+  - name: fct_loyalty
     columns:
       - name: loyalty_id
         data_type: VARCHAR(18)
@@ -73,7 +73,7 @@ models:
       - name: updateddate
         data_type: TIMESTAMP
 
-  - name: sf_fct_orderitem
+  - name: fct_orderitem
     data_tests:
     - dbt_utils.unique_combination_of_columns:
         arguments:
@@ -160,7 +160,7 @@ models:
       - name: updateddate
         data_type: TIMESTAMP
   
-  - name: sf_dim_member
+  - name: dim_member
     columns:
       - name: member_sk
         data_type: BIGINT
@@ -274,7 +274,7 @@ models:
       - name: source_system_valid_to_datetime
         data_type: TIMESTAMP
   
-  - name: sf_dim_pricebookentry
+  - name: dim_pricebookentry
     columns:
       - name: pricebookentry_sk
         data_type: BIGINT
@@ -338,7 +338,7 @@ models:
       - name: source_system_valid_to_datetime
         data_type: TIMESTAMP
 
-  - name: sf_dim_product
+  - name: dim_product
     columns:
       - name: product_sk
         data_type: BIGINT
@@ -390,7 +390,7 @@ models:
       - name: source_system_valid_to_datetime
         data_type: TIMESTAMP
   
-  - name: sf_dim_store
+  - name: dim_store_sf
     columns:
       - name: store_sk
         data_type: BIGINT
@@ -498,7 +498,7 @@ models:
       - name: source_system_valid_to_datetime
         data_type: TIMESTAMP
 
-  - name: sf_dim_supplier
+  - name: dim_supplier
     columns:
       - name: supplier_sk
         data_type: BIGINT

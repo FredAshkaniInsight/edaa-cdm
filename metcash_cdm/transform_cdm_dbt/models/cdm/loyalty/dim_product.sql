@@ -6,7 +6,11 @@
 
 SELECT
 
-    PRODUCT_SK                                                  AS product_sk,                         
+    PRODUCT_SK                                                  AS product_sk,
+    ProductCreatedDate_SK                                       AS productcreateddate_sk,              
+    ProductLastModifiedDate_SK                                  AS productlastmodifieddate_sk,         
+    ProductSystemModDate_SK                                     AS productsystemmoddate_sk,
+    LoyaltyProductFundingSource_SK                              AS loyaltyproductfundingsource_sk,                             
     ProductId                                                   AS productid,                          
     ProductName                                                 AS productname,                        
     ProductCode                                                 AS productcode,                        
@@ -14,11 +18,7 @@ SELECT
     ProductCategory                                             AS productcategory,                    
     ProductSubCategory                                          AS productsubcategory,                 
     ProductActiveFlag                                           AS productactiveflag,                  
-    ProductCreatedDate_SK                                       AS productcreateddate_sk,              
-    ProductLastModifiedDate_SK                                  AS productlastmodifieddate_sk,         
-    ProductSystemModDate_SK                                     AS productsystemmoddate_sk,            
     LoyaltyProductFlag                                          AS loyaltyproductflag,                 
-    LoyaltyProductFundingSource_SK                              AS loyaltyproductfundingsource_sk,     
     LoyaltyProductFundingSourceName                             AS loyaltyproductfundingsourcename,    
     LoyaltyProductFundingSourceType                             AS loyaltyproductfundingsourcetype,    
     Is_Deleted_Flag                                             AS is_deleted_flag,                    
