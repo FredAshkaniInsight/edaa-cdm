@@ -8,14 +8,14 @@ transform_cdm_dbt:
       endpoint: https://api.fabric.microsoft.com/v1
       lakehouse: lh_cdm_cmn
       lakehousedatapath: /lakehouse
-      lakehouseid: ''
+      lakehouseid: '80592e42-525a-4899-9490-5fd1eeb0a95d'
       log_lakehouse: lh_cdm_cmn
       method: livy
       retry_all: true
       schema: dbo
       threads: 15
       type: fabricsparknb
-      workspaceid: ''
+      workspaceid: '59610d23-1a5b-47f7-a925-2beae4f7a7d8'
       workspacename: EDAA_CDM_MAIN_DEV_001
     session:
       authentication: CLI
