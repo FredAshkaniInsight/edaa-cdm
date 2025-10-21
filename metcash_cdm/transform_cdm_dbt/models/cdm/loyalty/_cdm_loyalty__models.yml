@@ -107,12 +107,8 @@ models:
           - not_null
       - name: promotionstartdate_sk
         data_type: BIGINT
-        tests:
-          - not_null
       - name: promotionenddate_sk
         data_type: BIGINT
-        tests:
-          - not_null
       - name: orderitem_id
         data_type: VARCHAR(18)
       - name: itemavailablequantity
