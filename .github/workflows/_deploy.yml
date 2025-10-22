@@ -24,7 +24,7 @@ jobs:
     env:
       FABRIC_ENVIRONMENT: ${{ inputs.environment }}
       FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
-      FABRIC_WORKSPACE_NAME: ${{ vars.FABRIC_CDM_WORKSPACE_NAME }}
+      FABRIC_CDM_WORKSPACE_NAME: ${{ vars.FABRIC_CDM_WORKSPACE_NAME }}
 
     steps:
       - name: Checkout repository
