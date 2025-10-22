@@ -21,6 +21,7 @@ transform_cdm_dbt:
         conf:
           spark.native.enabled: 'true'
         name: cdm
+        
     qa:
       authentication: CLI
       connect_retries: 0
@@ -41,6 +42,7 @@ transform_cdm_dbt:
         conf:
           spark.native.enabled: 'true'
         name: cdm
+  
     session:
       authentication: CLI
       connect_retries: 0

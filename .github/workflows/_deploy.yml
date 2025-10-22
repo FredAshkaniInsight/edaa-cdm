@@ -71,10 +71,11 @@ jobs:
 
       - name: Generate dbt notebooks
         run: |
-          .\metcash_cdm\scripts\generate_dbt_notebooks.ps1 -Target $env:FABRIC_ENVIRONMENT
+          .\metcash_cdm\scripts\generate_dbt_notebooks.ps1
         shell: pwsh
         env:
           DBT_PROFILES_DIR: metcash_cdm/transform_cdm_dbt/profiles
+          DBT_TARGET: ${{ inputs.environment }} 
 
       - name: Generate ddl notebooks
         run: |
