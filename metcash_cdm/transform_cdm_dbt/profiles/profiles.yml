@@ -1,7 +1,7 @@
 transform_cdm_dbt:
-  target: main
+  target: dev
   outputs:
-    main:
+    dev:
       authentication: CLI
       connect_retries: 0
       connect_timeout: 10
@@ -16,7 +16,7 @@ transform_cdm_dbt:
       threads: 15
       type: fabricsparknb
       workspaceid: ''
-      workspacename: "{{ env_var('FABRIC_CDM_WORKSPACE_NAME') }}"
+      workspacename: "EDAA_CDM_MAIN_DEV_001"
     session:
       authentication: CLI
       connect_retries: 0
