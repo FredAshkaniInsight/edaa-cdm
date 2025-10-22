@@ -30,24 +30,6 @@
 # META   "language_group": "synapse_pyspark"
 # META }
 
-# MARKDOWN ********************
-
-# ## 📋 Parameters
-
-# PARAMETERS CELL ********************
-
-# Default parameters
-dbt_command = "build"
-dbt_select = ""
-dbt_exclude = ""
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
 # CELL ********************
 
 %pip install -q --no-warn-conflicts git+https://github.com/aitil-insight/dbt-fabricsparksession.git
@@ -59,10 +41,50 @@ dbt_exclude = ""
 # META   "language_group": "synapse_pyspark"
 # META }
 
+# MARKDOWN ********************
+
+# ## 📋 Parameters
+
+# PARAMETERS CELL ********************
+
+# Default parameters
+dbt_command = "build"
+dbt_select = ""
+dbt_exclude = ""
+dbt_concurrency = 15
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
 # CELL ********************
 
 import os
-from dbt.cli.main import dbtRunner, dbtRunnerResult
+import sempy.fabric as fabric
+
+# Get current workspace and lakehouse details
+workspace_id = fabric.get_workspace_id()
+workspace_name = fabric.resolve_workspace_name(workspace_id)
+lakehouse_id = fabric.get_lakehouse_id()
+
+# Set environment variables for dbt profile
+os.environ['FABRIC_WORKSPACE_ID'] = workspace_id
+os.environ['FABRIC_WORKSPACE_NAME'] = workspace_name
+os.environ['FABRIC_LAKEHOUSE_ID'] = lakehouse_id
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+from dbt.cli.main import dbtRunner
 
 dbt = dbtRunner()
 
@@ -85,6 +107,9 @@ cli_args = [
 
 dbtRunnerResult = dbt.invoke(cli_args)
 
+if not dbtRunnerResult.success:
+    raise Exception(f"dbt deps failed: {dbtRunnerResult.exception}")
+
 # METADATA ********************
 
 # META {
@@ -99,6 +124,7 @@ cli_args = [
     "--project-dir", dbt_project_dir,
     "--profiles-dir", dbt_profiles_dir,
     "--target", "session",
+    "--threads", str(dbt_concurrency),
 ]
 
 # Add select option if provided
@@ -112,6 +138,9 @@ if dbt_exclude:
 dbt = dbtRunner()
 
 dbtRunnerResult = dbt.invoke(cli_args)
+
+if not dbtRunnerResult.success:
+    raise Exception(f"dbt {dbt_command} failed: {dbtRunnerResult.exception}")
 
 # METADATA ********************
 
