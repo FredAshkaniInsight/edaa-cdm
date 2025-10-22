@@ -38,42 +38,6 @@
       "value": ""
     },
     {
-      "name": "sample_lh_lakehouse_name",
-      "note": "Name of your sample/main lakehouse for data tables.",
-      "type": "String",
-      "value": ""
-    },
-    {
-      "name": "sample_lh_workspace_id",
-      "note": "GUID of your sample/main lakehouse workspace.",
-      "type": "String",
-      "value": ""
-    },
-    {
-      "name": "sample_lh_lakehouse_id",
-      "note": "GUID of your sample/main lakehouse for data tables.",
-      "type": "String",
-      "value": ""
-    },
-    {
-      "name": "sample_wh_workspace_id",
-      "note": "Optional: GUID of your warehouse (if using SQL analytics).",
-      "type": "String",
-      "value": ""
-    },
-    {
-      "name": "sample_wh_warehouse_name",
-      "note": "Optional: Name of your warehouse (if using SQL analytics).",
-      "type": "String",
-      "value": ""
-    },
-    {
-      "name": "sample_wh_warehouse_id",
-      "note": "Optional: GUID of your warehouse (if using SQL analytics).",
-      "type": "String",
-      "value": ""
-    },
-    {
       "name": "d365_fablink_workspaceid",
       "note": "GUID of the workspace containing D365 tables.",
       "type": "String",
