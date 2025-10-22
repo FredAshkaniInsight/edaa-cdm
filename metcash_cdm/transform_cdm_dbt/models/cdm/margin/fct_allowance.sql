@@ -37,8 +37,25 @@ dim_vendor AS (
     WHERE active_flag = 'Y'
 ),
 
+metsaleslinepricecomponentdetail AS (
+    SELECT 
+        inventtransid,
+        component,
+        code,
+        pricecoderef,
+        dataareaid,
+        reference,
+        value,
+        vendorvalue,
+        fromdate,
+        todate,
+        sinkmodifiedon,
+        ROW_NUMBER () OVER (PARTITION BY inventtransid,component,pricecoderef, dataareaid ORDER BY sysrowversion DESC) as rownum
+    FROM {{ source('lh_sc_d365', 'metsaleslinepricecomponentdetail') }}
+ ),
 
-cte_main AS
+
+cte_final AS
 (
 select 
     {{ generate_hash_key([
@@ -100,11 +117,10 @@ select
         COALESCE(metsaleslinepricecomponentdetail.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(metcomponentcode.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(cij.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(cit.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+        --COALESCE(cit.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(inventdim.sinkmodifiedon, TIMESTAMP('1900-01-01'))
     ) AS sink_modified_on,
-    (COALESCE(salestable.isdelete, false) OR COALESCE(salesline.isdelete, false) OR COALESCE(cij.isdelete, false) OR COALESCE(cit.isdelete, false)) AS is_deleted,
-    metsaleslinepricecomponentdetail.sysrowversion --used to remove duplicate rows in the last cte
+    (COALESCE(salestable.isdelete, false) OR COALESCE(salesline.isdelete, false) OR COALESCE(cij.isdelete, false)/* OR COALESCE(cit.isdelete, false)*/) AS is_deleted
 
 from {{ source('lh_sc_d365', 'salestable') }}
 left join {{ source('lh_sc_d365', 'salesline') }} 
@@ -116,21 +132,22 @@ left join {{ source('lh_sc_d365', 'custinvoicejour') }} cij
 left join {{ source('lh_sc_d365', 'metsaleslinepricecomponent') }} 
      on metsaleslinepricecomponent.inventtransid = salesline.inventtransid
     and metsaleslinepricecomponent.dataareaid = salesline.dataareaid
-left join {{ source('lh_sc_d365', 'metsaleslinepricecomponentdetail') }}
+left join metsaleslinepricecomponentdetail
      on metsaleslinepricecomponentdetail.inventtransid = metsaleslinepricecomponent.inventtransid
     and metsaleslinepricecomponentdetail.component      = metsaleslinepricecomponent.component
     and metsaleslinepricecomponentdetail.pricecoderef   = metsaleslinepricecomponent.pricecoderef
     and metsaleslinepricecomponentdetail.dataareaid = metsaleslinepricecomponent.dataareaid
     and cij.invoicedate between metsaleslinepricecomponentdetail.fromdate and metsaleslinepricecomponentdetail.todate
+    and metsaleslinepricecomponentdetail.rownum = 1
 left join {{ source('lh_sc_d365', 'metcomponentcode') }} 
      on metsaleslinepricecomponent.component = metcomponentcode.component
     and metsaleslinepricecomponent.dataareaid = metcomponentcode.dataareaid
-left join {{ source('lh_sc_d365', 'custinvoicetrans') }} cit 
-     on cit.inventtransid = salesline.inventtransid
-    and cit.dataareaid = salesline.dataareaid
+--left join {{ source('lh_sc_d365', 'custinvoicetrans') }} cit 
+--     on cit.inventtransid = salesline.inventtransid
+--    and cit.dataareaid = salesline.dataareaid
 left join {{ source('lh_sc_d365', 'inventdim') }}
      on inventdim.inventdimid = salesline.inventdimid
-    and cit.dataareaid = salesline.dataareaid
+    and inventdim.dataareaid = salesline.dataareaid
 -- dim joins
 LEFT JOIN dim_customer cdl_c 
      ON salestable.custaccount = cdl_c.CUSTOMER_CD
@@ -153,8 +170,7 @@ where
     and salestable.metsalesordertype is not null
     and salestable.metsalesordertype NOT IN ('CHARGE THROUGH','')
     and metsaleslinepricecomponentdetail.component is not null
-), cte_final as
-(
+)
 select 
     ic.PK_HASH_SK as pk_hash_sk,
     ic.DATE_SK as date_sk,
@@ -184,40 +200,6 @@ select
     ic.CREATED_DT as created_dt,
     ic.UPDATED_DT as updated_dt,
     ic.SOURCE_SYSTEM_CD as source_system_cd,
-    ic.is_deleted,
-    ROW_NUMBER () OVER (PARTITION BY ic.PK_HASH_SK ORDER BY ic.sysrowversion DESC) as rownum
-from cte_main ic
+    ic.is_deleted
+from cte_final ic
 where sink_modified_on >= COALESCE((SELECT DATE_SUB(MAX(sink_modified_on), 1) FROM {{ this }}), '1900-01-01')
-)
-select 
-    pk_hash_sk,
-    date_sk,
-    location_sk,
-    customer_sk,
-    vendor_sk,
-    item_sk,
-    data_area_id,
-    order_num,
-    order_number_line,
-    invoice_id,
-    invent_trans_id,
-    component_code,
-    allowance_type_code,
-    discount_code,
-    deal_type_code,
-    allowance_amount,
-    vendor_allowance_amount,
-    internal_sales_flag,
-    component_invoice_indicator,
-    allowance_override,
-    price_component_code,
-    created_batch_no,
-    sink_modified_on,
-    created_by,
-    updated_by,
-    created_dt,
-    updated_dt,
-    source_system_cd,
-    is_deleted
-from cte_final
-where rownum = 1
