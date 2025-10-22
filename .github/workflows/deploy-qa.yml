@@ -7,5 +7,5 @@ jobs:
   call-deploy:
     uses: ./.github/workflows/_deploy.yml
     with:
-      environment: qa
+      environment: QA
     secrets: inherit
