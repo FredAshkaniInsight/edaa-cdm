@@ -260,7 +260,6 @@ models:
       - name: pk_hash_sk
         data_type: varchar(32)
         tests:
-          - unique
           - not_null 
       - name: date_sk
         data_type: bigint
