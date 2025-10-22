@@ -49,6 +49,7 @@ select
             'inventdim.inventlocationid',
             'salestable.custaccount',
             'salesline.itemid',
+            'salesline.linenum',
             'cij.invoiceid',
             'metsaleslinepricecomponentdetail.inventtransid'
         ]) }} AS PK_HASH_SK,
@@ -102,44 +103,57 @@ select
         COALESCE(cit.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(inventdim.sinkmodifiedon, TIMESTAMP('1900-01-01'))
     ) AS sink_modified_on,
-    (COALESCE(salestable.isdelete, false) OR COALESCE(salesline.isdelete, false) OR COALESCE(cij.isdelete, false) OR COALESCE(cit.isdelete, false)) AS is_deleted
+    (COALESCE(salestable.isdelete, false) OR COALESCE(salesline.isdelete, false) OR COALESCE(cij.isdelete, false) OR COALESCE(cit.isdelete, false)) AS is_deleted,
+    metsaleslinepricecomponentdetail.sysrowversion --used to remove duplicate rows in the last cte
 
 from {{ source('lh_sc_d365', 'salestable') }}
 left join {{ source('lh_sc_d365', 'salesline') }} 
      on salesline.salesid = salestable.salesid
+    and salesline.dataareaid = salestable.dataareaid
+left join {{ source('lh_sc_d365', 'custinvoicejour') }} cij 
+     on cij.salesid = salestable.salesid
+    and cij.dataareaid = salestable.dataareaid
 left join {{ source('lh_sc_d365', 'metsaleslinepricecomponent') }} 
      on metsaleslinepricecomponent.inventtransid = salesline.inventtransid
+    and metsaleslinepricecomponent.dataareaid = salesline.dataareaid
 left join {{ source('lh_sc_d365', 'metsaleslinepricecomponentdetail') }}
-  on metsaleslinepricecomponentdetail.inventtransid = metsaleslinepricecomponent.inventtransid
- and metsaleslinepricecomponentdetail.component      = metsaleslinepricecomponent.component
- and metsaleslinepricecomponentdetail.pricecoderef   = metsaleslinepricecomponent.pricecoderef
+     on metsaleslinepricecomponentdetail.inventtransid = metsaleslinepricecomponent.inventtransid
+    and metsaleslinepricecomponentdetail.component      = metsaleslinepricecomponent.component
+    and metsaleslinepricecomponentdetail.pricecoderef   = metsaleslinepricecomponent.pricecoderef
+    and metsaleslinepricecomponentdetail.dataareaid = metsaleslinepricecomponent.dataareaid
+    and cij.invoicedate between metsaleslinepricecomponentdetail.fromdate and metsaleslinepricecomponentdetail.todate
 left join {{ source('lh_sc_d365', 'metcomponentcode') }} 
      on metsaleslinepricecomponent.component = metcomponentcode.component
     and metsaleslinepricecomponent.dataareaid = metcomponentcode.dataareaid
-
-left join {{ source('lh_sc_d365', 'custinvoicejour') }} cij 
-     on cij.salesid = salestable.salesid
 left join {{ source('lh_sc_d365', 'custinvoicetrans') }} cit 
      on cit.inventtransid = salesline.inventtransid
-
+    and cit.dataareaid = salesline.dataareaid
 left join {{ source('lh_sc_d365', 'inventdim') }}
-    on inventdim.inventdimid = salesline.inventdimid
-
-LEFT JOIN dim_customer cdl_c on salestable.custaccount = cdl_c.CUSTOMER_CD
-          AND cdl_c.dataareaid = salestable.dataareaid
-          AND cdl_c.source_system_cd IN (1, 20)
-LEFT JOIN dim_item cdl_i on cij.inventlocationid = cdl_i.BRCH_NUM and
-          salesline.itemid = cdl_i.PRODUCT_CD
-LEFT JOIN dim_location cdl_l on cdl_l.BRANCH_NUM = cij.inventlocationid
-LEFT JOIN dim_date cdl_d on cdl_d.GREG_DATE = cij.invoicedate
-LEFT JOIN dim_vendor cdl_v on cdl_v.SUPPLIER_CD = salesline.sourcingvendaccount
+     on inventdim.inventdimid = salesline.inventdimid
+    and cit.dataareaid = salesline.dataareaid
+-- dim joins
+LEFT JOIN dim_customer cdl_c 
+     ON salestable.custaccount = cdl_c.CUSTOMER_CD
+    AND cdl_c.dataareaid = salestable.dataareaid
+LEFT JOIN dim_item cdl_i 
+     ON cij.inventlocationid = cdl_i.BRCH_NUM 
+    AND salesline.itemid = cdl_i.PRODUCT_CD
+    AND cdl_i.source_system_cd IN (1, 20)
+LEFT JOIN dim_location cdl_l 
+     ON cdl_l.BRANCH_NUM = cij.inventlocationid
+    AND cdl_l.dataarea_id = salestable.dataareaid
+LEFT JOIN dim_date cdl_d 
+     ON cdl_d.GREG_DATE = cij.invoicedate
+LEFT JOIN dim_vendor cdl_v 
+     ON cdl_v.SUPPLIER_CD = salesline.sourcingvendaccount
+    AND cdl_v.assigned_wh = salestable.inventlocationid
 
 where
     salestable.salesstatus = 3
     and salestable.metsalesordertype is not null
     and salestable.metsalesordertype NOT IN ('CHARGE THROUGH','')
     and metsaleslinepricecomponentdetail.component is not null
-), cte_final
+), cte_final as
 (
 select 
     ic.PK_HASH_SK as pk_hash_sk,
@@ -163,18 +177,47 @@ select
     ic.COMPONENT_INVOICE_INDICATOR as component_invoice_indicator,
     ic.ALLOWANCE_OVERRIDE as allowance_override,
     ic.PRICE_COMPONENT_CODE as price_component_code,
-    ic.SOURCE_SYSTEM_CD as source_system_cd,
+    ic.CREATED_BATCH_NO as created_batch_no,
+    ic.sink_modified_on,
     ic.CREATED_BY as created_by,
     ic.UPDATED_BY as updated_by,
     ic.CREATED_DT as created_dt,
     ic.UPDATED_DT as updated_dt,
-    ic.CREATED_BATCH_NO as created_batch_no,
-    ic.sink_modified_on,
+    ic.SOURCE_SYSTEM_CD as source_system_cd,
     ic.is_deleted,
-    row_number () over (PARTITION BY ic.PK_HASH_SK ORDER BY ic.sink_modified_on DESC) as rownum
+    ROW_NUMBER () OVER (PARTITION BY ic.PK_HASH_SK ORDER BY ic.sysrowversion DESC) as rownum
 from cte_main ic
-)
-select * from cte_final
 where sink_modified_on >= COALESCE((SELECT DATE_SUB(MAX(sink_modified_on), 1) FROM {{ this }}), '1900-01-01')
-and rownum = 1
---comment to prevent errors
+)
+select 
+    pk_hash_sk,
+    date_sk,
+    location_sk,
+    customer_sk,
+    vendor_sk,
+    item_sk,
+    data_area_id,
+    order_num,
+    order_number_line,
+    invoice_id,
+    invent_trans_id,
+    component_code,
+    allowance_type_code,
+    discount_code,
+    deal_type_code,
+    allowance_amount,
+    vendor_allowance_amount,
+    internal_sales_flag,
+    component_invoice_indicator,
+    allowance_override,
+    price_component_code,
+    created_batch_no,
+    sink_modified_on,
+    created_by,
+    updated_by,
+    created_dt,
+    updated_dt,
+    source_system_cd,
+    is_deleted
+from cte_final
+where rownum = 1
