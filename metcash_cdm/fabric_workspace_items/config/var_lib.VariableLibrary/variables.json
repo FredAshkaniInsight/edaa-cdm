@@ -38,7 +38,7 @@
       "value": ""
     },
     {
-      "name": "d365_fablink_workspaceid",
+      "name": "d365_fablink_workspace_id",
       "note": "GUID of the workspace containing D365 tables.",
       "type": "String",
       "value": ""
