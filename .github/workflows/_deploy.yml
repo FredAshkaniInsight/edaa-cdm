@@ -1,46 +1,51 @@
-name: Deploy CDM Solution
- 
+name: Deploy CDM Solution Template
+
 on:
-  push:
-    branches:
-      - develop
-  workflow_dispatch:
+  workflow_call:
+    inputs:
+      environment:
+        description: 'Environment to deploy to'
+        required: true
+        type: string
 
 concurrency:
-  group: ${{ github.workflow }}
-  cancel-in-progress: true 
+  group: ${{ github.workflow }}-${{ inputs.environment }}
+  cancel-in-progress: true
 
 permissions:
   id-token: write
   contents: read
- 
+
 jobs:
   deploy:
-    name: "Deploy CDM Solution"
+    name: "Deploy CDM Solution to ${{ inputs.environment }}"
     runs-on: ubuntu-latest
-    environment: development
-   
+    environment: ${{ inputs.environment }}
+    env:
+      FABRIC_ENVIRONMENT: ${{ inputs.environment }}
+      FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-     
+
       - name: Az CLI login
         uses: azure/login@v2
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           allow-no-subscriptions: true
-     
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-      
+
       - name: Install Microsoft ODBC
         run: sudo ACCEPT_EULA=Y apt-get install msodbcsql18 -y
 
@@ -48,49 +53,34 @@ jobs:
         run: |
           ingen_fab deploy deploy
         env:
-          FABRIC_ENVIRONMENT: development
-          FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
           WORKSPACE_MANIFEST_LOCATION: config_lakehouse
 
       - name: Upload python libs
         run: |
           ingen_fab deploy upload-python-libs
-        env:
-          FABRIC_ENVIRONMENT: development
-          FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
 
       - name: Upload dbt project
         run: |
           ingen_fab deploy upload-dbt-project --dbt-project transform_cdm_dbt/
-        env:
-          FABRIC_ENVIRONMENT: development
-          FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
 
       - name: Install dbt dependencies
         run: |
           dbt deps
         working-directory: ./metcash_cdm/transform_cdm_dbt
-        
+
       - name: Generate dbt notebooks
         run: |
           .\metcash_cdm\scripts\generate_dbt_notebooks.ps1
         shell: pwsh
         env:
-          FABRIC_ENVIRONMENT: development
-          FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
           DBT_PROFILES_DIR: metcash_cdm/transform_cdm_dbt/profiles
 
       - name: Generate ddl notebooks
         run: |
           ingen_fab ddl compile
-        env:
-          FABRIC_ENVIRONMENT: development
-          FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
 
       - name: Deploy notebooks
         run: |
           ingen_fab deploy deploy
         env:
-          FABRIC_ENVIRONMENT: development
-          FABRIC_WORKSPACE_REPO_DIR: metcash_cdm
           WORKSPACE_MANIFEST_LOCATION: config_lakehouse

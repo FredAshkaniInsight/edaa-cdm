@@ -19,64 +19,12 @@
       "value": "f7289f3e-bcbc-4777-83cf-f3c6c1e0affd"
     },
     {
-      "name": "config_wh_workspace_id",
-      "value": "f7289f3e-bcbc-4777-83cf-f3c6c1e0affd"
-    },
-    {
       "name": "config_lakehouse_name",
       "value": "config"
     },
     {
       "name": "config_lakehouse_id",
       "value": "69e13e1a-5741-4211-9990-cffc04eb5eda"
-    },
-    {
-      "name": "config_wh_warehouse_name",
-      "value": "config_wh"
-    },
-    {
-      "name": "config_wh_warehouse_id",
-      "value": "30e041be-8993-495c-adfd-2ca0d0676af5"
-    },
-    {
-      "name": "raw_lh_workspace_id",
-      "value": "f7289f3e-bcbc-4777-83cf-f3c6c1e0affd"
-    },
-    {
-      "name": "raw_lh_lakehouse_name",
-      "value": "lh_cdm_stg"
-    },
-    {
-      "name": "raw_lh_lakehouse_id",
-      "value": "a5a901f6-d2c1-469d-8474-f32eea759954"
-    },
-    {
-      "name": "raw_wh_workspace_id",
-      "value": "f7289f3e-bcbc-4777-83cf-f3c6c1e0affd"
-    },
-    {
-      "name": "raw_wh_warehouse_id",
-      "value": "REPLACE_WITH_RAW_WAREHOUSE_GUID"
-    },
-    {
-      "name": "edw_workspace_id",
-      "value": "f7289f3e-bcbc-4777-83cf-f3c6c1e0affd"
-    },
-    {
-      "name": "edw_lakehouse_name",
-      "value": "lh_cdm_cmn"
-    },
-    {
-      "name": "edw_lakehouse_id",
-      "value": "2d14b194-d89f-41e0-a52d-f857c0dad68d"
-    },
-    {
-      "name": "edw_warehouse_name",
-      "value": "wh_pdm"
-    },
-    {
-      "name": "edw_warehouse_id",
-      "value": "c34087d3-3942-457a-83e1-f31a17b7e008"
     },
     {
       "name": "d365_fablink_workspaceid",

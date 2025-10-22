@@ -1,0 +1,14 @@
+name: Deploy to Development
+
+on:
+  push:
+    branches:
+      - develop
+  workflow_dispatch:
+
+jobs:
+  call-deploy:
+    uses: ./.github/workflows/_deploy.yml
+    with:
+      environment: development
+    secrets: inherit
