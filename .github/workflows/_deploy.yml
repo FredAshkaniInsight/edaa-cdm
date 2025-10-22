@@ -1,4 +1,4 @@
-name: Deploy CDM Solution Template
+name: .deploy_cdm_template
 
 on:
   workflow_call:
