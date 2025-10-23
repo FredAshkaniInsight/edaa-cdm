@@ -44,7 +44,7 @@
     },
     {
       "name": "synapse_datasource_location",
-      "value": "abfss://synapse-exports@eimuatg2lake.dfs.core.windows.net"
+      "value": "abfss://synapse-exports-cdm-qa@eimuatg2lake.dfs.core.windows.net"
     },
     {
       "name": "synapse_datasource_connection_id",
@@ -52,7 +52,7 @@
     },
     {
       "name": "synapse_external_table_schema",
-      "value": "exports"
+      "value": "Fabric_exports_QA"
     },
     {
       "name": "synapse_connection_id",
@@ -60,7 +60,7 @@
     },
     {
       "name": "synapse_exports_container",
-      "value": "synapse-exports"
+      "value": "synapse-exports-cdm-qa"
     },
     {
       "name": "peextract_workspaceid",
