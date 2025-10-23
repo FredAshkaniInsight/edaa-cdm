@@ -23,7 +23,10 @@
                   "value": "@pipeline().parameters.parquet_file_path",
                   "type": "Expression"
                 },
-                "fileSystem": "synapse-exports"
+                "fileSystem": {
+                  "value": "@pipeline().libraryVariables.var_lib_synapse_exports_container",
+                  "type": "Expression"
+                }
               }
             },
             "externalReferences": {
@@ -102,6 +105,11 @@
       "var_lib_synapse_datasource_connection_id": {
         "type": "String",
         "variableName": "synapse_datasource_connection_id",
+        "libraryName": "var_lib"
+      },
+      "var_lib_synapse_exports_container": {
+        "type": "String",
+        "variableName": "synapse_exports_container",
         "libraryName": "var_lib"
       }
     },

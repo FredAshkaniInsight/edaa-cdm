@@ -293,6 +293,7 @@ nest_asyncio.apply()
 # Inject Fabric variables from Variable Library value set
 SYNAPSE_DATASOURCE_NAME = "{{varlib:synapse_datasource_name}}"
 SYNAPSE_DATASOURCE_LOCATION = "{{varlib:synapse_datasource_location}}"
+SYNAPSE_EXTERNAL_TABLE_SCHEMA = "{{varlib:synapse_external_table_schema}}"
 FABRIC_WORKSPACE_ID = "{{varlib:fabric_deployment_workspace_id}}"
 FABRIC_LAKEHOUSE_ID = "{{varlib:config_lakehouse_id}}"
 FABRIC_ENVIRONMENT = "{{varlib:fabric_environment}}"
@@ -446,6 +447,7 @@ if incomplete_extractions:
             # Prefer var-lib injected values
             "synapse_datasource_name": failure.get("synapse_datasource_name") or SYNAPSE_DATASOURCE_NAME,
             "synapse_datasource_location": failure.get("synapse_datasource_location") or SYNAPSE_DATASOURCE_LOCATION,
+            "synapse_external_table_schema": failure.get("synapse_external_table_schema") or SYNAPSE_EXTERNAL_TABLE_SCHEMA,
             # Run-scoped metadata for logging
             "trigger_type": TRIGGER_TYPE,
             "master_execution_parameters": ORIGINAL_MASTER_EXECUTION_PARAMETERS,
