@@ -92,6 +92,12 @@
       "value": ""
     },
     {
+      "name": "synapse_database_name",
+      "note": "The name of the Synapse database.",
+      "type": "String",
+      "value": "EIM_EDW_PROD_COPY_CURRENT"
+    },
+    {
       "name": "peextract_workspaceid",
       "note": "GUID of the workspace containing PE extract tables.",
       "type": "String",

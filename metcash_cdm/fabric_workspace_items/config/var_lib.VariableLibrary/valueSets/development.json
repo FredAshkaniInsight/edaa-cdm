@@ -63,6 +63,10 @@
       "value": "synapse-exports"
     },
     {
+      "name": "synapse_database_name",
+      "value": "EIM_EDW_PROD_COPY_CURRENT"
+    },
+    {
       "name": "peextract_workspaceid",
       "value": "1887f571-e235-4fa1-9280-85f1399d33f0"
     },

@@ -71,7 +71,7 @@
           ],
           "scriptBlockExecutionTimeout": "02:00:00",
           "database": {
-            "value": "@pipeline().libraryVariables.var_lib_synapse_datasource_name",
+            "value": "@pipeline().libraryVariables.var_lib_synapse_database_name",
             "type": "Expression"
           }
         },
@@ -100,6 +100,11 @@
       "var_lib_synapse_datasource_name": {
         "type": "String",
         "variableName": "synapse_datasource_name",
+        "libraryName": "var_lib"
+      },
+      "var_lib_synapse_database_name": {
+        "type": "String",
+        "variableName": "synapse_database_name",
         "libraryName": "var_lib"
       },
       "var_lib_synapse_datasource_connection_id": {
