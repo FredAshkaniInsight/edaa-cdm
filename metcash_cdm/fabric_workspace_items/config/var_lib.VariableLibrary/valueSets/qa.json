@@ -40,7 +40,7 @@
     },
     {
       "name": "synapse_datasource_name",
-      "value": "EIM_EDW_PROD_COPY_CURRENT"
+      "value": "EDAA_FABRIC_CDM_EXPORTS_QA"
     },
     {
       "name": "synapse_datasource_location",
@@ -56,7 +56,7 @@
     },
     {
       "name": "synapse_connection_id",
-      "value": "6bb15919-fddf-4432-b00e-13af5b6875a9"
+      "value": "62ec67b3-e5a0-48e9-8ed3-8a0de1ade905"
     },
     {
       "name": "synapse_exports_container",
