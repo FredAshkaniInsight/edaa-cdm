@@ -75,3 +75,4 @@ sources:
       - name: PE_REPORT_K49
       - name: DIM_TIMEPERIOD_GROUP
       - name: STIBO_SupplierItem
+      - name: MAN_REF_CATEGORY_SPLIT
