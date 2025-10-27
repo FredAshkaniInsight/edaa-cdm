@@ -4556,3 +4556,23 @@ models:
       data_type: TIMESTAMP
     - name: source_system_valid_to_datetime
       data_type: TIMESTAMP
+  - name: ref_category_split
+    columns:
+    - name: vendor_no
+      data_type: bigint
+    - name: category_manager_cd
+      data_type: STRING
+    - name: category_manager_type
+      data_type: STRING
+    - name: category_split_percentage
+      data_type: DECIMAL(36,18)
+    - name: vendor_type
+      data_type: STRING
+    - name: created_dt
+      data_type: DATE
+    - name: created_by
+      data_type: STRING
+    - name: updated_dt
+      data_type: DATE
+    - name: updated_by
+      data_type: STRING
