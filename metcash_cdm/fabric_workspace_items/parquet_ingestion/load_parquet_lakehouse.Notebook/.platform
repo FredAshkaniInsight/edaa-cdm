@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "load_parquet_to_lakehouse",
+    "description": "Main orchestration notebook for ingesting parquet files into given lakehouse."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "77e05c9a-b492-4c93-99ef-1600dea42614"
+  }
+}
