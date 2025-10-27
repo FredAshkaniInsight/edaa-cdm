@@ -194,13 +194,13 @@ models:
       - name: programname
         data_type: VARCHAR(1300)
       - name: membercreateddate_sk
-        data_type: VARCHAR(30)
+        data_type: BIGINT
       - name: memberlastmodifieddate_sk
         data_type: VARCHAR(30)
       - name: membersystemmoddate_sk
         data_type: VARCHAR(30)
       - name: memberlastactivitydate_sk
-        data_type: VARCHAR(30)
+        data_type: BIGINT
       - name: memberlastvieweddate_sk
         data_type: VARCHAR(30)
       - name: memberstatementlastgenerateddate_sk
@@ -216,7 +216,7 @@ models:
       - name: memberhomestorecode
         data_type: VARCHAR(1300)
       - name: member_home_store_sk
-        data_type: 
+        data_type: BIGINT
       - name: memberhomestorename
         data_type: VARCHAR(255)
       - name: membercbnhomestorepreference
