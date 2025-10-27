@@ -24,11 +24,11 @@
 # PARAMETERS CELL ********************
 
 
-FABRIC_ENVIRONMENT = "development"
-CONFIG_WORKSPACE_ID = "59610d23-1a5b-47f7-a925-2beae4f7a7d8"
-CONFIG_LAKEHOUSE_ID = "ed3ff211-47c2-4a8f-845a-fca3d5c615df"
-CDM_WORKSPACE_ID = "59610d23-1a5b-47f7-a925-2beae4f7a7d8"       
-CDM_LAKEHOUSE_ID = "8b85a9e3-4659-4d08-8d0e-34c6b82bfb07"
+FABRIC_ENVIRONMENT = "{{varlib:fabric_environment}}"
+CONFIG_WORKSPACE_NAME = "{{varlib:config_workspace_name}}"
+CONFIG_LAKEHOUSE_NAME = "{{varlib:config_lakehouse_name}}"
+CDM_WORKSPACE_NAME = "{{varlib:config_workspace_name}}"
+CDM_LAKEHOUSE_NAME = "lh_cdm_stg"
 
 
 # METADATA ********************
@@ -52,19 +52,19 @@ params = dict(**locals())
 # CELL ********************
 
 # config_utils
-from dataclasses import dataclass, asdict
-from typing import List, Callable, Optional
+from dataclasses import dataclass
+from typing import List, Optional
 from datetime import datetime
-from pyspark.sql.types import StructType, StructField, StringType, BooleanType, TimestampType, IntegerType, Dict
+from pyspark.sql.types import StructType, StructField, StringType, Dict
 
 class config_utils:
     @dataclass
     class FabricConfig:
         FABRIC_ENVIRONMENT: str
-        CONFIG_WORKSPACE_ID: str
-        CONFIG_LAKEHOUSE_ID: str
-        CDM_WORKSPACE_ID: str        
-        CDM_LAKEHOUSE_ID: str
+        CONFIG_WORKSPACE_NAME: str
+        CONFIG_LAKEHOUSE_NAME: str
+        CDM_WORKSPACE_NAME: str
+        CDM_LAKEHOUSE_NAME: str
         
         def get_attribute(self, attr_name: str) -> any:
             """Get attribute value by string name with error handling."""
@@ -78,10 +78,10 @@ class config_utils:
     def get_config_from_params(params: Dict[str, object]) -> "FabricConfig":
         required = [
             "FABRIC_ENVIRONMENT",
-            "CONFIG_WORKSPACE_ID",
-            "CONFIG_LAKEHOUSE_ID",
-            "CDM_WORKSPACE_ID",
-            "CDM_LAKEHOUSE_ID"
+            "CONFIG_WORKSPACE_NAME",
+            "CONFIG_LAKEHOUSE_NAME",
+            "CDM_WORKSPACE_NAME",
+            "CDM_LAKEHOUSE_NAME"
         ]
         missing = [k for k in required if k not in params or params[k] in (None, "")]
         if missing:
@@ -100,10 +100,10 @@ class config_utils:
 # lakehouse_utils
 
 class lakehouse_utils:
-    def __init__(self, target_workspace_id, target_lakehouse_id):
-        self.target_workspace_id = target_workspace_id
-        self.target_lakehouse_id = target_lakehouse_id
-        self.filesdir =  f"abfss://{target_workspace_id}@onelake.dfs.fabric.microsoft.com/{target_lakehouse_id}/Files/"
+    def __init__(self, target_workspace_name, target_lakehouse_name):
+        self.target_workspace_name = target_workspace_name
+        self.target_lakehouse_name = target_lakehouse_name
+        self.filesdir = f"abfss://{target_workspace_name}@onelake.dfs.fabric.microsoft.com/{target_lakehouse_name}.Lakehouse/Files/"
 
     @staticmethod
     def check_if_table_exists(table_path):
@@ -120,7 +120,7 @@ class lakehouse_utils:
         return table_exists
 
     def lakehouse_tables_uri(self):
-        return f"abfss://{self.target_workspace_id}@onelake.dfs.fabric.microsoft.com/{self.target_lakehouse_id}/Tables/"        
+        return f"abfss://{self.target_workspace_name}@onelake.dfs.fabric.microsoft.com/{self.target_lakehouse_name}.Lakehouse/Tables/"        
 
 
 # METADATA ********************
@@ -136,10 +136,7 @@ class lakehouse_utils:
 from dataclasses import dataclass
 from pyspark.sql import Window
 from pyspark.sql.functions import col, row_number, lower
-import pyarrow as pa
-import pandas as pd
-import numpy as np
-from pyspark.sql.types import StructType, StructField, StringType, BooleanType, TimestampType, IntegerType, LongType
+from pyspark.sql.types import StructType, StructField, StringType, LongType
 
 class parquet_load_utils: 
     def __init__(self, lu: lakehouse_utils):
@@ -289,7 +286,7 @@ class parquet_load_utils:
 from dataclasses import dataclass, fields
 from pyspark.sql import Window
 from pyspark.sql.functions import col, row_number, lower
-from pyspark.sql.types import StructType, StructField, StringType, BooleanType, TimestampType, IntegerType, LongType
+from pyspark.sql.types import StructType, StructField, StringType, LongType
 class synapse_extract_utils: 
     def __init__(self, lu: lakehouse_utils):
         self.config_table_uri = f"{lu_config.lakehouse_tables_uri()}synapse_extract_objects"
@@ -409,7 +406,7 @@ class synapse_extract_utils:
 
 # Initialize Utils
 configs = config_utils.get_config_from_params(params)
-lu_config = lakehouse_utils(configs["CONFIG_WORKSPACE_ID"], configs["CONFIG_LAKEHOUSE_ID"])
+lu_config = lakehouse_utils(configs["CONFIG_WORKSPACE_NAME"], configs["CONFIG_LAKEHOUSE_NAME"])
 su = synapse_extract_utils(lu_config)
 plu = parquet_load_utils(lu_config)
 
@@ -428,7 +425,7 @@ plu.get_log_items_as_df("completed").createOrReplaceTempView("pl_logs")
 
 # CELL ********************
 
-from pyspark.sql.functions import lower, col, row_number, substring
+from pyspark.sql.functions import lower, col, row_number
 from pyspark.sql import Window, Row
 
 # Identify the Synpase extracts pending Lakehouse loads.
@@ -504,32 +501,24 @@ def get_latest_table_meta_data():
 
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import (
-    expr,
     lit,
-    concat_ws,
-    from_unixtime,
     col,
     dayofmonth,
-    sum as spark_sum,
-    rand,
-    floor,
     year,
     month
 )
 from datetime import datetime
-import calendar
-import os
 spark = SparkSession.builder.getOrCreate()
 import logging
 from concurrent.futures import ThreadPoolExecutor
 from delta.tables import DeltaTable
 from uuid import uuid4
 from collections import defaultdict
-from queue import Queue
-from threading import Thread
 
-spark.conf.set("spark.sql.parquet.int96RebaseModeInRead", "LEGACY")
-spark.conf.set("spark.sql.parquet.datetimeRebaseModeInWrite", "LEGACY")
+spark.conf.set("spark.sql.parquet.int96RebaseModeInRead", "CORRECTED")
+spark.conf.set("spark.sql.parquet.int96RebaseModeInWrite", "CORRECTED")
+spark.conf.set("spark.sql.parquet.datetimeRebaseModeInRead", "CORRECTED")
+spark.conf.set("spark.sql.parquet.datetimeRebaseModeInWrite", "CORRECTED")
 spark.conf.set("spark.sql.files.maxPartitionBytes", 134217728)
 spark.conf.set("spark.sql.shuffle.partitions", 200)
 
@@ -694,14 +683,14 @@ def process_entry(entry, retries=2, delay=5):
 
             # Setup the connection to source lakehouse
             lu_source = lakehouse_utils(
-                configs["CDM_WORKSPACE_ID"], 
-                configs["CDM_LAKEHOUSE_ID"] 
+                configs["CDM_WORKSPACE_NAME"],
+                configs["CDM_LAKEHOUSE_NAME"]
             )
 
             # Setup the connection to target lakehouse
             lu_target = lakehouse_utils(
-                configs["CDM_WORKSPACE_ID"], 
-                configs["CDM_LAKEHOUSE_ID"] 
+                configs["CDM_WORKSPACE_NAME"],
+                configs["CDM_LAKEHOUSE_NAME"]
             )
 
             # Create an instance of parquet_load_utils
