@@ -844,7 +844,7 @@ def script_to_execute():
             "cfg_source_lakehouse_id": "edw_lakehouse_id",
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
-            "source_file_name": "EDL_hana_fct_allowance_type",
+            "source_file_name": "EDL_HANA_FCT_ALLOWANCE_TYPE",
             "source_partition_column": "CREATED_DT",
             "business_key": "PK_HASH_SK",
             "target_schema_name": "",
