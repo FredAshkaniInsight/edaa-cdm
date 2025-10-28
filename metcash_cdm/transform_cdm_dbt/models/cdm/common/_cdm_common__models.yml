@@ -599,7 +599,7 @@ models:
 
   - name: dim_product_denorm
     columns:
-    - name: item_sk
+    - name: product_sk
       data_type: bigint
       tests:
         - not_null
@@ -803,7 +803,7 @@ models:
 
   - name: dim_product_denorm_cds_audit
     columns:
-    - name: item_sk
+    - name: product_sk
       data_type: bigint
     - name: product_cd
       data_type: string
