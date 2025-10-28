@@ -240,7 +240,7 @@ from pyspark.sql.types import (
 
 # CELL ********************
 
-guid="09324c4a0826"
+guid="03d5d72c901a"
 object_name = "001_EDL_insert"
 
 def script_to_execute():
@@ -256,7 +256,7 @@ def script_to_execute():
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -271,7 +271,7 @@ def script_to_execute():
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -286,8 +286,8 @@ def script_to_execute():
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
-            "execution_group": 2,
-            "active_yn": "Y",
+            "execution_group": 1,
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -301,7 +301,7 @@ def script_to_execute():
             "single_date_filter": "WHERE CREATED_DT >= '@date' AND CREATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE CREATED_DT >= '@start_date' AND CREATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -316,7 +316,7 @@ def script_to_execute():
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -331,7 +331,7 @@ def script_to_execute():
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -346,7 +346,7 @@ def script_to_execute():
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -361,7 +361,7 @@ def script_to_execute():
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -437,7 +437,7 @@ def script_to_execute():
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -452,7 +452,7 @@ def script_to_execute():
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -468,7 +468,7 @@ def script_to_execute():
             "date_range_filter": "WHERE CREATED_DT >= '@start_date' AND CREATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -528,7 +528,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -588,7 +588,7 @@ def script_to_execute():
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -618,7 +618,7 @@ def script_to_execute():
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -633,7 +633,7 @@ def script_to_execute():
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -648,7 +648,7 @@ def script_to_execute():
             "date_range_filter": "WHERE CREATED_DT >= '@start_date' AND CREATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -678,7 +678,7 @@ def script_to_execute():
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -693,7 +693,7 @@ def script_to_execute():
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -708,7 +708,7 @@ def script_to_execute():
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -723,7 +723,7 @@ def script_to_execute():
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -738,7 +738,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -753,7 +753,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -768,7 +768,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -783,7 +783,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -798,7 +798,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -813,7 +813,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -828,7 +828,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -843,7 +843,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -858,7 +858,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -873,7 +873,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -888,7 +888,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -903,7 +903,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -918,7 +918,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -933,7 +933,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -948,7 +948,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -963,7 +963,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -978,7 +978,7 @@ def script_to_execute():
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -993,7 +993,7 @@ def script_to_execute():
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -1008,7 +1008,7 @@ def script_to_execute():
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -1023,7 +1023,7 @@ def script_to_execute():
             "date_range_filter": "WHERE CREATED_DT >= '@start_date' AND CREATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -1082,7 +1082,7 @@ def script_to_execute():
             "single_date_filter": "WHERE CREATED_DT >= '@date' AND CREATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE CREATED_DT >= '@start_date' AND CREATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -1097,7 +1097,7 @@ def script_to_execute():
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -1112,7 +1112,7 @@ def script_to_execute():
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -1127,7 +1127,7 @@ def script_to_execute():
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -1143,7 +1143,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -1157,7 +1157,7 @@ def script_to_execute():
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -1172,7 +1172,7 @@ def script_to_execute():
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -1187,7 +1187,7 @@ def script_to_execute():
             "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -1217,7 +1217,7 @@ def script_to_execute():
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -1292,7 +1292,7 @@ def script_to_execute():
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -1367,7 +1367,7 @@ def script_to_execute():
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -1382,8 +1382,8 @@ def script_to_execute():
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
-            "execution_group": 2,
-            "active_yn": "Y",
+            "execution_group": 1,
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -1397,7 +1397,7 @@ def script_to_execute():
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -1412,7 +1412,7 @@ def script_to_execute():
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -1427,12 +1427,87 @@ def script_to_execute():
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
         },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL",
+            "source_table_name": "HANA_DIM_SUPPLIER_STOCK_CONTROLLER",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL",
+            "source_table_name": "HANA_DIM_WAREHOUSE_JOB",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL",
+            "source_table_name": "MAN_REF_CATEGORY_SPLIT",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL",
+            "source_table_name": "HANA_DIM_CORPORATE_BRAND",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL",
+            "source_table_name": "HANA_DIM_PMG_CD",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        }
     ]
     
     # Define schema for the table
@@ -1461,8 +1536,9 @@ def script_to_execute():
         mode="append"
     )
     
+    
 
-du.run_once(script_to_execute, "001_EDL_insert","09324c4a0826")
+du.run_once(script_to_execute, "001_EDL_insert","03d5d72c901a")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -1482,7 +1558,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="bba10f019f51"
+guid="52fa6e584350"
 object_name = "002_EDL_MDATA_insert"
 
 def script_to_execute():
@@ -1498,8 +1574,8 @@ def script_to_execute():
             "single_date_filter": "WHERE CreatedTimestamp >= '@date' AND CreatedTimestamp < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE CreatedTimestamp >= '@start_date' AND CreatedTimestamp < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
-            "execution_group": 2,
-            "active_yn": "Y",
+            "execution_group": 1,
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -1513,12 +1589,27 @@ def script_to_execute():
             "single_date_filter": "WHERE CreatedDate >= '@date' AND CreatedDate < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE CreatedDate >= '@start_date' AND CreatedDate < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
-            "execution_group": 2,
-            "active_yn": "Y",
+            "execution_group": 1,
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
         },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL_MDATA",
+            "source_table_name": "STIBO_SupplierItem",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        }
     ]
     
     # Define schema for the table
@@ -1548,7 +1639,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "002_EDL_MDATA_insert","bba10f019f51")
+du.run_once(script_to_execute, "002_EDL_MDATA_insert","52fa6e584350")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -1568,7 +1659,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="04525972ac8f"
+guid="877503fb4dfc"
 object_name = "003_EDW_insert"
 
 def script_to_execute():
@@ -1585,7 +1676,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -1600,7 +1691,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -1614,7 +1705,7 @@ def script_to_execute():
             "single_date_filter": "WHERE CREATED_DT >= '@date' AND CREATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE CREATED_DT >= '@start_date' AND CREATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -1629,7 +1720,7 @@ def script_to_execute():
             "single_date_filter": "WHERE CREATED_DT >= '@date' AND CREATED_DT < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE CREATED_DT >= '@start_date' AND CREATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -1645,7 +1736,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -1675,7 +1766,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -1690,7 +1781,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -1705,7 +1796,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -1720,7 +1811,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -1754,7 +1845,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "003_EDW_insert","04525972ac8f")
+du.run_once(script_to_execute, "003_EDW_insert","877503fb4dfc")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -1774,7 +1865,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="5d1b9ad0ba0d"
+guid="0ac1b0aa75f0"
 object_name = "004_EDW_MODEL_insert"
 
 def script_to_execute():
@@ -1790,7 +1881,7 @@ def script_to_execute():
             "single_date_filter": "WHERE UpdatedDt >= '@date' AND UpdatedDt < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UpdatedDt >= '@start_date' AND UpdatedDt < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -1805,7 +1896,7 @@ def script_to_execute():
             "single_date_filter": "WHERE UpdatedDt >= '@date' AND UpdatedDt < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UpdatedDt >= '@start_date' AND UpdatedDt < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -1820,7 +1911,7 @@ def script_to_execute():
             "single_date_filter": "WHERE UpdatedDt >= '@date' AND UpdatedDt < DATEADD(DAY, 1, '@date')",
             "date_range_filter": "WHERE UpdatedDt >= '@start_date' AND UpdatedDt < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -1901,6 +1992,111 @@ def script_to_execute():
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
         },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW_MODEL",
+            "source_table_name": "SF_DIM_STORE",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW_MODEL",
+            "source_table_name": "SF_DIM_Member",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW_MODEL",
+            "source_table_name": "SF_DIM_PricebookEntry",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW_MODEL",
+            "source_table_name": "SF_DIM_Product",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW_MODEL",
+            "source_table_name": "SF_DIM_Supplier",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW_MODEL",
+            "source_table_name": "SF_FCT_Loyalty",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE UpdatedDate >= '@date' AND UpdatedDate < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE UpdatedDate >= '@start_date' AND UpdatedDate < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW_MODEL",
+            "source_table_name": "SF_FCT_OrderItem",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE UpdatedDate >= '@date' AND UpdatedDate < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE UpdatedDate >= '@start_date' AND UpdatedDate < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
     ]
     
     # Define schema for the table
@@ -1929,8 +2125,9 @@ def script_to_execute():
         mode="append"
     )
     
+    
 
-du.run_once(script_to_execute, "004_EDW_MODEL_insert","5d1b9ad0ba0d")
+du.run_once(script_to_execute, "004_EDW_MODEL_insert","0ac1b0aa75f0")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -1950,7 +2147,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="30959b75d264"
+guid="0bf2a5a4c4e7"
 object_name = "005_FOOD_DW_insert"
 
 def script_to_execute():
@@ -1967,7 +2164,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -1982,7 +2179,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -1997,7 +2194,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -2011,8 +2208,8 @@ def script_to_execute():
             "single_date_filter": "WHERE DATE_SK = CAST(REPLACE('@date', '-', '') AS bigint)",
             "date_range_filter": "WHERE DATE_SK BETWEEN CAST(REPLACE('@start_date', '-', '') AS bigint) AND CAST(REPLACE('@end_date', '-', '') AS bigint)",
             "custom_select_sql": None,
-            "execution_group": 2,
-            "active_yn": "Y",
+            "execution_group": 1,
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -2026,8 +2223,8 @@ def script_to_execute():
             "single_date_filter": "WHERE DATE_SK = CAST(REPLACE('@date', '-', '') AS bigint)",
             "date_range_filter": "WHERE DATE_SK BETWEEN CAST(REPLACE('@start_date', '-', '') AS bigint) AND CAST(REPLACE('@end_date', '-', '') AS bigint)",
             "custom_select_sql": None,
-            "execution_group": 2,
-            "active_yn": "Y",
+            "execution_group": 1,
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -2041,8 +2238,8 @@ def script_to_execute():
             "single_date_filter": "WHERE DATE_SK = CAST(REPLACE('@date', '-', '') AS bigint)",
             "date_range_filter": "WHERE DATE_SK BETWEEN CAST(REPLACE('@start_date', '-', '') AS bigint) AND CAST(REPLACE('@end_date', '-', '') AS bigint)",
             "custom_select_sql": None,
-            "execution_group": 2,
-            "active_yn": "Y",
+            "execution_group": 1,
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -2056,8 +2253,8 @@ def script_to_execute():
             "single_date_filter": "WHERE DATE_SK = CAST(REPLACE('@date', '-', '') AS bigint)",
             "date_range_filter": "WHERE DATE_SK BETWEEN CAST(REPLACE('@start_date', '-', '') AS bigint) AND CAST(REPLACE('@end_date', '-', '') AS bigint)",
             "custom_select_sql": None,
-            "execution_group": 2,
-            "active_yn": "Y",
+            "execution_group": 1,
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -2072,7 +2269,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -2102,7 +2299,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -2117,7 +2314,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -2132,7 +2329,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -2147,7 +2344,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -2162,7 +2359,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -2196,7 +2393,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "005_FOOD_DW_insert","30959b75d264")
+du.run_once(script_to_execute, "005_FOOD_DW_insert","0bf2a5a4c4e7")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -2216,7 +2413,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="69f546fb1020"
+guid="4341bcbbb71a"
 object_name = "006_LOGISTICS_insert"
 
 def script_to_execute():
@@ -2233,7 +2430,7 @@ def script_to_execute():
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "Y",
+            "active_yn": "N",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
@@ -2267,7 +2464,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "006_LOGISTICS_insert","69f546fb1020")
+du.run_once(script_to_execute, "006_LOGISTICS_insert","4341bcbbb71a")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -2287,7 +2484,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="6dd893f5343f"
+guid="7be9cbca0b2f"
 object_name = "007_REF_insert"
 
 def script_to_execute():
@@ -2303,7 +2500,7 @@ def script_to_execute():
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -2318,7 +2515,7 @@ def script_to_execute():
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -2333,7 +2530,7 @@ def script_to_execute():
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
@@ -2408,12 +2605,27 @@ def script_to_execute():
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
         },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "REF",
+            "source_table_name": "Ref_STIBO_LocationItem",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        }
     ]
     
     # Define schema for the table
@@ -2443,7 +2655,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "007_REF_insert","6dd893f5343f")
+du.run_once(script_to_execute, "007_REF_insert","7be9cbca0b2f")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
