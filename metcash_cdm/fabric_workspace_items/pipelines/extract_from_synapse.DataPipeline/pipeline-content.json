@@ -23,7 +23,10 @@
                   "value": "@pipeline().parameters.parquet_file_path",
                   "type": "Expression"
                 },
-                "fileSystem": "synapse-exports"
+                "fileSystem": {
+                  "value": "@pipeline().libraryVariables.var_lib_synapse_exports_container",
+                  "type": "Expression"
+                }
               }
             },
             "externalReferences": {
@@ -68,7 +71,7 @@
           ],
           "scriptBlockExecutionTimeout": "02:00:00",
           "database": {
-            "value": "@pipeline().libraryVariables.var_lib_synapse_datasource_name",
+            "value": "@pipeline().libraryVariables.var_lib_synapse_database_name",
             "type": "Expression"
           }
         },
@@ -99,9 +102,19 @@
         "variableName": "synapse_datasource_name",
         "libraryName": "var_lib"
       },
+      "var_lib_synapse_database_name": {
+        "type": "String",
+        "variableName": "synapse_database_name",
+        "libraryName": "var_lib"
+      },
       "var_lib_synapse_datasource_connection_id": {
         "type": "String",
         "variableName": "synapse_datasource_connection_id",
+        "libraryName": "var_lib"
+      },
+      "var_lib_synapse_exports_container": {
+        "type": "String",
+        "variableName": "synapse_exports_container",
         "libraryName": "var_lib"
       }
     },

@@ -74,10 +74,28 @@
       "value": ""
     },
     {
+      "name": "synapse_external_table_schema",
+      "note": "The schema name for Synapse external tables.",
+      "type": "String",
+      "value": ""
+    },
+    {
       "name": "synapse_connection_id",
       "note": "The GUID of the Synapse connection.",
       "type": "String",
       "value": ""
+    },
+    {
+      "name": "synapse_exports_container",
+      "note": "The name of the container for Synapse exports.",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "synapse_database_name",
+      "note": "The name of the Synapse database.",
+      "type": "String",
+      "value": "EIM_EDW_PROD_COPY_CURRENT"
     },
     {
       "name": "peextract_workspaceid",

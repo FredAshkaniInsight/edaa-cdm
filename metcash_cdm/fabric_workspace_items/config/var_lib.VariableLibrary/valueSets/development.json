@@ -40,7 +40,7 @@
     },
     {
       "name": "synapse_datasource_name",
-      "value": "EIM_EDW_PROD_COPY_CURRENT"
+      "value": "EDAA_FABRIC_CDM_EXPORTS_DEV"
     },
     {
       "name": "synapse_datasource_location",
@@ -51,8 +51,20 @@
       "value": "a9b75688-7564-48dd-b8f6-900711b4e061"
     },
     {
+      "name": "synapse_external_table_schema",
+      "value": "exports"
+    },
+    {
       "name": "synapse_connection_id",
-      "value": "47778386-2020-42f7-999f-6a41281016ec"
+      "value": "6bb15919-fddf-4432-b00e-13af5b6875a9"
+    },
+    {
+      "name": "synapse_exports_container",
+      "value": "synapse-exports"
+    },
+    {
+      "name": "synapse_database_name",
+      "value": "EIM_EDW_PROD_COPY_CURRENT"
     },
     {
       "name": "peextract_workspaceid",

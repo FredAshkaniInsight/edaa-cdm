@@ -1,7 +1,9 @@
 {{
     config(
         materialized='incremental',
-        incremental_strategy='append'
+        unique_key='pk_hash_sk',
+        incremental_strategy='merge',
+        merge_exclude_columns=['created_dt', 'created_by']
     )
 }}
 
@@ -99,10 +101,10 @@ SELECT
     (COALESCE(st.isdelete, false) 
      OR COALESCE(mt.isdelete, false))           AS is_deleted
      FROM salestable_cte st
-LEFT JOIN custinvoicejour_cte cij
+     JOIN custinvoicejour_cte cij
        ON cij.salesid = st.salesid
       AND cij.dataareaid = st.dataareaid
-LEFT JOIN markuptrans_cte mt
+     JOIN markuptrans_cte mt
        ON mt.transtableid = st.tableid
       AND mt.transrecid = st.recid
       AND mt.linenum IS NOT NULL
@@ -133,4 +135,4 @@ WHERE st.salesstatus = 3
   )
 SELECT *
   FROM final
- WHERE sink_modified_on > COALESCE((SELECT MAX(sink_modified_on) FROM {{ this }}), '1900-01-01')
+WHERE sink_modified_on >= COALESCE((SELECT DATE_SUB(MAX(sink_modified_on), 1) FROM {{ this }}), '1900-01-01')

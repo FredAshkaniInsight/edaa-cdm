@@ -780,6 +780,9 @@ models:
     columns:
     - name: pk_hash_sk
       data_type: STRING
+      tests:
+          - not_null
+          - unique
     - name: date_sk
       data_type: BIGINT
     - name: location_sk
@@ -790,6 +793,8 @@ models:
       data_type: BIGINT
     - name: item_sk
       data_type: BIGINT
+    - name: item_id
+      data_type: STRING
     - name: data_area_id
       data_type: STRING
     - name: sales_id
@@ -800,6 +805,8 @@ models:
       data_type: STRING
     - name: invoice_line_number
       data_type: DECIMAL(38,0)
+    - name: location_id
+      data_type: string
     - name: credit_ord_flag
       data_type: STRING
     - name: fee_or_allowance_flag
@@ -816,47 +823,13 @@ models:
       data_type: STRING
     - name: fee_code_description
       data_type: STRING
+    - name: price_component_code
+      data_type: string
     - name: item_type
       data_type: STRING
     - name: customer_group_code
       data_type: STRING
-    - name: module_category
-      data_type: STRING
     - name: order_type
-      data_type: STRING
-    - name: markup_code
-      data_type: STRING
-    - name: fee_line_num
-      data_type: STRING
-    - name: markup_text
-      data_type: STRING
-    - name: tax_amount
-      data_type: STRING
-    - name: tax_group
-      data_type: STRING
-    - name: item_tax_group
-      data_type: STRING
-    - name: original_charge
-      data_type: STRING
-    - name: original_value
-      data_type: STRING
-    - name: charges_value
-      data_type: STRING
-    - name: is_advanced_line_prorated
-      data_type: STRING
-    - name: auto_charge
-      data_type: STRING
-    - name: broker_contract_fee
-      data_type: STRING
-    - name: is_overridden_line
-      data_type: STRING
-    - name: override_flag
-      data_type: STRING
-    - name: charges_method
-      data_type: STRING
-    - name: document_status
-      data_type: STRING
-    - name: markup_category
       data_type: STRING
     - name: code_type_flag_master
       data_type: STRING
@@ -884,9 +857,7 @@ models:
       data_type: STRING
     - name: code_type_flag_description
       data_type: STRING
-    - name: erp_created_dt
-      data_type: timestamp
-    - name: erp_created_by
+    - name: header_fee_indicator
       data_type: string
     - name: sink_modified_on
       data_type: TIMESTAMP
