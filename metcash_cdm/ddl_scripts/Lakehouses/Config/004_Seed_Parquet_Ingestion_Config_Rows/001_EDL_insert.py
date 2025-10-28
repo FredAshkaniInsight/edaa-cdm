@@ -1270,7 +1270,7 @@ data = [
         "cfg_source_lakehouse_id": "edw_lakehouse_id",
         "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
         "cfg_target_lakehouse_id": "cdm_lakehouse_id",
-        "source_file_name": "EDL_Ref_STIBO_LocationItem",
+        "source_file_name": "REF_Ref_STIBO_LocationItem",
         "source_partition_column": "",
         "business_key": "",
         "target_schema_name": "",
