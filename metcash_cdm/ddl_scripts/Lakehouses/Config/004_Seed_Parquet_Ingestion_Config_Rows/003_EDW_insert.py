@@ -40,14 +40,14 @@ data = [
         "cfg_target_lakehouse_id": "cdm_lakehouse_id",
         "source_file_name": "EDW_ALM_DW_FCT_DAILY_FORECAST_ALLOC",
         "source_partition_column": "CREATED_DT",
-        "business_key": "",
+        "business_key": "BRANCH_CODE,CUSTOMER_GRP_CD,VALUETYPE,CAL_DT",
         "target_schema_name": "",
         "target_table_name": "ALM_DW_FCT_DAILY_FORECAST_ALLOC",
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
         "execution_group": 2,
-        "active_yn": "N"
+        "active_yn": "Y"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -56,14 +56,14 @@ data = [
         "cfg_target_lakehouse_id": "cdm_lakehouse_id",
         "source_file_name": "EDW_ALM_DW_FCT_DAILY_BUDGET_ALLOC",
         "source_partition_column": "CREATED_DT",
-        "business_key": "",
+        "business_key": "BRANCH_CODE,CAL_DT,CUSTOMER_GRP_CD,VALUETYPE",
         "target_schema_name": "",
         "target_table_name": "ALM_DW_FCT_DAILY_BUDGET_ALLOC",
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
         "execution_group": 2,
-        "active_yn": "N"
+        "active_yn": "Y"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -79,7 +79,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "overwrite",
         "execution_group": 1,
-        "active_yn": "N"
+        "active_yn": "Y"
     }
 ]
 

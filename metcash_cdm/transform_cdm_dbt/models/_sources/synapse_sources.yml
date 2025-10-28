@@ -64,8 +64,6 @@ sources:
       - name: HANA_DIM_RETAIL_PRODUCT
       - name: HANA_FCT_RETAIL_SALES_ALM
       - name: HANA_FCT_RETAIL_SALES_ITEM
-      - name: RS_SITE
-      - name: RS_TENDER
       - name: HANA_FCT_OPERATIONAL_EVENT
       - name: HANA_DIM_CHECKLIST
       - name: HANA_DIM_SUB_VENDOR
