@@ -259,7 +259,7 @@ wu = warehouse_utils(
 
 # CELL ********************
 
-guid = "b6d6dc5eaf2c"
+guid = "4ef4af50cee5"
 def work():
     sql = """
 
@@ -303,7 +303,7 @@ du.run_once(work,"001_synapse_extract_objects_create", guid)
 
 # CELL ********************
 
-guid = "df98cceda0d3"
+guid = "39d0552642eb"
 def work():
     sql = """
 
