@@ -85,10 +85,11 @@ SELECT
         ELSE CURRENT_TIMESTAMP()
     END AS created_dt,
     CURRENT_TIMESTAMP() updated_dt,
-    id.created_by, 
-    id.updated_by, 
-    id.source_system_cd, 
-    id.upsert_flag
+    id.created_by,
+    id.updated_by,
+    id.source_system_cd,
+    id.upsert_flag,
+    id.is_deleted
 FROM incoming_data id
 LEFT JOIN existing_data ed ON id.location_sk = ed.location_sk
     AND id.dataarea_id = ed.dataarea_id

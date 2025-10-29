@@ -22,7 +22,7 @@
 
 
 MASTER_EXECUTION_ID = None  # auto-UUID if None
-MAX_CONCURRENCY = 10
+MAX_CONCURRENCY = 15
 INCLUDE_SNAPSHOTS = True  # include snapshot tables in the extraction
 EXTRACTION_START_DATE = None  # string YYYY-MM-DD; defaults to current date - 4 days
 EXTRACTION_END_DATE = None    # string YYYY-MM-DD; defaults to current date

@@ -804,7 +804,7 @@ for group_id in sorted(grouped_by_execution.keys()):
             process_entry(entry)
 
     # Process file groups in parallel
-    max_threads = 10
+    max_threads = 15
     with ThreadPoolExecutor(max_workers=max_threads) as executor:
         executor.map(run_file_group, grouped_by_file.values())
 

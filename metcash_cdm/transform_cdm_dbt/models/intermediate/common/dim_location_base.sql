@@ -733,8 +733,9 @@ SELECT
     UPDATED_BATCH_NO        AS updated_batch_no, 
     CREATED_DT              AS created_dt, 
     UPDATED_DT              AS updated_dt, 
-    CREATED_BY              AS created_by, 
-    UPDATED_BY              AS updated_by, 
-    SOURCE_SYSTEM_CD        AS source_system_cd, 
-    UPSERT_FLAG             AS upsert_flag
+    CREATED_BY              AS created_by,
+    UPDATED_BY              AS updated_by,
+    SOURCE_SYSTEM_CD        AS source_system_cd,
+    UPSERT_FLAG             AS upsert_flag,
+    IS_DELETED              AS is_deleted
 FROM CTE_Deduped_SRC
