@@ -2432,8 +2432,6 @@ models:
         data_type: TIMESTAMP
       - name: pk_hash_sk
         data_type: STRING
-      - name: employee_hash_key
-        data_type: STRING
       - name: eff_start_dt
         data_type: TIMESTAMP
       - name: eff_end_dt
