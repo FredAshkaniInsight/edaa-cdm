@@ -1,0 +1,22 @@
+{{
+    config(
+        materialized='table'
+    )
+}}
+
+SELECT
+    SUPPLIER_CODE_PAY_TO,
+    SUPPLIER_NAME_PAY_TO,
+    BUS_PILLAR_CD,
+    BRANCH_NUM,
+    FISCAL_YEAR,
+    FISCAL_PERIOD,
+    FISC_MONTH_END_DT_NUM,
+    NET_SALES_INCL_FEES_AMT,
+    OVERHEAD_COSTS_PCT,
+    OVERHEAD_COSTS_AMT,
+    CREATED_DT,
+    CREATED_BY,
+    UPDATED_DT,
+    UPDATED_BY
+FROM {{ source('lh_cdm_stg', 'MAN_SHARED_SERVICES_ADMIN_COSTS_WAREHOUSE') }}
