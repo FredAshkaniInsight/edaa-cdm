@@ -1,298 +1,155 @@
 {{
     config(
-        materialized = 'incremental',
-        incremental_strategy = 'merge',
-        unique_key = ['employee_cd', 'employee_hash_key','active_flag'],
-    pre_hook=[
-      "SET spark.sql.legacy.parquet.datetimeRebaseModeInWrite = LEGACY",
-      "SET spark.sql.legacy.parquet.datetimeRebaseModeInRead = LEGACY"
-    ]
+        materialized = 'table',
+        pre_hook=[
+          "SET spark.sql.legacy.parquet.datetimeRebaseModeInWrite = CORRECTED",
+          "SET spark.sql.legacy.parquet.datetimeRebaseModeInRead = CORRECTED"
+        ]
     )
 }}
 
-WITH fabric_seq_start AS (
-  SELECT 2000000000 AS FABRICSEQSTART
+WITH d365_employees AS (
+  SELECT
+    dataarea_id,
+    employee_cd,
+    first_name,
+    20 AS source_system_cd
+  FROM {{ ref('dim_employee_d365') }}
+  WHERE employee_cd IS NOT NULL
 ),
--- Get the current max ID from the target table
-current_max_id AS (
-  SELECT COALESCE(MAX(EMPLOYEE_SK), 0) AS CurrentMaxId FROM {{ this }}
+
+hana_employees AS (
+  SELECT *
+  FROM (
+    SELECT *,
+      ROW_NUMBER() OVER(PARTITION BY employee_cd ORDER BY employee_sk DESC) AS rn
+    FROM {{ source('lh_cdm_stg', 'HANA_DIM_EMPLOYEE')}}
+    WHERE employee_cd IS NOT NULL
+  )
+  WHERE rn = 1
 ),
-new_max_id AS (
-  SELECT 
-    CASE 
-      WHEN c.CurrentMaxId < f.FABRICSEQSTART THEN f.FABRICSEQSTART
-      ELSE c.CurrentMaxId 
-    END AS NewMaxId
-  FROM current_max_id c
-  CROSS JOIN fabric_seq_start f
+
+-- HANA records (source_system_cd = 1) enriched with D365 data
+hana_enriched AS (
+  SELECT
+    h.employee_sk,
+    d.dataarea_id,
+    h.employee_cd,
+    COALESCE(d.first_name, h.first_name) AS first_name,
+    h.middle_name,
+    h.last_name,
+    h.warehouse_num,
+    h.hire_date,
+    h.stock_controller_flg,
+    h.warehouse_employee_flg,
+    h.associate_num,
+    h.associate_birth_date,
+    h.social_security_num,
+    h.employment_typ,
+    h.supervisor_flg,
+    h.work_schedule_cd,
+    h.associate_status_id,
+    h.reporting_group_cd,
+    h.extract_dtm,
+    h.pk_hash_sk,
+    CAST('1900-01-01' AS TIMESTAMP) AS eff_start_dt,
+    CAST('9999-12-31' AS TIMESTAMP) AS eff_end_dt,
+    'Y' AS active_flag,
+    h.created_batch_no,
+    h.updated_batch_no,
+    h.created_dt,
+    h.updated_dt,
+    h.created_by,
+    h.updated_by,
+    h.source_system_cd,
+    CASE WHEN d.employee_cd IS NOT NULL THEN 'BOTH' ELSE 'HANA_ONLY' END AS record_type
+  FROM hana_employees h
+  LEFT JOIN d365_employees d ON h.employee_cd = d.employee_cd
+  WHERE h.source_system_cd = 1
 ),
-CTE_D365 AS (
-  SELECT DISTINCT
-     NULL AS EMPLOYEE_SK,
-    mvss.dataareaid AS DATAAREA_ID,
-    CONCAT(
-        miks.met_businesspillar,
-        mvss.assignedwh,
-        mvss.itembuyergroupid
-    ) AS EMPLOYEE_CD,
-    dpt.name AS FIRST_NAME,
-    NULL AS MIDDLE_NAME,
-    NULL AS LAST_NAME,
-    NULL AS WAREHOUSE_NUM,
-    NULL AS HIRE_DATE,
-    NULL AS STOCK_CONTROLLER_FLG,
-    NULL AS WAREHOUSE_EMPLOYEE_FLG,
-    NULL AS ASSOCIATE_NUM,
-    NULL AS ASSOCIATE_BIRTH_DATE,
-    NULL AS SOCIAL_SECURITY_NUM,
-    NULL AS EMPLOYMENT_TYP,
-    NULL AS SUPERVISOR_FLG,
-    NULL AS WORK_SCHEDULE_CD,
-    NULL AS ASSOCIATE_STATUS_ID,
-    NULL AS REPORTING_GROUP_CD,
-    NULL AS EXTRACT_DTM,
-    NULL AS PK_HASH_SK,
-    CAST('1900-01-01' AS TIMESTAMP) AS EFF_START_DT,
-    CAST('9999-12-31' AS TIMESTAMP) AS EFF_END_DT,
-    'Y' AS ACTIVE_FLAG,
-    NULL AS CREATED_BATCH_NO,
-    NULL AS UPDATED_BATCH_NO,
-    NULL AS CREATED_DT,
-    NULL AS UPDATED_DT,
-    NULL AS CREATED_BY,
-    NULL AS UPDATED_BY,
-    20 AS SOURCE_SYSTEM_CD
-FROM {{ source('lh_sc_d365', 'metvendsitesettingssetup')}} mvss
-LEFT JOIN {{ source('lh_sc_d365', 'inventbuyergroup')}}  ibg
-    ON ibg.group = mvss.itembuyergroupid
-    AND mvss.dataareaid = ibg.dataareaid
-LEFT JOIN {{ source('lh_sc_d365', 'hcmworker')}} hcm
-    ON ibg.metorderer = hcm.recid
-LEFT JOIN {{ source('lh_sc_d365', 'dirpartytable')}} dpt
-    ON dpt.recid = hcm.person
-LEFT JOIN {{ source('lh_sc_d365', 'inventlocation')}} il
-    ON il.inventlocationid = mvss.assignedwh
-    AND mvss.dataareaid = il.dataareaid
-LEFT JOIN {{ source('lh_sc_d365', 'met_industrykeysetup')}} miks
-    ON miks.met_industrykey = il.metwhsubentity
-WHERE mvss.dataareaid in (1000, 2000 )
-    AND mvss.IsDelete IS NULL
-), 
--- SELECT COUNT(*) FROM CTE_D365        -- 1253
-CTE_HANA AS (
-   SELECT EMPLOYEE_SK
-      ,NULL AS DATAAREA_ID
-      ,EMPLOYEE_CD
-      ,FIRST_NAME
-      ,MIDDLE_NAME
-      ,LAST_NAME
-      ,WAREHOUSE_NUM
-      ,HIRE_DATE
-      ,STOCK_CONTROLLER_FLG
-      ,WAREHOUSE_EMPLOYEE_FLG
-      ,ASSOCIATE_NUM
-      ,ASSOCIATE_BIRTH_DATE
-      ,SOCIAL_SECURITY_NUM
-      ,EMPLOYMENT_TYP
-      ,SUPERVISOR_FLG
-      ,WORK_SCHEDULE_CD
-      ,ASSOCIATE_STATUS_ID
-      ,REPORTING_GROUP_CD
-      ,EXTRACT_DTM
-      ,PK_HASH_SK
-      ,CAST('1900-01-01' AS TIMESTAMP) AS EFF_START_DT
-      ,CAST('9999-12-31' AS TIMESTAMP) AS EFF_END_DT
-      ,'Y' AS ACTIVE_FLAG
-      ,CREATED_BATCH_NO
-      ,UPDATED_BATCH_NO
-      ,CREATED_DT
-      ,UPDATED_DT
-      ,CREATED_BY
-      ,UPDATED_BY
-      ,SOURCE_SYSTEM_CD
-      ,ROW_NUMBER() OVER(PARTITION BY EMPLOYEE_CD ORDER BY EMPLOYEE_SK DESC) AS RN
-      FROM {{ source('lh_cdm_stg', 'HANA_DIM_EMPLOYEE')}}
+
+-- HANA employees (source_system_cd <> 1)
+hana_other_sources AS (
+  SELECT
+    employee_sk,
+    NULL AS dataarea_id,
+    employee_cd,
+    first_name,
+    middle_name,
+    last_name,
+    warehouse_num,
+    hire_date,
+    stock_controller_flg,
+    warehouse_employee_flg,
+    associate_num,
+    associate_birth_date,
+    social_security_num,
+    employment_typ,
+    supervisor_flg,
+    work_schedule_cd,
+    associate_status_id,
+    reporting_group_cd,
+    extract_dtm,
+    pk_hash_sk,
+    CAST('1900-01-01' AS TIMESTAMP) AS eff_start_dt,
+    CAST('9999-12-31' AS TIMESTAMP) AS eff_end_dt,
+    'Y' AS active_flag,
+    created_batch_no,
+    updated_batch_no,
+    created_dt,
+    updated_dt,
+    created_by,
+    updated_by,
+    source_system_cd,
+    'HANA_ONLY' AS record_type
+  FROM hana_employees
+  WHERE source_system_cd <> 1
+),
+
+-- D365-only records
+d365_new_records AS (
+  SELECT
+    -1 AS employee_sk,
+    d.dataarea_id,
+    d.employee_cd,
+    d.first_name,
+    NULL AS middle_name,
+    NULL AS last_name,
+    NULL AS warehouse_num,
+    NULL AS hire_date,
+    NULL AS stock_controller_flg,
+    NULL AS warehouse_employee_flg,
+    NULL AS associate_num,
+    NULL AS associate_birth_date,
+    NULL AS social_security_num,
+    NULL AS employment_typ,
+    NULL AS supervisor_flg,
+    NULL AS work_schedule_cd,
+    NULL AS associate_status_id,
+    NULL AS reporting_group_cd,
+    NULL AS extract_dtm,
+    NULL AS pk_hash_sk,
+    CAST('1900-01-01' AS TIMESTAMP) AS eff_start_dt,
+    CAST('9999-12-31' AS TIMESTAMP) AS eff_end_dt,
+    'Y' AS active_flag,
+    NULL AS created_batch_no,
+    NULL AS updated_batch_no,
+    CURRENT_TIMESTAMP() AS created_dt,
+    CURRENT_TIMESTAMP() AS updated_dt,
+    'MANUAL' AS created_by,
+    'MANUAL' AS updated_by,
+    d.source_system_cd,
+    'D365_ONLY' AS record_type
+  FROM d365_employees d
+  WHERE NOT EXISTS (
+    SELECT 1 FROM hana_employees h
+    WHERE h.employee_cd = d.employee_cd
+    AND h.source_system_cd = 1
+  )
 )
--- SELECT COUNT(*) FROM CTE_HANA       --32936
-, 
-CTE_FINAL AS (
-    -- New Employees created in D365
-    SELECT 
-     ROW_NUMBER() OVER ( ORDER BY (SELECT NULL)) + (SELECT NewMaxId FROM new_max_id) AS EMPLOYEE_SK
-     ,d.DATAAREA_ID
-     ,d.EMPLOYEE_CD
-     ,d.FIRST_NAME
-     ,d.MIDDLE_NAME
-     ,d.LAST_NAME
-     ,d.WAREHOUSE_NUM
-     ,d.HIRE_DATE
-     ,d.STOCK_CONTROLLER_FLG
-     ,d.WAREHOUSE_EMPLOYEE_FLG
-     ,d.ASSOCIATE_NUM
-     ,d.ASSOCIATE_BIRTH_DATE
-     ,d.SOCIAL_SECURITY_NUM
-     ,d.EMPLOYMENT_TYP
-     ,d.SUPERVISOR_FLG
-     ,d.WORK_SCHEDULE_CD
-     ,d.ASSOCIATE_STATUS_ID
-     ,d.REPORTING_GROUP_CD
-     ,d.EXTRACT_DTM
-     ,d.PK_HASH_SK
-     ,d.EFF_START_DT
-     ,d.EFF_END_DT
-     ,d.ACTIVE_FLAG
-     ,d.CREATED_BATCH_NO
-     ,d.UPDATED_BATCH_NO
-     ,d.CREATED_DT
-     ,d.UPDATED_DT
-     ,d.CREATED_BY
-     ,d.UPDATED_BY
-     ,d.SOURCE_SYSTEM_CD
-    FROM CTE_D365 d
-    LEFT JOIN CTE_HANA h 
-    ON d.EMPLOYEE_CD = h.EMPLOYEE_CD
-    LEFT JOIN {{ this }} dc 
-    ON d.EMPLOYEE_CD = dc.EMPLOYEE_CD
-    WHERE h.EMPLOYEE_CD is null AND dc.EMPLOYEE_CD is null
 
-    UNION ALL
-    -- Enriching data from D365
-    SELECT 
-      COALESCE(d1.EMPLOYEE_SK,h1.EMPLOYEE_SK) AS EMPLOYEE_SK
-     ,COALESCE(d1.DATAAREA_ID,h1.DATAAREA_ID) AS DATAAREA_ID
-     ,d1.EMPLOYEE_CD AS EMPLOYEE_CD
-     ,COALESCE(d1.FIRST_NAME,h1.FIRST_NAME) AS FIRST_NAME
-     ,h1.MIDDLE_NAME
-     ,h1.LAST_NAME
-     ,h1.WAREHOUSE_NUM
-     ,h1.HIRE_DATE
-     ,h1.STOCK_CONTROLLER_FLG
-     ,h1.WAREHOUSE_EMPLOYEE_FLG
-     ,h1.ASSOCIATE_NUM
-     ,h1.ASSOCIATE_BIRTH_DATE
-     ,h1.SOCIAL_SECURITY_NUM
-     ,h1.EMPLOYMENT_TYP
-     ,h1.SUPERVISOR_FLG
-     ,h1.WORK_SCHEDULE_CD
-     ,h1.ASSOCIATE_STATUS_ID
-     ,h1.REPORTING_GROUP_CD
-     ,h1.EXTRACT_DTM
-     ,h1.PK_HASH_SK
-     ,h1.EFF_START_DT
-     ,h1.EFF_END_DT
-     ,h1.ACTIVE_FLAG
-     ,h1.CREATED_BATCH_NO
-     ,h1.UPDATED_BATCH_NO
-     ,h1.CREATED_DT
-     ,h1.UPDATED_DT
-     ,h1.CREATED_BY
-     ,h1.UPDATED_BY
-     ,h1.SOURCE_SYSTEM_CD
-    FROM CTE_D365 d1
-    INNER JOIN (SELECT * FROM CTE_HANA WHERE SOURCE_SYSTEM_CD = 1 and RN = 1) h1 
-    ON IFNULL(d1.EMPLOYEE_CD,'') = IFNULL(h1.EMPLOYEE_CD,'')
-
-    UNION ALL
-
-    -- Employees exits ONLY in HANA
-    SELECT 
-       ch.EMPLOYEE_SK
-      ,ch.DATAAREA_ID
-      ,ch.EMPLOYEE_CD
-      ,ch.FIRST_NAME
-      ,ch.MIDDLE_NAME
-      ,ch.LAST_NAME
-      ,ch.WAREHOUSE_NUM
-      ,ch.HIRE_DATE
-      ,ch.STOCK_CONTROLLER_FLG
-      ,ch.WAREHOUSE_EMPLOYEE_FLG
-      ,ch.ASSOCIATE_NUM
-      ,ch.ASSOCIATE_BIRTH_DATE
-      ,ch.SOCIAL_SECURITY_NUM
-      ,ch.EMPLOYMENT_TYP
-      ,ch.SUPERVISOR_FLG
-      ,ch.WORK_SCHEDULE_CD
-      ,ch.ASSOCIATE_STATUS_ID
-      ,ch.REPORTING_GROUP_CD
-      ,ch.EXTRACT_DTM
-      ,ch.PK_HASH_SK
-      ,ch.EFF_START_DT
-      ,ch.EFF_END_DT
-      ,ch.ACTIVE_FLAG
-      ,ch.CREATED_BATCH_NO
-      ,ch.UPDATED_BATCH_NO
-      ,ch.CREATED_DT
-      ,ch.UPDATED_DT
-      ,ch.CREATED_BY
-      ,ch.UPDATED_BY
-      ,ch.SOURCE_SYSTEM_CD
-    FROM CTE_HANA ch
-    left join CTE_D365 cd on cd.EMPLOYEE_CD = ch.EMPLOYEE_CD
-    where cd.EMPLOYEE_CD is null
-    and ch.RN = 1
-
-)
--- Add HASH logic here in the final select
-
-    SELECT DISTINCT
-       EMPLOYEE_SK
-      ,DATAAREA_ID
-      ,EMPLOYEE_CD
-      ,FIRST_NAME
-      ,MIDDLE_NAME
-      ,LAST_NAME
-      ,WAREHOUSE_NUM
-      ,HIRE_DATE
-      ,STOCK_CONTROLLER_FLG
-      ,WAREHOUSE_EMPLOYEE_FLG
-      ,ASSOCIATE_NUM
-      ,ASSOCIATE_BIRTH_DATE
-      ,SOCIAL_SECURITY_NUM
-      ,EMPLOYMENT_TYP
-      ,SUPERVISOR_FLG
-      ,WORK_SCHEDULE_CD
-      ,ASSOCIATE_STATUS_ID
-      ,REPORTING_GROUP_CD
-      ,EXTRACT_DTM
-      ,PK_HASH_SK
-      ,sha2(
-        concat_ws('||',
-           COALESCE(trim(DATAAREA_ID),'<NULL>')
-          ,COALESCE(trim(FIRST_NAME),'<NULL>')
-          ,COALESCE(trim(MIDDLE_NAME),'<NULL>')
-          ,COALESCE(trim(LAST_NAME),'<NULL>')
-          ,COALESCE(trim(WAREHOUSE_NUM),'<NULL>')
-          ,COALESCE(trim(HIRE_DATE),'<NULL>')
-          ,COALESCE(trim(STOCK_CONTROLLER_FLG),'<NULL>')
-          ,COALESCE(trim(WAREHOUSE_EMPLOYEE_FLG),'<NULL>')
-          ,COALESCE(trim(ASSOCIATE_NUM),'<NULL>')
-          ,COALESCE(trim(ASSOCIATE_BIRTH_DATE),'<NULL>')
-          ,COALESCE(trim(SOCIAL_SECURITY_NUM),'<NULL>')
-          ,COALESCE(trim(EMPLOYMENT_TYP),'<NULL>')
-          ,COALESCE(trim(SUPERVISOR_FLG),'<NULL>')
-          ,COALESCE(trim(WORK_SCHEDULE_CD),'<NULL>')
-          ,COALESCE(trim(ASSOCIATE_STATUS_ID),'<NULL>')
-          ,COALESCE(trim(REPORTING_GROUP_CD),'<NULL>')
-          ,COALESCE(trim(EXTRACT_DTM),'<NULL>')
-          ,COALESCE(trim(PK_HASH_SK),'<NULL>')
-          ,COALESCE(trim(EMPLOYEE_CD),'<NULL>')
-          ,COALESCE(trim(ACTIVE_FLAG),'<NULL>')
-          ,COALESCE(trim(SOURCE_SYSTEM_CD),'<NULL>')
-          ,COALESCE(trim(EFF_START_DT),'<NULL>')
-          ,COALESCE(trim(EFF_END_DT),'<NULL>')
-            ),
-            256) AS EMPLOYEE_HASH_KEY
-      ,EFF_START_DT
-      ,EFF_END_DT
-      ,ACTIVE_FLAG
-      ,CREATED_BATCH_NO
-      ,UPDATED_BATCH_NO
-      ,CREATED_DT
-      ,UPDATED_DT
-      ,CREATED_BY
-      ,UPDATED_BY
-      ,SOURCE_SYSTEM_CD
-    FROM CTE_FINAL
-    where EMPLOYEE_CD is not null
-    OR EMPLOYEE_CD <> ''
-    -- new line else query wont run
+SELECT * FROM hana_enriched
+UNION ALL
+SELECT * FROM hana_other_sources
+UNION ALL
+SELECT * FROM d365_new_records
