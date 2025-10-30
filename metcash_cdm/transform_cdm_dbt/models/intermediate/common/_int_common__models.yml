@@ -734,10 +734,312 @@ models:
         data_type: INT
       - name: record_type
         data_type: STRING
+  - name: dim_vendor_d365
+    columns:      
+      - name: DATAAREA_ID
+        dataType: STRING
+      - name: SUPPLIER_CD
+        dataType: STRING
+      - name: SUPPLIER_NM
+        dataType: STRING
+      - name: SUPP_STAT_CD
+        dataType: STRING
+      - name: INTERNAL_SUPP_IND
+        dataType: STRING
+      - name: CONTR_WH_SUPP_IND
+        dataType: STRING
+      - name: AAW_SUPP_IND
+        dataType: STRING
+      - name: MAIN_ADDRESS_LINE_1_TXT
+        dataType: STRING
+      - name: MAIN_ADDRESS_SUBURB_TXT
+        dataType: STRING
+      - name: MAIN_ADDRESS_POST_CODE_TXT
+        dataType: STRING
+      - name: ORD_PHONE_NUM
+        dataType: STRING
+      - name: FAX_NUM
+        dataType: STRING
+      - name: ALTERNATE_ADDRESS_LINE_1_TXT
+        dataType: STRING
+      - name: ALTERNATE_ADDRESS_SUBURB_TXT
+        dataType: STRING
+      - name: ALTERNATE_ADDRESS_POST_CD_TXT
+        dataType: STRING
+      - name: PARENT_COMP_NM
+        dataType: STRING
+      - name: WS_IND
+        dataType: STRING
+      - name: RET_IND
+        dataType: STRING
+      - name: SUPP_GRADE_NM
+        dataType: STRING
+      - name: SUPP_TYPE_NM
+        dataType: STRING
+      - name: DS_METH_NM
+        dataType: STRING
+      - name: DELETE_DT
+        dataType: DATE
+      - name: SA_CD
+        dataType: STRING
+      - name: SA_NM
+        dataType: STRING
+      - name: SA_MAIN_ADDRESS_LINE_1_TXT
+        dataType: STRING
+      - name: SA_MAIN_ADDRESS_SUBURB_TXT
+        dataType: STRING
+      - name: SA_MAIN_ADDRESS_POST_CODE_TXT
+        dataType: STRING
+      - name: SA_SUPP_STAT_CD
+        dataType: STRING
+      - name: SA_AUTO_MKT_IND
+        dataType: STRING
+      - name: SA_FAX_NUM
+        dataType: STRING
+      - name: SA_ABN_NUM
+        dataType: STRING
+      - name: SA_TFR_BRCH_NUM
+        dataType: STRING
+      - name: SA_ACCT_PHONE_NUM
+        dataType: STRING
+      - name: SA_CREATE_DT
+        dataType: DATE
+      - name: SA_DELETE_DT
+        dataType: DATE
+      - name: MAIN_ADDRESS_LINE_2_TXT
+        dataType: STRING
+      - name: MAIN_ADDRESS_STATE_TXT
+        dataType: STRING
+      - name: MAIN_ADDRESS_COUNTRY_TXT
+        dataType: STRING
+      - name: ALTERNATE_ADDRESS_LINE_2_TXT
+        dataType: STRING
+      - name: ALTERNATE_ADDRESS_COUNTRY_TXT
+        dataType: STRING
+      - name: ALTERNATE_ADDRESS_STATE_TXT
+        dataType: STRING
+      - name: SA_MAIN_ADDRESS_LINE_2_TXT
+        dataType: STRING
+      - name: SA_MAIN_ADDRESS_COUNTRY_TXT
+        dataType: STRING
+      - name: SA_MAIN_ADDRESS_STATE_TXT
+        dataType: STRING
+      - name: SUPPLIER_STATUS_EFFECTIVE_DT
+        dataType: DATE
+      - name: SUPPLIER_CONVERSION_CD
+        dataType: STRING
+      - name: MEGA_SUPPLIER_CD
+        dataType: STRING
+      - name: SUPER_SUPPLIER_CD
+        dataType: STRING
+      - name: DATA_SUPPLIED_COMPETITOR_IND
+        dataType: STRING
+      - name: DATA_SUPPLIED_OWN_IND
+        dataType: STRING
+      - name: SUPER_VENDOR_CD
+        dataType: STRING
+      - name: SUPER_VENDOR_NM
+        dataType: STRING
+      - name: MN_COMP_CD
+        dataType: STRING
+      - name: MN_COMP_NM
+        dataType: STRING
+      - name: COUNTRY_CD
+        dataType: STRING
+      - name: COUNTRY_NM
+        dataType: STRING
+      - name: COUNTRY_FORMAL_NM
+        dataType: STRING
+      - name: COMP_CD
+        dataType: STRING
+      - name: COMP_NM
+        dataType: STRING
+      - name: BUS_PILLAR_CD
+        dataType: STRING
+      - name: BUS_PILLAR_NM
+        dataType: STRING
+      - name: PILLAR_STATE_CD
+        dataType: STRING
+      - name: PILLAR_STATE_NM
+        dataType: STRING
+      - name: PILLAR_STATE_NUM
+        dataType: STRING
+      - name: EDI_CD
+        dataType: STRING
+      - name: EDI_OPTN_IND
+        dataType: STRING
+      - name: OUTBND_PO_IND
+        dataType: STRING
+      - name: PO_FUNC_ACK_IND
+        dataType: STRING
+      - name: INBND_PO_ACK_IND
+        dataType: STRING
+      - name: ADV_SHP_IND
+        dataType: STRING
+      - name: INBND_INV_IND
+        dataType: STRING
+      - name: ETRADE_IND
+        dataType: STRING
+      - name: EXPR_RCPT_IND
+        dataType: STRING
+      - name: ROYAL_SUPP_IND
+        dataType: STRING
+      - name: CDS_SUP_REG_NUM
+        dataType: STRING
+      - name: BUYER_NUM
+        dataType: STRING
+      - name: PAYMENT_DAYS
+        dataType: STRING
+      - name: VEND_ACCOUNT_GRP_CODE
+        dataType: STRING
+      - name: PURCH_POOL_ID
+        dataType: STRING
+      - name: TAX_GROUP
+        dataType: STRING
+      - name: IS_TAX_EXEMPT
+        dataType: STRING
+      - name: CHANGE_REQUEST_ENABLED
+        dataType: BOOLEAN
+      - name: ABN
+        dataType: STRING
+      - name: CREDIT_MAX
+        dataType: DECIMAL(36,18)
+      - name: CURRENCY
+        dataType: STRING
+      - name: DELIVERY_TERM
+        dataType: STRING
+      - name: HOLD_STATUS
+        dataType: STRING
+      - name: DEFAULT_PO_INVENT_LOCATION
+        dataType: STRING
+      - name: DEFAULT_PO_INVENT_SITE_ID
+        dataType: STRING
+      - name: PAYMENT_DAY_ID
+        dataType: STRING
+      - name: PAYMENT_METHOD
+        dataType: STRING
+      - name: IS_SMALL_BUSINESS
+        dataType: BOOLEAN
+      - name: VEND_GROUP_NAME
+        dataType: STRING
+      - name: VEND_STATE_NATIONAL
+        dataType: STRING
+      - name: VEND_DELETE_STATUS_CHANGE_DT
+        dataType: DATE
+      - name: VEND_DISTRIBUTION_METHOD
+        dataType: STRING
+      - name: METPAY_FINANCE_TIER
+        dataType: STRING
+      - name: COMPLIANCE_PGM
+        dataType: STRING
+      - name: PROM_CLAIM_TYPE
+        dataType: STRING
+      - name: CREDIT_PAYM_TERM_ID
+        dataType: STRING
+      - name: VEND_PRIVATE_LABEL
+        dataType: STRING
+      - name: PO_SUB_MODE
+        dataType: STRING
+      - name: DEFAULT_BACKORDER_SETTING
+        dataType: STRING
+      - name: DEFAULT_ITEM_COVER_LEAD_TIME
+        dataType: DOUBLE
+      - name: DEFAULT_ITEM_COVER_WH
+        dataType: STRING
+      - name: PO_EMAIL_ADDRESSES
+        dataType: STRING
+      - name: DEFAULT_PLANNED_ORDER_TYPE
+        dataType: STRING
+      - name: ASN_REJECT_EMAIL
+        dataType: STRING
+      - name: ASN_SETTING
+        dataType: STRING
+      - name: E_INVOICE_REJECT_EMAIL
+        dataType: STRING
+      - name: E_INVOICE_SETTING
+        dataType: STRING
+      - name: E_TRADE_SETTING
+        dataType: STRING
+      - name: EXPRESS_RECEIPT_SETTING
+        dataType: STRING
+      - name: FA_SETTING
+        dataType: STRING
+      - name: PO_A_SETTING
+        dataType: STRING
+      - name: PO_CHNG_SUB_MODE
+        dataType: STRING
+      - name: ASSIGNED_SITE
+        dataType: STRING
+      - name: ASSIGNED_WH
+        dataType: STRING
+      - name: VEND_PARENT_COMPANY_ID
+        dataType: STRING
+      - name: VEND_LEGAL_ENTITY_NAME
+        dataType: STRING
+      - name: VEND_LEGAL_ENTITY_ABN
+        dataType: STRING
+      - name: VEND_LEGAL_ENTITY_ACN
+        dataType: STRING
+      - name: VEND_LEGAL_ENTITY_TYPE
+        dataType: STRING
+      - name: VEND_PARENT_COMPANY
+        dataType: STRING
+      - name: VEND_LEGAL_ENTITY_ID
+        dataType: STRING
+      - name: ORDERER_NAME
+        dataType: STRING
+      - name: KPF_NETTING_ACTIVE
+        dataType: BOOLEAN
+      - name: KNOWN_AS
+        dataType: STRING
+      - name: NAME_ALIAS
+        dataType: STRING
+      - name: CASE_DEAL_ADMIN_FEE
+        dataType: DECIMAL(36,18)
+      - name: REMIT_TO_COUNTRY
+        dataType: STRING
+      - name: REMIT_TO_SUBURB
+        dataType: STRING
+      - name: REMIT_TO_STATE
+        dataType: STRING
+      - name: REMIT_TO_POSTCODE
+        dataType: STRING
+      - name: REMIT_TO_STREET
+        dataType: STRING
+      - name: BROKER_FAX
+        dataType: STRING
+      - name: BROKER_PHONE
+        dataType: STRING
+      - name: REMIT_ADVISE_METHOD
+        dataType: STRING
+      - name: WAREHOUSE_EMAIL_ADDRESS
+        dataType: STRING
+      - name: EFF_START_DT
+        dataType: TIMESTAMP
+      - name: EFF_END_DT
+        dataType: DATE
+      - name: ACTIVE_FLAG
+        dataType: STRING
+      - name: CREATED_BATCH_NO
+        dataType: DECIMAL(10,0)
+      - name: UPDATED_BATCH_NO
+        dataType: DECIMAL(10,0)
+      - name: CREATED_DT
+        dataType: TIMESTAMP
+      - name: UPDATED_DT
+        dataType: TIMESTAMP
+      - name: CREATED_BY
+        dataType: STRING
+      - name: UPDATED_BY
+        dataType: STRING
+      - name: SOURCE_SYSTEM_CD
+        dataType: STRING
+      - name: UPSERT_FLAG
+        dataType: STRING
+      - name: RN
+        dataType: BIGINT
   - name: dim_vendor_base
-    columns:
-      - name: vendor_sk
-        data_type: BIGINT
+    columns:      
       - name: dataarea_id
         data_type: STRING
       - name: supplier_cd
@@ -1039,12 +1341,10 @@ models:
       - name: source_system_cd
         data_type: INT
       - name: upsert_flag
-        data_type: DECIMAL(10,0)
+        data_type: STRING
 
   - name: dim_vendor_merge
-    columns:
-      - name: vendor_sk
-        data_type: BIGINT
+    columns:      
       - name: dataarea_id
         data_type: STRING
       - name: supplier_cd

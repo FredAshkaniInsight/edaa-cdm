@@ -14,9 +14,30 @@
         incremental_predicates = ["DBT_INTERNAL_DEST.active_flag = 'Y'"],
     )
 }}
-WITH incoming_data AS (
+WITH fabric_seq_start
+AS (
+    SELECT 2000000000 AS FABRICSEQSTART
+),
+    -- Get the current max ID from the target table
+current_max_id
+AS (
+    SELECT COALESCE(MAX(VENDOR_SK), 0) AS CurrentMaxId FROM {{ this }}
+),
+new_max_id
+AS (
+    SELECT CASE 
+            WHEN c.CurrentMaxId < f.FABRICSEQSTART
+                THEN f.FABRICSEQSTART
+            ELSE c.CurrentMaxId
+            END AS NewMaxId
+    FROM current_max_id c
+    CROSS JOIN fabric_seq_start f
+),
+
+incoming_data 
+AS (
     SELECT *
-    FROM {{ ref('dim_vendor_merge') }}
+    FROM {{ ref('dim_vendor_base') }}
 ),
 
 existing_data AS (
@@ -24,7 +45,7 @@ existing_data AS (
 )
 
 SELECT
-    id.vendor_sk,
+    ROW_NUMBER() OVER ( ORDER BY (SELECT NULL)) + (SELECT NewMaxId FROM new_max_id) AS vendor_sk,
     id.dataarea_id,
     id.supplier_cd,
     id.supplier_nm,
@@ -170,11 +191,7 @@ SELECT
     id.active_flag,
     id.created_batch_no,
     id.updated_batch_no,
-    CASE 
-        WHEN id.action_type IN ('SCD_UPDATE', 'UPSERT')
-            THEN ed.created_dt
-        ELSE CURRENT_TIMESTAMP()
-    END AS created_dt,
+    CURRENT_TIMESTAMP() created_dt, -- replaced created_dt with CURRENT_TIMESTAMP(); action_type removed from base table.
     CURRENT_TIMESTAMP() updated_dt,
     id.created_by,
     id.updated_by,
@@ -182,9 +199,9 @@ SELECT
     id.upsert_flag
 FROM incoming_data AS id
 LEFT JOIN existing_data AS ed
-    ON ed.vendor_sk = id.vendor_sk
-    AND ed.vendor_sk = id.vendor_sk
-    AND ed.supplier_cd = id.supplier_cd
+    -- ON ed.vendor_sk = id.vendor_sk
+    -- AND ed.vendor_sk = id.vendor_sk    AND -- removing vendor_sk from join condition; Incoming_data doesnt have vendor_sk.
+    ed.supplier_cd = id.supplier_cd
     AND ed.dataarea_id = id.dataarea_id
     AND ed.pillar_state_cd = id.pillar_state_cd
     AND ed.bus_pillar_cd = id.bus_pillar_cd
@@ -192,5 +209,5 @@ LEFT JOIN existing_data AS ed
     AND ed.assigned_wh = id.assigned_wh
     AND ed.vendor_hash_key = id.vendor_hash_key
     AND ed.active_flag = id.active_flag
-WHERE id.action_type <> 'NOCHANGE'
+--WHERE id.action_type <> 'NOCHANGE'        -- removing action type filter as action type is removed from base table. 
     --comment to stop syntax error

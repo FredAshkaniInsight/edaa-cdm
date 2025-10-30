@@ -882,4 +882,6 @@ final AS (
         it.dataareaid IN ('1000', '2000')
 )
 
-SELECT * FROM final
+SELECT * FROM final 
+   WHERE COALESCE(bus_pillar_cd, '') <> '' -- exclude records with null/empty bus_pillar_cd
+    AND COALESCE(pillar_state_cd, '') <> '' -- exclude records with null/empty pillar_state_cd
