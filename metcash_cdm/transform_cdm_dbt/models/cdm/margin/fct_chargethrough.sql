@@ -157,7 +157,6 @@ LEFT JOIN {{ ref('dim_date') }} cdl_d
 
 LEFT JOIN {{ ref('dim_location') }} cdl_l 
     ON cdl_l.branch_num = met_invc.inventlocationid
-    AND cdl_l.dataarea_id
 
 LEFT JOIN {{ ref('dim_customer') }} cdl_c
     ON mth.customeraccount = cdl_c.customer_cd

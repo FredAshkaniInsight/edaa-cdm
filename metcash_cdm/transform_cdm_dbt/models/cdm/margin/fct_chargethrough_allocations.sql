@@ -415,8 +415,8 @@ d365_allocations AS (
                 'cdl_v.vendor_sk', 
                 'ect.transactiondate',
                 'ect.inventlocationid',
-                'ect.customer_account',
-                'ect.vendor_account',
+                'ect.customeraccount',
+                'ect.vendoraccount',
                 'ect.supplier_cd'
             ])
         }}                                                              AS pk_hash_sk,
