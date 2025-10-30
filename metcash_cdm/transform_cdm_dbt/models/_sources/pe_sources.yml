@@ -4,3 +4,4 @@ sources:
   - name: lh_sc_perep
     tables:
       - name: PE_FEE_REF
+      - name: PE_PROM_REF
