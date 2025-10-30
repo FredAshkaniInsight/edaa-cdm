@@ -1533,5 +1533,195 @@ models:
         data_type: DECIMAL(10,0)
       - name: source_system_cd
         data_type: INT
+      - name: is_delete
+        data_type: BOOLEAN
+      
+  - name: fct_chargethrough
+    columns:
+      - name: pk_hash_sk
+        data_type: VARCHAR(64)
+        tests:
+          - not_null
+          - unique
+      - name: date_sk
+        data_type: BIGINT  
+      - name: location_sk
+        data_type: BIGINT  
+      - name: customer_sk
+        data_type: BIGINT  
+      - name: vendor_sk
+        data_type: BIGINT  
+      - name: charge_through_transaction_number
+        data_type: VARCHAR(8000)  
+      - name: sales_order
+        data_type: VARCHAR(8000)  
+      - name: customer_account
+        data_type: VARCHAR(8000)  
+      - name: vendor_account
+        data_type: VARCHAR(8000)  
+      - name: default_service_item
+        data_type: VARCHAR(8000) 
+      - name: item_gst_group
+        data_type: VARCHAR(8000)  
+      - name: transaction_date
+        data_type: VARCHAR(8000)  
+      - name: banner_group_cd
+        data_type: VARCHAR(8) 
+      - name: extended_cust_amt
+        data_type: FLOAT 
+      - name: ext_cust_gst_amt
+        data_type: FLOAT 
+      - name: ext_cust_wet_amt
+        data_type: FLOAT 
+      - name: dir_inv_ln_date_sk
+        data_type: BIGINT 
+      - name: customer_due_date
+        data_type: VARCHAR(8000) 
+      - name: document_date
+        data_type: VARCHAR(8000) 
+      - name: terms_of_payment_customer
+        data_type: VARCHAR(8000) 
+      - name: terms_of_payment_vendor
+        data_type: VARCHAR(8000) 
+      - name: vendor_due_date
+        data_type: VARCHAR(8000) 
+      - name: vendor_invoice_number
+        data_type: VARCHAR(8000) 
+      - name: salesforce_claim_status
+        data_type: VARCHAR(8000) 
+      - name: charge_through_reference
+        data_type: VARCHAR(8000) 
+      - name: parent_claim_id
+        data_type: VARCHAR(8000) 
+      - name: claim_reason
+        data_type: VARCHAR(8000) 
+      - name: vendor_name
+        data_type: VARCHAR(8000) 
+      - name: invoice_reference
+        data_type: VARCHAR(8000) 
+      - name: invoice_type
+        data_type: VARCHAR(8000) 
+      - name: litreage
+        data_type: VARCHAR(8000) 
+      - name: net_invoice_cost
+        data_type: VARCHAR(8000) 
+      - name: wet_value
+        data_type: VARCHAR(8000) 
+      - name: gst_value
+        data_type: VARCHAR(8000) 
+      - name: total_invoice_value
+        data_type: VARCHAR(8000) 
+      - name: net_amount_no_wet
+        data_type: VARCHAR(8000) 
+      - name: customer_name
+        data_type: VARCHAR(8000) 
+      - name: vendor_tax_invoice_journal
+        data_type: VARCHAR(8000) 
+      - name: free_text_invoice_id
+        data_type: VARCHAR(8000) 
+      - name: status
+        data_type: VARCHAR(8000) 
+      - name: manually_created
+        data_type: VARCHAR(8000) 
+      - name: currency
+        data_type: VARCHAR(8000) 
+      - name: error_description
+        data_type: VARCHAR(8000) 
+      - name: error
+        data_type: VARCHAR(8000) 
+      - name: vendor_customer
+        data_type: VARCHAR(8000) 
+      - name: main_account
+        data_type: VARCHAR(8000) 
+      - name: quantity
+        data_type: VARCHAR(8000) 
+      - name: site
+        data_type: VARCHAR(8000) 
+      - name: warehouse
+        data_type: VARCHAR(8000) 
+      - name: description
+        data_type: VARCHAR(8000) 
+      - name: amount
+        data_type: VARCHAR(8000) 
+      - name: gst_group
+        data_type: VARCHAR(8000) 
+      - name: charge_through_invoice_number
+        data_type: VARCHAR(8000) 
+      - name: allocation_pct
+        data_type: DOUBLE
+      - name: source_system_cd
+        data_type: INT 
+      - name: erp_created_by
+        data_type: VARCHAR(100) 
+      - name: erp_created_dt
+        data_type: TIMESTAMP 
+  
+  - name: fct_chargethrough_allocations
+    columns:
+      - name: pk_hash_sk
+        data_type: VARCHAR(64)          
+        tests:
+          - not_null
+          - unique
+      - name: date_sk
+        data_type: BIGINT               
+      - name: location_sk
+        data_type: BIGINT               
+      - name: customer_sk
+        data_type: BIGINT               
+      - name: vendor_sk
+        data_type: BIGINT               
+      - name: transaction_date
+        data_type: DATE                 
+      - name: warehouse
+        data_type: VARCHAR(8000)        
+      - name: customer_account
+        data_type: VARCHAR(8000)        
+      - name: vendor_account
+        data_type: VARCHAR(8000)        
+      - name: supplier_cd
+        data_type: VARCHAR(8000)        
+      - name: supplier_nm
+        data_type: VARCHAR(8000)        
+      - name: category_manager_cd
+        data_type: VARCHAR(8000)       
+      - name: category_manager_nm
+        data_type: VARCHAR(8000)       
+      - name: segment_general_manager_nm
+        data_type: VARCHAR(8000)       
+      - name: segment_head_of_merchandise_nm
+        data_type: VARCHAR(8000)       
+      - name: general_manager_nm
+        data_type: VARCHAR(8000)       
+      - name: head_of_merchandise_nm
+        data_type: VARCHAR(8000)       
+      - name: final_fresh_flag
+        data_type: VARCHAR(8000)       
+      - name: final_tobacco_flag
+        data_type: VARCHAR(8000)       
+      - name: proprietary_bread_flag
+        data_type: VARCHAR(8000)       
+      - name: charge_through_sales_xmt
+        data_type: DECIMAL(194)       
+      - name: sum_charge_through_cogs
+        data_type: DECIMAL(194)       
+      - name: private_label_code
+        data_type: VARCHAR(8000)       
+      - name: private_label_pdm
+        data_type: VARCHAR(8000)       
+      - name: final_private_label_gm
+        data_type: VARCHAR(8000)       
+      - name: mgr_typ
+        data_type: VARCHAR(8000)       
+      - name: internal_sales_ind
+        data_type: VARCHAR(8000)       
+      - name: promo_price_ind_desc
+        data_type: VARCHAR(8000)    
+      - name: source_system_cd
+        data_type: INT 
+      - name: created_by
+        data_type: VARCHAR(100) 
+      - name: created_dt
+        data_type: TIMESTAMP 
       - name: updated_batch_no
         data_type: DECIMAL(10,0)
