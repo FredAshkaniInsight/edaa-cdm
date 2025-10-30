@@ -87,14 +87,14 @@ data = [
         "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
         "cfg_target_lakehouse_id": "cdm_lakehouse_id",
         "source_file_name": "FOOD_DW_FCT_AGG_PCOND_FIN_MTHLY",
-        "source_partition_column": "DATE_SK",
+        "source_partition_column": "",
         "business_key": "",
         "target_schema_name": "",
         "target_table_name": "DW_FCT_AGG_PCOND_FIN_MTHLY",
-        "target_partition_columns": "DATE_SK",
+        "target_partition_columns": "",
         "target_sort_columns": "",
-        "target_load_type": "merge",
-        "execution_group": 2,
+        "target_load_type": "overwrite",
+        "execution_group": 1,
         "active_yn": "Y"
     }
 ]

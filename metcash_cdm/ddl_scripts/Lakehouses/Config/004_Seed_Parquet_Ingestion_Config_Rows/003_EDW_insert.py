@@ -14,7 +14,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "N"
     },
     {
@@ -46,7 +46,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "Y"
     },
     {
@@ -62,7 +62,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "Y"
     },
     {

@@ -14,7 +14,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "overwrite",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "N"
     },        
     {
@@ -30,7 +30,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "Y"
     },        
     {
@@ -46,7 +46,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "N"
     },        
     {
@@ -78,7 +78,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "N"
     },        
     {
@@ -94,7 +94,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "N"
     },        
     {
@@ -110,7 +110,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "Y"
     },        
     {
@@ -126,7 +126,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "N"
     },        
     {
@@ -142,7 +142,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "Y"
     },        
     {
@@ -158,7 +158,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "Y"
     },        
     {
@@ -174,7 +174,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "Y"
     },        
     {
@@ -190,7 +190,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "Y"
     },        
     {
@@ -206,7 +206,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "Y"
     },        
     {
@@ -222,7 +222,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "overwrite",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "Y"
     },        
     {
@@ -238,7 +238,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "overwrite",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "Y"
     },        
     {
@@ -318,7 +318,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "N"
     },        
     {
@@ -334,7 +334,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "Y"
     },        
     {
@@ -382,7 +382,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "N"
     },        
     {
@@ -398,7 +398,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "N"
     },        
     {
@@ -414,7 +414,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "N"
     },        
     {
@@ -429,8 +429,8 @@ data = [
         "target_table_name": "PE_FFDCSTBP",
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
-        "target_load_type": "merge",
-        "execution_group": 2,
+        "target_load_type": "insert_overwrite",
+        "execution_group": 1,
         "active_yn": "Y"
     },        
     {
@@ -445,8 +445,8 @@ data = [
         "target_table_name": "PE_REPORT_G34",
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
-        "target_load_type": "merge",
-        "execution_group": 2,
+        "target_load_type": "insert_overwrite",
+        "execution_group": 1,
         "active_yn": "Y"
     },        
     {
@@ -462,7 +462,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "N"
     },        
     {
@@ -477,8 +477,8 @@ data = [
         "target_table_name": "PE_REPORT_G63",
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
-        "target_load_type": "merge",
-        "execution_group": 2,
+        "target_load_type": "insert_overwrite",
+        "execution_group": 1,
         "active_yn": "Y"
     },        
     {
@@ -493,8 +493,8 @@ data = [
         "target_table_name": "PE_REPORT_V70",
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
-        "target_load_type": "merge",
-        "execution_group": 2,
+        "target_load_type": "insert_overwrite",
+        "execution_group": 1,
         "active_yn": "Y"
     },        
     {
@@ -590,7 +590,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "Y"
     },        
     {
@@ -606,7 +606,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "Y"
     },        
     {
@@ -622,7 +622,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "N"
     },        
     {
@@ -1182,7 +1182,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "Y"
     },
     {
@@ -1198,7 +1198,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "Y"
     },
     {
@@ -1214,7 +1214,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "Y"
     },
     {
@@ -1230,7 +1230,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "Y"
     },
     {

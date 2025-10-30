@@ -14,7 +14,7 @@ data = [
         "target_partition_columns": "",
         "target_sort_columns": "",
         "target_load_type": "overwrite",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "Y"
     }
 ]
