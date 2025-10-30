@@ -127,7 +127,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "merge",
         "execution_group": 2,
-        "active_yn": "Y"
+        "active_yn": "N"
     },        
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -575,7 +575,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "overwrite",
         "execution_group": 1,
-        "active_yn": "N"
+        "active_yn": "Y"
     },        
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1454,6 +1454,22 @@ data = [
         "target_partition_columns": "",
         "target_sort_columns": "",
         "target_load_type": "overwrite",
+        "execution_group": 1,
+        "active_yn": "Y"
+    },
+    {
+        "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+        "cfg_source_lakehouse_id": "edw_lakehouse_id",
+        "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+        "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+        "source_file_name": "EDL_HANA_FCT_DIRECT_INVOICE_LN",
+        "source_partition_column": "",
+        "business_key": "PK_HASH_SK",
+        "target_schema_name": "",
+        "target_table_name": "HANA_FCT_DIRECT_INVOICE_LN",
+        "target_partition_columns": "P_YEAR,P_MONTH",
+        "target_sort_columns": "",
+        "target_load_type": "merge",
         "execution_group": 1,
         "active_yn": "Y"
     }
