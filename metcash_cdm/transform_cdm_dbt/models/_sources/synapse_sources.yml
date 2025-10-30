@@ -107,3 +107,4 @@ sources:
       - name: FCT_AGG_REBATES_BXFR_MV
       - name: FCT_AGG_PM_REBATE_WKLY_MV
       - name: FCT_AGG_PCOND_FIN_MTHLY
+      - name: HANA_DIM_TIME_PERIODS
