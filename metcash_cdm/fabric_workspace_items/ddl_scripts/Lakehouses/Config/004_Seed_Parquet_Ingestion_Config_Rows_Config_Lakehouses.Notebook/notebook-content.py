@@ -240,7 +240,7 @@ from pyspark.sql.types import (
 
 # CELL ********************
 
-guid="590d4c9d731a"
+guid="aaa1e83373c7"
 object_name = "001_EDL_insert"
 
 def script_to_execute():
@@ -260,7 +260,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "overwrite",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "N"
         },        
         {
@@ -276,7 +276,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },        
         {
@@ -292,7 +292,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "N"
         },        
         {
@@ -324,7 +324,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "N"
         },        
         {
@@ -340,7 +340,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "N"
         },        
         {
@@ -356,7 +356,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },        
         {
@@ -372,8 +372,8 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
-            "active_yn": "Y"
+            "execution_group": 1,
+            "active_yn": "N"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -388,7 +388,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },        
         {
@@ -404,7 +404,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },        
         {
@@ -420,7 +420,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },        
         {
@@ -436,7 +436,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },        
         {
@@ -452,7 +452,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },        
         {
@@ -468,7 +468,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "overwrite",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },        
         {
@@ -484,7 +484,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "overwrite",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },        
         {
@@ -501,7 +501,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -517,7 +517,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -564,7 +564,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "N"
         },        
         {
@@ -580,7 +580,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },        
         {
@@ -628,7 +628,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "N"
         },        
         {
@@ -644,7 +644,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "N"
         },        
         {
@@ -660,7 +660,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "N"
         },        
         {
@@ -675,8 +675,8 @@ def script_to_execute():
             "target_table_name": "PE_FFDCSTBP",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
-            "target_load_type": "merge",
-            "execution_group": 2,
+            "target_load_type": "insert_overwrite",
+            "execution_group": 1,
             "active_yn": "Y"
         },        
         {
@@ -691,9 +691,9 @@ def script_to_execute():
             "target_table_name": "PE_REPORT_G34",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
-            "target_load_type": "merge",
-            "execution_group": 2,
-            "active_yn": "N"
+            "target_load_type": "insert_overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -708,7 +708,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "N"
         },        
         {
@@ -723,9 +723,9 @@ def script_to_execute():
             "target_table_name": "PE_REPORT_G63",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
-            "target_load_type": "merge",
-            "execution_group": 2,
-            "active_yn": "N"
+            "target_load_type": "insert_overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -739,9 +739,9 @@ def script_to_execute():
             "target_table_name": "PE_REPORT_V70",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
-            "target_load_type": "merge",
-            "execution_group": 2,
-            "active_yn": "N"
+            "target_load_type": "insert_overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -805,7 +805,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -821,7 +821,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -836,7 +836,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },        
         {
@@ -852,7 +852,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },        
         {
@@ -868,7 +868,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "N"
         },        
         {
@@ -885,7 +885,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -901,7 +901,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -917,7 +917,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -933,7 +933,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -949,7 +949,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -965,7 +965,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -981,7 +981,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -997,7 +997,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1013,7 +1013,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1029,7 +1029,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1045,7 +1045,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1061,7 +1061,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1428,7 +1428,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },
         {
@@ -1444,7 +1444,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },
         {
@@ -1460,7 +1460,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },
         {
@@ -1476,7 +1476,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },
         {
@@ -1664,7 +1664,7 @@ def script_to_execute():
             "source_partition_column": "",
             "business_key": "",
             "target_schema_name": "",
-            "target_table_name": "HANA_MAN_IRI_SUPPLIER_MAPPING_TABLE",
+            "target_table_name": "MAN_IRI_SUPPLIER_MAPPING_TABLE",
             "target_partition_columns": "",
             "target_sort_columns": "",
             "target_load_type": "overwrite",
@@ -1680,7 +1680,7 @@ def script_to_execute():
             "source_partition_column": "",
             "business_key": "",
             "target_schema_name": "",
-            "target_table_name": "HANA_MAN_STICKS_RETAIL_MAPPING",
+            "target_table_name": "MAN_STICKS_RETAIL_MAPPING",
             "target_partition_columns": "",
             "target_sort_columns": "",
             "target_load_type": "overwrite",
@@ -1702,79 +1702,21 @@ def script_to_execute():
             "target_load_type": "overwrite",
             "execution_group": 1,
             "active_yn": "Y"
-        }
-    ]
-    
-    # schema for table insertion
-    schema = StructType([
-        StructField("cfg_source_lakehouse_workspace_id", StringType(), False),
-        StructField("cfg_source_lakehouse_id", StringType(), False),
-        StructField("cfg_target_lakehouse_workspace_id", StringType(), False),
-        StructField("cfg_target_lakehouse_id", StringType(), False),
-        StructField("source_file_name", StringType(), False),
-        StructField("source_partition_column", StringType(), True),
-        StructField("business_key", StringType(), True),
-        StructField("target_schema_name", StringType(), True),
-        StructField("target_table_name", StringType(), False),
-        StructField("target_partition_columns", StringType(), True),
-        StructField("target_sort_columns", StringType(), True),
-        StructField("target_load_type", StringType(), False),
-        StructField("execution_group", IntegerType(), False),
-        StructField("active_yn", StringType(), False)
-    ])
-    
-    df = target_lakehouse.spark.createDataFrame(data, schema)
-    
-    target_lakehouse.write_to_table(
-        df=df,
-        table_name="parquet_load_objects",
-        mode="append"
-    )
-    
-    
-    
-
-du.run_once(script_to_execute, "001_EDL_insert","590d4c9d731a")
-
-def script_to_execute():
-    print("Script block is empty. No action taken.")
-
-
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# MARKDOWN ********************
-
-# ## 📄 Cell for 002_EDL_MDATA_insert.py
-
-# CELL ********************
-
-guid="7410ddf697fa"
-object_name = "002_EDL_MDATA_insert"
-
-def script_to_execute():
-    # Schema: EDL_MDATA
-    
-    data = [
+        },
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
             "cfg_source_lakehouse_id": "edw_lakehouse_id",
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
-            "source_file_name": "EDL_MDATA_STIBO_SupplierItem",
+            "source_file_name": "EDL_HANA_FCT_DIRECT_INVOICE_LN",
             "source_partition_column": "",
-            "business_key": "",
+            "business_key": "PK_HASH_SK",
             "target_schema_name": "",
-            "target_table_name": "STIBO_SupplierItem",
-            "target_partition_columns": "",
+            "target_table_name": "HANA_FCT_DIRECT_INVOICE_LN",
+            "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
-            "target_load_type": "overwrite",
-            "execution_group": 2,
+            "target_load_type": "merge",
+            "execution_group": 1,
             "active_yn": "Y"
         }
     ]
@@ -1808,7 +1750,81 @@ def script_to_execute():
     
     
 
-du.run_once(script_to_execute, "002_EDL_MDATA_insert","7410ddf697fa")
+du.run_once(script_to_execute, "001_EDL_insert","aaa1e83373c7")
+
+def script_to_execute():
+    print("Script block is empty. No action taken.")
+
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# MARKDOWN ********************
+
+# ## 📄 Cell for 002_EDL_MDATA_insert.py
+
+# CELL ********************
+
+guid="7a22d54c7c76"
+object_name = "002_EDL_MDATA_insert"
+
+def script_to_execute():
+    # Schema: EDL_MDATA
+    
+    data = [
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_MDATA_STIBO_SupplierItem",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "STIBO_SupplierItem",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        }
+    ]
+    
+    # schema for table insertion
+    schema = StructType([
+        StructField("cfg_source_lakehouse_workspace_id", StringType(), False),
+        StructField("cfg_source_lakehouse_id", StringType(), False),
+        StructField("cfg_target_lakehouse_workspace_id", StringType(), False),
+        StructField("cfg_target_lakehouse_id", StringType(), False),
+        StructField("source_file_name", StringType(), False),
+        StructField("source_partition_column", StringType(), True),
+        StructField("business_key", StringType(), True),
+        StructField("target_schema_name", StringType(), True),
+        StructField("target_table_name", StringType(), False),
+        StructField("target_partition_columns", StringType(), True),
+        StructField("target_sort_columns", StringType(), True),
+        StructField("target_load_type", StringType(), False),
+        StructField("execution_group", IntegerType(), False),
+        StructField("active_yn", StringType(), False)
+    ])
+    
+    df = target_lakehouse.spark.createDataFrame(data, schema)
+    
+    target_lakehouse.write_to_table(
+        df=df,
+        table_name="parquet_load_objects",
+        mode="append"
+    )
+    
+    
+    
+
+du.run_once(script_to_execute, "002_EDL_MDATA_insert","7a22d54c7c76")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -1828,7 +1844,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="535ee5ff8c76"
+guid="e397c6a8f02f"
 object_name = "003_EDW_insert"
 
 def script_to_execute():
@@ -1848,7 +1864,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "N"
         },
         {
@@ -1880,7 +1896,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },
         {
@@ -1896,7 +1912,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },
         {
@@ -1946,7 +1962,7 @@ def script_to_execute():
     
     
 
-du.run_once(script_to_execute, "003_EDW_insert","535ee5ff8c76")
+du.run_once(script_to_execute, "003_EDW_insert","e397c6a8f02f")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -1966,7 +1982,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="0d44dcf1fe23"
+guid="0978a7dd4831"
 object_name = "004_EDW_MODEL_insert"
 
 def script_to_execute():
@@ -1986,7 +2002,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },
         {
@@ -2002,7 +2018,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },
         {
@@ -2018,7 +2034,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },
         {
@@ -2034,7 +2050,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },
         {
@@ -2050,7 +2066,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "overwrite",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },
         {
@@ -2066,7 +2082,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "overwrite",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },
         {
@@ -2082,7 +2098,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "overwrite",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },
         {
@@ -2098,7 +2114,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },
         {
@@ -2162,7 +2178,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },
         {
@@ -2178,7 +2194,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         },
         {
@@ -2244,7 +2260,7 @@ def script_to_execute():
     
     
 
-du.run_once(script_to_execute, "004_EDW_MODEL_insert","0d44dcf1fe23")
+du.run_once(script_to_execute, "004_EDW_MODEL_insert","0978a7dd4831")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -2264,7 +2280,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="c597494097d9"
+guid="6297ffa3ea49"
 object_name = "005_FOOD_DW_insert"
 
 def script_to_execute():
@@ -2285,7 +2301,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -2317,7 +2333,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -2333,14 +2349,14 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
             "cfg_source_lakehouse_id": "edw_lakehouse_id",
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
-            "source_file_name": "FOOD_SPL_MISSING_PRICING_COND",
+            "source_file_name": "FOOD_DW_SPL_MISSING_PRICING_COND",
             "source_partition_column": "",
             "business_key": "",
             "target_schema_name": "",
@@ -2349,7 +2365,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         } ,
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -2357,14 +2373,14 @@ def script_to_execute():
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "FOOD_DW_FCT_AGG_PCOND_FIN_MTHLY",
-            "source_partition_column": "DATE_SK",
+            "source_partition_column": "",
             "business_key": "",
             "target_schema_name": "",
             "target_table_name": "DW_FCT_AGG_PCOND_FIN_MTHLY",
-            "target_partition_columns": "DATE_SK",
+            "target_partition_columns": "",
             "target_sort_columns": "",
-            "target_load_type": "merge",
-            "execution_group": 2,
+            "target_load_type": "overwrite",
+            "execution_group": 1,
             "active_yn": "Y"
         }
     ]
@@ -2398,7 +2414,7 @@ def script_to_execute():
     
     
 
-du.run_once(script_to_execute, "005_FOOD_DW_insert","c597494097d9")
+du.run_once(script_to_execute, "005_FOOD_DW_insert","6297ffa3ea49")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -2418,7 +2434,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="1278a90b2ca1"
+guid="8279261710f5"
 object_name = "006_LOGISTICS_insert"
 
 def script_to_execute():
@@ -2438,7 +2454,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "N"
         }
     ]
@@ -2472,7 +2488,7 @@ def script_to_execute():
     
     
 
-du.run_once(script_to_execute, "006_LOGISTICS_insert","1278a90b2ca1")
+du.run_once(script_to_execute, "006_LOGISTICS_insert","8279261710f5")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -2492,7 +2508,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="ae513da15c35"
+guid="b57ee7429bdc"
 object_name = "007_REF_insert"
 
 def script_to_execute():
@@ -2656,7 +2672,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "007_REF_insert","ae513da15c35")
+du.run_once(script_to_execute, "007_REF_insert","b57ee7429bdc")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
