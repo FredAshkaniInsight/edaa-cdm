@@ -285,7 +285,7 @@ cte_invoice AS (
 
 final AS (
     SELECT
-        CAST(NULL AS BIGINT) AS item_sk,
+        -- CAST(NULL AS BIGINT) AS item_sk,         -- Removing item_sk for surrogate key. SK will be generated in DIM_Item Master
         it.dataareaid AS dataareaid,
         it.itemid AS product_cd,
         CAST(NULL AS STRING) AS country_cd,

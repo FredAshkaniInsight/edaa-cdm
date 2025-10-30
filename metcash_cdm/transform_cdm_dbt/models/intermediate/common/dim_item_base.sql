@@ -1,34 +1,13 @@
 {{
     config(
-    materialized = 'incremental',
-    incremental_strategy = 'merge',
-    unique_key = ['product_cd', 'brch_num', 'item_hash_key','active_flag'],
+    materialized = 'table',    
     )
 }}
 
-WITH FABRIC_SEQ_START AS 
-(
-  SELECT 2000000000 AS FABRICSEQSTART
-),
--- Get the current max ID from the target table
-CURRENT_MAX_ID AS 
-(
-  SELECT COALESCE(MAX(ITEM_SK), 0) AS CURRENTMAXID FROM {{ this }}
-),
-NEW_MAX_ID AS (
-  SELECT 
-    CASE 
-      WHEN c.CURRENTMAXID < f.FABRICSEQSTART THEN f.FABRICSEQSTART
-      ELSE c.CURRENTMAXID 
-    END AS NEWMAXID
-  FROM CURRENT_MAX_ID c
-  CROSS JOIN FABRIC_SEQ_START f
-),
-
-CTE_HANA AS
+WITH CTE_HANA AS
 (
 SELECT    
-PRODUCT_SK AS ITEM_SK,
+-- PRODUCT_SK AS ITEM_SK,   -- Removing item_sk for surrogate key. SK will be generated in DIM_Item Master  
 NULL AS DATAAREAID,
 PRODUCT_CD,
 COUNTRY_CD,
@@ -222,7 +201,7 @@ FROM {{ source('lh_cdm_stg', 'HANA_DIM_PRODUCT')}}
 CTE_FINAL AS
 (
 SELECT
-        ROW_NUMBER() OVER ( ORDER BY (SELECT NULL)) + (SELECT NEWMAXID FROM NEW_MAX_ID) AS ITEM_SK,
+        --ROW_NUMBER() OVER ( ORDER BY (SELECT NULL)) + (SELECT NEWMAXID FROM NEW_MAX_ID) AS ITEM_SK, -- Removing item_sk for surrogate key. SK will be generated in DIM_Item Master  
         --NULL AS ITEM_SK,
         d.DATAAREAID,
         d.PRODUCT_CD,
@@ -534,15 +513,15 @@ SELECT
     LEFT JOIN CTE_HANA h
         ON d.PRODUCT_CD = h.PRODUCT_CD
         AND d.BRCH_NUM  = h.BRCH_NUM
-    LEFT JOIN {{ this }} di
-        ON di.PRODUCT_CD = d.PRODUCT_CD
-        AND di.BRCH_NUM  = d.BRCH_NUM
-    WHERE h.PRODUCT_CD IS NULL AND di.PRODUCT_CD IS NULL
+    -- LEFT JOIN {{ this }} di
+    --     ON di.PRODUCT_CD = d.PRODUCT_CD
+    --     AND di.BRCH_NUM  = d.BRCH_NUM
+    WHERE h.PRODUCT_CD IS NULL --AND di.PRODUCT_CD IS NULL
     
 UNION 
 
 SELECT
-        COALESCE(d.ITEM_SK,h.ITEM_SK) AS ITEM_SK,
+        --COALESCE(d.ITEM_SK,h.ITEM_SK) AS ITEM_SK,     -- Removing item_sk for surrogate key. SK will be generated in DIM_Item Master  
         COALESCE(d.DATAAREAID,h.DATAAREAID) AS DATAAREAID,
         COALESCE(d.PRODUCT_CD,h.PRODUCT_CD) AS PRODUCT_CD,
         COALESCE(d.COUNTRY_CD,h.COUNTRY_CD) AS COUNTRY_CD,
@@ -860,7 +839,7 @@ SELECT
 UNION
 
 SELECT
-h.ITEM_SK,
+-- h.ITEM_SK,   -- Removing item_sk for surrogate key. SK will be generated in DIM_Item Master  
 h.DATAAREAID,
 h.PRODUCT_CD,
 h.COUNTRY_CD,
@@ -1174,7 +1153,7 @@ h.SOURCE_SYSTEM_CD
 UNION
 
 SELECT
-h.ITEM_SK,
+--h.ITEM_SK,  --  Removing item_sk for surrogate key. SK will be generated in DIM_Item Master  
 h.DATAAREAID,
 h.PRODUCT_CD,
 h.COUNTRY_CD,
@@ -1488,7 +1467,8 @@ h.SOURCE_SYSTEM_CD
         WHERE d.PRODUCT_CD IS NULL
 )
 
-select ITEM_SK,
+select 
+--ITEM_SK,    --  Removing item_sk for surrogate key. SK will be generated in DIM_Item Master
 DATAAREAID,
 PRODUCT_CD,
 COUNTRY_CD,
@@ -2091,7 +2071,7 @@ COALESCE(trim(SOURCE_SYSTEM_CD),'<NULL>')
     256) AS ITEM_HASH_KEY,
 EFF_START_DT,
 EFF_END_DT,
-case when ITEM_SK = -1 then '' else ACTIVE_FLAG end as ACTIVE_FLAG,
+ACTIVE_FLAG,
 CREATED_BATCH_NO,
 UPDATED_BATCH_NO,
 CREATED_DT,
