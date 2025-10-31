@@ -18,7 +18,7 @@ hana_dim_date AS (
 
 final AS (
     SELECT 
-        a.item_sk,
+        a.item_sk AS product_sk,
         a.product_cd,
         a.product_desc,
         a.active_flag,

@@ -552,14 +552,16 @@ def delta_merge_upsert(
     partition_cols_str=None
 ):
     """
-    Performs Delta Lake upsert using whenMatchedUpdate and whenNotMatchedInsertAll,
-    with partition pruning driven by 'partition_cols_str' (one or more columns).
+    Performs Delta Lake write operations with multiple modes.
 
     Parameters:
     - spark: SparkSession
     - df_source: Source DataFrame
     - target_path: Path to Delta table
-    - target_load_type: "merge" or anything else (defaults to overwrite)
+    - target_load_type: "merge", "insert_overwrite", or "overwrite"
+        - "merge": Upsert based on business keys
+        - "insert_overwrite": Partition-level overwrite (dynamic partition overwrite)
+        - "overwrite": Full table overwrite
     - business_keys_str: Comma-separated string of business key columns
     - partition_cols_str: Comma-separated string of partition columns (for both initial write
                           and, when merging, for partition pruning)
@@ -643,7 +645,24 @@ def delta_merge_upsert(
         )
 
     # ------------------------
-    # Initial write / overwrite path
+    # INSERT OVERWRITE path (partition-level overwrite)
+    # ------------------------
+    elif DeltaTable.isDeltaTable(spark, target_path) and str(target_load_type).lower() == "insert_overwrite":
+        writer = (
+            df_source
+            .write
+            .format("delta")
+            .option("mergeSchema", "true")
+            .option("partitionOverwriteMode", "dynamic")
+        )
+
+        if partition_cols:
+            writer = writer.partitionBy(*partition_cols)
+
+        writer.mode("overwrite").save(target_path)
+
+    # ------------------------
+    # Initial write / full overwrite path
     # ------------------------
     else:
         writer = (
@@ -804,7 +823,7 @@ for group_id in sorted(grouped_by_execution.keys()):
             process_entry(entry)
 
     # Process file groups in parallel
-    max_threads = 10
+    max_threads = 15
     with ThreadPoolExecutor(max_workers=max_threads) as executor:
         executor.map(run_file_group, grouped_by_file.values())
 

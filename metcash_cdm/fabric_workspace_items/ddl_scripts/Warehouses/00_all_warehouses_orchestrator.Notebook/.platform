@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "00_all_warehouses_orchestrator_ddl_scripts"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a368baa6-c77d-42e3-a79b-c47d455b94af"
+  }
+}

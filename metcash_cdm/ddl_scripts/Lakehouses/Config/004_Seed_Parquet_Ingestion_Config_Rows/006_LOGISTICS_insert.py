@@ -7,14 +7,14 @@ data = [
         "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
         "cfg_target_lakehouse_id": "cdm_lakehouse_id",
         "source_file_name": "LOGISTICS_FCT_CONSOLIDATED_EVENTS_COMPLIANCE",
-        "source_partition_column": "UPDATED_DT",
+        "source_partition_column": "CREATED_DT",
         "business_key": "",
         "target_schema_name": "",
         "target_table_name": "FCT_CONSOLIDATED_EVENTS_COMPLIANCE",
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "N"
     }
 ]

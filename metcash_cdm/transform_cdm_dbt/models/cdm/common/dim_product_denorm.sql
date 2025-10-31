@@ -63,7 +63,7 @@ product_manager AS (
 )
 
 SELECT 
-    dp.item_sk,
+    dp.item_sk AS product_sk,
     dp.product_cd,
     dp.product_desc,
     dp.active_flag,

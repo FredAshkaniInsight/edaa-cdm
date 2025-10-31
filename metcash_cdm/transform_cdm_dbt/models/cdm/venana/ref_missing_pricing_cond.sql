@@ -1,0 +1,32 @@
+{{
+    config(
+        materialized='table'
+    )
+}}
+
+SELECT
+    Branch_SK,
+    Fiscal_Monthend_Date_Sk,
+    Vendor_Account_Code,
+    Vendor_Group_Id,
+    Rebate_Code,
+    Condition_Itemnum,
+    Purchase_Group,
+    Cost_Centre_Id,
+    Profit_Centre_Id,
+    Glaccount_Number,
+    Supplier_Type,
+    Category_Manager_Code,
+    Pdm_Manager_Code,
+    Product_Manager_Type,
+    Source_System_Code,
+    Fiscal_Monthend_Date,
+    Company_Code,
+    Currency_Code,
+    Amount,
+    Discount_Amount,
+    Invoice_Amount,
+    Discount_Rate,
+    Alloc_Rate_Mrper,
+    Allocated_Inv_Amt
+FROM {{ source('lh_cdm_stg', 'SPL_MISSING_PRICING_COND') }}

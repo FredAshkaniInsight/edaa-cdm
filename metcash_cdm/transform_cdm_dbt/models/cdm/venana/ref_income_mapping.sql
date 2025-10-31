@@ -1,0 +1,28 @@
+{{
+    config(
+        materialized='table'
+    )
+}}
+
+SELECT
+    INCOME_GROUP,
+    TERMS_CONSTRUCT,
+    TERMS_DESCRIPTION,
+    SOURCE_SYSTEM,
+    SYSTEM_CODE,
+    PL_LINE,
+    SAP_GL,
+    PE_GL,
+    BS_OR_PL,
+    REPORT_GROUP,
+    REPORT_INDEX,
+    DISCOUNT_TYPE,
+    SUMMARY_GROUP,
+    MIR_INCOME_TYPE,
+    MIR_INCOME_STREAM_SUBTYPE,
+    MIR_CODE_DESCRIPTION,
+    CREATED_DT,
+    CREATED_BY,
+    UPDATED_DT,
+    UPDATED_BY
+FROM {{ source('lh_cdm_stg', 'MAN_INCOME_MAPPING') }}

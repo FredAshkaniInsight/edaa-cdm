@@ -260,7 +260,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "overwrite",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "N"
         },        
         {
@@ -269,15 +269,15 @@ def script_to_execute():
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDL_HANA_FCT_RECEIPT_COMPLIANCE",
-            "source_partition_column": "UPDATED_DT",
+            "source_partition_column": "CREATED_DT",
             "business_key": "PK_HASH_SK",
             "target_schema_name": "",
             "target_table_name": "HANA_FCT_RECEIPT_COMPLIANCE",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
-            "active_yn": "N"
+            "execution_group": 1,
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -285,14 +285,14 @@ def script_to_execute():
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDL_HANA_FCT_BRANCH_TEC_HOUR",
-            "source_partition_column": "UPDATED_DT",
-            "business_key": "",
+            "source_partition_column": "CREATED_DT",
+            "business_key": "BRANCH_SK,WAREHOUSE_BRANCH_SK,DATE_SK",
             "target_schema_name": "",
             "target_table_name": "HANA_FCT_BRANCH_TEC_HOUR",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "N"
         },        
         {
@@ -309,7 +309,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -317,14 +317,14 @@ def script_to_execute():
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDL_HANA_FCT_ETRADE",
-            "source_partition_column": "UPDATED_DT",
+            "source_partition_column": "CREATED_DT",
             "business_key": "PK_HASH_SK",
             "target_schema_name": "",
             "target_table_name": "HANA_FCT_ETRADE",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "N"
         },        
         {
@@ -333,14 +333,14 @@ def script_to_execute():
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDL_HANA_FCT_ETRADE_ERROR",
-            "source_partition_column": "UPDATED_DT",
+            "source_partition_column": "CREATED_DT",
             "business_key": "PK_HASH_SK",
             "target_schema_name": "",
             "target_table_name": "HANA_FCT_ETRADE_ERROR",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "N"
         },        
         {
@@ -356,8 +356,8 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
-            "active_yn": "N"
+            "execution_group": 1,
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -372,7 +372,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "N"
         },        
         {
@@ -388,8 +388,8 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
-            "active_yn": "N"
+            "execution_group": 1,
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -404,8 +404,8 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
-            "active_yn": "N"
+            "execution_group": 1,
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -420,8 +420,8 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
-            "active_yn": "N"
+            "execution_group": 1,
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -436,8 +436,8 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
-            "active_yn": "N"
+            "execution_group": 1,
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -452,8 +452,8 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
-            "active_yn": "N"
+            "execution_group": 1,
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -468,8 +468,8 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "overwrite",
-            "execution_group": 2,
-            "active_yn": "N"
+            "execution_group": 1,
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -484,8 +484,8 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "overwrite",
-            "execution_group": 2,
-            "active_yn": "N"
+            "execution_group": 1,
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -501,7 +501,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -517,7 +517,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -557,14 +557,14 @@ def script_to_execute():
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDL_PE_REPORT_MT01R30",
-            "source_partition_column": "UPDATED_DT",
+            "source_partition_column": "CREATED_DT",
             "business_key": "",
             "target_schema_name": "",
             "target_table_name": "PE_REPORT_MT01R30",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "N"
         },        
         {
@@ -573,15 +573,15 @@ def script_to_execute():
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDL_HANA_FCT_SALES_BEER_DIRECT",
-            "source_partition_column": "UPDATED_DT",
+            "source_partition_column": "CREATED_DT",
             "business_key": "PK_HASH_SK",
             "target_schema_name": "",
             "target_table_name": "HANA_FCT_SALES_BEER_DIRECT",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
-            "active_yn": "N"
+            "execution_group": 1,
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -597,7 +597,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -613,7 +613,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -621,14 +621,14 @@ def script_to_execute():
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDL_PE_REPORT_P53",
-            "source_partition_column": "UPDATED_DT",
+            "source_partition_column": "CREATED_DT",
             "business_key": "",
             "target_schema_name": "",
             "target_table_name": "PE_REPORT_P53",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "N"
         },        
         {
@@ -637,14 +637,14 @@ def script_to_execute():
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDL_PE_REPORT_B65",
-            "source_partition_column": "UPDATED_DT",
+            "source_partition_column": "CREATED_DT",
             "business_key": "",
             "target_schema_name": "",
             "target_table_name": "PE_REPORT_B65",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "N"
         },        
         {
@@ -660,7 +660,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "N"
         },        
         {
@@ -669,15 +669,15 @@ def script_to_execute():
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDL_PE_FFDCSTBP",
-            "source_partition_column": "UPDATED_DT",
+            "source_partition_column": "CREATED_DT",
             "business_key": "",
             "target_schema_name": "",
             "target_table_name": "PE_FFDCSTBP",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
-            "target_load_type": "merge",
-            "execution_group": 2,
-            "active_yn": "N"
+            "target_load_type": "insert_overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -685,15 +685,15 @@ def script_to_execute():
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDL_PE_REPORT_G34",
-            "source_partition_column": "UPDATED_DT",
+            "source_partition_column": "CREATED_DT",
             "business_key": "",
             "target_schema_name": "",
             "target_table_name": "PE_REPORT_G34",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
-            "target_load_type": "merge",
-            "execution_group": 2,
-            "active_yn": "N"
+            "target_load_type": "insert_overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -701,14 +701,14 @@ def script_to_execute():
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDL_PE_REPORT_G34R3",
-            "source_partition_column": "UPDATED_DT",
+            "source_partition_column": "CREATED_DT",
             "business_key": "",
             "target_schema_name": "",
             "target_table_name": "PE_REPORT_G34R3",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "N"
         },        
         {
@@ -717,15 +717,15 @@ def script_to_execute():
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDL_PE_REPORT_G63",
-            "source_partition_column": "UPDATED_DT",
+            "source_partition_column": "CREATED_DT",
             "business_key": "",
             "target_schema_name": "",
             "target_table_name": "PE_REPORT_G63",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
-            "target_load_type": "merge",
-            "execution_group": 2,
-            "active_yn": "N"
+            "target_load_type": "insert_overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -733,15 +733,15 @@ def script_to_execute():
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDL_PE_REPORT_V70",
-            "source_partition_column": "UPDATED_DT",
+            "source_partition_column": "CREATED_DT",
             "business_key": "",
             "target_schema_name": "",
             "target_table_name": "PE_REPORT_V70",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
-            "target_load_type": "merge",
-            "execution_group": 2,
-            "active_yn": "N"
+            "target_load_type": "insert_overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -757,7 +757,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -773,7 +773,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -789,7 +789,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -805,7 +805,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -821,7 +821,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -836,8 +836,8 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
-            "active_yn": "N"
+            "execution_group": 1,
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -852,8 +852,8 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
-            "active_yn": "N"
+            "execution_group": 1,
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -868,7 +868,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "N"
         },        
         {
@@ -885,7 +885,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -901,7 +901,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -917,7 +917,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -933,7 +933,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -949,7 +949,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -965,7 +965,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -981,7 +981,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -997,7 +997,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1013,7 +1013,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1029,7 +1029,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1045,7 +1045,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1061,7 +1061,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1077,7 +1077,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1093,7 +1093,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1109,7 +1109,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1125,7 +1125,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1141,7 +1141,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1157,7 +1157,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1173,7 +1173,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1189,7 +1189,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1205,7 +1205,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1221,7 +1221,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1237,7 +1237,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1253,7 +1253,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1269,7 +1269,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1285,7 +1285,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1301,7 +1301,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1333,7 +1333,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1349,7 +1349,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1365,7 +1365,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1381,7 +1381,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1397,7 +1397,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },        
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1413,7 +1413,311 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_FCT_RETAIL_SALES_ALM",
+            "source_partition_column": "CREATED_DT",
+            "business_key": "PK_HASH_SK",
+            "target_schema_name": "",
+            "target_table_name": "HANA_FCT_RETAIL_SALES_ALM",
+            "target_partition_columns": "P_YEAR,P_MONTH",
+            "target_sort_columns": "",
+            "target_load_type": "merge",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_FCT_RETAIL_SALES_ITEM",
+            "source_partition_column": "CREATED_DT",
+            "business_key": "PK_HASH_SK",
+            "target_schema_name": "",
+            "target_table_name": "HANA_FCT_RETAIL_SALES_ITEM",
+            "target_partition_columns": "P_YEAR,P_MONTH",
+            "target_sort_columns": "",
+            "target_load_type": "merge",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_FCT_SALES_INVOICE_LINE_ITEM",
+            "source_partition_column": "CREATED_DT",
+            "business_key": "PK_HASH_SK",
+            "target_schema_name": "",
+            "target_table_name": "HANA_FCT_SALES_INVOICE_LINE_ITEM",
+            "target_partition_columns": "P_YEAR,P_MONTH",
+            "target_sort_columns": "",
+            "target_load_type": "merge",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_FCT_INVENTORY_OPN",
+            "source_partition_column": "CREATED_DT",
+            "business_key": "PK_HASH_SK",
+            "target_schema_name": "",
+            "target_table_name": "HANA_FCT_INVENTORY_OPN",
+            "target_partition_columns": "P_YEAR,P_MONTH",
+            "target_sort_columns": "",
+            "target_load_type": "merge",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_DIM_WAREHOUSE_JOB",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "HANA_DIM_WAREHOUSE_JOB",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_MAN_REF_CATEGORY_SPLIT",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "MAN_REF_CATEGORY_SPLIT",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "REF_Ref_STIBO_LocationItem",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "Ref_STIBO_LocationItem",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_DIM_SUPPLIER_STOCK_CONTROLLER",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "HANA_DIM_SUPPLIER_STOCK_CONTROLLER",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_REF_PRODUCT_BRANCH",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "HANA_REF_PRODUCT_BRANCH",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_DIM_CORPORATE_BRAND",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "HANA_DIM_CORPORATE_BRAND",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_REF_SUPPLIER",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "HANA_REF_SUPPLIER",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_DIM_PMG_CD",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "HANA_DIM_PMG_CD",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_REF_PRODUCT_BRANCH",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "HANA_REF_PRODUCT_BRANCH",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_REF_SUPPLIER",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "HANA_REF_SUPPLIER",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_MAN_ALM_PRODUCT",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "MAN_ALM_PRODUCT",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_MAN_IRI_SUPPLIER_MAPPING_TABLE",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "MAN_IRI_SUPPLIER_MAPPING_TABLE",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_MAN_STICKS_RETAIL_MAPPING",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "MAN_STICKS_RETAIL_MAPPING",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_MAN_POA_SALES",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "MAN_POA_SALES",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_FCT_DIRECT_INVOICE_LN",
+            "source_partition_column": "CREATED_DT",
+            "business_key": "PK_HASH_SK",
+            "target_schema_name": "",
+            "target_table_name": "HANA_FCT_DIRECT_INVOICE_LN",
+            "target_partition_columns": "P_YEAR,P_MONTH",
+            "target_sort_columns": "",
+            "target_load_type": "merge",
+            "execution_group": 1,
+            "active_yn": "Y"
         }
     ]
     
@@ -1486,7 +1790,7 @@ def script_to_execute():
             "target_partition_columns": "",
             "target_sort_columns": "",
             "target_load_type": "overwrite",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y"
         }
     ]
@@ -1560,7 +1864,7 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "N"
         },
         {
@@ -1586,14 +1890,14 @@ def script_to_execute():
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDW_ALM_DW_FCT_DAILY_FORECAST_ALLOC",
             "source_partition_column": "CREATED_DT",
-            "business_key": "",
+            "business_key": "BRANCH_CODE,CUSTOMER_GRP_CD,VALUETYPE,CAL_DT",
             "target_schema_name": "",
             "target_table_name": "ALM_DW_FCT_DAILY_FORECAST_ALLOC",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
-            "active_yn": "N"
+            "execution_group": 1,
+            "active_yn": "Y"
         },
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1602,14 +1906,14 @@ def script_to_execute():
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDW_ALM_DW_FCT_DAILY_BUDGET_ALLOC",
             "source_partition_column": "CREATED_DT",
-            "business_key": "",
+            "business_key": "BRANCH_CODE,CAL_DT,CUSTOMER_GRP_CD,VALUETYPE",
             "target_schema_name": "",
             "target_table_name": "ALM_DW_FCT_DAILY_BUDGET_ALLOC",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
-            "active_yn": "N"
+            "execution_group": 1,
+            "active_yn": "Y"
         },
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1625,7 +1929,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         }
     ]
     
@@ -1691,15 +1995,15 @@ def script_to_execute():
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDW_MODEL_BY_FCT_OrderSkuSupplierToDC",
-            "source_partition_column": "UpdatedDt",
-            "business_key": "",
+            "source_partition_column": "CreatedDt",
+            "business_key": "loadid,item,source,loc,createdate",
             "target_schema_name": "",
             "target_table_name": "BY_FCT_OrderSkuSupplierToDC",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
-            "active_yn": "N"
+            "execution_group": 1,
+            "active_yn": "Y"
         },
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1707,15 +2011,15 @@ def script_to_execute():
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDW_MODEL_BY_FCT_SkuProjections_Daily",
-            "source_partition_column": "UpdatedDt",
-            "business_key": "",
+            "source_partition_column": "CreatedDt",
+            "business_key": "item,loc,startdate,processdate,updateddt",
             "target_schema_name": "",
             "target_table_name": "BY_FCT_SkuProjections_Daily",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
-            "active_yn": "N"
+            "execution_group": 1,
+            "active_yn": "Y"
         },
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1723,15 +2027,15 @@ def script_to_execute():
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDW_MODEL_BY_FCT_SkuProjections_Weekly",
-            "source_partition_column": "UpdatedDt",
-            "business_key": "",
+            "source_partition_column": "CreatedDt",
+            "business_key": "item,loc,startdate,processdate,updateddt",
             "target_schema_name": "",
             "target_table_name": "BY_FCT_SkuProjections_Weekly",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
-            "active_yn": "N"
+            "execution_group": 1,
+            "active_yn": "Y"
         },
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1739,15 +2043,15 @@ def script_to_execute():
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDW_MODEL_BY_FCT_SkuSpecifications",
-            "source_partition_column": "UpdatedDt",
-            "business_key": "",
+            "source_partition_column": "CreatedDt",
+            "business_key": "item,loc,processdate,updateddt",
             "target_schema_name": "",
             "target_table_name": "BY_FCT_SkuSpecifications",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
-            "active_yn": "N"
+            "execution_group": 1,
+            "active_yn": "Y"
         },
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1756,14 +2060,14 @@ def script_to_execute():
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDW_MODEL_BY_FCT_OrderSkuDCToDC",
             "source_partition_column": "CreatedDt",
-            "business_key": "",
+            "business_key": "loadid,item,source,dest,createdate",
             "target_schema_name": "",
             "target_table_name": "BY_FCT_OrderSkuDCToDC",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "overwrite",
-            "execution_group": 2,
-            "active_yn": "N"
+            "execution_group": 1,
+            "active_yn": "Y"
         },
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1772,14 +2076,14 @@ def script_to_execute():
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDW_MODEL_BY_FCT_FcstSpecs",
             "source_partition_column": "CreatedDt",
-            "business_key": "",
+            "business_key": "dmdunit,dmdgroup,loc,fcstdate,startdate,createddt",
             "target_schema_name": "",
             "target_table_name": "BY_FCT_FcstSpecs",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "overwrite",
-            "execution_group": 2,
-            "active_yn": "N"
+            "execution_group": 1,
+            "active_yn": "Y"
         },
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1794,8 +2098,8 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "overwrite",
-            "execution_group": 2,
-            "active_yn": "N"
+            "execution_group": 1,
+            "active_yn": "Y"
         },
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1803,16 +2107,128 @@ def script_to_execute():
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDW_MODEL_BY_FCT_SourcingSpecifications",
-            "source_partition_column": "UpdatedDt",
-            "business_key": "",
+            "source_partition_column": "CreatedDt",
+            "business_key": "processdate,product,source,dest,createddt",
             "target_schema_name": "",
             "target_table_name": "BY_FCT_SourcingSpecifications",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
-            "active_yn": "N"
-        }
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDW_MODEL_SF_DIM_Supplier",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "SF_DIM_Supplier",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDW_MODEL_SF_DIM_Product",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "SF_DIM_Product",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDW_MODEL_SF_DIM_Member",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "SF_DIM_Member",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDW_MODEL_SF_FCT_Loyalty",
+            "source_partition_column": "CREATEDDATE",
+            "business_key": "LOYALTY_ID",
+            "target_schema_name": "",
+            "target_table_name": "SF_FCT_Loyalty",
+            "target_partition_columns": "P_YEAR,P_MONTH",
+            "target_sort_columns": "",
+            "target_load_type": "merge",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDW_MODEL_SF_FCT_OrderItem",
+            "source_partition_column": "CREATEDDATE",
+            "business_key": "ORDERITEM_ID,ORDERITEMSORT",
+            "target_schema_name": "",
+            "target_table_name": "SF_FCT_OrderItem",
+            "target_partition_columns": "P_YEAR,P_MONTH",
+            "target_sort_columns": "",
+            "target_load_type": "merge",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDW_MODEL_SF_DIM_PricebookEntry",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "SF_DIM_PricebookEntry",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDW_MODEL_SF_DIM_STORE",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "SF_DIM_STORE",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
     ]
     
     # schema for table insertion
@@ -1885,7 +2301,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1917,7 +2333,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1933,7 +2349,39 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "FOOD_DW_SPL_MISSING_PRICING_COND",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "SPL_MISSING_PRICING_COND",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        } ,
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "FOOD_DW_FCT_AGG_PCOND_FIN_MTHLY",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "FCT_AGG_PCOND_FIN_MTHLY",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
         }
     ]
     
@@ -1999,14 +2447,14 @@ def script_to_execute():
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "LOGISTICS_FCT_CONSOLIDATED_EVENTS_COMPLIANCE",
-            "source_partition_column": "UPDATED_DT",
+            "source_partition_column": "CREATED_DT",
             "business_key": "",
             "target_schema_name": "",
             "target_table_name": "FCT_CONSOLIDATED_EVENTS_COMPLIANCE",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "N"
         }
     ]
@@ -2081,7 +2529,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -2097,7 +2545,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -2113,7 +2561,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -2129,7 +2577,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -2145,7 +2593,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -2161,7 +2609,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -2177,7 +2625,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         },
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -2193,7 +2641,7 @@ def script_to_execute():
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
-            "active_yn": "N"
+            "active_yn": "Y"
         }
     ]
     

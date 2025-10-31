@@ -240,7 +240,7 @@ from pyspark.sql.types import (
 
 # CELL ********************
 
-guid="1a169df1290d"
+guid="2c106544314d"
 object_name = "001_synapse_extract_objects_create"
 
 def script_to_execute():
@@ -275,7 +275,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "001_synapse_extract_objects_create","1a169df1290d")
+du.run_once(script_to_execute, "001_synapse_extract_objects_create","2c106544314d")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -295,7 +295,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="b7f755d78f7e"
+guid="db3b12a53b43"
 object_name = "002_synapse_extract_run_log_create"
 
 def script_to_execute():
@@ -312,6 +312,7 @@ def script_to_execute():
         StructField("synapse_sync_fabric_pipeline_id", StringType(), True),
         StructField("synapse_datasource_name", StringType(), True),
         StructField("synapse_datasource_location", StringType(), True),
+        StructField("synapse_external_table_schema", StringType(), True),
         StructField("source_schema_name", StringType(), True),
         StructField("source_table_name", StringType(), True),
         StructField("extract_mode", StringType(), True),
@@ -342,7 +343,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "002_synapse_extract_run_log_create","b7f755d78f7e")
+du.run_once(script_to_execute, "002_synapse_extract_run_log_create","db3b12a53b43")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")

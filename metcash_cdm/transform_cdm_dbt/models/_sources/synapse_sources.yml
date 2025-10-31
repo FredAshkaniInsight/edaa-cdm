@@ -64,15 +64,47 @@ sources:
       - name: HANA_DIM_RETAIL_PRODUCT
       - name: HANA_FCT_RETAIL_SALES_ALM
       - name: HANA_FCT_RETAIL_SALES_ITEM
-      - name: RS_SITE
-      - name: RS_TENDER
       - name: HANA_FCT_OPERATIONAL_EVENT
       - name: HANA_DIM_CHECKLIST
       - name: HANA_DIM_SUB_VENDOR
       - name: HANA_DIM_WAREHOUSE_JOB
       - name: HANA_FCT_RECEIPT_COMPLIANCE
       - name: HANA_FCT_YARD_APPOINTMENT
+      - name: HANA_FCT_DIRECT_INVOICE_LN
       - name: PE_REPORT_K49
       - name: DIM_TIMEPERIOD_GROUP
       - name: STIBO_SupplierItem
       - name: MAN_REF_CATEGORY_SPLIT
+      - name: HANA_REF_CATEGORY_SPLIT
+      - name: HANA_REF_MDM_AGREEMENT
+      - name: HANA_REF_FEES_MASTER
+      - name: HANA_REF_MDM_CATEGORY_SPLIT
+      - name: HANA_REF_MDM_TERM
+      - name: HANA_REF_PRODUCT_BRANCH
+      - name: HANA_REF_SUPPLIER
+      - name: MAN_ALM_PRODUCT
+      - name: MAN_CODB
+      - name: MAN_CREDITOR_DAYS
+      - name: MAN_DEAL_SHEETS
+      - name: MAN_DEBTOR_DAYS
+      - name: MAN_DEFERRED_CODB
+      - name: MAN_DTS_INCOME
+      - name: MAN_INCOME_MAPPING
+      - name: MAN_IRI_SUPPLIER_MAPPING_TABLE
+      - name: MAN_LOGISTICS_CODB
+      - name: MAN_METPAY_REGISTER
+      - name: MAN_RETAIL_PATH_MARKETING_ACTIVITY
+      - name: MAN_RETAIL_PATH_RATE_CARD
+      - name: MAN_SHARED_SERVICES_ADMIN_COSTS_CHARGE_THROUGH
+      - name: MAN_SHARED_SERVICES_ADMIN_COSTS_WAREHOUSE
+      - name: MAN_SHARED_SERVICES_CROSS_DOCK_COSTS
+      - name: MAN_STICKS_RETAIL_MAPPING
+      - name: MAN_POA_SALES
+      - name: PE_REPORT_G34
+      - name: PE_REPORT_G63
+      - name: PE_REPORT_V70
+      - name: SPL_MISSING_PRICING_COND
+      - name: FCT_AGG_REBATES_BXFR_MV
+      - name: FCT_AGG_PM_REBATE_WKLY_MV
+      - name: FCT_AGG_PCOND_FIN_MTHLY
+      - name: HANA_DIM_TIME_PERIODS

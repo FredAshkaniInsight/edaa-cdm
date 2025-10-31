@@ -48,3 +48,7 @@ models:
           +tags: ["modelling_table"]
       excise:
         +schema: lh_cdm_exreg
+      venana:
+        +schema: lh_cdm_venana
+      promotions:
+        +schema: lh_cdm_promo

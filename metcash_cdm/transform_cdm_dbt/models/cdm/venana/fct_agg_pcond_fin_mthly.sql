@@ -1,0 +1,30 @@
+{{
+    config(
+        materialized='table'
+    )
+}}
+
+SELECT
+    DATE_SK,
+    BRANCH_NO,
+    SA_CODE,
+    VENDORACCOUNT_GROUP,
+    REBATE_CODE,
+    CONDITION_ITEMNUM,
+    PURCHASE_GROUP,
+    COSTCENTER_CODE,
+    PROFITCENTER_CODE,
+    GLACCOUNT_NUMBER,
+    SUPPLIER_TYPE,
+    CATEGORY_MANAGER_CODE,
+    PDM_MANAGER_CODE,
+    SOURCE_SYSTEM_CODE,
+    COMPANY_CODE,
+    CURRENCY,
+    Amount,
+    Discount_Amount,
+    Rate,
+    ALLOC_RATE,
+    Inv_Amount,
+    Allocated_INV_AMT
+FROM {{ source('lh_cdm_stg', 'FCT_AGG_PCOND_FIN_MTHLY') }}

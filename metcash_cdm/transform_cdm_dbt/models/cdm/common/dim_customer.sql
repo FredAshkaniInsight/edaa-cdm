@@ -29,7 +29,10 @@ new_max_id AS (
 
 incoming_data AS (
     SELECT * 
-    FROM {{ ref('dim_customer_base') }}
+      FROM {{ ref('dim_customer_base') }}
+     WHERE COALESCE(bus_pillar_cd, '') <> ''  -- exclude records with null/empty bus_pillar_cd
+       AND COALESCE(customer_cd, '') <> ''  -- exclude records with null/empty customer_cd
+
 ),
 
 existing_data AS (
@@ -263,6 +266,7 @@ d365_to_hana_transitions AS (
     FROM existing_data ed
     INNER JOIN incoming_data id
         ON ed.customer_cd = id.customer_cd
+        AND ed.bus_pillar_cd = id.bus_pillar_cd
         AND ed.source_system_cd = {{ var('source_system_cd_d365') }}
         AND id.record_type IN ('HANA_ACTIVE')
         AND ed.active_flag = 'Y'
@@ -500,6 +504,7 @@ records_to_insert AS (
     FROM incoming_data id
     LEFT JOIN existing_data ed
         ON id.customer_cd = ed.customer_cd
+       AND id.bus_pillar_cd = ed.bus_pillar_cd
     WHERE ed.customer_cd IS NULL
         AND id.record_type <> 'D365_ONLY'
 
@@ -731,6 +736,7 @@ records_to_insert AS (
     FROM incoming_data id
     LEFT JOIN existing_data ed
         ON id.customer_cd = ed.customer_cd
+        AND id.bus_pillar_cd = ed.bus_pillar_cd
         AND ed.source_system_cd = {{ var('source_system_cd_d365') }}
     WHERE id.record_type = 'D365_ONLY'
         AND ed.customer_cd IS NULL

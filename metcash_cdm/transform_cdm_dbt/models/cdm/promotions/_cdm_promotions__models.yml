@@ -1,0 +1,204 @@
+version: 2
+models:
+  - name: fct_promotions
+    description: d365 model
+    columns:
+      - name: pk_hash_sk
+        data_type: string
+        tests:
+          - not_null
+          - unique
+      - name: date_sk
+        data_type: bigint
+      - name: location_sk
+        data_type: bigint
+      - name: customer_sk
+        data_type: bigint
+      - name: item_sk
+        data_type: bigint
+      - name: vendor_sk
+        data_type: bigint
+      - name: data_area_id
+        data_type: string
+      - name: sales_id
+        data_type: string
+      - name: order_line_number
+        data_type: decimal(38,16)
+      - name: invoice_id
+        data_type: string
+      - name: invoice_date
+        data_type: timestamp
+      - name: extended_gross_sales
+        data_type: decimal(38,16)
+      - name: invoice_amount
+        data_type: decimal(38,16)
+      - name: order_line_amount
+        data_type: decimal(38,16)
+      - name: gst_rate
+        data_type: decimal(38,16)
+      - name: sales_created_date_time
+        data_type: timestamp
+      - name: broken_case_flg
+        data_type: string
+      - name: line_gst
+        data_type: decimal(38,16)
+      - name: qty_shipped
+        data_type: decimal(38,16)
+      - name: category_code
+        data_type: bigint
+      - name: invoice_account
+        data_type: string
+      - name: component_invoice_indicator
+        data_type: bigint
+      - name: allowance_override
+        data_type: string
+      - name: price_component_code
+        data_type: string
+      - name: pad_code
+        data_type: string
+      - name: allowance_amount
+        data_type: decimal(38,16)
+      - name: vendor_allowance_amount
+        data_type: decimal(38,16)
+      - name: vendor_funded_flag
+        data_type: string
+      - name: component_code
+        data_type: string
+      - name: allowance_type_code
+        data_type: string
+      - name: allowance_description
+        data_type: string
+      - name: item_subrange_flag
+        data_type: string
+      - name: promotion_plan_code
+        data_type: string
+      #- name: description
+      #  data_type: string
+      - name: deal_type_code
+        data_type: string
+      - name: promotion_type_code
+        data_type: string
+      - name: promotion_number
+        data_type: string
+      - name: allocation_deal
+        data_type: string
+      - name: scan_deal
+        data_type: string
+      - name: psrp1
+        data_type: string
+      - name: srp_amount
+        data_type: string
+      - name: deduct_allowance_from_srp
+        data_type: string
+      - name: media_placement_code
+        data_type: string
+      - name: allocation_deal_flag
+        data_type: string
+      - name: psrp3
+        data_type: string
+      - name: style_code
+        data_type: string
+      - name: whs_buy_start_date
+        data_type: string
+      - name: whs_buy_end_date
+        data_type: string
+      - name: pad_claim_review_flag
+        data_type: string
+      - name: item_subrange_code
+        data_type: string
+      - name: qda_flag
+        data_type: string
+      - name: bonus_stock_flag
+        data_type: string
+      - name: consumer_buy_start_week
+        data_type: string
+      - name: consumer_buy_end_week
+        data_type: string
+      - name: customer_buy_start_date
+        data_type: string
+      - name: customer_buy_end_date
+        data_type: string
+      - name: consumer_buy_start_date
+        data_type: string
+      - name: consumer_buy_end_date
+        data_type: string
+      - name: promo_plan_header_message
+        data_type: string
+      - name: customer_allowance_per_case
+        data_type: string
+      - name: customer_dollaror_percent
+        data_type: string
+      - name: customer_netor_grossflag
+        data_type: string
+      - name: promotion_profile_matrix_cod
+        data_type: string
+      - name: vendorpromoflag
+        data_type: string
+      - name: vendor_allowance_per_case
+        data_type: string
+      - name: vend_allow_per_case_breakdown1
+        data_type: string
+      - name: vend_allow_per_case_breakdown2
+        data_type: string
+      - name: vend_allow_per_case_breakdown3
+        data_type: string
+      - name: vend_allow_per_case_breakdown4
+        data_type: string
+      - name: vend_allow_per_case_breakdown5
+        data_type: string
+      - name: vend_allow_per_case_breakdown6
+        data_type: string
+      - name: allow_type_code_breakdown1
+        data_type: string
+      - name: allow_type_code_breakdown2
+        data_type: string
+      - name: allow_type_code_breakdown3
+        data_type: string
+      - name: allow_type_code_breakdown4
+        data_type: string
+      - name: allow_type_code_breakdown5
+        data_type: string
+      - name: allow_type_code_breakdown6
+        data_type: string
+      - name: scan_deal2
+        data_type: string
+      - name: scan_deal3
+        data_type: string
+      - name: trade_show_number
+        data_type: string
+      - name: psrp2
+        data_type: string
+      - name: psrp4
+        data_type: string
+      - name: psrp5
+        data_type: string
+      - name: invoice_vendor
+        data_type: string
+      - name: invoice_vendor_breakdown1
+        data_type: string
+      - name: invoice_vendor_breakdown2
+        data_type: string
+      - name: invoice_vendor_breakdown3
+        data_type: string
+      - name: invoice_vendor_breakdown4
+        data_type: string
+      - name: invoice_vendor_breakdown5
+        data_type: string
+      - name: invoice_vendor_breakdown6
+        data_type: string
+      - name: p_oor_actual_cost_flag0
+        data_type: string
+      - name: sink_modified_on
+        data_type: timestamp
+      - name: created_by
+        data_type: string
+      - name: updated_by
+        data_type: string
+      - name: created_dt
+        data_type: timestamp
+      - name: updated_dt
+        data_type: timestamp
+      - name: source_system_cd
+        data_type: string
+      - name: is_deleted
+        data_type: boolean

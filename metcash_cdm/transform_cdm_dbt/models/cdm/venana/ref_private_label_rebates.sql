@@ -1,0 +1,46 @@
+{{
+    config(
+        materialized='table'
+    )
+}}
+
+SELECT
+    SRC_FILE_NM,
+    DIVISION_CD,
+    DEPARTMENT_NO,
+    LOCATION_NAME,
+    FISC_YEAR,
+    FISC_PERIOD,
+    BRANCH_CD,
+    BRANCH_NM,
+    STATE_CD,
+    ITEM_EXCLUSION,
+    VENDOR_NO,
+    VENDOR_NM,
+    ITEM_NO,
+    ITEM_DESC,
+    VTTG_TYPE_CD,
+    VTTG_CD,
+    VTTG_TYPE_DESC,
+    REBATE_RATE,
+    DOLLAR_OR_PERCENT,
+    EXT_CATCH_WEIGHT,
+    CASES,
+    PURCHASE_VALUE,
+    REBATE_AMOUNT,
+    GST,
+    EXTENDED_TOTAL,
+    CLAIM_NO,
+    GENERIC_FLG,
+    METCASH_ITEM_TYPE,
+    ITEM_TYPE_DESC,
+    CLASS_CD,
+    ITEM_CLASS_DESC,
+    REC_COUNTER,
+    P_YEAR,
+    P_MONTH,
+    CREATED_DT,
+    CREATED_BY,
+    UPDATED_DT,
+    UPDATED_BY
+FROM {{ source('lh_cdm_stg', 'PE_REPORT_G63') }}
