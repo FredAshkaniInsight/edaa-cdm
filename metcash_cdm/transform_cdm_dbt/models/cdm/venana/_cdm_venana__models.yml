@@ -658,7 +658,7 @@ models:
       - name: cds_sup_reg_num
         data_type: string
 
-  - name: alm_product
+  - name: ref_alm_product
     columns:
       - name: product_cd
         data_type: string
@@ -671,7 +671,7 @@ models:
       - name: created_by
         data_type: string
 
-  - name: codb
+  - name: ref_codb
     columns:
       - name: code
         data_type: string
@@ -686,7 +686,7 @@ models:
       - name: created_by
         data_type: string
 
-  - name: creditor_days
+  - name: ref_creditor_days
     columns:
       - name: supplier_code_pay_to
         data_type: string
@@ -719,7 +719,7 @@ models:
       - name: updated_by
         data_type: string
 
-  - name: deal_sheets
+  - name: ref_deal_sheets
     columns:
       - name: supplier_code_pay_to
         data_type: string
@@ -750,7 +750,7 @@ models:
       - name: updated_by
         data_type: string
 
-  - name: debtor_days
+  - name: ref_debtor_days
     columns:
       - name: fiscal_year_mon_end_date
         data_type: integer
@@ -763,7 +763,7 @@ models:
       - name: created_by
         data_type: string
 
-  - name: deferred_codb
+  - name: ref_deferred_codb
     columns:
       - name: supplier_code_pay_to
         data_type: string
@@ -800,7 +800,7 @@ models:
       - name: updated_by
         data_type: string
 
-  - name: dts_income
+  - name: ref_dts_income
     columns:
       - name: supplier_code_pay_to
         data_type: string
@@ -831,7 +831,7 @@ models:
       - name: updated_by
         data_type: string
 
-  - name: income_mapping
+  - name: ref_income_mapping
     columns:
       - name: income_group
         data_type: string
@@ -874,7 +874,7 @@ models:
       - name: mir_code_description
         data_type: string
 
-  - name: iri_supplier_mapping_table
+  - name: ref_iri_supplier_mapping_table
     columns:
       - name: supplier_code_pay_to_last_5_digits
         data_type: string
@@ -905,7 +905,7 @@ models:
       - name: updated_by
         data_type: string
 
-  - name: logistics_codb
+  - name: ref_logistics_codb
     columns:
       - name: supplier_code_pay_to
         data_type: string
@@ -944,7 +944,7 @@ models:
       - name: updated_by
         data_type: string
 
-  - name: metpay_register
+  - name: ref_metpay_register
     columns:
       - name: supplier_code
         data_type: string
@@ -986,7 +986,7 @@ models:
       - name: updated_by
         data_type: string
 
-  - name: retail_path_marketing_activity
+  - name: ref_retail_path_marketing_activity
     columns:
       - name: supplier_code_pay_to
         data_type: string
@@ -1025,7 +1025,7 @@ models:
       - name: updated_by
         data_type: string
 
-  - name: retail_path_rate_card
+  - name: ref_retail_path_rate_card
     columns:
       - name: fiscal_year
         data_type: integer
@@ -1076,7 +1076,7 @@ models:
       - name: updated_by
         data_type: string
 
-  - name: shared_services_admin_costs_charge_through
+  - name: ref_shared_services_admin_costs_charge_through
     columns:
       - name: supplier_code_pay_to
         data_type: string
@@ -1107,7 +1107,7 @@ models:
       - name: updated_by
         data_type: string
 
-  - name: shared_services_admin_costs_warehouse
+  - name: ref_shared_services_admin_costs_warehouse
     columns:
       - name: supplier_code_pay_to
         data_type: string
@@ -1138,7 +1138,7 @@ models:
       - name: updated_by
         data_type: string
 
-  - name: shared_services_cross_dock_costs
+  - name: ref_shared_services_cross_dock_costs
     columns:
       - name: supplier_code_pay_to
         data_type: string
@@ -1171,7 +1171,7 @@ models:
       - name: updated_by
         data_type: string
 
-  - name: sticks_retail_mapping
+  - name: ref_sticks_retail_mapping
     columns:
       - name: category
         data_type: string
@@ -1194,7 +1194,7 @@ models:
       - name: created_by
         data_type: string
 
-  - name: poa_sales
+  - name: ref_poa_sales
     columns:
       - name: fiscalperiod
         data_type: integer
@@ -1646,3 +1646,272 @@ models:
       - name: allocated_inv_amt
         data_type: decimal(38,7)
 
+  - name: ref_volumetric_rebates_ext
+    columns:
+      - name: src_file_nm
+        data_type: string
+      - name: division_cd
+        data_type: string
+      - name: department_no
+        data_type: string
+      - name: location_name
+        data_type: string
+      - name: fisc_year
+        data_type: integer
+      - name: fisc_period
+        data_type: integer
+      - name: branch_cd
+        data_type: string
+      - name: branch_nm
+        data_type: string
+      - name: state_cd
+        data_type: string
+      - name: item_exclusion
+        data_type: string
+      - name: vendor_no
+        data_type: string
+      - name: vendor_nm
+        data_type: string
+      - name: item_no
+        data_type: string
+      - name: item_desc
+        data_type: string
+      - name: rebate_no
+        data_type: string
+      - name: rebate_cd
+        data_type: string
+      - name: rebate_desc
+        data_type: string
+      - name: rebate_rate
+        data_type: double
+      - name: dollar_or_percent
+        data_type: string
+      - name: ext_catch_weight
+        data_type: double
+      - name: cases
+        data_type: double
+      - name: purchase_value
+        data_type: double
+      - name: rebate_amount
+        data_type: double
+      - name: gst
+        data_type: double
+      - name: extended_total
+        data_type: double
+      - name: claim_no
+        data_type: string
+      - name: generic_flg
+        data_type: string
+      - name: metcash_item_type
+        data_type: string
+      - name: item_type_desc
+        data_type: string
+      - name: class_cd
+        data_type: string
+      - name: item_class_desc
+        data_type: string
+      - name: po_no
+        data_type: string
+      - name: receiver
+        data_type: string
+      - name: created_dt
+        data_type: timestamp
+      - name: created_by
+        data_type: string
+      - name: updated_dt
+        data_type: timestamp
+      - name: updated_by
+        data_type: string
+      - name: rec_counter
+        data_type: long
+      - name: p_year
+        data_type: integer
+      - name: p_month
+        data_type: integer
+
+  - name: ref_vendor_claims_ext
+    columns:
+      - name: division_cd
+        data_type: string
+      - name: location
+        data_type: string
+      - name: fisc_year
+        data_type: integer
+      - name: fisc_period
+        data_type: integer
+      - name: fisc_week
+        data_type: integer
+      - name: fisc_wk_end_dt
+        data_type: long
+      - name: vendor_no
+        data_type: string
+      - name: vendor_nm
+        data_type: string
+      - name: item_no
+        data_type: string
+      - name: item_desc
+        data_type: string
+      - name: item_pack
+        data_type: string
+      - name: item_size
+        data_type: string
+      - name: qty_received
+        data_type: double
+      - name: deal_amount
+        data_type: double
+      - name: ext_deal_amount
+        data_type: double
+      - name: pad_promotion_cd
+        data_type: string
+      - name: dsi_deal_sheet_income
+        data_type: string
+      - name: vendor_return
+        data_type: string
+      - name: gcac
+        data_type: string
+      - name: manual_deal_reason_cd
+        data_type: string
+      - name: billing_desc_1
+        data_type: string
+      - name: billing_desc_2
+        data_type: string
+      - name: deal_type_cd
+        data_type: string
+      - name: allowance_type_cd
+        data_type: string
+      - name: claim_no
+        data_type: string
+      - name: rpg_program_name
+        data_type: string
+      - name: account_no_sales
+        data_type: string
+      - name: sub_account_no
+        data_type: string
+      - name: minor_sub_acc_sales
+        data_type: string
+      - name: promo_plan_cd
+        data_type: string
+      - name: promotion_no
+        data_type: string
+      - name: promo_start_dt
+        data_type: long
+      - name: promo_end_dt
+        data_type: long
+      - name: customer_group_cd
+        data_type: string
+      - name: gst_amt
+        data_type: double
+      - name: case_admn_fee_perc
+        data_type: double
+      - name: admn_fee_amount
+        data_type: double
+      - name: admn_fee_gst
+        data_type: double
+      - name: state_cd
+        data_type: string
+      - name: pad_desc
+        data_type: string
+      - name: claim_date
+        data_type: string
+      - name: promo_type_code
+        data_type: string
+      - name: promo_type_code_desc
+        data_type: string
+      - name: media_placement_code
+        data_type: string
+      - name: media_placement_desc
+        data_type: string
+      - name: catman_code
+        data_type: string
+      - name: dsi_type_code
+        data_type: string
+      - name: dsi_description
+        data_type: string
+      - name: buyer_number
+        data_type: string
+      - name: promo_plan_hdr_msg
+        data_type: string
+      - name: psoft_user
+        data_type: string
+      - name: trans_user
+        data_type: string
+      - name: psoft_history_code
+        data_type: string
+      - name: vendor_reference
+        data_type: string
+      - name: customer_number
+        data_type: string
+      - name: customer_name
+        data_type: string
+      - name: customer_invoice_number
+        data_type: decimal(12,2)
+      - name: broken_case_code
+        data_type: string
+      - name: normal_price
+        data_type: decimal(11,2)
+      - name: amnt_per_case
+        data_type: decimal(9,2)
+      - name: selling_price
+        data_type: decimal(12,2)
+      - name: kkb_gst_amount
+        data_type: decimal(11,2)
+      - name: special_instructions
+        data_type: string
+      - name: allowance_type_description
+        data_type: string
+      - name: vendor_invoice
+        data_type: string
+      - name: supplier_lodge_nbr1
+        data_type: string
+      - name: statistical_code1
+        data_type: string
+      - name: receive_vfd
+        data_type: decimal(9,2)
+      - name: current_vfd
+        data_type: decimal(9,2)
+      - name: variance
+        data_type: decimal(9,2)
+      - name: variance_amount
+        data_type: decimal(15,2)
+      - name: advalorem_rate
+        data_type: decimal(5,2)
+      - name: recon_reason_code
+        data_type: string
+      - name: recon_reason_desc
+        data_type: string
+      - name: recon_rsncd_comment
+        data_type: string
+      - name: recon_vari_indicator
+        data_type: string
+      - name: receipt_date
+        data_type: string
+      - name: deal_type_desc
+        data_type: string
+      - name: po_num
+        data_type: string
+      - name: from_date
+        data_type: integer
+      - name: to_date
+        data_type: integer
+      - name: promo_plan_desc
+        data_type: string
+      - name: ext_catch_weight
+        data_type: decimal(31,3)
+      - name: vnd_rtn_cr_note
+        data_type: long
+      - name: handling_charge_flag
+        data_type: string
+      - name: invoice_date
+        data_type: string
+      - name: extended_desc
+        data_type: string
+      - name: created_dt
+        data_type: timestamp
+      - name: created_by
+        data_type: string
+      - name: src_file_nm
+        data_type: string
+      - name: p_year
+        data_type: integer
+      - name: p_month
+        data_type: integer
