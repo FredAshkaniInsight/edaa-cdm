@@ -6,144 +6,191 @@
 
 WITH inventitembarcode AS (
     SELECT * FROM {{ source('lh_sc_d365', 'inventitembarcode') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 inventtable AS (
     SELECT * FROM {{ source('lh_sc_d365', 'inventtable') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 ecoresproduct AS (
     SELECT * FROM {{ source('lh_sc_d365', 'ecoresproduct') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 ecoresproductinstancevalue AS (
     SELECT * FROM {{ source('lh_sc_d365', 'ecoresproductinstancevalue') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 ecoresinstancevalue AS (
     SELECT * FROM {{ source('lh_sc_d365', 'ecoresinstancevalue') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 ecoresattributevalue AS (
     SELECT * FROM {{ source('lh_sc_d365', 'ecoresattributevalue') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 ecoresvalue AS (
     SELECT * FROM {{ source('lh_sc_d365', 'ecoresvalue') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 ecoresattribute AS (
     SELECT * FROM {{ source('lh_sc_d365', 'ecoresattribute') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 ecoresbooleanvalue AS (
     SELECT * FROM {{ source('lh_sc_d365', 'ecoresbooleanvalue') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 ecorestextvalue AS (
     SELECT * FROM {{ source('lh_sc_d365', 'ecorestextvalue') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 taxonitem AS (
     SELECT * FROM {{ source('lh_sc_d365', 'taxonitem') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 taxtable AS (
     SELECT * FROM {{ source('lh_sc_d365', 'taxtable') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 taxdata AS (
     SELECT * FROM {{ source('lh_sc_d365', 'taxdata') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 logisticspostaladdress AS (
     SELECT * FROM {{ source('lh_sc_d365', 'logisticspostaladdress') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 logisticslocation AS (
     SELECT * FROM {{ source('lh_sc_d365', 'logisticslocation') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 dirpartylocation AS (
     SELECT * FROM {{ source('lh_sc_d365', 'dirpartylocation') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 dirpartylocationrole AS (
     SELECT * FROM {{ source('lh_sc_d365', 'dirpartylocationrole') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 logisticslocationrole AS (
     SELECT * FROM {{ source('lh_sc_d365', 'logisticslocationrole') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 reqitemtable AS (
     SELECT * FROM {{ source('lh_sc_d365', 'reqitemtable') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 inventdim AS (
     SELECT * FROM {{ source('lh_sc_d365', 'inventdim') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 inventitemsalessetup AS (
     SELECT * FROM {{ source('lh_sc_d365', 'inventitemsalessetup') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 metinventtable AS (
     SELECT * FROM {{ source('lh_sc_d365', 'metinventtable') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 metinventitemordersetup AS (
     SELECT * FROM {{ source('lh_sc_d365', 'metinventitemordersetup') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 metitemtype AS (
     SELECT * FROM {{ source('lh_sc_d365', 'metitemtype') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 metreqitemtable AS (
     SELECT * FROM {{ source('lh_sc_d365', 'metreqitemtable') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 metsalesitemsubstitute AS (
     SELECT * FROM {{ source('lh_sc_d365', 'metsalesitemsubstitute') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 mettariffitemcodebase AS (
     SELECT * FROM {{ source('lh_sc_d365', 'mettariffitemcodebase') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 inventtablemodule AS (
     SELECT * FROM {{ source('lh_sc_d365', 'inventtablemodule') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 vendtable AS (
     SELECT * FROM {{ source('lh_sc_d365', 'vendtable') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 ecoresproducttranslation AS (
     SELECT * FROM {{ source('lh_sc_d365', 'ecoresproducttranslation') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 ecoresproductcategory AS (
     SELECT * FROM {{ source('lh_sc_d365', 'ecoresproductcategory') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 ecorescategory AS (
     SELECT * FROM {{ source('lh_sc_d365', 'ecorescategory') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 dirpartytable AS (
     SELECT * FROM {{ source('lh_sc_d365', 'dirpartytable') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 inventlocation AS (
     SELECT * FROM {{ source('lh_sc_d365', 'inventlocation') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 met_industrykeysetup AS (
     SELECT * FROM {{ source('lh_sc_d365', 'met_industrykeysetup') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 inventlocationlogisticslocation AS (
     SELECT * FROM {{ source('lh_sc_d365', 'inventlocationlogisticslocation') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 inventitempurchsetup AS (
     SELECT * FROM {{ source('lh_sc_d365', 'inventitempurchsetup') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 metsalesitemsubstitutionparentchild AS (
     SELECT * FROM {{ source('lh_sc_d365', 'metsalesitemsubstitutionparentchild') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 metwhsphysdimuomsite AS (
     SELECT * FROM {{ source('lh_sc_d365', 'metwhsphysdimuomsite') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 unitofmeasure AS (
     SELECT * FROM {{ source('lh_sc_d365', 'unitofmeasure') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 unitofmeasureconversion AS (
     SELECT * FROM {{ source('lh_sc_d365', 'unitofmeasureconversion') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 inventbuyergroup AS (
     SELECT * FROM {{ source('lh_sc_d365', 'inventbuyergroup') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 hcmworker AS (
     SELECT * FROM {{ source('lh_sc_d365', 'hcmworker') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 hmimitemmaterial AS (
     SELECT * FROM {{ source('lh_sc_d365', 'hmimitemmaterial') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 methmimitemmaterial AS (
     SELECT * FROM {{ source('lh_sc_d365', 'methmimitemmaterial') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 metitemstatustable AS (
     SELECT * FROM {{ source('lh_sc_d365', 'metitemstatustable') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 metvendsitesettingssetup AS (
     SELECT * FROM {{ source('lh_sc_d365', 'metvendsitesettingssetup') }}
+    WHERE isdelete IS NULL OR NOT isdelete
 ),
 
 cte_itm_gtins AS (
@@ -880,8 +927,19 @@ final AS (
             AND mvsss.dataareaid = rit.dataareaid
     WHERE
         it.dataareaid IN ('1000', '2000')
+),
+
+final_with_rn AS (
+    SELECT
+        *,
+        ROW_NUMBER() OVER (
+            PARTITION BY dataareaid, product_cd, brch_num
+            ORDER BY product_cd, brch_num
+        ) AS rn
+    FROM final
+    WHERE COALESCE(bus_pillar_cd, '') <> '' -- exclude records with null/empty bus_pillar_cd
+        AND COALESCE(pillar_state_cd, '') <> '' -- exclude records with null/empty pillar_state_cd
 )
 
-SELECT * FROM final 
-   WHERE COALESCE(bus_pillar_cd, '') <> '' -- exclude records with null/empty bus_pillar_cd
-    AND COALESCE(pillar_state_cd, '') <> '' -- exclude records with null/empty pillar_state_cd
+SELECT * FROM final_with_rn
+   WHERE rn = 1

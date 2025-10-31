@@ -471,6 +471,9 @@ vendor_d365 AS (
         --AND dpl.ispostaladdress = 0
 )
 
-Select * from vendor_d365 
+Select * from vendor_d365
     WHERE COALESCE(BUS_PILLAR_CD, '') <> '' -- exclude records with null/empty BUS_PILLAR_CD
-    AND COALESCE(PILLAR_STATE_CD, '') <> '' -- exclude records with null/empty PILLAR_STATE_CD    
+    AND COALESCE(PILLAR_STATE_CD, '') <> '' -- exclude records with null/empty PILLAR_STATE_CD
+    AND COALESCE(ASSIGNED_SITE, '') <> '' -- exclude records with null/empty ASSIGNED_SITE
+    AND COALESCE(ASSIGNED_WH, '') <> '' -- exclude records with null/empty ASSIGNED_WH
+    AND rn = 1 

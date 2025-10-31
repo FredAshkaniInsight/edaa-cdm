@@ -49,7 +49,8 @@ SELECT
     ),
 CTE_HANA
 AS (
-    SELECT --SUPPLIER_SK AS VENDOR_SK,      -- Removing VENDOR_SK for surrogate key. SK will be generated in DIM_Vendor Master 
+    SELECT
+        SUPPLIER_SK AS VENDOR_SK,
         NULL AS DATAAREA_ID, -- Placeholder for DataAreaId, not used in HANA
         hds.SUPPLIER_CD,
         SUPPLIER_NM,
@@ -206,13 +207,14 @@ AS (
         ON cwh.supplier_cd = hds.SUPPLIER_CD
         AND cwh.bus_pillar_cd = hds.BUS_PILLAR_CD
         AND cwh.pillar_statae_cd = hds.PILLAR_STATE_CD
-        AND cwh.rn = 1  -- As the granularity of D365 is onto warehouse level whereas for HANA it is state level, we assign Vendor_SK same as Supplier for the lowest warehouse number (rn =1). 
+        AND cwh.rn = 1  -- As the granularity of D365 is onto warehouse level whereas for HANA it is state level, we assign Vendor_SK same as Supplier for the lowest warehouse number (rn =1).
     -- WHERE hds.SUPPLIER_CD = '1377250'
     ),
-CTE_FINAL
+CTE_D365_NEW
 AS (
     -- Get new records from D365
-    SELECT --h.VENDOR_SK as VENDOR_SK,  -- -- Removing VENDOR_SK for surrogate key. SK will be generated in DIM_Vendor Master 
+    SELECT
+        -1 AS VENDOR_SK,
         d.DATAAREA_ID AS DATAAREA_ID,
         COALESCE(d.SUPPLIER_CD, h.SUPPLIER_CD) AS SUPPLIER_CD,
         COALESCE(d.SUPPLIER_NM, h.SUPPLIER_NM) AS SUPPLIER_NM,
@@ -362,7 +364,8 @@ AS (
         d.CREATED_BY,
         d.UPDATED_BY,
         d.SOURCE_SYSTEM_CD,
-        d.UPSERT_FLAG
+        d.UPSERT_FLAG,
+        'D365_NEW' AS record_type
     FROM {{ ref('dim_vendor_d365') }} d
     LEFT JOIN CTE_HANA h ON d.SUPPLIER_CD = h.SUPPLIER_CD
         AND d.BUS_PILLAR_CD = h.BUS_PILLAR_CD
@@ -372,10 +375,12 @@ AS (
     WHERE ( h.SUPPLIER_CD IS NULL
         AND d.BUS_PILLAR_CD IS NOT NULL )
         OR d.rn <> 1                        -- As the granularity of D365 is onto warehouse level whereas for HANA it is state level, it will results in 1:M relation. We are considering rn > 1 records as new records and assigning SK logic same as new records from D365.
-    --
-    UNION
+    ),
+CTE_ACTIVE_HANA_ENRICHED
+AS (
     -- Get records that exist in both D365 and HANA and enrich with D365 data
-    SELECT --h1.VENDOR_SK AS VENDOR_SK,                             -- Removing VENDOR_SK for surrogate key. SK will be generated in DIM_Vendor Master 
+    SELECT
+        h1.VENDOR_SK AS VENDOR_SK,
         d1.DATAAREA_ID AS DATAAREA_ID,
         COALESCE(d1.SUPPLIER_CD, h1.SUPPLIER_CD) AS SUPPLIER_CD,
         COALESCE(d1.SUPPLIER_NM, h1.SUPPLIER_NM) AS SUPPLIER_NM,
@@ -525,10 +530,11 @@ AS (
         h1.CREATED_BY AS CREATED_BY,
         h1.UPDATED_BY AS UPDATED_BY,
         h1.SOURCE_SYSTEM_CD AS SOURCE_SYSTEM_CD,
-        h1.UPSERT_FLAG AS UPSERT_FLAG
+        h1.UPSERT_FLAG AS UPSERT_FLAG,
+        'HANA_ACTIVE' AS record_type
     FROM {{ ref('dim_vendor_d365') }} d1
     INNER JOIN (
-        SELECT * 
+        SELECT *
         FROM CTE_HANA
         WHERE ACTIVE_FLAG = 'Y' AND SOURCE_SYSTEM_CD = 1
         ) h1 ON d1.SUPPLIER_CD = h1.SUPPLIER_CD
@@ -537,11 +543,12 @@ AS (
         AND d1.ASSIGNED_SITE = h1.ASSIGNED_SITE
         AND d1.ASSIGNED_WH = h1.ASSIGNED_WH
         AND d1.rn = 1
-    
-    UNION
-    
+    ),
+CTE_HANA_HISTORICAL
+AS (
     -- Get Inactive records from HANA for the vendor accounts that exist in D365
-    SELECT --h2.VENDOR_SK,                        -- Removing VENDOR_SK for surrogate key. SK will be generated in DIM_Vendor Master                                    
+    SELECT
+        h2.VENDOR_SK,
         h2.DATAAREA_ID,
         h2.SUPPLIER_CD,
         h2.SUPPLIER_NM,
@@ -691,7 +698,8 @@ AS (
         h2.CREATED_BY,
         h2.UPDATED_BY,
         h2.SOURCE_SYSTEM_CD,
-        h2.UPSERT_FLAG
+        h2.UPSERT_FLAG,
+        'HANA_HISTORICAL' AS record_type
     FROM {{ ref('dim_vendor_d365') }} d2
     INNER JOIN (
         SELECT *
@@ -700,11 +708,12 @@ AS (
         ) h2 ON h2.SUPPLIER_CD = d2.SUPPLIER_CD
         AND d2.PILLAR_STATE_CD = h2.PILLAR_STATE_CD
         AND d2.BUS_PILLAR_CD = h2.BUS_PILLAR_CD
-    
-    UNION
-    
+    ),
+CTE_HANA_ONLY
+AS (
     -- Get records that exist ONLY in HANA
-    SELECT --h3.VENDOR_SK,                              -- Removing VENDOR_SK for surrogate key. SK will be generated in DIM_Vendor Master 
+    SELECT
+        h3.VENDOR_SK,
         h3.DATAAREA_ID,
         h3.SUPPLIER_CD,
         h3.SUPPLIER_NM,
@@ -854,15 +863,25 @@ AS (
         h3.CREATED_BY,
         h3.UPDATED_BY,
         h3.SOURCE_SYSTEM_CD,
-        h3.UPSERT_FLAG
+        h3.UPSERT_FLAG,
+        'HANA_ONLY' AS record_type
     FROM CTE_HANA h3
     LEFT JOIN {{ ref('dim_vendor_d365') }} d ON h3.SUPPLIER_CD = d.SUPPLIER_CD
         AND h3.PILLAR_STATE_CD = d.PILLAR_STATE_CD
         AND h3.BUS_PILLAR_CD = d.BUS_PILLAR_CD
     WHERE d.SUPPLIER_CD IS NULL
+),
+CTE_COMBINED AS (
+    SELECT * FROM CTE_D365_NEW
+    UNION ALL
+    SELECT * FROM CTE_ACTIVE_HANA_ENRICHED
+    UNION ALL
+    SELECT * FROM CTE_HANA_HISTORICAL
+    UNION ALL
+    SELECT * FROM CTE_HANA_ONLY
 )
-SELECT 
-    --VENDOR_SK AS vendor_sk,                                       -- Removing VENDOR_SK for surrogate key. SK will be generated in DIM_Vendor Master 
+SELECT
+    VENDOR_SK AS vendor_sk,
     DATAAREA_ID AS dataarea_id,
     SUPPLIER_CD AS supplier_cd,
     SUPPLIER_NM AS supplier_nm,
@@ -979,8 +998,8 @@ SELECT
     FA_SETTING AS fa_setting,
     PO_A_SETTING AS po_a_setting,
     PO_CHNG_SUB_MODE AS po_chng_sub_mode,
-    ASSIGNED_SITE AS assigned_site,
-    ASSIGNED_WH AS assigned_wh,
+    COALESCE(ASSIGNED_SITE, 'Unknown') AS assigned_site,
+    COALESCE(ASSIGNED_WH, 'Unknown') AS assigned_wh,
     VEND_PARENT_COMPANY_ID AS vend_parent_company_id,
     VEND_LEGAL_ENTITY_NAME AS vend_legal_entity_name,
     VEND_LEGAL_ENTITY_ABN AS vend_legal_entity_abn,
@@ -1002,149 +1021,6 @@ SELECT
     BROKER_PHONE AS broker_phone,
     REMIT_ADVISE_METHOD AS remit_advise_method,
     WAREHOUSE_EMAIL_ADDRESS AS warehouse_email_address,
-    SHA2( CONCAT_WS('||',
-        COALESCE(trim(DATAAREA_ID),'<NULL>'),
-        COALESCE(trim(SUPPLIER_NM),'<NULL>'),
-        COALESCE(trim(SUPP_STAT_CD),'<NULL>'),
-        COALESCE(trim(INTERNAL_SUPP_IND),'<NULL>'),
-        COALESCE(trim(CONTR_WH_SUPP_IND),'<NULL>'),
-        COALESCE(trim(AAW_SUPP_IND),'<NULL>'),
-        COALESCE(trim(MAIN_ADDRESS_LINE_1_TXT),'<NULL>'),
-        COALESCE(trim(MAIN_ADDRESS_SUBURB_TXT),'<NULL>'),
-        COALESCE(trim(MAIN_ADDRESS_POST_CODE_TXT),'<NULL>'),
-        COALESCE(trim(ORD_PHONE_NUM),'<NULL>'),
-        COALESCE(trim(FAX_NUM),'<NULL>'),
-        COALESCE(trim(ALTERNATE_ADDRESS_LINE_1_TXT),'<NULL>'),
-        COALESCE(trim(ALTERNATE_ADDRESS_SUBURB_TXT),'<NULL>'),
-        COALESCE(trim(ALTERNATE_ADDRESS_POST_CD_TXT),'<NULL>'),
-        COALESCE(trim(PARENT_COMP_NM),'<NULL>'),
-        COALESCE(trim(WS_IND),'<NULL>'),
-        COALESCE(trim(RET_IND),'<NULL>'),
-        COALESCE(trim(SUPP_GRADE_NM),'<NULL>'),
-        COALESCE(trim(SUPP_TYPE_NM),'<NULL>'),
-        COALESCE(trim(DS_METH_NM),'<NULL>'),
-        COALESCE(trim(DELETE_DT),'<NULL>'),
-        COALESCE(trim(SA_CD),'<NULL>'),
-        COALESCE(trim(SA_NM),'<NULL>'),
-        COALESCE(trim(SA_MAIN_ADDRESS_LINE_1_TXT),'<NULL>'),
-        COALESCE(trim(SA_MAIN_ADDRESS_SUBURB_TXT),'<NULL>'),
-        COALESCE(trim(SA_MAIN_ADDRESS_POST_CODE_TXT),'<NULL>'),
-        COALESCE(trim(SA_SUPP_STAT_CD),'<NULL>'),
-        COALESCE(trim(SA_AUTO_MKT_IND),'<NULL>'),
-        COALESCE(trim(SA_FAX_NUM),'<NULL>'),
-        COALESCE(trim(SA_ABN_NUM),'<NULL>'),
-        COALESCE(trim(SA_TFR_BRCH_NUM),'<NULL>'),
-        COALESCE(trim(SA_ACCT_PHONE_NUM),'<NULL>'),
-        COALESCE(trim(SA_CREATE_DT),'<NULL>'),
-        COALESCE(trim(SA_DELETE_DT),'<NULL>'),
-        COALESCE(trim(MAIN_ADDRESS_LINE_2_TXT),'<NULL>'),
-        COALESCE(trim(MAIN_ADDRESS_STATE_TXT),'<NULL>'),
-        COALESCE(trim(MAIN_ADDRESS_COUNTRY_TXT),'<NULL>'),
-        COALESCE(trim(ALTERNATE_ADDRESS_LINE_2_TXT),'<NULL>'),
-        COALESCE(trim(ALTERNATE_ADDRESS_COUNTRY_TXT),'<NULL>'),
-        COALESCE(trim(ALTERNATE_ADDRESS_STATE_TXT),'<NULL>'),
-        COALESCE(trim(SA_MAIN_ADDRESS_LINE_2_TXT),'<NULL>'),
-        COALESCE(trim(SA_MAIN_ADDRESS_COUNTRY_TXT),'<NULL>'),
-        COALESCE(trim(SA_MAIN_ADDRESS_STATE_TXT),'<NULL>'),
-        COALESCE(trim(SUPPLIER_STATUS_EFFECTIVE_DT),'<NULL>'),
-        COALESCE(trim(SUPPLIER_CONVERSION_CD),'<NULL>'),
-        COALESCE(trim(MEGA_SUPPLIER_CD),'<NULL>'),
-        COALESCE(trim(SUPER_SUPPLIER_CD),'<NULL>'),
-        COALESCE(trim(DATA_SUPPLIED_COMPETITOR_IND),'<NULL>'),
-        COALESCE(trim(DATA_SUPPLIED_OWN_IND),'<NULL>'),
-        COALESCE(trim(SUPER_VENDOR_CD),'<NULL>'),
-        COALESCE(trim(SUPER_VENDOR_NM),'<NULL>'),
-        COALESCE(trim(MN_COMP_CD),'<NULL>'),
-        COALESCE(trim(MN_COMP_NM),'<NULL>'),
-        COALESCE(trim(COUNTRY_CD),'<NULL>'),
-        COALESCE(trim(COUNTRY_NM),'<NULL>'),
-        COALESCE(trim(COUNTRY_FORMAL_NM),'<NULL>'),
-        COALESCE(trim(COMP_CD),'<NULL>'),
-        COALESCE(trim(COMP_NM),'<NULL>'),
-        COALESCE(trim(BUS_PILLAR_CD),'<NULL>'),
-        COALESCE(trim(BUS_PILLAR_NM),'<NULL>'),
-        COALESCE(trim(PILLAR_STATE_CD),'<NULL>'),
-        COALESCE(trim(PILLAR_STATE_NM),'<NULL>'),
-        COALESCE(trim(PILLAR_STATE_NUM),'<NULL>'),
-        COALESCE(trim(EDI_CD),'<NULL>'),
-        COALESCE(trim(EDI_OPTN_IND),'<NULL>'),
-        COALESCE(trim(OUTBND_PO_IND),'<NULL>'),
-        COALESCE(trim(PO_FUNC_ACK_IND),'<NULL>'),
-        COALESCE(trim(INBND_PO_ACK_IND),'<NULL>'),
-        COALESCE(trim(ADV_SHP_IND),'<NULL>'),
-        COALESCE(trim(INBND_INV_IND),'<NULL>'),
-        COALESCE(trim(ETRADE_IND),'<NULL>'),
-        COALESCE(trim(EXPR_RCPT_IND),'<NULL>'),
-        COALESCE(trim(ROYAL_SUPP_IND),'<NULL>'),
-        COALESCE(trim(CDS_SUP_REG_NUM),'<NULL>'),
-        COALESCE(trim(BUYER_NUM),'<NULL>'),
-        COALESCE(trim(PAYMENT_DAYS),'<NULL>'),
-        COALESCE(trim(VEND_ACCOUNT_GRP_CODE),'<NULL>'),
-        COALESCE(trim(PURCH_POOL_ID),'<NULL>'),
-        COALESCE(trim(TAX_GROUP),'<NULL>'),
-        COALESCE(trim(IS_TAX_EXEMPT),'<NULL>'),
-        COALESCE(trim(CHANGE_REQUEST_ENABLED),'<NULL>'),
-        COALESCE(trim(ABN),'<NULL>'),
-        COALESCE(trim(CREDIT_MAX),'<NULL>'),
-        COALESCE(trim(CURRENCY),'<NULL>'),
-        COALESCE(trim(DELIVERY_TERM),'<NULL>'),
-        COALESCE(trim(HOLD_STATUS),'<NULL>'),
-        COALESCE(trim(DEFAULT_PO_INVENT_LOCATION),'<NULL>'),
-        COALESCE(trim(DEFAULT_PO_INVENT_SITE_ID),'<NULL>'),
-        COALESCE(trim(PAYMENT_DAY_ID),'<NULL>'),
-        COALESCE(trim(PAYMENT_METHOD),'<NULL>'),
-        COALESCE(trim(IS_SMALL_BUSINESS),'<NULL>'),
-        COALESCE(trim(VEND_GROUP_NAME),'<NULL>'),
-        COALESCE(trim(VEND_STATE_NATIONAL),'<NULL>'),
-        COALESCE(trim(VEND_DELETE_STATUS_CHANGE_DT),'<NULL>'),
-        COALESCE(trim(VEND_DISTRIBUTION_METHOD),'<NULL>'),
-        COALESCE(trim(METPAY_FINANCE_TIER),'<NULL>'),
-        COALESCE(trim(COMPLIANCE_PGM),'<NULL>'),
-        COALESCE(trim(PROM_CLAIM_TYPE),'<NULL>'),
-        COALESCE(trim(CREDIT_PAYM_TERM_ID),'<NULL>'),
-        COALESCE(trim(VEND_PRIVATE_LABEL),'<NULL>'),
-        COALESCE(trim(PO_SUB_MODE),'<NULL>'),
-        COALESCE(trim(DEFAULT_BACKORDER_SETTING),'<NULL>'),
-        COALESCE(trim(DEFAULT_ITEM_COVER_LEAD_TIME),'<NULL>'),
-        COALESCE(trim(DEFAULT_ITEM_COVER_WH),'<NULL>'),
-        COALESCE(trim(PO_EMAIL_ADDRESSES),'<NULL>'),
-        COALESCE(trim(DEFAULT_PLANNED_ORDER_TYPE),'<NULL>'),
-        COALESCE(trim(ASN_REJECT_EMAIL),'<NULL>'),
-        COALESCE(trim(ASN_SETTING),'<NULL>'),
-        COALESCE(trim(E_INVOICE_REJECT_EMAIL),'<NULL>'),
-        COALESCE(trim(E_INVOICE_SETTING),'<NULL>'),
-        COALESCE(trim(E_TRADE_SETTING),'<NULL>'),
-        COALESCE(trim(EXPRESS_RECEIPT_SETTING),'<NULL>'),
-        COALESCE(trim(FA_SETTING),'<NULL>'),
-        COALESCE(trim(PO_A_SETTING),'<NULL>'),
-        COALESCE(trim(PO_CHNG_SUB_MODE),'<NULL>'),
-        COALESCE(trim(ASSIGNED_SITE),'<NULL>'),
-        COALESCE(trim(ASSIGNED_WH),'<NULL>'),
-        COALESCE(trim(VEND_PARENT_COMPANY_ID),'<NULL>'),
-        COALESCE(trim(VEND_LEGAL_ENTITY_NAME),'<NULL>'),
-        COALESCE(trim(VEND_LEGAL_ENTITY_ABN),'<NULL>'),
-        COALESCE(trim(VEND_LEGAL_ENTITY_ACN),'<NULL>'),
-        COALESCE(trim(VEND_LEGAL_ENTITY_TYPE),'<NULL>'),
-        COALESCE(trim(VEND_PARENT_COMPANY),'<NULL>'),
-        COALESCE(trim(VEND_LEGAL_ENTITY_ID),'<NULL>'),
-        COALESCE(trim(ORDERER_NAME),'<NULL>'),
-        COALESCE(trim(KPF_NETTING_ACTIVE),'<NULL>'),
-        COALESCE(trim(KNOWN_AS),'<NULL>'),
-        COALESCE(trim(NAME_ALIAS),'<NULL>'),
-        COALESCE(trim(CASE_DEAL_ADMIN_FEE),'<NULL>'),
-        COALESCE(trim(REMIT_TO_COUNTRY),'<NULL>'),
-        COALESCE(trim(REMIT_TO_SUBURB),'<NULL>'),
-        COALESCE(trim(REMIT_TO_STATE),'<NULL>'),
-        COALESCE(trim(REMIT_TO_POSTCODE),'<NULL>'),
-        COALESCE(trim(REMIT_TO_STREET),'<NULL>'),
-        COALESCE(trim(BROKER_FAX),'<NULL>'),
-        COALESCE(trim(BROKER_PHONE),'<NULL>'),
-        COALESCE(trim(REMIT_ADVISE_METHOD),'<NULL>'),
-        COALESCE(trim(WAREHOUSE_EMAIL_ADDRESS),'<NULL>'),
-        COALESCE(trim(SOURCE_SYSTEM_CD),'<NULL>'),
-        COALESCE(trim(EFF_START_DT),'<NULL>'),
-        COALESCE(trim(EFF_END_DT),'<NULL>')
-    ), 256) AS vendor_hash_key,
     EFF_START_DT AS eff_start_dt,
     EFF_END_DT AS eff_end_dt,
     ACTIVE_FLAG AS active_flag,
@@ -1155,6 +1031,7 @@ SELECT
     CREATED_BY AS created_by,
     UPDATED_BY AS updated_by,
     SOURCE_SYSTEM_CD AS source_system_cd,
-    UPSERT_FLAG AS upsert_flag
-FROM CTE_FINAL
+    UPSERT_FLAG AS upsert_flag,
+    record_type
+FROM CTE_COMBINED
 

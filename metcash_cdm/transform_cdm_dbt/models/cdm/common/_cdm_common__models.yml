@@ -120,16 +120,12 @@ models:
         data_type: INT
       - name: is_csd_warehouse
         data_type: INT
-      - name: location_hash_key
-        data_type: STRING
       - name: eff_start_dt
         data_type: TIMESTAMP
       - name: eff_end_dt
         data_type: TIMESTAMP
       - name: active_flag
         data_type: STRING
-      - name: is_deleted
-        data_type: BOOLEAN
       - name: created_batch_no
         data_type: BIGINT
       - name: updated_batch_no
@@ -1771,8 +1767,6 @@ models:
         data_type: BIGINT
       - name: warehouse_email_address
         data_type: STRING
-      - name: vendor_hash_key
-        data_type: STRING
       - name: eff_start_dt
         data_type: TIMESTAMP
       - name: eff_end_dt
@@ -1794,7 +1788,7 @@ models:
       - name: source_system_cd
         data_type: INT
       - name: upsert_flag
-        data_type: DECIMAL(10,0)
+        data_type: STRING
   - name: dim_item
     columns:
       - name: item_sk
@@ -2368,8 +2362,6 @@ models:
         data_type: STRING
       - name: ti_hi
         data_type: DECIMAL(38,6)
-      - name: item_hash_key
-        data_type: STRING
       - name: eff_start_dt
         data_type: TIMESTAMP
       - name: eff_end_dt
