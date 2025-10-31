@@ -181,9 +181,12 @@ hana_allocations_base AS (
         DPM.FRESH_FLAG                                                  AS FRESH_FLAG,
         DPM.TOBACCO_FLAG                                                AS TOBACCO_FLAG,
         DB.BRANCH_NUM                                                   AS BRANCH_NUM,
-        FDIL.source_system_cd                                           AS SOURCE_SYSTEM_CD,
+        FDIL.created_dt                                                 AS CREATED_DT,
+        FDIL.updated_dt                                                 AS UPDATED_DT,
         FDIL.created_by                                                 AS CREATED_BY,
-        FDIL.created_dt                                                 AS CREATED_DT
+        FDIL.updated_by                                                 AS UPDATED_BY,
+        FDIL.source_system_cd                                           AS SOURCE_SYSTEM_CD
+
     FROM direct_invoice_ln FDIL
     INNER JOIN {{ source('lh_cdm_stg', 'HANA_DIM_SUPPLIER') }} DS 
         ON FDIL.SUPPLIER_SK = DS.SUPPLIER_SK
@@ -293,9 +296,12 @@ hana_allocations AS (
         SUPPLIER_CD                                                         AS supplier_cd,
         SUPPLIER_NM                                                         AS supplier_nm,
         BRANCH_NUM                                                          AS warehouse,
-        SOURCE_SYSTEM_CD                                                    AS source_system_cd,
+        CURRENT_TIMESTAMP()                                                 AS sink_modified_on,
+        CREATED_DT                                                          AS created_dt,
         CREATED_BY                                                          AS created_by,
-        CREATED_DT                                                          AS created_dt
+        UPDATED_DT                                                          AS updated_dt,
+        UPDATED_BY                                                          AS updated_by,
+        SOURCE_SYSTEM_CD                                                    AS source_system_cd
 
     FROM hana_allocations_base
     GROUP BY
@@ -322,9 +328,13 @@ hana_allocations AS (
         SUPPLIER_CD,
         SUPPLIER_NM,
         BRANCH_NUM,
-        CREATED_BY,
+        MGR_TYP,
         CREATED_DT,
-        MGR_TYP
+        CREATED_BY,
+        UPDATED_DT,
+        UPDATED_BY,
+        SOURCE_SYSTEM_CD,
+        CURRENT_TIMESTAMP()
 ),
 
 ------------------------------------------------ D365 ------------------------------------------------
@@ -341,14 +351,23 @@ deduped_mth AS (
         AND error = 0
 ),
 ct_invoice_lines_d365 AS (
-    SELECT *
+    SELECT 
+        mth.customeraccount,
+        mtc.inventlocationid,
+        mth.vendoraccount,
+        mth.transactiondate,
+        mtc.amount,
+        mth.vendinvoiceamtinclgst,
+        mth.refsalesid,
+        mth.dataareaid,
+        mtc.SinkModifiedOn
     FROM deduped_mth AS mth
-    LEFT JOIN {{ source('lh_sc_d365', 'metcbctinvoiceline') }}
-        ON metcbctinvoiceline.headernumber = mth.number
+    LEFT JOIN {{ source('lh_sc_d365', 'metcbctinvoiceline') }} mtc
+        ON mtc.headernumber = mth.number
     WHERE
         mth.dataareaid = '1000'
-        AND metcbctinvoiceline.dataareaid = '1000'
-        AND metcbctinvoiceline.vendcusttype = 1 -- filter for customer Charge Through lines
+        AND mtc.dataareaid = '1000'
+        AND mtc.vendcusttype = 1 -- filter for customer Charge Through lines
 ),
 
 ---------------- d365 enriched with hana reference tables ----------------
@@ -358,6 +377,7 @@ enriched_ct_lines AS (
         ct.inventlocationid,
         ct.vendoraccount,
         ct.transactiondate,
+        ct.dataareaid,
         dv.supplier_cd,
         dv.supplier_nm,
         dv.sa_cd,
@@ -390,12 +410,15 @@ enriched_ct_lines AS (
         pm.FRESH_FLAG,
         pm.TOBACCO_FLAG,
         -- for later joins
-        ct.refsalesid
+        ct.refsalesid,
+        ct.SinkModifiedOn
+
+
 
 
     FROM ct_invoice_lines_d365 ct
     INNER JOIN {{ ref('dim_vendor') }} dv
-        ON ct.vendoraccount = dv.supplier_cd
+        ON dv.supplier_cd = ct.vendoraccount
     LEFT OUTER JOIN category_split cs
         ON dv.sa_cd = cs.sa_cd
     LEFT OUTER JOIN product_managers pm
@@ -412,12 +435,12 @@ d365_allocations AS (
                 'cdl_d.date_sk',
                 'cdl_l.location_sk',
                 'cdl_c.customer_sk',
-                'cdl_v.vendor_sk', 
+                'cdl_v.vendor_sk',
                 'ect.transactiondate',
                 'ect.inventlocationid',
                 'ect.customeraccount',
                 'ect.vendoraccount',
-                'ect.supplier_cd'
+                'ect.refsalesid'
             ])
         }}                                                              AS pk_hash_sk,
         cdl_d.date_sk                                                   AS date_sk,
@@ -505,7 +528,8 @@ d365_allocations AS (
             ELSE LTRIM(ect.MGR_TYP)
         END                                                         AS mgr_typ,
         'External'                                                  AS internal_sales_ind,
-        'Non-Promo'                                                 AS promo_price_ind_desc
+        'Non-Promo'                                                 AS promo_price_ind_desc,
+        ect.SinkModifiedOn
 
     FROM enriched_ct_lines ect
 
@@ -515,11 +539,14 @@ d365_allocations AS (
         ON cdl_d.greg_date = cij.invoicedate
     LEFT JOIN {{ ref('dim_location') }} cdl_l 
         ON cdl_l.branch_num = ect.inventlocationid
+        AND cdl_l.dataarea_id = ect.dataareaid
     LEFT JOIN {{ ref('dim_customer') }} cdl_c
         ON cdl_c.customer_cd = ect.customeraccount
-        AND cdl_c.warehouse = ect.inventlocationid
+        AND cdl_c.dataareaid = ect.dataareaid
     LEFT JOIN {{ ref('dim_vendor') }} cdl_v
         ON cdl_v.supplier_cd = ect.vendoraccount
+        AND cdl_v.assigned_wh = ect.inventlocationid
+        AND cdl_v.dataarea_id = ect.dataareaid
 
     GROUP BY
         pk_hash_sk,
@@ -542,16 +569,17 @@ d365_allocations AS (
         fresh_flag,
         tobacco_flag,
         proprietary_bread_flag,
-        mgr_typ
+        mgr_typ,
+        ect.SinkModifiedOn
 )
 
 SELECT 
 
     pk_hash_sk,
-    date_sk,   
-    branch_sk AS location_sk,   
-    customer_sk,      
-    supplier_sk AS vendor_sk,    
+    COALESCE(date_sk, -1)           AS date_sk,  
+    COALESCE(branch_sk, -1)         AS location_sk,   
+    COALESCE(customer_sk, -1)       AS customer_sk,      
+    COALESCE(supplier_sk, -1)       AS vendor_sk,    
     transaction_date,
     warehouse, -- inventlocationid/branch_num from dim_location
     NULL AS customer_account, -- not mapped in HANA
@@ -575,9 +603,13 @@ SELECT
     mgr_typ,     
     internal_sales_ind,   
     promotion_price_ind AS promo_price_ind_desc,
-    source_system_cd,
-    created_by, 
-    created_dt 
+    -- metadata
+    sink_modified_on,
+    created_dt,
+    created_by,
+    updated_dt,
+    updated_by,
+    source_system_cd
 
 FROM hana_allocations
 
@@ -586,10 +618,10 @@ UNION ALL
 SELECT 
 
     pk_hash_sk,
-    date_sk,   
-    location_sk,   
-    customer_sk,      
-    vendor_sk,    
+    COALESCE(date_sk, -1)           AS date_sk,  
+    COALESCE(location_sk, -1)         AS location_sk,   
+    COALESCE(customer_sk, -1)       AS customer_sk,      
+    COALESCE(vendor_sk, -1)       AS vendor_sk,   
     transaction_date,          
     warehouse,   
     customer_account,    
@@ -613,8 +645,12 @@ SELECT
     mgr_typ,     
     internal_sales_ind,   
     promo_price_ind_desc,
-    {{ var('source_system_cd_d365') }}                              AS source_system_cd,
-    {{ var('platform_created_by_default') }}                        AS created_by, 
-    CURRENT_TIMESTAMP()                                             AS created_dt 
+    -- metadata
+    SinkModifiedOn                                                  AS sink_modified_on,
+    CURRENT_TIMESTAMP()                                             AS created_dt,
+    CURRENT_TIMESTAMP()                                             AS updated_dt,
+    {{ var('platform_created_by_default') }}                        AS created_by,
+    {{ var('platform_created_by_default') }}                        AS updated_by,
+    {{ var('source_system_cd_d365') }}                              AS source_system_cd
 
 FROM d365_allocations

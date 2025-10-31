@@ -1,10 +1,14 @@
 {{
     config(
-        materialized = 'incremental',
-        incremental_strategy = 'merge',
-        unique_key = ['pk_hash_sk']
+        materialized = 'table'
     )
 }}
+
+/* 
+left for iteration 2
+temporary fix to prevent duplicate data coming in from d365
+when source d365 is fixed, this can be safely removed
+*/
 
 WITH deduped_mth AS (
     SELECT *
@@ -18,24 +22,6 @@ WITH deduped_mth AS (
         rn = 1
         AND 
         refsalesid IS NOT NULL
-),
-/*
-non-deterministc join, multiple vendor_sks for same supplier_cd
-this stops join explosions, although there are different vendor_sks for pillar_state_cd and bus_pillar_cd
-so this won't accurately identify which state/business pillar the allocation is from.
-*/
-deduped_dim_vendor AS (
-    SELECT *
-    FROM (
-        SELECT 
-        *, 
-        row_number() OVER (PARTITION BY supplier_cd ORDER BY vendor_sk) AS rn
-        FROM {{ ref('dim_vendor') }}
-        WHERE source_system_cd = 20
-        AND dataarea_id = '1000'
-    )
-    WHERE 
-        rn = 1
 )
 
 SELECT
@@ -50,10 +36,10 @@ SELECT
             'met_invc.itemid'
         ])
     }}                                                              AS pk_hash_sk,
-    cdl_d.date_sk                                                   AS date_sk,
-    cdl_l.location_sk                                               AS location_sk,
-    cdl_c.customer_sk                                               AS customer_sk,
-    cdl_v.vendor_sk                                                 AS vendor_sk,
+    COALESCE(date_sk, -1)           AS date_sk,  
+    COALESCE(location_sk, -1)         AS location_sk,   
+    COALESCE(customer_sk, -1)       AS customer_sk,      
+    COALESCE(vendor_sk, -1)       AS vendor_sk,   
     mth.number                                                      AS charge_through_transaction_number, -- CT-001, ChargeThroughTransactionNumber, Target Mapped, Biz Key
     mth.refsalesid                                                  AS sales_order, -- CT-033, SalesOrder, Target Mapped, Biz Key
     mth.customeraccount                                             AS customer_account, -- CT-002, CustomerAccount, Target Mapped, Biz Key
@@ -63,6 +49,11 @@ SELECT
     mth.transactiondate                                             AS transaction_date, -- CT-010, TransactionDate, Target Mapped, Biz Key
     cdl_c.ban_grp_cd                                                AS banner_group_cd,
     cij.invoiceamount                                               AS extended_cust_amt, -- CT-055, invoice amount (header level)
+    /*
+    left for iteration 2
+    design decision to be made on whether below statements are constructed
+    as CTE's above this query, or left within this query
+    */
     COALESCE(
         (
             SELECT SUM(taxtrans.taxamount)
@@ -136,12 +127,17 @@ SELECT
     met_invc.taxgroup                                               AS gst_group, -- CT-050, GstGroup, Target Mapped
     met_invc.headernumber                                           AS charge_through_invoice_number, -- CT-052, ChargeThroughInvoiceNumber, Target Mapped, Grain
     mal.allocationpct                                               AS allocation_pct,
-    {{ var('source_system_cd_d365') }}                              AS source_system_cd,
-    met_invc.createdby                                              AS erp_created_by, 
-    met_invc.createddatetime                                        AS erp_created_dt 
+    -- metadata
+    met_invc.SinkModifiedOn                                         AS sink_modified_on,
+    CURRENT_TIMESTAMP()                                             AS created_dt,
+    CURRENT_TIMESTAMP()                                             AS updated_dt,
+    {{ var('platform_created_by_default') }}                        AS created_by,
+    {{ var('platform_created_by_default') }}                        AS updated_by,
+    {{ var('source_system_cd_d365') }}                              AS source_system_cd
 
 FROM deduped_mth mth
 
+-- d365 joins
 LEFT JOIN {{ source('lh_sc_d365', 'metcbctinvoiceline') }} met_invc
     ON met_invc.headernumber = mth.number
 
@@ -152,24 +148,33 @@ LEFT JOIN {{ source('lh_sc_d365', 'metcbctdeptalloctable') }} mal
 LEFT JOIN {{ source('lh_sc_d365', 'custinvoicejour') }} cij
     ON cij.salesid = mth.refsalesid
 
+-- masters joins
 LEFT JOIN {{ ref('dim_date') }} cdl_d 
     ON cdl_d.greg_date = cij.invoicedate
 
 LEFT JOIN {{ ref('dim_location') }} cdl_l 
     ON cdl_l.branch_num = met_invc.inventlocationid
+    AND cdl_l.dataarea_id = met_invc.dataareaid
 
 LEFT JOIN {{ ref('dim_customer') }} cdl_c
-    ON mth.customeraccount = cdl_c.customer_cd
-    AND met_invc.inventlocationid = cdl_c.warehouse
+    ON cdl_c.customer_cd = mth.customeraccount
+    AND cdl_c.dataareaid = met_invc.dataareaid
 
-LEFT JOIN deduped_dim_vendor cdl_v
+LEFT JOIN {{ ref('dim_vendor') }} cdl_v
     ON cdl_v.supplier_cd = mth.vendoraccount
-
-
+    AND cdl_v.assigned_wh = met_invc.inventlocationid
+    AND cdl_v.dataarea_id = met_invc.dataareaid
+    
 WHERE
     mth.dataareaid = '1000'
     AND met_invc.dataareaid = '1000'
-    AND cdl_l.dataarea_id = '1000'
     AND met_invc.vendcusttype = 1 -- filter for customer Charge Through lines
     AND cij.dataareaid = '1000'
     AND cij.invoiceid IS NOT NULL -- filter for posted Charge Throughs
+    -- active_flags for dims
+    AND cdl_l.dataarea_id = '1000'
+    AND cdl_l.active_flag = 'Y'
+    AND cdl_c.active_flag = 'Y'
+    AND cdl_v.active_flag = 'Y'
+
+
