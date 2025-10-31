@@ -1533,8 +1533,6 @@ models:
         data_type: DECIMAL(10,0)
       - name: source_system_cd
         data_type: INT
-      - name: is_delete
-        data_type: BOOLEAN
       
   - name: fct_chargethrough
     columns:

@@ -1709,7 +1709,7 @@ def script_to_execute():
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDL_HANA_FCT_DIRECT_INVOICE_LN",
-            "source_partition_column": "",
+            "source_partition_column": "CREATED_DT",
             "business_key": "PK_HASH_SK",
             "target_schema_name": "",
             "target_table_name": "HANA_FCT_DIRECT_INVOICE_LN",
