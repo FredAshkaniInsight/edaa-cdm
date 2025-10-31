@@ -2376,7 +2376,7 @@ def script_to_execute():
             "source_partition_column": "",
             "business_key": "",
             "target_schema_name": "",
-            "target_table_name": "DW_FCT_AGG_PCOND_FIN_MTHLY",
+            "target_table_name": "FCT_AGG_PCOND_FIN_MTHLY",
             "target_partition_columns": "",
             "target_sort_columns": "",
             "target_load_type": "overwrite",

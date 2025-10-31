@@ -2478,7 +2478,7 @@ def script_to_execute():
             "single_date_filter": None,
             "date_range_filter": None,
             "custom_select_sql": None,
-            "execution_group": 2,
+            "execution_group": 1,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
