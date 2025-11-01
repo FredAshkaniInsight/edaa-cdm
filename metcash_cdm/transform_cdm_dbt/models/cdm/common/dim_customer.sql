@@ -506,13 +506,13 @@ records_to_insert AS (
         ON id.customer_cd = ed.customer_cd
        AND id.bus_pillar_cd = ed.bus_pillar_cd
     WHERE ed.customer_cd IS NULL
-        AND id.record_type <> 'D365_ONLY'
+        AND id.record_type <> 'D365_NEW'
 
     UNION ALL
 
     -- Part 2: D365-only records (assign new surrogate keys)
     SELECT 
-        ROW_NUMBER() OVER (ORDER BY id.customer_cd) + (SELECT newmaxid FROM new_max_id) AS customer_sk,
+        ROW_NUMBER() OVER (ORDER BY id.customer_cd, id.bus_pillar_cd) + (SELECT newmaxid FROM new_max_id) AS customer_sk,
         id.store_sk,
         id.dataarea_id as dataareaid,
         id.customer_cd,
@@ -738,15 +738,16 @@ records_to_insert AS (
         ON id.customer_cd = ed.customer_cd
         AND id.bus_pillar_cd = ed.bus_pillar_cd
         AND ed.source_system_cd = {{ var('source_system_cd_d365') }}
-    WHERE id.record_type = 'D365_ONLY'
+    WHERE id.record_type = 'D365_NEW'
         AND ed.customer_cd IS NULL
 ),
 
 /*
 Records to update:
 1. D365 -> HANA transitions (end-dating)
-2. D365 only records getting Type 1 updates (same branch_num, upsert with latest D365 data)
+2. D365 NEW records getting Type 1 updates (same keys, upsert with latest D365 data)
 3. Existing HANA active records getting D365 enrichment updates
+4. HANA HISTORICAL records (update only temporal/metadata columns when active records become inactive)
 */
 records_to_update AS (
     SELECT 
@@ -1201,7 +1202,7 @@ records_to_update AS (
     FROM incoming_data id
     INNER JOIN existing_data ed
         ON id.customer_sk = ed.customer_sk
-    WHERE id.record_type <> 'D365_ONLY'
+    WHERE id.record_type <> 'D365_NEW'
         AND ed.active_flag = 'Y'
 
     UNION ALL
@@ -1433,7 +1434,238 @@ records_to_update AS (
     INNER JOIN existing_data ed
         ON id.customer_sk = ed.customer_sk
         AND ed.source_system_cd = {{ var('source_system_cd_d365') }}
-    WHERE id.record_type = 'D365_ONLY'
+    WHERE id.record_type = 'D365_NEW'
+        AND ed.active_flag = 'Y'
+
+    UNION ALL
+
+    -- Part 2c: Update HANA_HISTORICAL records - only update temporal/metadata columns, preserve all other data
+    SELECT
+        ed.customer_sk,
+        ed.store_sk,
+        ed.dataareaid,
+        ed.customer_cd,
+        ed.mn_comp_cd,
+        ed.mn_comp_nm,
+        ed.country_cd,
+        ed.country_nm,
+        ed.mnc_comp_nm,
+        ed.comp_cd,
+        ed.comp_nm,
+        ed.bus_pillar_cd,
+        ed.bus_pillar_nm,
+        ed.pillar_state_cd,
+        ed.pillar_state_num,
+        ed.pillar_state_nm,
+        ed.supp_division_cd,
+        ed.supp_division_nm,
+        ed.customer_nm,
+        ed.customer_phone_num,
+        ed.customer_fax_num,
+        ed.customer_typ,
+        ed.trade_stat_cd,
+        ed.no_ord_ind,
+        ed.ban_grp_cd,
+        ed.ban_grp_abbr_nm,
+        ed.ban_grp_nm,
+        ed.ban_grp_cover_nm,
+        ed.ban_grp_typ_nm,
+        ed.owner_cd,
+        ed.owner_nm,
+        ed.owner_struc_nm,
+        ed.manager_cd,
+        ed.manager_nm,
+        ed.mgr_struc_nm,
+        ed.alt_ban_grp_cd,
+        ed.alt_ban_grp_nm,
+        ed.supp_brch_num,
+        ed.gro_supp_brch_num,
+        ed.per_supp_brch_num,
+        ed.gm_supp_brch_num,
+        ed.sales_representative_cd,
+        ed.sales_representative_nm,
+        ed.lion_nath_rep_ind,
+        ed.debtor_cd,
+        ed.ws_price_cd,
+        ed.ret_price_cd,
+        ed.alt_ws_price_cd,
+        ed.mnm_price_cd,
+        ed.prev_mnm_price_cd,
+        ed.hotel_assoc_ind,
+        ed.bond_num,
+        ed.tax_exempt_ind,
+        ed.dir_allow_ind,
+        ed.bonus_scheme_ind,
+        ed.gst_exempt_ind,
+        ed.svc_customer_ind,
+        ed.create_dt,
+        ed.abn_num,
+        ed.hs_item_typ,
+        ed.hs_promo_grp_cd,
+        ed.hs_comments_text,
+        ed.hs_price_freq_cd,
+        ed.hs_sub_grp_ind,
+        ed.hs_version_ind,
+        ed.hs_inv_ind,
+        ed.hs_ord_ind,
+        ed.hs_1st_connect_dt,
+        ed.hs_ws_cd,
+        ed.hs_sw_nm,
+        ed.liq_lic_num,
+        ed.debtor_owner_nm,
+        ed.liq_lic_type_cd,
+        ed.liq_lic_type_nm,
+        ed.mega_channel_cd,
+        ed.mega_channel_nm,
+        ed.channel_cd,
+        ed.channel_nm,
+        ed.sub_channel_cd,
+        ed.sub_channel_nm,
+        ed.bottleshp_tgt_mkt,
+        ed.restr_food_style,
+        ed.restr_mkt_seg_nm,
+        ed.customer_owner_nm,
+        ed.user_locy_typ,
+        ed.main_address_line_1_txt,
+        ed.main_address_line_2_txt,
+        ed.main_address_suburb_txt,
+        ed.main_address_post_code_txt,
+        ed.main_address_state_txt,
+        ed.main_address_country_txt,
+        ed.trading_status_eff_dt,
+        ed.origin_country_cd,
+        ed.original_customer_cd,
+        ed.master_customer_cd,
+        ed.mega_banner_group_cd,
+        ed.mega_banner_group_nm,
+        ed.super_banner_group_cd,
+        ed.super_banner_group_nm,
+        ed.current_banner_group_cd,
+        ed.current_banner_group_nm,
+        ed.representative_status_cd,
+        ed.representative_status_eff_dt,
+        ed.outlet_cd,
+        ed.sales_manager_cd,
+        ed.customer_representative_cd,
+        ed.banner_group_status_cd,
+        ed.banner_group_status_eff_dt,
+        ed.local_host_location_nm,
+        ed.sales_representative_typ,
+        ed.sales_representative_lookup_cd,
+        ed.bill_to_address_line_1_txt,
+        ed.bill_to_address_line_2_txt,
+        ed.bill_to_address_suburb_txt,
+        ed.bill_to_address_state_txt,
+        ed.bill_to_address_post_code_txt,
+        ed.village_cd,
+        ed.village_dsc,
+        ed.business_ownership_cd,
+        ed.business_ownership_dsc,
+        ed.erp_store_num,
+        ed.erp_store_dsc,
+        ed.store_smtrs,
+        ed.business_type_cd,
+        ed.business_type_dsc,
+        ed.customer_class_cd,
+        ed.customer_class_dsc,
+        ed.baron_cd,
+        ed.term_cd,
+        ed.term_desc,
+        ed.mso_cd,
+        ed.mso_desc,
+        ed.first_ord_dt,
+        ed.last_ord_dt,
+        ed.trade_model_flag,
+        ed.internal_flag,
+        ed.customer_int_branch,
+        ed.approved_direct_ship,
+        ed.account_status_id,
+        ed.allow_item_map,
+        ed.ar_contact_details_name,
+        ed.ar_contact_details_email_address,
+        ed.phone,
+        ed.credit_limit,
+        ed.customer_type,
+        ed.loc,
+        ed.ar_contact_details_phone,
+        ed.ship_to_details_phone_number,
+        ed.ship_to_details_fax_number,
+        ed.customer_service_email,
+        ed.sales_rep_name,
+        ed.store_number,
+        ed.excise_number,
+        ed.acn,
+        ed.bank_g_tee_amount,
+        ed.bank_g_tee_end_date,
+        ed.bank_g_tee_start_date,
+        ed.liquor_lic_expiry,
+        ed.owners_contact_mobile_number,
+        ed.owners_contact_phone_number,
+        ed.owners_details_email,
+        ed.trust_abn,
+        ed.tobacco_lic_expiry,
+        ed.statement_id,
+        ed.tobacco_grace_days,
+        ed.lmaa_number,
+        ed.mail_brochure_flag,
+        ed.tobacco_lic_no,
+        ed.psrp_type,
+        ed.srp_compliance_status,
+        ed.account_statement,
+        ed.account_status_reason,
+        ed.amex_balance,
+        ed.amex_charge_account,
+        ed.contact_postcode,
+        ed.control_brands_prr,
+        ed.credit_limit_change_date,
+        ed.credit_management_group,
+        ed.cs_account_num,
+        ed.currency,
+        ed.custgroup,
+        ed.customer_super_group,
+        ed.department,
+        ed.departmentvalue,
+        ed.employee_responsible,
+        ed.gst_group,
+        ed.industry_key,
+        ed.insurance_or_guarantee_cash_deposit_received,
+        ed.insurance_or_guarantee_cash_deposit_released,
+        ed.insurance_or_guarantee_identification,
+        ed.invoice_account,
+        ed.line_of_business,
+        ed.loan_account,
+        ed.loan_value_not_due,
+        ed.loan_value_not_due_date,
+        ed.method_of_payment,
+        ed.multi_pillar,
+        ed.pillarvalue,
+        ed.registration_type,
+        ed.remittance_vendor_account,
+        ed.segment,
+        ed.state_value,
+        ed.warehouse,
+        ed.modified_date_and_time,
+        ed.erp_modified_by,
+        ed.erp_created_by,
+        ed.registered_address,
+        ed.retailer_channel_id,
+        ed.retailer_channel_description,
+        ed.duty_free_customer_flag,
+        ed.eff_start_dt,
+        id.eff_end_dt,
+        id.active_flag,
+        ed.created_batch_no,
+        ed.updated_batch_no,
+        ed.created_dt,
+        CURRENT_TIMESTAMP() AS updated_dt,
+        ed.created_by,
+        {{ var('platform_created_by_default') }} AS updated_by,
+        ed.source_system_cd,
+        'U' AS upsert_flag
+    FROM incoming_data id
+    INNER JOIN existing_data ed
+        ON id.customer_sk = ed.customer_sk
+    WHERE id.record_type = 'HANA_HISTORICAL'
         AND ed.active_flag = 'Y'
 ),
 

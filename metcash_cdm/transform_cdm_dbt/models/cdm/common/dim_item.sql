@@ -652,7 +652,7 @@ records_to_insert AS (
         ON id.product_cd = ed.product_cd
         AND id.brch_num = ed.brch_num
     WHERE ed.item_sk IS NULL
-        AND id.record_type <> 'D365_ONLY'
+        AND id.record_type <> 'D365_NEW'
 
     UNION ALL
 
@@ -958,7 +958,7 @@ records_to_insert AS (
         ON id.product_cd = ed.product_cd
         AND id.brch_num = ed.brch_num
         AND ed.source_system_cd = {{ var('source_system_cd_d365') }}
-    WHERE id.record_type = 'D365_ONLY'
+    WHERE id.record_type = 'D365_NEW'
         AND ed.item_sk IS NULL
 ),
 
@@ -1273,7 +1273,7 @@ records_to_update AS (
     FROM incoming_data id
     INNER JOIN existing_data ed
         ON id.item_sk = ed.item_sk
-    WHERE id.record_type <> 'D365_ONLY'
+    WHERE id.record_type <> 'D365_NEW'
         AND ed.active_flag = 'Y'
 
     UNION ALL
@@ -1580,7 +1580,7 @@ records_to_update AS (
         ON id.product_cd = ed.product_cd
         AND id.brch_num = ed.brch_num
         AND ed.source_system_cd = {{ var('source_system_cd_d365') }}
-    WHERE id.record_type = 'D365_ONLY'
+    WHERE id.record_type = 'D365_NEW'
         AND ed.active_flag = 'Y'
 ),
 

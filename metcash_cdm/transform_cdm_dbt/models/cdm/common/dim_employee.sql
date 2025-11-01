@@ -10,196 +10,262 @@
   )
 }}
 
-WITH base_data AS (
-  SELECT * FROM {{ ref('dim_employee_base') }}
+WITH fabric_seq_start AS (
+    SELECT 2000000000 AS fabricseqstart
 ),
 
-max_d365_sk AS (
-  SELECT COALESCE(MAX(employee_sk), 2000000000) AS max_sk
-  FROM {{ this }}
-  WHERE source_system_cd = 20
+/* Get the maximum employee_sk to ensure D365-only records start after HANA IDs */
+current_max_id AS (
+    SELECT COALESCE(MAX(employee_sk), 0) AS currentmaxid
+    FROM {{ this }}
+    WHERE employee_sk > 0
 ),
 
-transitioned_to_both AS (
-  SELECT
-    existing.employee_sk AS old_employee_sk,
-    existing.employee_cd,
-    base.employee_sk AS new_employee_sk
-  FROM {{ this }} existing
-  INNER JOIN base_data base
-    ON existing.employee_cd = base.employee_cd
-  WHERE existing.source_system_cd = 20
-    AND existing.active_flag = 'Y'
-    AND base.record_type = 'BOTH'
+new_max_id AS (
+    SELECT
+        CASE
+            WHEN c.currentmaxid < f.fabricseqstart THEN f.fabricseqstart
+            ELSE c.currentmaxid
+        END AS newmaxid
+    FROM current_max_id c
+    CROSS JOIN fabric_seq_start f
 ),
 
-end_dated_d365 AS (
-  SELECT
-    existing.employee_sk,
-    existing.dataarea_id,
-    existing.employee_cd,
-    existing.first_name,
-    existing.middle_name,
-    existing.last_name,
-    existing.warehouse_num,
-    existing.hire_date,
-    existing.stock_controller_flg,
-    existing.warehouse_employee_flg,
-    existing.associate_num,
-    existing.associate_birth_date,
-    existing.social_security_num,
-    existing.employment_typ,
-    existing.supervisor_flg,
-    existing.work_schedule_cd,
-    existing.associate_status_id,
-    existing.reporting_group_cd,
-    existing.extract_dtm,
-    existing.pk_hash_sk,
-    existing.eff_start_dt,
-    CURRENT_TIMESTAMP() AS eff_end_dt,
-    'N' AS active_flag,
-    existing.created_batch_no,
-    existing.updated_batch_no,
-    existing.created_dt,
-    CURRENT_TIMESTAMP() AS updated_dt,
-    existing.created_by,
-    'SYSTEM' AS updated_by,
-    existing.source_system_cd
-  FROM {{ this }} existing
-  INNER JOIN transitioned_to_both trans
-    ON existing.employee_sk = trans.old_employee_sk
+incoming_data AS (
+    SELECT * FROM {{ ref('dim_employee_base') }}
 ),
 
-new_d365_only AS (
-  SELECT
-    (ROW_NUMBER() OVER (ORDER BY base.employee_cd) + max_sk.max_sk) AS employee_sk,
-    base.dataarea_id,
-    base.employee_cd,
-    base.first_name,
-    base.middle_name,
-    base.last_name,
-    base.warehouse_num,
-    base.hire_date,
-    base.stock_controller_flg,
-    base.warehouse_employee_flg,
-    base.associate_num,
-    base.associate_birth_date,
-    base.social_security_num,
-    base.employment_typ,
-    base.supervisor_flg,
-    base.work_schedule_cd,
-    base.associate_status_id,
-    base.reporting_group_cd,
-    base.extract_dtm,
-    base.pk_hash_sk,
-    base.eff_start_dt,
-    base.eff_end_dt,
-    base.active_flag,
-    base.created_batch_no,
-    base.updated_batch_no,
-    CURRENT_TIMESTAMP() AS created_dt,
-    CURRENT_TIMESTAMP() AS updated_dt,
-    base.created_by,
-    base.updated_by,
-    base.source_system_cd
-  FROM base_data base
-  CROSS JOIN max_d365_sk max_sk
-  LEFT JOIN {{ this }} existing
-    ON base.employee_cd = existing.employee_cd
-    AND existing.source_system_cd = 20
-  WHERE base.record_type = 'D365_ONLY'
-    AND existing.employee_cd IS NULL
+existing_data AS (
+    SELECT * FROM {{ this }}
 ),
 
--- Get new HANA_ONLY and BOTH records (not yet in target table)
-hana_and_both_new AS (
-  SELECT
-    base.employee_sk,
-    base.dataarea_id,
-    base.employee_cd,
-    base.first_name,
-    base.middle_name,
-    base.last_name,
-    base.warehouse_num,
-    base.hire_date,
-    base.stock_controller_flg,
-    base.warehouse_employee_flg,
-    base.associate_num,
-    base.associate_birth_date,
-    base.social_security_num,
-    base.employment_typ,
-    base.supervisor_flg,
-    base.work_schedule_cd,
-    base.associate_status_id,
-    base.reporting_group_cd,
-    base.extract_dtm,
-    base.pk_hash_sk,
-    base.eff_start_dt,
-    base.eff_end_dt,
-    base.active_flag,
-    base.created_batch_no,
-    base.updated_batch_no,
-    CURRENT_TIMESTAMP() AS created_dt,
-    CURRENT_TIMESTAMP() AS updated_dt,
-    base.created_by,
-    base.updated_by,
-    base.source_system_cd
-  FROM base_data base
-  LEFT JOIN {{ this }} existing
-    ON base.employee_sk = existing.employee_sk
-  WHERE base.record_type IN ('HANA_ONLY', 'BOTH')
-    AND existing.employee_sk IS NULL
+d365_to_hana_transitions AS (
+    SELECT
+        ed.employee_sk,
+        ed.dataarea_id,
+        ed.employee_cd,
+        ed.first_name,
+        ed.middle_name,
+        ed.last_name,
+        ed.warehouse_num,
+        ed.hire_date,
+        ed.stock_controller_flg,
+        ed.warehouse_employee_flg,
+        ed.associate_num,
+        ed.associate_birth_date,
+        ed.social_security_num,
+        ed.employment_typ,
+        ed.supervisor_flg,
+        ed.work_schedule_cd,
+        ed.associate_status_id,
+        ed.reporting_group_cd,
+        ed.extract_dtm,
+        ed.pk_hash_sk,
+        ed.eff_start_dt,
+        CURRENT_TIMESTAMP() AS eff_end_dt,
+        'N' AS active_flag,
+        ed.created_batch_no,
+        ed.updated_batch_no,
+        ed.created_dt,
+        CURRENT_TIMESTAMP() AS updated_dt,
+        ed.created_by,
+        {{ var('platform_created_by_default') }} AS updated_by,
+        ed.source_system_cd,
+        'U' AS upsert_flag
+    FROM existing_data ed
+    INNER JOIN incoming_data id
+        ON ed.employee_cd = id.employee_cd
+        AND ed.source_system_cd = {{ var('source_system_cd_d365') }}
+        AND id.record_type IN ('HANA_ACTIVE')
+        AND ed.active_flag = 'Y'
 ),
 
--- Keep all existing records that haven't been modified
-existing_unchanged AS (
-  SELECT
-    existing.employee_sk,
-    existing.dataarea_id,
-    existing.employee_cd,
-    existing.first_name,
-    existing.middle_name,
-    existing.last_name,
-    existing.warehouse_num,
-    existing.hire_date,
-    existing.stock_controller_flg,
-    existing.warehouse_employee_flg,
-    existing.associate_num,
-    existing.associate_birth_date,
-    existing.social_security_num,
-    existing.employment_typ,
-    existing.supervisor_flg,
-    existing.work_schedule_cd,
-    existing.associate_status_id,
-    existing.reporting_group_cd,
-    existing.extract_dtm,
-    existing.pk_hash_sk,
-    existing.eff_start_dt,
-    existing.eff_end_dt,
-    existing.active_flag,
-    existing.created_batch_no,
-    existing.updated_batch_no,
-    existing.created_dt,
-    existing.updated_dt,
-    existing.created_by,
-    existing.updated_by,
-    existing.source_system_cd
-  FROM {{ this }} existing
-  LEFT JOIN transitioned_to_both trans
-    ON existing.employee_sk = trans.old_employee_sk
-  WHERE trans.old_employee_sk IS NULL
+/*
+New records to insert:
+1. HANA records - already have employee_sk from HANA
+2. D365-only records
+*/
+records_to_insert AS (
+    -- Part 1: HANA records
+    SELECT
+        id.employee_sk,
+        id.dataarea_id,
+        id.employee_cd,
+        id.first_name,
+        id.middle_name,
+        id.last_name,
+        id.warehouse_num,
+        id.hire_date,
+        id.stock_controller_flg,
+        id.warehouse_employee_flg,
+        id.associate_num,
+        id.associate_birth_date,
+        id.social_security_num,
+        id.employment_typ,
+        id.supervisor_flg,
+        id.work_schedule_cd,
+        id.associate_status_id,
+        id.reporting_group_cd,
+        id.extract_dtm,
+        id.pk_hash_sk,
+        id.eff_start_dt,
+        id.eff_end_dt,
+        id.active_flag,
+        id.created_batch_no,
+        id.updated_batch_no,
+        id.created_dt,
+        id.updated_dt,
+        id.created_by,
+        id.updated_by,
+        id.source_system_cd,
+        'I' AS upsert_flag
+    FROM incoming_data id
+    LEFT JOIN existing_data ed
+        ON id.employee_cd = ed.employee_cd
+    WHERE ed.employee_sk IS NULL
+        AND id.record_type <> 'D365_NEW'
+
+    UNION ALL
+
+    -- Part 2: D365-only records (assign new surrogate keys)
+    SELECT
+        ROW_NUMBER() OVER (ORDER BY id.employee_cd) + (SELECT newmaxid FROM new_max_id) AS employee_sk,
+        id.dataarea_id,
+        id.employee_cd,
+        id.first_name,
+        id.middle_name,
+        id.last_name,
+        id.warehouse_num,
+        id.hire_date,
+        id.stock_controller_flg,
+        id.warehouse_employee_flg,
+        id.associate_num,
+        id.associate_birth_date,
+        id.social_security_num,
+        id.employment_typ,
+        id.supervisor_flg,
+        id.work_schedule_cd,
+        id.associate_status_id,
+        id.reporting_group_cd,
+        id.extract_dtm,
+        id.pk_hash_sk,
+        id.eff_start_dt,
+        id.eff_end_dt,
+        id.active_flag,
+        id.created_batch_no,
+        id.updated_batch_no,
+        id.created_dt,
+        id.updated_dt,
+        id.created_by,
+        id.updated_by,
+        id.source_system_cd,
+        'I' AS upsert_flag
+    FROM incoming_data id
+    LEFT JOIN existing_data ed
+        ON id.employee_cd = ed.employee_cd
+        AND ed.source_system_cd = {{ var('source_system_cd_d365') }}
+    WHERE id.record_type = 'D365_NEW'
+        AND ed.employee_sk IS NULL
 ),
 
-final AS (
-  SELECT * FROM end_dated_d365
-  UNION ALL
-  SELECT * FROM new_d365_only
-  UNION ALL
-  SELECT * FROM hana_and_both_new
-  UNION ALL
-  SELECT * FROM existing_unchanged
+/*
+Records to update:
+1. D365 -> HANA transitions (end-dating)
+2. D365 only records getting Type 1 updates
+3. Existing HANA active records getting D365 enrichment updates
+*/
+records_to_update AS (
+    SELECT * FROM d365_to_hana_transitions
+
+    UNION ALL
+
+    -- Part 2a: Update existing HANA records
+    SELECT
+        id.employee_sk,
+        id.dataarea_id,
+        id.employee_cd,
+        id.first_name,
+        id.middle_name,
+        id.last_name,
+        id.warehouse_num,
+        id.hire_date,
+        id.stock_controller_flg,
+        id.warehouse_employee_flg,
+        id.associate_num,
+        id.associate_birth_date,
+        id.social_security_num,
+        id.employment_typ,
+        id.supervisor_flg,
+        id.work_schedule_cd,
+        id.associate_status_id,
+        id.reporting_group_cd,
+        id.extract_dtm,
+        id.pk_hash_sk,
+        id.eff_start_dt,
+        id.eff_end_dt,
+        id.active_flag,
+        id.created_batch_no,
+        id.updated_batch_no,
+        id.created_dt,
+        id.updated_dt,
+        id.created_by,
+        id.updated_by,
+        id.source_system_cd,
+        'U' AS upsert_flag
+    FROM incoming_data id
+    INNER JOIN existing_data ed
+        ON id.employee_sk = ed.employee_sk
+    WHERE id.record_type <> 'D365_NEW'
+        AND ed.active_flag = 'Y'
+
+    UNION ALL
+
+    -- Part 2b: Update existing D365-only records (Type 1)
+    SELECT
+        ed.employee_sk,
+        id.dataarea_id,
+        id.employee_cd,
+        id.first_name,
+        id.middle_name,
+        id.last_name,
+        id.warehouse_num,
+        id.hire_date,
+        id.stock_controller_flg,
+        id.warehouse_employee_flg,
+        id.associate_num,
+        id.associate_birth_date,
+        id.social_security_num,
+        id.employment_typ,
+        id.supervisor_flg,
+        id.work_schedule_cd,
+        id.associate_status_id,
+        id.reporting_group_cd,
+        id.extract_dtm,
+        id.pk_hash_sk,
+        id.eff_start_dt,
+        id.eff_end_dt,
+        id.active_flag,
+        id.created_batch_no,
+        id.updated_batch_no,
+        id.created_dt,
+        CURRENT_TIMESTAMP() AS updated_dt,
+        id.created_by,
+        {{ var('platform_created_by_default') }} AS updated_by,
+        id.source_system_cd,
+        'U' AS upsert_flag
+    FROM incoming_data id
+    INNER JOIN existing_data ed
+        ON id.employee_cd = ed.employee_cd
+        AND ed.source_system_cd = {{ var('source_system_cd_d365') }}
+    WHERE id.record_type = 'D365_NEW'
+        AND ed.active_flag = 'Y'
+),
+
+final_merge AS (
+    SELECT * FROM records_to_insert
+    UNION ALL
+    SELECT * FROM records_to_update
 )
+
 SELECT *
-FROM final
-
-
+FROM final_merge

@@ -94,10 +94,9 @@ AS (
     ),
 vendor_d365 AS (
     SELECT 
-        ---1 AS VENDOR_SK,        -- Removing VENDOR_SK for surrogate key. SK will be generated in DIM_Vendor Master 
-        vt.dataareaid AS DATAAREA_ID,
-        vt.accountnum AS SUPPLIER_CD,
-        dpt.name AS SUPPLIER_NM,
+        vt.dataareaid AS dataarea_id,
+        vt.accountnum AS supplier_cd,
+        dpt.name AS supplier_nm,
         CASE 
             WHEN mvt.vendstatus = 0
                 THEN 'Active'
@@ -110,73 +109,73 @@ vendor_d365 AS (
             WHEN mvt.vendstatus = 4
                 THEN 'Blank'
             ELSE 'Unknown'
-            END AS SUPP_STAT_CD,
-        CAST(NULL AS STRING) AS INTERNAL_SUPP_IND,
-        CAST(NULL AS STRING) AS CONTR_WH_SUPP_IND,
-        CAST(NULL AS STRING) AS AAW_SUPP_IND,
-        CAST(NULL AS STRING) AS MAIN_ADDRESS_LINE_1_TXT,
-        CAST(NULL AS STRING) AS MAIN_ADDRESS_SUBURB_TXT,
-        CAST(NULL AS STRING) AS MAIN_ADDRESS_POST_CODE_TXT,
-        CAST(NULL AS STRING) AS ORD_PHONE_NUM,
-        CAST(NULL AS STRING) AS FAX_NUM,
-        CAST(NULL AS STRING) AS ALTERNATE_ADDRESS_LINE_1_TXT,
-        CAST(NULL AS STRING) AS ALTERNATE_ADDRESS_SUBURB_TXT,
-        CAST(NULL AS STRING) AS ALTERNATE_ADDRESS_POST_CD_TXT,
-        mvpc.vendparentcompanyname AS PARENT_COMP_NM,
-        CAST(NULL AS STRING) AS WS_IND,
-        CAST(NULL AS STRING) AS RET_IND,
-        CAST(NULL AS STRING) AS SUPP_GRADE_NM,
-        CAST(NULL AS STRING) AS SUPP_TYPE_NM,
-        CAST(NULL AS STRING) AS DS_METH_NM,
-        CAST(NULL AS STRING) AS DELETE_DT,
+            END AS supp_stat_cd,
+        CAST(NULL AS STRING) AS internal_supp_ind,
+        CAST(NULL AS STRING) AS contr_wh_supp_ind,
+        CAST(NULL AS STRING) AS aaw_supp_ind,
+        CAST(NULL AS STRING) AS main_address_line_1_txt,
+        CAST(NULL AS STRING) AS main_address_suburb_txt,
+        CAST(NULL AS STRING) AS main_address_post_code_txt,
+        CAST(NULL AS STRING) AS ord_phone_num,
+        CAST(NULL AS STRING) AS fax_num,
+        CAST(NULL AS STRING) AS alternate_address_line_1_txt,
+        CAST(NULL AS STRING) AS alternate_address_suburb_txt,
+        CAST(NULL AS STRING) AS alternate_address_post_cd_txt,
+        mvpc.vendparentcompanyname AS parent_comp_nm,
+        CAST(NULL AS STRING) AS ws_ind,
+        CAST(NULL AS STRING) AS ret_ind,
+        CAST(NULL AS STRING) AS supp_grade_nm,
+        CAST(NULL AS STRING) AS supp_type_nm,
+        CAST(NULL AS STRING) AS ds_meth_nm,
+        CAST(NULL AS STRING) AS delete_dt,
         CASE 
             WHEN vt.vendgroup = 'ZTV1'
                 THEN vt.accountnum
             ELSE invoiceaccount
-            END AS SA_CD,
-        dpt.name AS SA_NM,
-        CAST(NULL AS STRING) AS SA_MAIN_ADDRESS_LINE_1_TXT,
-        CAST(NULL AS STRING) AS SA_MAIN_ADDRESS_SUBURB_TXT,
-        CAST(NULL AS STRING) AS SA_MAIN_ADDRESS_POST_CODE_TXT,
-        CAST(NULL AS STRING) AS SA_SUPP_STAT_CD,
-        CAST(NULL AS STRING) AS SA_AUTO_MKT_IND,
-        CAST(NULL AS STRING) AS SA_FAX_NUM,
-        CAST(NULL AS STRING) AS SA_ABN_NUM,
-        CAST(NULL AS STRING) AS SA_TFR_BRCH_NUM,
-        CAST(NULL AS STRING) AS SA_ACCT_PHONE_NUM,
-        CAST(NULL AS STRING) AS SA_CREATE_DT,
-        CAST(NULL AS STRING) AS SA_DELETE_DT,
-        CAST(NULL AS STRING) AS MAIN_ADDRESS_LINE_2_TXT,
-        CAST(NULL AS STRING) AS MAIN_ADDRESS_STATE_TXT,
-        CAST(NULL AS STRING) AS MAIN_ADDRESS_COUNTRY_TXT,
-        CAST(NULL AS STRING) AS ALTERNATE_ADDRESS_LINE_2_TXT,
-        CAST(NULL AS STRING) AS ALTERNATE_ADDRESS_COUNTRY_TXT,
-        CAST(NULL AS STRING) AS ALTERNATE_ADDRESS_STATE_TXT,
-        CAST(NULL AS STRING) AS SA_MAIN_ADDRESS_LINE_2_TXT,
-        CAST(NULL AS STRING) AS SA_MAIN_ADDRESS_COUNTRY_TXT,
-        CAST(NULL AS STRING) AS SA_MAIN_ADDRESS_STATE_TXT,
-        CAST(NULL AS STRING) AS SUPPLIER_STATUS_EFFECTIVE_DT,
-        CAST(NULL AS STRING) AS SUPPLIER_CONVERSION_CD,
-        CAST(NULL AS STRING) AS MEGA_SUPPLIER_CD,
-        CAST(NULL AS STRING) AS SUPER_SUPPLIER_CD,
-        CAST(NULL AS STRING) AS DATA_SUPPLIED_COMPETITOR_IND,
-        CAST(NULL AS STRING) AS DATA_SUPPLIED_OWN_IND,
-        CAST(NULL AS STRING) AS SUPER_VENDOR_CD,
-        CAST(NULL AS STRING) AS SUPER_VENDOR_NM,
-        CAST(NULL AS STRING) AS MN_COMP_CD,
-        CAST(NULL AS STRING) AS MN_COMP_NM,
-        CAST(NULL AS STRING) AS COUNTRY_CD,
-        CAST(NULL AS STRING) AS COUNTRY_NM,
-        CAST(NULL AS STRING) AS COUNTRY_FORMAL_NM,
-        CAST(NULL AS STRING) AS COMP_CD,
-        CAST(NULL AS STRING) AS COMP_NM,
+            END AS sa_cd,
+        dpt.name AS sa_nm,
+        CAST(NULL AS STRING) AS sa_main_address_line_1_txt,
+        CAST(NULL AS STRING) AS sa_main_address_suburb_txt,
+        CAST(NULL AS STRING) AS sa_main_address_post_code_txt,
+        CAST(NULL AS STRING) AS sa_supp_stat_cd,
+        CAST(NULL AS STRING) AS sa_auto_mkt_ind,
+        CAST(NULL AS STRING) AS sa_fax_num,
+        CAST(NULL AS STRING) AS sa_abn_num,
+        CAST(NULL AS STRING) AS sa_tfr_brch_num,
+        CAST(NULL AS STRING) AS sa_acct_phone_num,
+        CAST(NULL AS STRING) AS sa_create_dt,
+        CAST(NULL AS STRING) AS sa_delete_dt,
+        CAST(NULL AS STRING) AS main_address_line_2_txt,
+        CAST(NULL AS STRING) AS main_address_state_txt,
+        CAST(NULL AS STRING) AS main_address_country_txt,
+        CAST(NULL AS STRING) AS alternate_address_line_2_txt,
+        CAST(NULL AS STRING) AS alternate_address_country_txt,
+        CAST(NULL AS STRING) AS alternate_address_state_txt,
+        CAST(NULL AS STRING) AS sa_main_address_line_2_txt,
+        CAST(NULL AS STRING) AS sa_main_address_country_txt,
+        CAST(NULL AS STRING) AS sa_main_address_state_txt,
+        CAST(NULL AS STRING) AS supplier_status_effective_dt,
+        CAST(NULL AS STRING) AS supplier_conversion_cd,
+        CAST(NULL AS STRING) AS mega_supplier_cd,
+        CAST(NULL AS STRING) AS super_supplier_cd,
+        CAST(NULL AS STRING) AS data_supplied_competitor_ind,
+        CAST(NULL AS STRING) AS data_supplied_own_ind,
+        CAST(NULL AS STRING) AS super_vendor_cd,
+        CAST(NULL AS STRING) AS super_vendor_nm,
+        CAST(NULL AS STRING) AS mn_comp_cd,
+        CAST(NULL AS STRING) AS mn_comp_nm,
+        CAST(NULL AS STRING) AS country_cd,
+        CAST(NULL AS STRING) AS country_nm,
+        CAST(NULL AS STRING) AS country_formal_nm,
+        CAST(NULL AS STRING) AS comp_cd,
+        CAST(NULL AS STRING) AS comp_nm,
         CASE 
             WHEN vt.vendgroup = 'ZTV1'
                 THEN cbp.BUS_PILLAR_CD
             ELSE miks.met_businesspillar
-            END AS BUS_PILLAR_CD,
+            END AS bus_pillar_cd,
         -- miks.met_businesspillar AS BUS_PILLAR_CD,
-        CAST(NULL AS STRING) AS BUS_PILLAR_NM,
+        CAST(NULL AS STRING) AS bus_pillar_nm,
         CASE 
             WHEN vt.accountnum LIKE '11%%'
                 THEN 'NSW'
@@ -195,39 +194,39 @@ vendor_d365 AS (
             WHEN vt.accountnum LIKE '18%%'
                 THEN 'ACT'
             WHEN vt.vendgroup = 'ZTV1'
-                THEN cbp.PILLAR_STATE_CD
+                THEN cbp.pillar_state_cd
             ELSE cin.STATE
-            END AS PILLAR_STATE_CD,
-        CAST(NULL AS STRING) AS PILLAR_STATE_NM,
-        CAST(NULL AS STRING) AS PILLAR_STATE_NUM,
-        CAST(NULL AS STRING) AS EDI_CD,
-        CAST(NULL AS STRING) AS EDI_OPTN_IND,
-        CAST(NULL AS STRING) AS OUTBND_PO_IND,
-        CAST(NULL AS STRING) AS PO_FUNC_ACK_IND,
-        CAST(NULL AS STRING) AS INBND_PO_ACK_IND,
-        CAST(NULL AS STRING) AS ADV_SHP_IND,
-        CAST(NULL AS STRING) AS INBND_INV_IND,
-        CAST(NULL AS STRING) AS ETRADE_IND,
-        CAST(NULL AS STRING) AS EXPR_RCPT_IND,
-        CAST(NULL AS STRING) AS ROYAL_SUPP_IND,
-        tr.registrationnumber AS CDS_SUP_REG_NUM,
-        mvss.itembuyergroupid AS BUYER_NUM,
+            END AS pillar_state_cd,
+        CAST(NULL AS STRING) AS pillar_state_nm,
+        CAST(NULL AS STRING) AS pillar_state_num,
+        CAST(NULL AS STRING) AS edi_cd,
+        CAST(NULL AS STRING) AS edi_optn_ind,
+        CAST(NULL AS STRING) AS outbnd_po_ind,
+        CAST(NULL AS STRING) AS po_func_ack_ind,
+        CAST(NULL AS STRING) AS inbnd_po_ack_ind,
+        CAST(NULL AS STRING) AS adv_shp_ind,
+        CAST(NULL AS STRING) AS inbnd_inv_ind,
+        CAST(NULL AS STRING) AS etrade_ind,
+        CAST(NULL AS STRING) AS expr_rcpt_ind,
+        CAST(NULL AS STRING) AS royal_supp_ind,
+        tr.registrationnumber AS cds_sup_reg_num,
+        mvss.itembuyergroupid AS buyer_num,
         -- New fields from D365
         --vendtable
-        vt.paymtermid AS PAYMENT_DAYS,
-        vt.vendgroup AS VEND_ACCOUNT_GRP_CODE,
-        vt.purchpoolid AS PURCH_POOL_ID,
-        vt.taxgroup AS TAX_GROUP,
+        vt.paymtermid AS payment_days,
+        vt.vendgroup AS vend_account_grp_code,
+        vt.purchpoolid AS purch_pool_id,
+        vt.taxgroup AS tax_group,
         CASE 
             WHEN vt.taxgroup = 'EXEMPT'
                 THEN 'Y'
             ELSE 'N'
-            END AS IS_TAX_EXEMPT,
-        vt.changerequestenabled AS CHANGE_REQUEST_ENABLED,
-        vt.vatnum AS ABN,
-        vt.creditmax AS CREDIT_MAX,
-        vt.currency AS CURRENCY,
-        vt.dlvterm AS DELIVERY_TERM,
+            END AS is_tax_exempt,
+        vt.changerequestenabled AS change_request_enabled,
+        vt.vatnum AS abn,
+        vt.creditmax AS credit_max,
+        vt.currency AS currency,
+        vt.dlvterm AS delivery_term,
         CASE 
             WHEN vt.blocked = 0
                 THEN 'No'
@@ -242,29 +241,29 @@ vendor_d365 AS (
             WHEN vt.blocked = 5
                 THEN 'Never'
             ELSE 'Unknown'
-            END AS HOLD_STATUS,
-        vt.inventlocation AS DEFAULT_PO_INVENT_LOCATION,
-        vt.inventsiteid AS DEFAULT_PO_INVENT_SITE_ID,
-        vt.paymdayid AS PAYMENT_DAY_ID,
-        vt.paymmode AS PAYMENT_METHOD,
-        vt.smallbusiness AS IS_SMALL_BUSINESS,
+            END AS hold_status,
+        vt.inventlocation AS default_po_invent_location,
+        vt.inventsiteid AS default_po_invent_site_id,
+        vt.paymdayid AS payment_day_id,
+        vt.paymmode AS payment_method,
+        vt.smallbusiness AS is_small_business,
         --vendgroup
-        vgrp.name AS VEND_GROUP_NAME,
+        vgrp.name AS vend_group_name,
         --metvend
-        mvt.vendstatenationalsuppliersetting AS VEND_STATE_NATIONAL,
-        mvt.vendstatuschangedate AS VEND_DELETE_STATUS_CHANGE_DT,
-        mvt.venddistributionmethod AS VEND_DISTRIBUTION_METHOD,
-        mvt.metpayfinancetier AS METPAY_FINANCE_TIER,
-        mvt.compliancepgm AS COMPLIANCE_PGM,
-        mvt.promclaimtype AS PROM_CLAIM_TYPE,
-        mvt.creditpaymtermid AS CREDIT_PAYM_TERM_ID,
-        mvt.vendprivatelabel AS VEND_PRIVATE_LABEL,
+        mvt.vendstatenationalsuppliersetting AS vend_state_national,
+        mvt.vendstatuschangedate AS vend_delete_status_change_dt,
+        mvt.venddistributionmethod AS vend_distribution_method,
+        mvt.metpayfinancetier AS metpay_finance_tier,
+        mvt.compliancepgm AS compliance_pgm,
+        mvt.promclaimtype AS prom_claim_type,
+        mvt.creditpaymtermid AS credit_paym_term_id,
+        mvt.vendprivatelabel AS vend_private_label,
         --metvendsitesettingsetup
-        mvss.posubmode AS PO_SUB_MODE,
-        mvss.defaultbackordersetting AS DEFAULT_BACKORDER_SETTING,
-        mvss.defaultitemcovleadtime AS DEFAULT_ITEM_COVER_LEAD_TIME,
-        mvss.defaultitemcoverwh AS DEFAULT_ITEM_COVER_WH,
-        mvss.poemailaddresses AS PO_EMAIL_ADDRESSES,
+        mvss.posubmode AS po_sub_mode,
+        mvss.defaultbackordersetting AS default_backorder_setting,
+        mvss.defaultitemcovleadtime AS default_item_cover_lead_time,
+        mvss.defaultitemcoverwh AS default_item_cover_wh,
+        mvss.poemailaddresses AS po_email_addresses,
         CASE 
             WHEN mvss.defaultplannedordertype = 0
                 THEN NULL
@@ -273,69 +272,69 @@ vendor_d365 AS (
             WHEN mvss.defaultplannedordertype = 2
                 THEN 'Purchase order'
             ELSE 'Unknown'
-            END AS DEFAULT_PLANNED_ORDER_TYPE,
-        mvss.asnrejectemail AS ASN_REJECT_EMAIL,
-        mvss.asnsetting AS ASN_SETTING,
-        mvss.einvoicerejectemail AS E_INVOICE_REJECT_EMAIL,
-        mvss.einvoicesetting AS E_INVOICE_SETTING,
-        mvss.etradesetting AS E_TRADE_SETTING,
-        mvss.expressreceiptsetting AS EXPRESS_RECEIPT_SETTING,
-        mvss.fasetting AS FA_SETTING,
-        mvss.poasetting AS PO_A_SETTING,
-        mvss.pochngsubmode AS PO_CHNG_SUB_MODE,
+            END AS default_planned_order_type,
+        mvss.asnrejectemail AS asn_reject_email,
+        mvss.asnsetting AS asn_setting,
+        mvss.einvoicerejectemail AS e_invoice_reject_email,
+        mvss.einvoicesetting AS e_invoice_setting,
+        mvss.etradesetting AS e_trade_setting,
+        mvss.expressreceiptsetting AS express_receipt_setting,
+        mvss.fasetting AS fa_setting,
+        mvss.poasetting AS po_a_setting,
+        mvss.pochngsubmode AS po_chng_sub_mode,
         CASE 
             WHEN vt.vendgroup = 'ZNIC'
                 THEN vt.inventsiteid
             WHEN vt.vendgroup = 'TVBF'
                 THEN mvss.assignedsite
             ELSE NULL
-            END AS ASSIGNED_SITE,
+            END AS assigned_site,
         CASE 
             WHEN vt.vendgroup = 'ZNIC'
                 THEN vt.inventlocation
             WHEN vt.vendgroup = 'TVBF'
                 THEN mvss.assignedwh
             ELSE NULL
-            END AS ASSIGNED_WH,
+            END AS assigned_wh,
         --metvendorparentcompany
-        mvpc.vendparentcompanyid AS VEND_PARENT_COMPANY_ID,
+        mvpc.vendparentcompanyid AS vend_parent_company_id,
         --metvendlegalentity
-        mvle.vendlegalentityname AS VEND_LEGAL_ENTITY_NAME,
-        mvle.vendlegalentityabn AS VEND_LEGAL_ENTITY_ABN,
-        mvle.vendlegalentityacn AS VEND_LEGAL_ENTITY_ACN,
-        mvle.vendlegalentitytype AS VEND_LEGAL_ENTITY_TYPE,
-        mvle.vendparentcompany AS VEND_PARENT_COMPANY,
-        mvle.vendlegalentityid AS VEND_LEGAL_ENTITY_ID,
+        mvle.vendlegalentityname AS vend_legal_entity_name,
+        mvle.vendlegalentityabn AS vend_legal_entity_abn,
+        mvle.vendlegalentityacn AS vend_legal_entity_acn,
+        mvle.vendlegalentitytype AS vend_legal_entity_type,
+        mvle.vendparentcompany AS vend_parent_company,
+        mvle.vendlegalentityid AS vend_legal_entity_id,
         --dirpartytable
-        dpt.name AS ORDERER_NAME,
-        dpt.kpfnettingactive AS KPF_NETTING_ACTIVE,
-        dpt.knownas AS KNOWN_AS,
-        dpt.namealias AS NAME_ALIAS,
+        dpt.name AS orderer_name,
+        dpt.kpfnettingactive AS kpf_netting_active,
+        dpt.knownas AS known_as,
+        dpt.namealias AS name_alias,
         -- metclaimsetup
-        mcs.adminfee AS CASE_DEAL_ADMIN_FEE,
+        mcs.adminfee AS case_deal_admin_fee,
         -- logisticspostaladdress
-        cd.countryregionid AS REMIT_TO_COUNTRY,
-        cd.city AS REMIT_TO_SUBURB,
-        cd.state AS REMIT_TO_STATE,
-        cd.zipcode AS REMIT_TO_POSTCODE,
-        cd.street AS REMIT_TO_STREET,
+        cd.countryregionid AS remit_to_country,
+        cd.city AS remit_to_suburb,
+        cd.state AS remit_to_state,
+        cd.zipcode AS remit_to_postcode,
+        cd.street AS remit_to_street,
         -- logisticselectronicaddress
-        broker_fax.locator AS BROKER_FAX,
-        broker_phone.locator AS BROKER_PHONE,
-        remit_method.type AS REMIT_ADVISE_METHOD,
-        wh_email.locator AS WAREHOUSE_EMAIL_ADDRESS,
+        broker_fax.locator AS broker_fax,
+        broker_phone.locator AS broker_phone,
+        remit_method.type AS remit_advise_method,
+        wh_email.locator AS warehouse_email_address,
         --PLATFORM FIELDS
-        CURRENT_TIMESTAMP() AS EFF_START_DT,
-        {{ var('effective_end_date_default') }} AS EFF_END_DT,
+        CURRENT_TIMESTAMP() AS eff_start_dt,
+        {{ var('effective_end_date_default') }} AS eff_end_dt,
         'Y' AS ACTIVE_FLAG,
-        CAST(NULL AS DECIMAL(10,0)) AS CREATED_BATCH_NO,
-        CAST(NULL AS DECIMAL(10,0)) AS UPDATED_BATCH_NO,
-        CURRENT_TIMESTAMP() AS CREATED_DT,
-        CURRENT_TIMESTAMP() AS UPDATED_DT,
-        {{ var('pipeline_name') }} AS CREATED_BY,
-        {{ var('pipeline_name') }} AS UPDATED_BY,
-        {{ var('source_system_cd_d365') }} AS SOURCE_SYSTEM_CD,
-        CAST(NULL AS STRING) AS UPSERT_FLAG,
+        CAST(NULL AS DECIMAL(10,0)) AS created_batch_no,
+        CAST(NULL AS DECIMAL(10,0)) AS updated_batch_no,
+        CURRENT_TIMESTAMP() AS created_dt,
+        CURRENT_TIMESTAMP() AS updated_dt,
+        {{ var('pipeline_name') }} AS created_by,
+        {{ var('pipeline_name') }} AS updated_by,
+        {{ var('source_system_cd_d365') }} AS source_system_cd,
+        CAST(NULL AS STRING) AS upsert_flag,
         ROW_NUMBER() OVER (
             PARTITION BY vt.dataareaid,
             vt.accountnum,
@@ -471,9 +470,5 @@ vendor_d365 AS (
         --AND dpl.ispostaladdress = 0
 )
 
-Select * from vendor_d365
-    WHERE COALESCE(BUS_PILLAR_CD, '') <> '' -- exclude records with null/empty BUS_PILLAR_CD
-    AND COALESCE(PILLAR_STATE_CD, '') <> '' -- exclude records with null/empty PILLAR_STATE_CD
-    AND COALESCE(ASSIGNED_SITE, '') <> '' -- exclude records with null/empty ASSIGNED_SITE
-    AND COALESCE(ASSIGNED_WH, '') <> '' -- exclude records with null/empty ASSIGNED_WH
-    AND rn = 1 
+SELECT *
+FROM vendor_d365

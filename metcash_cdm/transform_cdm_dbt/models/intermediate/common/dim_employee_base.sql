@@ -8,29 +8,36 @@
     )
 }}
 
-WITH d365_employees AS (
+WITH dim_employee_d365 AS (
+    SELECT *
+    FROM {{ ref('dim_employee_d365') }}
+    WHERE
+        COALESCE(employee_cd, '') <> '' -- exclude records with null/empty employee_cd
+),
+
+d365 AS (
   SELECT
     dataarea_id,
     employee_cd,
     first_name,
     20 AS source_system_cd
-  FROM {{ ref('dim_employee_d365') }}
+  FROM dim_employee_d365
   WHERE employee_cd IS NOT NULL
 ),
 
-hana_employees AS (
+hana_dim_employee AS (
   SELECT *
   FROM (
     SELECT *,
       ROW_NUMBER() OVER(PARTITION BY employee_cd ORDER BY employee_sk DESC) AS rn
-    FROM {{ source('lh_cdm_stg', 'HANA_DIM_EMPLOYEE')}}
+    FROM {{ source('lh_cdm_stg', 'HANA_DIM_EMPLOYEE') }}
     WHERE employee_cd IS NOT NULL
   )
   WHERE rn = 1
 ),
 
 -- HANA records (source_system_cd = 1) enriched with D365 data
-hana_enriched AS (
+active_hana_enriched AS (
   SELECT
     h.employee_sk,
     d.dataarea_id,
@@ -62,10 +69,51 @@ hana_enriched AS (
     h.created_by,
     h.updated_by,
     h.source_system_cd,
-    CASE WHEN d.employee_cd IS NOT NULL THEN 'BOTH' ELSE 'HANA_ONLY' END AS record_type
-  FROM hana_employees h
-  LEFT JOIN d365_employees d ON h.employee_cd = d.employee_cd
+    'HANA_ACTIVE' AS record_type
+  FROM d365 d
+  INNER JOIN hana_dim_employee h
+    ON d.employee_cd = h.employee_cd
   WHERE h.source_system_cd = 1
+),
+
+-- HANA-only records (source_system_cd = 1, no D365 match)
+hana_only AS (
+  SELECT
+    h.employee_sk,
+    NULL AS dataarea_id,
+    h.employee_cd,
+    h.first_name,
+    h.middle_name,
+    h.last_name,
+    h.warehouse_num,
+    h.hire_date,
+    h.stock_controller_flg,
+    h.warehouse_employee_flg,
+    h.associate_num,
+    h.associate_birth_date,
+    h.social_security_num,
+    h.employment_typ,
+    h.supervisor_flg,
+    h.work_schedule_cd,
+    h.associate_status_id,
+    h.reporting_group_cd,
+    h.extract_dtm,
+    h.pk_hash_sk,
+    CAST('1900-01-01' AS TIMESTAMP) AS eff_start_dt,
+    CAST('9999-12-31' AS TIMESTAMP) AS eff_end_dt,
+    'Y' AS active_flag,
+    h.created_batch_no,
+    h.updated_batch_no,
+    h.created_dt,
+    h.updated_dt,
+    h.created_by,
+    h.updated_by,
+    h.source_system_cd,
+    'HANA_ACTIVE' AS record_type
+  FROM hana_dim_employee h
+  LEFT JOIN d365 d ON h.employee_cd = d.employee_cd
+  WHERE h.source_system_cd = 1
+    AND d.employee_cd IS NULL
 ),
 
 -- HANA employees (source_system_cd <> 1)
@@ -101,13 +149,13 @@ hana_other_sources AS (
     created_by,
     updated_by,
     source_system_cd,
-    'HANA_ONLY' AS record_type
-  FROM hana_employees
+    'HANA_ACTIVE' AS record_type
+  FROM hana_dim_employee
   WHERE source_system_cd <> 1
 ),
 
 -- D365-only records
-d365_new_records AS (
+d365_new AS (
   SELECT
     -1 AS employee_sk,
     d.dataarea_id,
@@ -139,17 +187,23 @@ d365_new_records AS (
     'MANUAL' AS created_by,
     'MANUAL' AS updated_by,
     d.source_system_cd,
-    'D365_ONLY' AS record_type
-  FROM d365_employees d
+    'D365_NEW' AS record_type
+  FROM d365 d
   WHERE NOT EXISTS (
-    SELECT 1 FROM hana_employees h
+    SELECT 1 FROM hana_dim_employee h
     WHERE h.employee_cd = d.employee_cd
     AND h.source_system_cd = 1
   )
+),
+
+combined AS (
+  SELECT * FROM d365_new
+  UNION ALL
+  SELECT * FROM active_hana_enriched
+  UNION ALL
+  SELECT * FROM hana_only
+  UNION ALL
+  SELECT * FROM hana_other_sources
 )
 
-SELECT * FROM hana_enriched
-UNION ALL
-SELECT * FROM hana_other_sources
-UNION ALL
-SELECT * FROM d365_new_records
+SELECT * FROM combined

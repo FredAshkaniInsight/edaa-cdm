@@ -941,5 +941,6 @@ final_with_rn AS (
         AND COALESCE(pillar_state_cd, '') <> '' -- exclude records with null/empty pillar_state_cd
 )
 
-SELECT * FROM final_with_rn
-   WHERE rn = 1
+SELECT * 
+FROM final_with_rn
+WHERE rn = 1

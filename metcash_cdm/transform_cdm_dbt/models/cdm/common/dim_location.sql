@@ -198,7 +198,7 @@ records_to_insert AS (
     LEFT JOIN existing_data ed
         ON id.branch_num = ed.branch_num
     WHERE ed.branch_num IS NULL
-        AND id.record_type <> 'D365_ONLY'
+        AND id.record_type <> 'D365_NEW'
 
     UNION ALL
 
@@ -276,7 +276,7 @@ records_to_insert AS (
     LEFT JOIN existing_data ed
         ON id.branch_num = ed.branch_num
         AND ed.source_system_cd = {{ var('source_system_cd_d365') }}
-    WHERE id.record_type = 'D365_ONLY'
+    WHERE id.record_type = 'D365_NEW'
         AND ed.branch_num IS NULL
 ),
 
@@ -285,6 +285,7 @@ Records to update:
 1. D365 -> HANA transitions (end-dating)
 2. D365 only records getting Type 1 updates (same branch_num, upsert with latest D365 data)
 3. Existing HANA active records getting D365 enrichment updates
+4. HANA HISTORICAL records (update only temporal/metadata columns when active records become inactive)
 */
 records_to_update AS (
     SELECT
@@ -433,7 +434,7 @@ records_to_update AS (
     FROM incoming_data id
     INNER JOIN existing_data ed
         ON id.location_sk = ed.location_sk
-    WHERE id.record_type <> 'D365_ONLY'
+    WHERE id.record_type <> 'D365_NEW'
         AND ed.active_flag = 'Y'
 
     UNION ALL
@@ -512,7 +513,85 @@ records_to_update AS (
     INNER JOIN existing_data ed
         ON id.location_sk = ed.location_sk
         AND ed.source_system_cd = {{ var('source_system_cd_d365') }}
-    WHERE id.record_type = 'D365_ONLY'
+    WHERE id.record_type = 'D365_NEW'
+        AND ed.active_flag = 'Y'
+
+    UNION ALL
+
+    -- Part 2c: Update HANA_HISTORICAL records - only update temporal/metadata columns, preserve all other data
+    SELECT
+        ed.location_sk,
+        ed.dataarea_id,
+        ed.branch_num,
+        ed.branch_long_nm,
+        ed.branch_short_nm,
+        ed.mn_company_cd,
+        ed.country_cd,
+        ed.company_cd,
+        ed.bus_pillar_cd,
+        ed.pillar_state_cd,
+        ed.mn_comp_nm,
+        ed.country_nm,
+        ed.country_formal_nm,
+        ed.comp_nm,
+        ed.bus_pillar_nm,
+        ed.pillar_state_num,
+        ed.pillar_state_nm,
+        ed.division_cd,
+        ed.division_nm,
+        ed.prim_st_line,
+        ed.prim_locy_nm,
+        ed.prim_post_cd,
+        ed.prim_phone_num,
+        ed.prim_fax_num,
+        ed.second_st_line,
+        ed.second_locy_nm,
+        ed.second_post_cd,
+        ed.second_phone_num,
+        ed.bond_rego_num,
+        ed.liq_lic_num,
+        ed.trade_stat_cd,
+        ed.grocery_goods_ind,
+        ed.perish_goods_ind,
+        ed.liq_goods_ind,
+        ed.tbco_goods_ind,
+        ed.fresh_goods_ind,
+        ed.gen_mrch_goods_ind,
+        ed.on_line_pos_ind,
+        ed.tbco_lic_num,
+        ed.ccc_reg_zone_cd,
+        ed.ccc_ws_disc_ind,
+        ed.ccc_price_zone_cd,
+        ed.inv_brch_num,
+        ed.warehouse_branch_cd,
+        ed.distribution_centre_cd,
+        ed.warehouse_cd,
+        ed.main_address_country_txt,
+        ed.second_address_country_txt,
+        ed.main_address_state_txt,
+        ed.second_address_state_txt,
+        ed.business_unit_num,
+        ed.conv_branch_num,
+        ed.chamber_nm,
+        ed.invent_site_id,
+        ed.warehouse_enabled_flag,
+        ed.is_ndc_warehouse,
+        ed.is_csd_warehouse,
+        ed.eff_start_dt,
+        id.eff_end_dt,
+        id.active_flag,
+        ed.created_batch_no,
+        ed.updated_batch_no,
+        ed.created_dt,
+        CURRENT_TIMESTAMP() AS updated_dt,
+        ed.created_by,
+        {{ var('platform_created_by_default') }} AS updated_by,
+        ed.source_system_cd,
+        'U' AS upsert_flag
+    FROM incoming_data id
+    INNER JOIN existing_data ed
+        ON id.location_sk = ed.location_sk
+    WHERE id.record_type = 'HANA_HISTORICAL'
         AND ed.active_flag = 'Y'
 ),
 

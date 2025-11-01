@@ -4,79 +4,86 @@
     )
 }}
 
-WITH CTE_HANA AS (
+WITH dim_location_d365 AS (
+    SELECT *
+    FROM {{ ref('dim_location_d365') }}
+    WHERE
+        COALESCE(branch_num, '') <> '' -- exclude records with null/empty branch_num
+),
+
+hana_dim_branch AS (
     SELECT
-        BRANCH_SK AS location_sk,
+        branch_sk AS location_sk,
         NULL AS dataarea_id,
-        BRANCH_NUM AS branch_num,
-        BRANCH_LONG_NM AS branch_long_nm,
-        BRANCH_SHORT_NM AS branch_short_nm,
-        MN_COMPANY_CD AS mn_company_cd,
-        COUNTRY_CD AS country_cd,
-        COMPANY_CD AS company_cd,
-        BUS_PILLAR_CD AS bus_pillar_cd,
-        PILLAR_STATE_CD AS pillar_state_cd,
-        MN_COMP_NM AS mn_comp_nm,
-        COUNTRY_NM AS country_nm,
-        COUNTRY_FORMAL_NM AS country_formal_nm,
-        COMP_NM AS comp_nm,
-        BUS_PILLAR_NM AS bus_pillar_nm,
-        PILLAR_STATE_NUM AS pillar_state_num,
-        PILLAR_STATE_NM AS pillar_state_nm,
-        DIVISION_CD AS division_cd,
-        DIVISION_NM AS division_nm,
-        PRIM_ST_LINE AS prim_st_line,
-        PRIM_LOCY_NM AS prim_locy_nm,
-        PRIM_POST_CD AS prim_post_cd,
-        TRY_CAST(PRIM_PHONE_NUM AS bigint) AS prim_phone_num,
-        TRY_CAST(PRIM_FAX_NUM AS bigint) AS prim_fax_num,
-        SECOND_ST_LINE AS second_st_line,
-        SECOND_LOCY_NM AS second_locy_nm,
-        SECOND_POST_CD AS second_post_cd,
-        SECOND_PHONE_NUM AS second_phone_num,
-        BOND_REGO_NUM AS bond_rego_num,
-        LIQ_LIC_NUM AS liq_lic_num,
-        TRADE_STAT_CD AS trade_stat_cd,
-        GROCERY_GOODS_IND AS grocery_goods_ind,
-        PERISH_GOODS_IND AS perish_goods_ind,
-        LIQ_GOODS_IND AS liq_goods_ind,
-        TBCO_GOODS_IND AS tbco_goods_ind,
-        FRESH_GOODS_IND AS fresh_goods_ind,
-        GEN_MRCH_GOODS_IND AS gen_mrch_goods_ind,
-        ON_LINE_POS_IND AS on_line_pos_ind,
-        TBCO_LIC_NUM AS tbco_lic_num,
-        CCC_REG_ZONE_CD AS ccc_reg_zone_cd,
-        CCC_WS_DISC_IND AS ccc_ws_disc_ind,
-        CCC_PRICE_ZONE_CD AS ccc_price_zone_cd,
-        INV_BRCH_NUM AS inv_brch_num,
-        WAREHOUSE_BRANCH_CD AS warehouse_branch_cd,
-        DISTRIBUTION_CENTRE_CD AS distribution_centre_cd,
-        WAREHOUSE_CD AS warehouse_cd,
-        MAIN_ADDRESS_COUNTRY_TXT AS main_address_country_txt,
-        SECOND_ADDRESS_COUNTRY_TXT AS second_address_country_txt,
-        MAIN_ADDRESS_STATE_TXT AS main_address_state_txt,
-        SECOND_ADDRESS_STATE_TXT AS second_address_state_txt,
-        BUSINESS_UNIT_NUM AS business_unit_num,
-        CONV_BRANCH_NUM AS conv_branch_num,
-        CHAMBER_NM AS chamber_nm,
+        branch_num,
+        branch_long_nm,
+        branch_short_nm,
+        mn_company_cd,
+        country_cd,
+        company_cd,
+        bus_pillar_cd,
+        pillar_state_cd,
+        mn_comp_nm,
+        country_nm,
+        country_formal_nm,
+        comp_nm,
+        bus_pillar_nm,
+        pillar_state_num,
+        pillar_state_nm,
+        division_cd,
+        division_nm,
+        prim_st_line,
+        prim_locy_nm,
+        prim_post_cd,
+        TRY_CAST(prim_phone_num AS BIGINT) AS prim_phone_num,
+        TRY_CAST(prim_fax_num AS BIGINT) AS prim_fax_num,
+        second_st_line,
+        second_locy_nm,
+        second_post_cd,
+        second_phone_num,
+        bond_rego_num,
+        liq_lic_num,
+        trade_stat_cd,
+        grocery_goods_ind,
+        perish_goods_ind,
+        liq_goods_ind,
+        tbco_goods_ind,
+        fresh_goods_ind,
+        gen_mrch_goods_ind,
+        on_line_pos_ind,
+        tbco_lic_num,
+        ccc_reg_zone_cd,
+        ccc_ws_disc_ind,
+        ccc_price_zone_cd,
+        inv_brch_num,
+        warehouse_branch_cd,
+        distribution_centre_cd,
+        warehouse_cd,
+        main_address_country_txt,
+        second_address_country_txt,
+        main_address_state_txt,
+        second_address_state_txt,
+        business_unit_num,
+        conv_branch_num,
+        chamber_nm,
         NULL AS warehouse_enabled_flag,
         NULL AS is_ndc_warehouse,
         NULL AS is_csd_warehouse,
         NULL AS invent_site_id,
-        EFF_START_DT AS eff_start_dt,
-        EFF_END_DT AS eff_end_dt,
-        CAST(ACTIVE_FLAG AS VARCHAR(1)) AS active_flag,
-        CREATED_BATCH_NO AS created_batch_no,
-        UPDATED_BATCH_NO AS updated_batch_no,
-        CREATED_DT AS created_dt,
-        UPDATED_DT AS updated_dt,
-        CREATED_BY AS created_by,
-        UPDATED_BY AS updated_by,
-        SOURCE_SYSTEM_CD AS source_system_cd
+        eff_start_dt,
+        eff_end_dt,
+        CAST(active_flag AS VARCHAR(1)) AS active_flag,
+        created_batch_no,
+        updated_batch_no,
+        created_dt,
+        updated_dt,
+        created_by,
+        updated_by,
+        source_system_cd
     FROM {{ source('lh_cdm_stg', 'HANA_DIM_BRANCH') }}
 ),
 
-CTE_D365_ONLY AS (
+d365_new AS (
     -- D365 branches that don't exist in HANA
     SELECT
         -1 AS location_sk,
@@ -146,14 +153,14 @@ CTE_D365_ONLY AS (
         d.created_by,
         d.updated_by,
         d.source_system_cd,
-        'D365_ONLY' AS record_type
-    FROM {{ ref('dim_location_d365') }} d
-    LEFT JOIN CTE_HANA h
+        'D365_NEW' AS record_type
+    FROM dim_location_d365 d
+    LEFT JOIN hana_dim_branch h
         ON d.branch_num = h.branch_num
     WHERE h.branch_num IS NULL
 ),
 
-CTE_ACTIVE_HANA_ENRICHED AS (
+active_hana_enriched AS (
     -- Active HANA branches enriched with D365 data
     SELECT
         h.location_sk,
@@ -224,12 +231,14 @@ CTE_ACTIVE_HANA_ENRICHED AS (
         h.updated_by,
         h.source_system_cd,
         'HANA_ACTIVE' AS record_type
-    FROM {{ ref('dim_location_d365') }} d
-    INNER JOIN (SELECT * FROM CTE_HANA WHERE active_flag = 'Y' AND source_system_cd = 1) h
+    FROM dim_location_d365 d
+    INNER JOIN hana_dim_branch h
         ON d.branch_num = h.branch_num
+    WHERE h.active_flag = 'Y'
+        AND h.source_system_cd = 1
 ),
 
-CTE_HANA_HISTORICAL AS (
+hana_historical AS (
     -- Inactive HANA branches
     SELECT
         h.location_sk,
@@ -300,11 +309,11 @@ CTE_HANA_HISTORICAL AS (
         h.updated_by,
         h.source_system_cd,
         'HANA_HISTORICAL' AS record_type
-    FROM CTE_HANA h
+    FROM hana_dim_branch h
     WHERE h.active_flag = 'N'
 ),
 
-CTE_HANA_ACTIVE_ONLY AS (
+hana_active_only AS (
     -- Active HANA branches without D365 data
     SELECT
         h.location_sk,
@@ -375,21 +384,21 @@ CTE_HANA_ACTIVE_ONLY AS (
         h.updated_by,
         h.source_system_cd,
         'HANA_ACTIVE' AS record_type
-    FROM CTE_HANA h
-    LEFT JOIN CTE_ACTIVE_HANA_ENRICHED he
+    FROM hana_dim_branch h
+    LEFT JOIN active_hana_enriched he
         ON he.location_sk = h.location_sk
     WHERE h.active_flag = 'Y'
         AND he.location_sk IS NULL
 ),
 
-CTE_COMBINED AS (
-    SELECT * FROM CTE_HANA_ACTIVE_ONLY
+combined AS (
+    SELECT * FROM hana_active_only
     UNION ALL
-    SELECT * FROM CTE_ACTIVE_HANA_ENRICHED
+    SELECT * FROM active_hana_enriched
     UNION ALL
-    SELECT * FROM CTE_HANA_HISTORICAL
+    SELECT * FROM hana_historical
     UNION ALL
-    SELECT * FROM CTE_D365_ONLY
+    SELECT * FROM d365_new
 )
 
 SELECT
@@ -461,4 +470,4 @@ SELECT
     updated_by,
     source_system_cd,
     record_type
-FROM CTE_COMBINED
+FROM combined
