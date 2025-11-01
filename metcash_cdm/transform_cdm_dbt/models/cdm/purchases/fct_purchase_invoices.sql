@@ -119,7 +119,7 @@ final AS (
     LEFT JOIN dim_vendor dv
         ON dv.dataarea_id = vij.dataareaid
         AND dv.supplier_cd = vij.orderaccount
-        AND dv.assigned_wh = pt.inventlocationid
+        AND dv.assigned_wh = id.inventlocationid
     LEFT JOIN dim_item di
         ON di.product_cd = vit.itemid
         AND di.brch_num = id.inventlocationid
