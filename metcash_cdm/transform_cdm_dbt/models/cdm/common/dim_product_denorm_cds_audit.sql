@@ -2,7 +2,7 @@
     config(
         materialized = 'incremental',
         incremental_strategy="merge",
-        unique_key = ['item_sk', 'natfin_year_num', 'extract_day_num']
+        unique_key = ['product_sk', 'natfin_year_num', 'extract_day_num']
     )
 }}
 
