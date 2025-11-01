@@ -1527,6 +1527,8 @@ models:
         data_type: STRING
       - name: updated_by
         data_type: STRING
+      - name: updated_batch_no
+        data_type: DECIMAL(10,0)
       - name: created_batch_no
         data_type: DECIMAL(10,0)
       - name: extract_day_num

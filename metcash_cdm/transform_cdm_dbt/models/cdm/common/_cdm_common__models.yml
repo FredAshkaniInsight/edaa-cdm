@@ -131,6 +131,8 @@ models:
         data_type: TIMESTAMP
       - name: active_flag
         data_type: STRING
+      - name: is_deleted
+        data_type: BOOLEAN
       - name: created_batch_no
         data_type: BIGINT
       - name: updated_batch_no
