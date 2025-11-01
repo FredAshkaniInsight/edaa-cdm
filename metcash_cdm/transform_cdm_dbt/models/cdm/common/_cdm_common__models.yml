@@ -4,9 +4,10 @@ models:
   - name: dim_location
     tests:
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - branch_num
-          where: "active_flag = 'Y' AND source_system_cd IN (1, 20)"
+          arguments:
+            combination_of_columns:
+              - branch_num
+            where: "active_flag = 'Y' AND source_system_cd IN (1, 20)"
     columns:
       - name: location_sk
         data_type: BIGINT
@@ -157,10 +158,11 @@ models:
         - "SET spark.sql.legacy.parquet.datetimeRebaseModeInRead = LEGACY"
     tests:
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - customer_cd
-            - bus_pillar_cd
-          where: "active_flag = 'Y' AND source_system_cd IN (1, 20)"
+          arguments:
+            combination_of_columns:
+              - customer_cd
+              - bus_pillar_cd
+            where: "active_flag = 'Y' AND source_system_cd IN (1, 20)"
     columns:
       - name: customer_sk
         data_type: BIGINT
@@ -1498,13 +1500,14 @@ models:
   - name: dim_vendor
     tests:
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - supplier_cd
-            - bus_pillar_cd
-            - pillar_state_cd
-            - assigned_site
-            - assigned_wh
-          where: "active_flag = 'Y' AND source_system_cd IN (1, 20)"
+          arguments:
+            combination_of_columns:
+              - supplier_cd
+              - bus_pillar_cd
+              - pillar_state_cd
+              - assigned_site
+              - assigned_wh
+            where: "active_flag = 'Y' AND source_system_cd IN (1, 20)"
     columns:
       - name: vendor_sk
         data_type: BIGINT
@@ -1814,10 +1817,11 @@ models:
   - name: dim_item
     tests:
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - product_cd
-            - brch_num
-          where: "active_flag = 'Y' AND source_system_cd IN (1, 20)"
+          arguments:
+            combination_of_columns:
+              - product_cd
+              - brch_num
+            where: "active_flag = 'Y' AND source_system_cd IN (1, 20)"
     columns:
       - name: item_sk
         data_type: BIGINT
@@ -2413,9 +2417,10 @@ models:
   - name: dim_employee
     tests:
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - employee_cd
-          where: "active_flag = 'Y' AND source_system_cd IN (1, 20)"
+          arguments:
+            combination_of_columns:
+              - employee_cd
+            where: "active_flag = 'Y' AND source_system_cd IN (1, 20)"
     columns:
       - name: employee_sk
         data_type: BIGINT
