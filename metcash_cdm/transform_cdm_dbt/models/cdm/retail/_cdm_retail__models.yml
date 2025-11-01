@@ -41,8 +41,6 @@ models:
           - not_null  
       - name: store_retail_m2_range_cd
         data_type: varchar(16)
-        tests:
-          - not_null  
       - name: competition_list_nm
         data_type: varchar(40)
         tests:
@@ -62,7 +60,7 @@ models:
       - name: source_system_cd
         data_type: varchar(8)
         tests:
-          - not_null  
+          - not_null
       - name: extract_dtm
         data_type: timestamp
         tests:

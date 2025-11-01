@@ -153,7 +153,7 @@ final AS (
         ON dl.branch_num = asn.met_warehouseidentifier
     LEFT JOIN dim_vendor dv
         ON dv.supplier_cd = asn.met_vendornumber
-        AND dv.bus_pillar_cd = dl.bus_pillar_cd
+        AND dv.assigned_wh = asn.met_warehouseidentifier
         AND dv.dataarea_id = pt.dataareaid 
     LEFT JOIN dim_item di
         ON di.product_cd = asnl.met_itemnumber

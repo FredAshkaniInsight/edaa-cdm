@@ -119,8 +119,7 @@ final AS (
     LEFT JOIN dim_vendor dv
         ON dv.dataarea_id = vij.dataareaid
         AND dv.supplier_cd = vij.orderaccount
-        AND dv.bus_pillar_cd = dl.bus_pillar_cd
-        AND dv.pillar_state_cd = dl.pillar_state_cd
+        AND dv.assigned_wh = pt.inventlocationid
     LEFT JOIN dim_item di
         ON di.product_cd = vit.itemid
         AND di.brch_num = id.inventlocationid
