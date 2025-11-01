@@ -1,10 +1,14 @@
 {{
     config(
-      materialized = 'incremental',
-      incremental_strategy = 'merge',
-      unique_key = ['date_sk']
+        materialized = 'table'
     )
 }}
+WITH dim_time_periods AS
+(
+  SELECT *
+  FROM {{ source('lh_cdm_stg', 'HANA_DIM_TIME_PERIODS') }}
+)
+
 SELECT 
     DATE_SK                 AS date_sk,
     GREG_DATE               AS greg_date,
@@ -30,4 +34,4 @@ SELECT
     CREATED_DT              AS created_dt,
     CREATED_BY              AS created_by,
     CURRENT_FISC_WK_END_DT  AS current_fisc_wk_end_dt
-  FROM {{ source('lh_cdm_stg', 'HANA_DIM_TIME_PERIODS') }}
+  FROM dim_time_periods
