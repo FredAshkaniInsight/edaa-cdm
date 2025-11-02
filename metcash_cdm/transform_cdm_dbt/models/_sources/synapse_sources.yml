@@ -14,7 +14,6 @@ sources:
       - name: HANA_DIM_PMG_CD
       - name: HANA_FCT_INVENTORY_OPN
       - name: HANA_DIM_EMPLOYEE
-      - name: HANA_DIM_PRODUCT_DENORM
       - name: HANA_FCT_PURCHASE_ORDER_LINE_CURRENT
       - name: HANA_FCT_SALES_BEER_DIRECT
       - name: HANA_FCT_SALES_INVOICE_LINE_ITEM
@@ -28,9 +27,6 @@ sources:
       - name: SRC_PE_FFJITMBP_ITM_WHS_BAL
       - name: DIM_PRODUCT_CATEGORY
       - name: HANA_DIM_PRODUCT_DISTRIBUTION
-      - name: HANA_DIM_PRODUCT_ALM_DENORM
-      - name: HANA_DIM_PRODUCT_CAT_DENORM
-      - name: DIM_PRODUCT_DENORM_CDS_AUDIT
       - name: BY_DCInboundCapacities
       - name: BY_ForecastCustomerGroup
       - name: BY_LocationChamberStorageCapacities
