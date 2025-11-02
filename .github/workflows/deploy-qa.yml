@@ -1,8 +1,5 @@
 name: Deploy to QA
 on:
-  push:
-    branches:
-      - fix/master-fixes
   workflow_dispatch:
 jobs:
   call-deploy:
