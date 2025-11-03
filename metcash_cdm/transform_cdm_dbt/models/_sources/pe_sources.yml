@@ -5,3 +5,6 @@ sources:
     tables:
       - name: PE_FEE_REF
       - name: PE_PROM_REF
+      - name: PE_ITEM_REF
+      - name: PE_COST_CHANGE
+      - name: PE_FEE_DIAMOND

@@ -1570,5 +1570,17 @@
         "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
       }
     }
+  },
+  {
+    "name": "inventitemprice",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/inventitemprice",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
   }
 ]
