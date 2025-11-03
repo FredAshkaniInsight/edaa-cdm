@@ -176,5 +176,6 @@ WHERE
     AND cdl_l.active_flag = 'Y'
     AND cdl_c.active_flag = 'Y'
     AND cdl_v.active_flag = 'Y'
+-- throwaway comment to stop compilation of notebook failing due to query ending on apostrophe
 
 
