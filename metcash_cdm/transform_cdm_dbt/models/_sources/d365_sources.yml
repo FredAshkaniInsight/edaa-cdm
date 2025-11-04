@@ -134,4 +134,5 @@ sources:
       - name: metdutycountryoforigin
       - name: mettariffitemcode
       - name: GlobalOptionsetMetadata
+      - name: metdutyrollvariance
       - name: inventitemprice

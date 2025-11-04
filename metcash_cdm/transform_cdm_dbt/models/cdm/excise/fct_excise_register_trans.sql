@@ -123,6 +123,11 @@ unitofmeasureconversion AS (
     FROM {{ source('lh_sc_d365', 'unitofmeasureconversion') }}
     WHERE NOT IFNULL(isdelete, False)
 ),
+metdutyrollvariance AS (
+    SELECT * 
+    FROM {{ source('lh_sc_d365', 'metdutyrollvariance') }}
+    WHERE NOT IFNULL(isdelete, False)
+),
 dim_vendor AS (
     SELECT *
     FROM {{ ref('dim_vendor') }}
@@ -204,6 +209,9 @@ final AS (
         st.CustAccount                  AS customer_number,
         it.CreatedDateTime              AS creation_date,
         it.CreatedBy                    AS user_id,
+        mdr.dutyvalue                   AS duty_value,
+        mdr.averagevfd                  AS average_vfd,
+        (mdr.variance * meit.AvailableQty)  AS variance,
         -- Platform fields
         GREATEST(
         COALESCE(meit.sinkmodifiedon, TIMESTAMP('1900-01-01')),
@@ -313,6 +321,10 @@ final AS (
     LEFT JOIN PurchTable AS pt
         ON pt.PurchId = pl.PurchId
         AND pt.dataareaid = pt.dataareaid
+    LEFT JOIN metdutyrollvariance AS mdr 
+        ON mdr.lodgement = meit.lodgement
+        AND mdr.itemid = meit.itemid
+        AND mdr.ordernumber = meit.referencenumber
     LEFT JOIN lh_cdm_cmn.dim_location dl
         ON dl.branch_num = pt.inventlocationid
         AND dl.dataarea_id = pt.dataareaid
