@@ -208,6 +208,7 @@ INNER JOIN {{ source('lh_sc_d365', 'custinvoicejour') }} cij
     AND st.dataareaid = cij.dataareaid
 INNER JOIN {{ source('lh_sc_d365', 'custinvoicetrans') }} cit 
      on cit.inventtransid = sl.inventtransid 
+    AND cij.invoiceid = cit.invoiceid
     AND st.dataareaid = cit.dataareaid
 
 INNER JOIN {{ source('lh_sc_d365', 'metsaleslinepricecomponent') }} mslpc 
@@ -257,9 +258,10 @@ LEFT JOIN dim_location cdl_l
      on cdl_l.BRANCH_NUM = st.inventlocationid
     AND cdl_l.dataarea_id = st.dataareaid
 LEFT JOIN dim_date cdl_d 
-    on cdl_d.GREG_DATE = cij.invoicedate
+     on cdl_d.GREG_DATE = cij.invoicedate
 LEFT JOIN dim_vendor cdl_v 
-    on cdl_v.SUPPLIER_CD = sl.sourcingvendaccount
+     on cdl_v.SUPPLIER_CD = sl.sourcingvendaccount
+    AND cdl_v.assigned_wh = st.inventlocationid
 
 -- Product
 LEFT JOIN {{ source('lh_sc_perep', 'PE_PROM_REF') }} prom_item ON st.inventlocationid = prom_item.LocationID
