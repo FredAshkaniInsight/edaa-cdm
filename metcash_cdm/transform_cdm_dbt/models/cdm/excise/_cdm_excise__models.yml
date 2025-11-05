@@ -103,6 +103,18 @@ models:
         data_type: decimal(38,6)
       - name: variance
         data_type: decimal(38,6)
+      - name: unit
+        data_type: varchar(8000)
+      - name: tiuv
+        data_type: decimal(38,6)
+      - name: origin_type
+        data_type: bigint
+      - name: alcohol_content
+        data_type: decimal(38,6)
+      - name: liters_of_alcohol
+        data_type: decimal(38,6)
+      - name: customs_value
+        data_type: decimal(38,6)
       - name: sink_modified_on
         data_type: TIMESTAMP
       - name: created_dt

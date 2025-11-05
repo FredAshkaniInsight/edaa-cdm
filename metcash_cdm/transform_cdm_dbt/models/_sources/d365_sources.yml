@@ -136,3 +136,4 @@ sources:
       - name: GlobalOptionsetMetadata
       - name: metdutyrollvariance
       - name: inventitemprice
+      - name: metdutyrollvaluesline

@@ -128,6 +128,11 @@ metdutyrollvariance AS (
     FROM {{ source('lh_sc_d365', 'metdutyrollvariance') }}
     WHERE NOT IFNULL(isdelete, False)
 ),
+metdutyrollvaluesline AS (
+    SELECT * 
+    FROM {{ source('lh_sc_d365', 'metdutyrollvaluesline') }}
+    WHERE NOT IFNULL(isdelete, False)
+),
 dim_vendor AS (
     SELECT *
     FROM {{ ref('dim_vendor') }}
@@ -186,8 +191,8 @@ final AS (
         mticb.StatCode                  AS statistical_code,
         mticb.TariffItem                AS tarrif_item_code,
         CASE
-            WHEN mticb.CustomsExcise = 0 THEN 'C'
-            WHEN mticb.CustomsExcise = 1 THEN 'E'
+            WHEN mticb.CustomsExcise = 1 THEN 'C'
+            WHEN mticb.CustomsExcise = 2 THEN 'E'
             ELSE '-'
         END                             AS custom_excise,
         mticb.NAT3040                   AS nat_3040,
@@ -211,7 +216,17 @@ final AS (
         it.CreatedBy                    AS user_id,
         mdr.dutyvalue                   AS duty_value,
         mdr.averagevfd                  AS average_vfd,
-        (mdr.variance * meit.AvailableQty)  AS variance,
+        (mdr.variance * meit.availableqty)  AS variance,
+        mdvl.unit                       AS unit,
+        mere.tiuv                       AS tiuv,
+        mere.origintype                 AS origin_type,
+        mit.alcoholcontent              AS alcohol_content,
+        mere.receiptquantity            AS liters_of_alcohol,
+        CASE 
+            WHEN mticb.customsexcise = 1 THEN mdvl.totaldutypercase -- 1 being 'C'
+            ELSE NULL
+        END                             AS customs_value,
+
         -- Platform fields
         GREATEST(
         COALESCE(meit.sinkmodifiedon, TIMESTAMP('1900-01-01')),
@@ -221,6 +236,8 @@ final AS (
         COALESCE(mdcoo.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(mticb.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(mtic.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+        COALESCE(mdr.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+        COALESCE(mdvl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(erpt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(miios.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(invd.sinkmodifiedon, TIMESTAMP('1900-01-01')),
@@ -312,7 +329,7 @@ final AS (
     LEFT JOIN SalesLine AS sl
         ON sl.InventTransId = ito.InventTransId
         AND sl.dataareaid = ito.dataareaid
-    LEFT JOIN SalesTable AS st 
+     LEFT JOIN SalesTable AS st 
         ON st.SalesId = sl.SalesId
         AND st.dataareaid = sl.dataareaid
     LEFT JOIN PurchLine AS pl
@@ -325,6 +342,10 @@ final AS (
         ON mdr.lodgement = meit.lodgement
         AND mdr.itemid = meit.itemid
         AND mdr.ordernumber = meit.referencenumber
+    LEFT JOIN metdutyrollvaluesline AS mdvl
+        ON mdvl.itemid = meit.itemid
+        AND mdvl.site = meit.siteid
+        AND mdvl.validto >= current_date() AND mdvl.validfrom <= current_date()
     LEFT JOIN lh_cdm_cmn.dim_location dl
         ON dl.branch_num = pt.inventlocationid
         AND dl.dataarea_id = pt.dataareaid
