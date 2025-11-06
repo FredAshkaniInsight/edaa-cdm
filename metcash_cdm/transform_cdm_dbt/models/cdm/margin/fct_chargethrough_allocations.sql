@@ -181,6 +181,7 @@ hana_allocations_base AS (
         DPM.FRESH_FLAG                                                  AS FRESH_FLAG,
         DPM.TOBACCO_FLAG                                                AS TOBACCO_FLAG,
         DB.BRANCH_NUM                                                   AS BRANCH_NUM,
+        DC.STORE_SK                                                     AS STORE_SK,
         FDIL.created_dt                                                 AS CREATED_DT,
         FDIL.updated_dt                                                 AS UPDATED_DT,
         FDIL.created_by                                                 AS CREATED_BY,
@@ -192,6 +193,8 @@ hana_allocations_base AS (
         ON FDIL.SUPPLIER_SK = DS.SUPPLIER_SK
     INNER JOIN {{ source('lh_cdm_stg', 'HANA_DIM_BRANCH') }} DB
         ON FDIL.CUSTOMER_BRANCH_SK = DB.BRANCH_SK
+    INNER JOIN {{ source('lh_cdm_stg', 'HANA_DIM_CUSTOMER') }} DC
+        ON FDIL.ORDER_BY_CUSTOMER_SK = DC.CUSTOMER_SK  
     LEFT OUTER JOIN category_split MRCS
         ON DS.SA_CD = MRCS.sa_cd
     LEFT OUTER JOIN product_managers DPM
@@ -207,6 +210,7 @@ hana_allocations AS (
         ORDER_BY_CUSTOMER_SK                                                AS customer_sk,
         SUPPLIER_SK                                                         AS supplier_sk,
         PRODUCT_SK                                                          AS product_sk,
+        STORE_SK                                                            AS store_sk,
         INTERNAL_SALES_IND                                                  AS internal_sales_ind,
         TO_TIMESTAMP(
             CONCAT(
@@ -311,6 +315,7 @@ hana_allocations AS (
         ORDER_BY_CUSTOMER_SK,
         SUPPLIER_SK,
         PRODUCT_SK,
+        STORE_SK,
         INTERNAL_SALES_IND,
         PRO_MGR_GRP_CD,
         PRO_MGR_NM,
@@ -447,6 +452,7 @@ d365_allocations AS (
         cdl_l.location_sk                                               AS location_sk,
         cdl_c.customer_sk                                               AS customer_sk,
         cdl_v.vendor_sk                                                 AS vendor_sk,
+        cdl_c.store_sk                                                  AS store_sk,
         ect.transactiondate                                             AS transaction_date,
         ect.inventlocationid                                            AS warehouse,
         ect.customeraccount                                             AS customer_account,
@@ -553,7 +559,8 @@ d365_allocations AS (
         cdl_d.date_sk,
         cdl_l.location_sk,
         cdl_c.customer_sk,
-        cdl_v.vendor_sk,  
+        cdl_v.vendor_sk,
+        cdl_c.store_sk,  
         ect.customeraccount,
         ect.inventlocationid,
         ect.vendoraccount,
@@ -579,7 +586,8 @@ SELECT
     COALESCE(date_sk, -1)           AS date_sk,  
     COALESCE(branch_sk, -1)         AS location_sk,   
     COALESCE(customer_sk, -1)       AS customer_sk,      
-    COALESCE(supplier_sk, -1)       AS vendor_sk,    
+    COALESCE(supplier_sk, -1)       AS vendor_sk,
+    COALESCE(store_sk, -1)          AS store_sk,   
     transaction_date,
     warehouse, -- inventlocationid/branch_num from dim_location
     NULL AS customer_account, -- not mapped in HANA
@@ -621,7 +629,8 @@ SELECT
     COALESCE(date_sk, -1)           AS date_sk,  
     COALESCE(location_sk, -1)         AS location_sk,   
     COALESCE(customer_sk, -1)       AS customer_sk,      
-    COALESCE(vendor_sk, -1)       AS vendor_sk,   
+    COALESCE(vendor_sk, -1)       AS vendor_sk,
+    COALESCE(store_sk, -1)          AS store_sk,   
     transaction_date,          
     warehouse,   
     customer_account,    
