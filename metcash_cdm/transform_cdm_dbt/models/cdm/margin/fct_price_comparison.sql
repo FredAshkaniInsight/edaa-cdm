@@ -70,7 +70,7 @@ SELECT
      OR COALESCE(inventitemprice_purchase.isdelete, false)
      OR COALESCE(inventdim_inventory.isdelete, false)
      OR COALESCE(inventdim_purchase.isdelete, false))                                 AS is_deleted
-FROM dim_item i
+FROM dim_item_cte i
 JOIN pe_item_ref_cte ir
   ON i.product_cd = TRIM(ir.Item_Id)
  AND i.brch_num   = TRIM(ir.Location_Id)

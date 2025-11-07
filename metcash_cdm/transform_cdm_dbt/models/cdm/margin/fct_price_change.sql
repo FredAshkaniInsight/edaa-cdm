@@ -44,7 +44,7 @@ SELECT
     i.item_sk                                        AS item_sk,
     i.brch_num                                       AS location_id,
     i.product_cd                                     AS item_id,
-    CAST(pe.Price_change_date AS DATE)               AS price_change_date,               -- PRC-003
+    TO_DATE(TRIM(CAST(pe.Price_change_date AS STRING)), 'yyyyMMdd')   AS price_change_date,               -- PRC-003
     CAST(pe.Actual_cost AS DECIMAL(18,4))            AS actual_cost,                     -- PRC-004
     CAST(pe.Market_cost AS DECIMAL(18,4))            AS market_cost,                     -- PRC-005
     CAST(pe.Last_p_o_cost AS DECIMAL(18,4))          AS last_po_cost,                    -- PRC-006
@@ -52,7 +52,7 @@ SELECT
     pe.Act_Mkt_Sprd_Calc_Code                        AS actual_market_spread_calc_code,  -- PRC-008
     pe.VTTG_Code                                     AS vttg_code,                       -- PRC-009
     pe.Price_change_description                      AS price_change_description,        -- PRC-010
-    CAST(pe.Creation_Date AS DATE)                   AS pe_create_date,                  -- PRC-011
+    TO_DATE(TRIM(CAST(pe.Creation_Date AS STRING)), 'yyyyMMdd')       AS pe_create_date,                  -- PRC-011
     NULL                                             AS sink_modified_on,                -- NULL as the driving table is a PE Extract
     CURRENT_TIMESTAMP()                              AS created_dt,       
     CURRENT_TIMESTAMP()                              AS updated_dt,
