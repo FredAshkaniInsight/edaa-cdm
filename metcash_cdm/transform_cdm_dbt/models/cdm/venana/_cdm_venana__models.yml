@@ -965,27 +965,6 @@ models:
       - name: CREATED_BY
         data_type: string
 
-  - name: ref_man_category_split
-    columns:
-      - name: VENDOR_NO
-        data_type: bigint
-      - name: CATEGORY_MANAGER_CD
-        data_type: string
-      - name: CATEGORY_MANAGER_TYPE
-        data_type: string
-      - name: CATEGORY_SPLIT_PERCENTAGE
-        data_type: decimal(18, 2)
-      - name: VENDOR_TYPE
-        data_type: string
-      - name: CREATED_DT
-        data_type: TIMESTAMP
-      - name: CREATED_BY
-        data_type: string
-      - name: UPDATED_DT
-        data_type: TIMESTAMP
-      - name: UPDATED_BY
-        data_type: string
-
   - name: ref_retail_path_marketing_activity
     columns:
       - name: SUPPLIER_CODE_PAY_TO

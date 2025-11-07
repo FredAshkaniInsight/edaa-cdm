@@ -1,6 +1,7 @@
 {{
     config(
-        materialized='table'
+        materialized='table',
+        alias = 'ref_category_split'
     )
 }}
 
