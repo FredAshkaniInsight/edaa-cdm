@@ -136,3 +136,10 @@ sources:
       - name: GlobalOptionsetMetadata
       - name: metdutyrollvariance
       - name: inventitemprice
+      - name: tamrebateline
+      - name: tamrebatedate
+      - name: tamrebatedeal
+      - name: tamrebatetable
+      - name: metvendorrebatetype
+      - name: tamrebateposting
+      - name: metdutyrollvaluesline

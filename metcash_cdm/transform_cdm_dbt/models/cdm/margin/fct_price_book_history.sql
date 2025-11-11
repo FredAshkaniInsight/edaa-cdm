@@ -108,23 +108,23 @@ SELECT
             'mslpc.inventlocationid',
             'mslpc.pricecoderef',
             'mslpc.feecode'
-        ]) }}                                 AS pk_hash_sk,
-    d.date_sk                                 AS date_sk,
-    l.location_sk                             AS location_sk,
-    i.item_sk                                 AS item_sk,
-    mslpc.inventlocationid                    AS location_id,
-    mslpc.feecode                             AS d_fee_attach_code_r_code,
-    mslpc.pricecoderef                        AS d_fee_rate_code_d_code,
-    mslpc.itemid                              AS item_id,
-    pfd.Diamond_Book_Number                   AS diamond_book_number,           -- PRC-016, DiamondBookNumber
-    pfd.Base_Book_Number                      AS base_book_number,              -- PRC-017, BaseBookNumber
-    pfd.Diamond_SRP                           AS diamond_srp,                   -- PRC-018, DiamondSRP
-    pfd.Base_SRP                              AS base_srp,                      -- PRC-019, BaseSRP
-    pfd.Item_Pack                             AS item_pack,                     -- PRC-020, ItemPack
-    pfd.D_Fee_Attach_Description              AS d_fee_attach_description,      -- PRC-021, D-FeeAttachDescription
-    pfd.Distribution_Fee_Start_Date           AS distribution_fee_start_date,   -- PRC-022, DistributionFeeStartDate
-    pfd.Distribution_Fee_End_Date             AS distribution_fee_end_date,     -- PRC-023, DistributionFeeEndDate
-    pfd.Date_of_ACD                           AS pe_create_date,                -- PRC-024, CreateDate
+        ]) }}                                      AS pk_hash_sk,
+    d.date_sk                                      AS date_sk,
+    l.location_sk                                  AS location_sk,
+    i.item_sk                                      AS item_sk,
+    mslpc.inventlocationid                         AS location_id,
+    mslpc.feecode                                  AS d_fee_attach_code_r_code,
+    mslpc.pricecoderef                             AS d_fee_rate_code_d_code,
+    mslpc.itemid                                   AS item_id,
+    pfd.Diamond_Book_Number                        AS diamond_book_number,           -- PRC-016, DiamondBookNumber
+    pfd.Base_Book_Number                           AS base_book_number,              -- PRC-017, BaseBookNumber
+    CAST(pfd.Diamond_SRP  AS DECIMAL(10,2))        AS diamond_srp,                   -- PRC-018, DiamondSRP
+    CAST(pfd.Base_SRP AS DECIMAL(10,2))            AS base_srp,                      -- PRC-019, BaseSRP
+    CAST(pfd.Item_Pack AS INT)                     AS item_pack,                     -- PRC-020, ItemPack
+    pfd.D_Fee_Attach_Description                   AS d_fee_attach_description,      -- PRC-021, D-FeeAttachDescription
+    CAST(pfd.Distribution_Fee_Start_Date AS DATE)  AS distribution_fee_start_date,   -- PRC-022, DistributionFeeStartDate
+    CAST(pfd.Distribution_Fee_End_Date AS DATE)    AS distribution_fee_end_date,     -- PRC-023, DistributionFeeEndDate
+    CAST(pfd.Date_of_ACD AS DATE)                  AS pe_create_date,                -- PRC-024, CreateDate
     GREATEST(
          COALESCE(mslpc_sinkmodifiedon, TIMESTAMP('1900-01-01')),
          COALESCE(st_sinkmodifiedon, TIMESTAMP('1900-01-01')),

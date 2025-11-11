@@ -208,6 +208,7 @@ INNER JOIN {{ source('lh_sc_d365', 'custinvoicejour') }} cij
     AND st.dataareaid = cij.dataareaid
 INNER JOIN {{ source('lh_sc_d365', 'custinvoicetrans') }} cit 
      on cit.inventtransid = sl.inventtransid 
+    AND cij.invoiceid = cit.invoiceid
     AND st.dataareaid = cit.dataareaid
 
 INNER JOIN {{ source('lh_sc_d365', 'metsaleslinepricecomponent') }} mslpc 
@@ -257,9 +258,10 @@ LEFT JOIN dim_location cdl_l
      on cdl_l.BRANCH_NUM = st.inventlocationid
     AND cdl_l.dataarea_id = st.dataareaid
 LEFT JOIN dim_date cdl_d 
-    on cdl_d.GREG_DATE = cij.invoicedate
+     on cdl_d.GREG_DATE = cij.invoicedate
 LEFT JOIN dim_vendor cdl_v 
-    on cdl_v.SUPPLIER_CD = sl.sourcingvendaccount
+     on cdl_v.SUPPLIER_CD = sl.sourcingvendaccount
+    AND cdl_v.assigned_wh = st.inventlocationid
 
 -- Product
 LEFT JOIN {{ source('lh_sc_perep', 'PE_PROM_REF') }} prom_item ON st.inventlocationid = prom_item.LocationID
@@ -325,18 +327,18 @@ select
     ic.ALLOCATION_DEAL_FLAG AS allocation_deal_flag,
     ic.PSRP3 AS psrp3,
     ic.STYLE_CODE AS style_code,
-    ic.WHS_BUY_START_DATE AS whs_buy_start_date,
-    ic.WHS_BUY_END_DATE AS whs_buy_end_date,
+    TO_TIMESTAMP(ic.WHS_BUY_START_DATE, 'yyyyMMdd') AS whs_buy_start_date,
+    TO_TIMESTAMP(ic.WHS_BUY_END_DATE, 'yyyyMMdd') AS whs_buy_end_date,
     ic.PAD_CLAIM_REVIEW_FLAG AS pad_claim_review_flag,
     ic.ITEM_SUBRANGE_CODE AS item_subrange_code,
     ic.QDA_FLAG AS qda_flag,
     ic.BONUS_STOCK_FLAG AS bonus_stock_flag,
     ic.CONSUMER_BUY_START_WEEK AS consumer_buy_start_week,
     ic.CONSUMER_BUY_END_WEEK AS consumer_buy_end_week,
-    ic.CUSTOMER_BUY_START_DATE AS customer_buy_start_date,
-    ic.CUSTOMER_BUY_END_DATE AS customer_buy_end_date,
-    ic.CONSUMER_BUY_START_DATE AS consumer_buy_start_date,
-    ic.CONSUMER_BUY_END_DATE AS consumer_buy_end_date,
+    TO_TIMESTAMP(ic.CUSTOMER_BUY_START_DATE, 'yyyyMMdd') AS customer_buy_start_date,
+    TO_TIMESTAMP(ic.CUSTOMER_BUY_END_DATE, 'yyyyMMdd') AS customer_buy_end_date,
+    TO_TIMESTAMP(ic.CONSUMER_BUY_START_DATE, 'yyyyMMdd') AS consumer_buy_start_date,
+    TO_TIMESTAMP(ic.CONSUMER_BUY_END_DATE, 'yyyyMMdd') AS consumer_buy_end_date,
     ic.PROMO_PLAN_HEADER_MESSAGE AS promo_plan_header_message,
     ic.CUSTOMER_ALLOWANCE_PER_CASE AS customer_allowance_per_case,
     ic.CUSTOMER_DOLLAROR_PERCENT AS customer_dollaror_percent,

@@ -106,3 +106,4 @@ sources:
       - name: PE_REPORT_G34R3
       - name: PE_REPORT_V71
       - name: HANA_DIM_TIME_PERIODS
+      - name: HANA_FCT_ALLOWANCE_TYPE
