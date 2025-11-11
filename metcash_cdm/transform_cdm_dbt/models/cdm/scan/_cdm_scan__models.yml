@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: frugl_market_pricing
+    columns:
+      - name: product_sk
+        data_type: BIGINT
+      - name: date_sk
+        data_type: BIGINT
+      - name: id
+        data_type: STRING
+      - name: department
+        data_type: STRING
+      - name: postcode
+        data_type: STRING
+      - name: competitor
+        data_type: STRING
+      - name: capture_date
+        data_type: TIMESTAMP
+      - name: comp_item_code
+        data_type: STRING
+      - name: gtin
+        data_type: STRING
+      - name: product_name
+        data_type: STRING
+      - name: is_new
+        data_type: STRING
+      - name: is_available
+        data_type: STRING
+      - name: is_on_edlp
+        data_type: STRING
+      - name: is_on_promo
+        data_type: STRING
+      - name: is_loyalty_offer
+        data_type: STRING
+      - name: is_on_multibuy
+        data_type: STRING
+      - name: loyalty_multiplier
+        data_type: STRING
+      - name: multibuy_multiplier
+        data_type: STRING
+      - name: price
+        data_type: STRING
+      - name: edlp_price
+        data_type: STRING
+      - name: loyalty_price
+        data_type: STRING
+      - name: multibuy_price
+        data_type: STRING
+      - name: was_price
+        data_type: STRING
+      - name: savings_amount
+        data_type: STRING
+      - name: hist_was_price
+        data_type: STRING
+      - name: unit
+        data_type: STRING
+      - name: package_size
+        data_type: STRING
+      - name: unit_weight
+        data_type: STRING
+      - name: brand
+        data_type: STRING
+      - name: category
+        data_type: STRING
+      - name: unit_price
+        data_type: STRING
+      - name: pack_format
+        data_type: STRING
+      - name: product_url
+        data_type: STRING
+      - name: catalogue_name
+        data_type: STRING
+      - name: total_pages
+        data_type: STRING
+      - name: page_number
+        data_type: STRING
+      - name: catalogue_state
+        data_type: STRING
+      - name: catalogue_start_date
+        data_type: TIMESTAMP
+      - name: catalogue_edition
+        data_type: STRING
+      - name: savings_percent
+        data_type: STRING
+      - name: createddt
+        data_type: TIMESTAMP
+      - name: updateddt
+        data_type: TIMESTAMP
