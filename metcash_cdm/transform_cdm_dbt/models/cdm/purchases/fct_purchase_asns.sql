@@ -69,6 +69,9 @@ final AS (
         asn.met_advancedshippingnotificationid AS asn_id,
         asnl.met_advancedshippingnotificationlineid AS asn_line_id,
         vl.met_asnvalidationlogid AS asn_validation_log_id,
+        asn.met_companyidname as dataarea_id, 								--DN 4/11/2025
+		pl.inventtransid AS invent_trans_id, 								--DN 4/11/2025
+		CONCAT(asn.met_companyidname, pl.inventtransid) AS trans_rec_id,  	--DN 4/11/2025
         asn.met_name AS asn_number,
         asn.met_ponumber AS purch_id,
         asnl.met_asnlinenumber AS asn_line,
@@ -145,6 +148,11 @@ final AS (
         ON asn.met_ponumber = pt.purchid
     JOIN met_advancedshippingnotificationline AS asnl
         ON asn.Id = asnl.met_asnheaderid
+	LEFT JOIN purchline as pl 						--DN 4/11/2025
+		ON asn.met_ponumber = pl.purchid			--DN 4/11/2025
+		AND asn.met_companyidname = pl.dataareaid	--DN 4/11/2025
+		AND pl.itemid = asnl.met_itemnumber			--DN 4/11/2025
+		AND pl.linenumber = asnl.met_polinenumber	--DN 4/11/2025
     LEFT JOIN met_asnvalidationlog AS vl
         ON asn.Id = vl.met_asnheaderid
     LEFT JOIN met_asnerrorcode AS ec

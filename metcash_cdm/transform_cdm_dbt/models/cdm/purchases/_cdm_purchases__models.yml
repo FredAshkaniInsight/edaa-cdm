@@ -37,6 +37,12 @@ models:
         data_type: STRING
       - name: asn_validation_log_id
         data_type: STRING
+      - name: dataarea_id
+        data_type: STRING
+      - name: invent_trans_id
+        data_type: STRING
+      - name: trans_rec_id
+        data_type: STRING
       - name: asn_number
         data_type: STRING
       - name: purch_id
