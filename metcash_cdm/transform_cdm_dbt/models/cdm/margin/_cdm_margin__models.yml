@@ -1912,6 +1912,107 @@ models:
     - name: is_deleted
       data_type: boolean
 
+  - name: fct_direct_invoice_ln
+    columns:
+    - name: pk_hash_sk
+      data_type: STRING
+      tests:
+          - not_null
+          - unique
+    - name: customer_branch_sk
+      data_type: BIGINT
+    - name: order_by_customer_sk
+      data_type: BIGINT
+    - name: supplier_sk
+      data_type: BIGINT
+    - name: product_sk
+      data_type: BIGINT
+    - name: direct_inv_num
+      data_type: STRING
+    - name: line_sequence_num
+      data_type: decimal(9,0)
+    - name: supplier_inv_num
+      data_type: STRING
+    - name: supplier_inv_date
+      data_type: TIMESTAMP
+    - name: banner_group_cd
+      data_type: STRING
+    - name: ratability_cd
+      data_type: STRING
+    - name: liquor_license_type_cd
+      data_type: STRING
+    - name: line_or_prod_desc
+      data_type: STRING
+    - name: gl_branch_id
+      data_type: decimal(10,0)
+    - name: dir_inv_mode_cd
+      data_type: STRING
+    - name: store_id
+      data_type: decimal(10,0)
+    - name: product_levy_type
+      data_type: STRING
+    - name: ext_litre_qty
+      data_type: FLOAT
+    - name: qty_supplied
+      data_type: decimal(9,0)
+    - name: extended_cust_amt
+      data_type: FLOAT
+    - name: ext_cust_gst_amt
+      data_type: FLOAT
+    - name: ext_cust_wet_amt
+      data_type: FLOAT
+    - name: supp_invoice_gst
+      data_type: FLOAT
+    - name: fee_cd
+      data_type: STRING
+    - name: ord_line_num
+      data_type: STRING
+    - name: ct_sales_amount
+      data_type: FLOAT
+    - name: ct_service_fees
+      data_type: FLOAT
+    - name: ct_cogs
+      data_type: FLOAT
+    - name: ct_discount
+      data_type: FLOAT
+    - name: gst_disc_amount
+      data_type: FLOAT
+    - name: dfee_cd
+      data_type: STRING
+    - name: dfee_desc
+      data_type: STRING
+    - name: dir_inv_ln_date_sk
+      data_type: BIGINT
+    - name: supplier_inv_int
+      data_type: STRING
+    - name: product_cat_cd
+      data_type: STRING
+    - name: inv_ln_creation_date
+      data_type: decimal(8,0)
+    - name: inv_ln_creation_time
+      data_type: decimal(6,0)
+    - name: inv_ln_spare_alpha
+      data_type: STRING
+    - name: ct_settlmt_disc_amount
+      data_type: FLOAT
+    - name: gst_settlmt_disc_amount
+      data_type: FLOAT
+    - name: extract_day_num
+      data_type: decimal(10,0)
+    - name: created_batch_no
+      data_type: decimal(10,0)
+    - name: updated_batch_no
+      data_type: decimal(10,0)
+    - name: created_dt
+      data_type: TIMESTAMP
+    - name: updated_dt
+      data_type: TIMESTAMP
+    - name: created_by
+      data_type: STRING
+    - name: updated_by
+      data_type: STRING
+    - name: source_system_cd
+      data_type: INT
   - name: fct_allowance_type
     description: HANA only data 
     columns:
