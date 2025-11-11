@@ -32,6 +32,11 @@ purchtable AS (
     FROM {{ source('lh_sc_d365', 'purchtable') }}
 ),
 
+purchline AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'purchline') }}
+),
+
 dim_location AS (
     SELECT *
     FROM {{ ref('dim_location') }}
