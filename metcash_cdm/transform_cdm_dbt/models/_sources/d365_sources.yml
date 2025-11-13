@@ -142,6 +142,7 @@ sources:
       - name: metvendorrebatetype
       - name: tamrebateposting
       - name: metdutyrollvaluesline
+      - name: metmetcashlicence
       - name: tamrebatedatetrans
       - name: tamrebatetrans
       - name: custinvoicetrans

@@ -18,6 +18,20 @@ logisticslocation AS (
 ),
 logisticspostaladdress AS (
     SELECT * FROM {{ source('lh_sc_d365', 'logisticspostaladdress') }}
+),
+--Contains Duplicates and d365 consultant recommended this to remove them from the join
+metmetcashlicence AS (
+    SELECT 
+        *
+        ,ROW_NUMBER () OVER (PARTITION BY inventsiteid, stateid ORDER BY sysrowversion DESC) as rownum
+    FROM {{ source('lh_sc_d365', 'metmetcashlicence') }}
+    WHERE licenceexpirydate >= current_date()
+),
+logisticselectronicaddress  AS (
+    SELECT * FROM {{ source('lh_sc_d365', 'logisticselectronicaddress') }}
+),
+logisticsaddressstate  AS (
+    SELECT * FROM {{ source('lh_sc_d365', 'logisticsaddressstate') }}
 )
 
 SELECT
@@ -33,6 +47,11 @@ SELECT
     il.metndcwarehouse AS is_ndc_warehouse,
     il.metcsdwarehouse AS is_csd_warehouse,
     il.inventsiteid AS invent_site_id,
+    mcl.LicenceNumber AS liq_lic_num,
+    lea.Locator AS prim_fax_num,
+    leap.Locator AS prim_phone_num,
+    il.inventlocationid AS warehouse_cd,
+    las.metstateprefixstr AS warehouse_state_number,
     CAST(il.IsDelete AS BOOLEAN) AS is_deleted,
     CURRENT_TIMESTAMP() AS created_dt,
     CURRENT_TIMESTAMP() AS updated_dt,
@@ -51,6 +70,19 @@ LEFT JOIN logisticslocation ll
 LEFT JOIN logisticspostaladdress lpa
     ON ll.recid = lpa.location
     AND il.partition = lpa.partition
+LEFT JOIN metmetcashlicence mcl
+    ON mcl.InventSiteId = il.InventSiteId 
+    AND mcl.stateid = lpa.state
+    AND rownum = 1
+LEFT JOIN logisticselectronicaddress lea
+    ON lea.location = ll.recid
+    AND lea.Type = '5'
+LEFT JOIN logisticselectronicaddress leap
+    ON leap.location = ll.recid
+    AND leap.Type = '1'
+LEFT JOIN logisticsaddressstate las
+    ON lpa.STATE=las.STATEID
+    AND lpa.countryregionid = las.countryregionid 
 WHERE il.dataareaid IN (1000, 2000)
 AND il.IsDelete IS NULL
 AND ll.ispostaladdress = '1'
