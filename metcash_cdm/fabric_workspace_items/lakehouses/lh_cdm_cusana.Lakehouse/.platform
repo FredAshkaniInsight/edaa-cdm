@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "lh_cdm_cusana"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7bbfd901-3801-4bf0-96f6-2fe231b2d318"
+  }
+}

@@ -112,7 +112,6 @@ sources:
       - name: salestable
       - name: salesline
       - name: custinvoicejour
-      - name: custinvoicetrans
       - name: custpackingsliptrans
       - name: markuptrans
       - name: metsalesline
@@ -143,3 +142,14 @@ sources:
       - name: metvendorrebatetype
       - name: tamrebateposting
       - name: metdutyrollvaluesline
+      - name: tamrebatedatetrans
+      - name: tamrebatetrans
+      - name: custinvoicetrans
+      - name: tamrebatedatetransledgerjournaltrans
+      - name: ledgerjournaltrans
+      - name: mettierratetrans
+      - name: mettierrebatetrans
+      - name: custinvoicetable
+      - name: dimensionattributevaluecombination
+      - name: gupdiscountclaimtransaction
+      - name: gupdiscountvendorclaimfeecalculation

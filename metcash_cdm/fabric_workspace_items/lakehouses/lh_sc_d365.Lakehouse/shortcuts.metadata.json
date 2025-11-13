@@ -1762,5 +1762,77 @@
         "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
       }
     }
+  },
+  {
+    "name": "tamrebatetrans",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/tamrebatetrans",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "mettierrebatetrans",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/mettierrebatetrans",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "custinvoicetable",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/custinvoicetable",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "dimensionattributevaluecombination",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dimensionattributevaluecombination",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "gupdiscountclaimtransaction",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/gupdiscountclaimtransaction",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "gupdiscountvendorclaimfeecalculation",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/gupdiscountvendorclaimfeecalculation",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
   }
 ]

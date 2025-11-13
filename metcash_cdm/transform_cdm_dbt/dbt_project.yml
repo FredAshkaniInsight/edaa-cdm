@@ -53,5 +53,7 @@ models:
         +schema: lh_cdm_venana
       promotions:
         +schema: lh_cdm_promo
+      cusana:
+        +schema: lh_cdm_cusana
       scan:
         +schema: lh_cdm_scan
