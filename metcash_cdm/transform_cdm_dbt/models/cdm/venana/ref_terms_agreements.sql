@@ -48,6 +48,11 @@ inventdim AS (
     FROM {{ source('lh_sc_d365','inventdim') }}
     WHERE NOT IFNULL(isdelete,False)
 ),
+dim_vendor AS (
+    SELECT *, ROW_NUMBER() OVER (PARTITION BY supplier_cd ORDER BY vendor_sk DESC) AS rn
+    FROM {{ ref('dim_vendor') }}
+    WHERE active_flag = 'Y'
+),
 
 final AS (
     SELECT
@@ -55,7 +60,9 @@ final AS (
                     'rl.rebateid',
                     'rl.reflinenum',
                     'rl.rebateamount'
-                                ]) }}   AS pk_hash_sk,
+        ]) }}   AS pk_hash_sk,
+        -- TODO: CHANGE IN ITERATION 2
+        COALESCE(dv.vendor_sk, -1) AS vendor_sk,
         rl.rebateid AS deal,
         rl.reflinenum AS linenum,
         rl.rebateamount,
@@ -135,6 +142,12 @@ LEFT JOIN inventdim AS id
     --AND id.dataareaid = rt.dataareaid
     -- TODO: REMOVE WHEN THE DATAREADIDS ARE IN tamrebateline ARE FIXED
     AND id.dataareaid IN (1000)
+LEFT JOIN dim_vendor AS dv 
+    ON dv.supplier_cd = rt.metvendaccount
+    -- TODO: UNCOMMENT WHEN THE DATAREAIDS ARE FIXED
+    -- AND dv.dataarea_id = rd.rebatecompanyid
+    -- TODO: FIX FOR ITERATION 2
+    AND dv.rn = 1
 )
 
 SELECT *
