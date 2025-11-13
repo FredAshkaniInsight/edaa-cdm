@@ -1991,3 +1991,85 @@ models:
       - name: is_deleted
         data_type: BOOLEAN
         description: Indicates if the record has been deleted
+
+
+  - name: fct_vendor_claims
+    columns:
+    - name: pk_hash_sk
+      data_type: string
+      description: Primary key hash generated from unique business keys
+      tests:
+          - unique
+          - not_null
+    - name: vendor_sk
+      data_type: BIGINT
+    - name: item_sk
+      data_type: BIGINT
+    - name: location_sk
+      data_type: BIGINT
+    - name: claim_date_sk
+      data_type: BIGINT
+    - name: invoice_date_sk
+      data_type: BIGINT
+    - name: claim_created_by
+      data_type: string
+    - name: discount_id
+      data_type: string
+    - name: sales_invoice
+      data_type: string
+    - name: site_id
+      data_type: string
+    - name: invoice_account
+      data_type: string
+    - name: vendor_claim_component_type
+      data_type: string
+    - name: vendor_claim_invoice
+      data_type: string
+    - name: claim_date
+      data_type: timestamp
+    - name: claim_amount
+      data_type: decimal(38,6)
+    - name: total_claim_amount
+      data_type: decimal(38,6)
+    - name: vendor_claim_item_id
+      data_type: string
+    - name: qty_invoiced
+      data_type: decimal(38,6)
+    - name: invoice_description
+      data_type: string
+    - name: invoice_date
+      data_type: timestamp
+    - name: line_num
+      data_type: decimal(38,16)
+    - name: invent_location_id
+      data_type: string
+    - name: component
+      data_type: string
+    - name: main_account_id
+      data_type: string
+    - name: invoice_id
+      data_type: string
+    - name: allowance_value
+      data_type: decimal(38,6)
+    - name: invent_trans_id
+      data_type: string
+    - name: ledger_account
+      data_type: bigint
+    - name: admin_fee_amount
+      data_type: decimal(38,6)
+    - name: pad_code
+      data_type: string
+    - name: sink_modified_on
+      data_type: timestamp
+    - name: created_dt
+      data_type: timestamp
+    - name: updated_dt
+      data_type: timestamp
+    - name: created_by
+      data_type: string
+    - name: updated_by
+      data_type: string
+    - name: source_system_cd
+      data_type: int
+    - name: is_deleted
+      data_type: boolean

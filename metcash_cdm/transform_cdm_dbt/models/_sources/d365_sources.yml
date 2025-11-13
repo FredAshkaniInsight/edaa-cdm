@@ -152,5 +152,6 @@ sources:
       - name: mettierrebatetrans
       - name: custinvoicetable
       - name: dimensionattributevaluecombination
+      - name: gupdiscountclaim
       - name: gupdiscountclaimtransaction
       - name: gupdiscountvendorclaimfeecalculation
