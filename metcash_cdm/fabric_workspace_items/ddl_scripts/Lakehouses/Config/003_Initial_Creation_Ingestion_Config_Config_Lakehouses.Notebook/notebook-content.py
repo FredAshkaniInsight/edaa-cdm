@@ -240,7 +240,7 @@ from pyspark.sql.types import (
 
 # CELL ********************
 
-guid="beb8dbfcd426"
+guid="97688e2374fb"
 object_name = "001_parquet_ingestion_objects_create"
 
 def script_to_execute():
@@ -276,7 +276,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "001_parquet_ingestion_objects_create","beb8dbfcd426")
+du.run_once(script_to_execute, "001_parquet_ingestion_objects_create","97688e2374fb")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -296,7 +296,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="609bf9aae299"
+guid="560f9e41cd7f"
 object_name = "002_parquet_ingestion_run_log_create"
 
 def script_to_execute():
@@ -331,7 +331,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "002_parquet_ingestion_run_log_create","609bf9aae299")
+du.run_once(script_to_execute, "002_parquet_ingestion_run_log_create","560f9e41cd7f")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")

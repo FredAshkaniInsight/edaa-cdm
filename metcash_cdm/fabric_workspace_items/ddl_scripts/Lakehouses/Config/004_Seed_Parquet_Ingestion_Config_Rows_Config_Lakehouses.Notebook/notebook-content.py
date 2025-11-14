@@ -240,7 +240,7 @@ from pyspark.sql.types import (
 
 # CELL ********************
 
-guid="aaa1e83373c7"
+guid="590d4c9d731a"
 object_name = "001_EDL_insert"
 
 def script_to_execute():
@@ -1382,7 +1382,39 @@ def script_to_execute():
             "target_load_type": "merge",
             "execution_group": 1,
             "active_yn": "Y"
-        }
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_REF_MSO",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "HANA_REF_MSO",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_DIM_CHANNEL",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "HANA_DIM_CHANNEL",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
     ]
     
     # schema for table insertion
@@ -1414,7 +1446,7 @@ def script_to_execute():
     
     
 
-du.run_once(script_to_execute, "001_EDL_insert","aaa1e83373c7")
+du.run_once(script_to_execute, "001_EDL_insert","590d4c9d731a")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -1434,7 +1466,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="7a22d54c7c76"
+guid="7410ddf697fa"
 object_name = "002_EDL_MDATA_insert"
 
 def script_to_execute():
@@ -1456,7 +1488,72 @@ def script_to_execute():
             "target_load_type": "overwrite",
             "execution_group": 1,
             "active_yn": "Y"
-        }
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_MDATA_RS_Site",
+            "source_partition_column": "CreatedDate",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "RS_Site",
+            "target_partition_columns": "P_YEAR,P_MONTH",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            # TODO: need to get business keys for merge load type
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_MDATA_RS_Tender",
+            "source_partition_column": "CreatedDate",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "RS_Tender",
+            "target_partition_columns": "P_YEAR,P_MONTH",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "N"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_MDATA_RS_Product",
+            "source_partition_column": "CreatedDate",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "RS_Product",
+            "target_partition_columns": "P_YEAR,P_MONTH",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_MDATA_SF_LoyaltyProgramMember",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "SF_LoyaltyProgramMember",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
     ]
     
     # schema for table insertion
@@ -1488,7 +1585,7 @@ def script_to_execute():
     
     
 
-du.run_once(script_to_execute, "002_EDL_MDATA_insert","7a22d54c7c76")
+du.run_once(script_to_execute, "002_EDL_MDATA_insert","7410ddf697fa")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -1508,7 +1605,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="e397c6a8f02f"
+guid="535ee5ff8c76"
 object_name = "003_EDW_insert"
 
 def script_to_execute():
@@ -1594,7 +1691,7 @@ def script_to_execute():
     
     
 
-du.run_once(script_to_execute, "003_EDW_insert","e397c6a8f02f")
+du.run_once(script_to_execute, "003_EDW_insert","535ee5ff8c76")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -1614,7 +1711,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="0978a7dd4831"
+guid="0d44dcf1fe23"
 object_name = "004_EDW_MODEL_insert"
 
 def script_to_execute():
@@ -1746,6 +1843,22 @@ def script_to_execute():
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
             "target_load_type": "merge",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDW_MODEL_FRUGL_Market_Pricing",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "FRUGL_Market_Pricing",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
             "execution_group": 1,
             "active_yn": "Y"
         },
@@ -1892,7 +2005,7 @@ def script_to_execute():
     
     
 
-du.run_once(script_to_execute, "004_EDW_MODEL_insert","0978a7dd4831")
+du.run_once(script_to_execute, "004_EDW_MODEL_insert","0d44dcf1fe23")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -1912,7 +2025,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="6297ffa3ea49"
+guid="c597494097d9"
 object_name = "005_FOOD_DW_insert"
 
 def script_to_execute():
@@ -2030,7 +2143,7 @@ def script_to_execute():
     
     
 
-du.run_once(script_to_execute, "005_FOOD_DW_insert","6297ffa3ea49")
+du.run_once(script_to_execute, "005_FOOD_DW_insert","c597494097d9")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -2050,7 +2163,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="b57ee7429bdc"
+guid="ae513da15c35"
 object_name = "007_REF_insert"
 
 def script_to_execute():
@@ -2214,7 +2327,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "007_REF_insert","b57ee7429bdc")
+du.run_once(script_to_execute, "007_REF_insert","ae513da15c35")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")

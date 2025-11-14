@@ -1136,7 +1136,39 @@ data = [
         "target_load_type": "merge",
         "execution_group": 1,
         "active_yn": "Y"
-    }
+    },
+    {
+        "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+        "cfg_source_lakehouse_id": "edw_lakehouse_id",
+        "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+        "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+        "source_file_name": "EDL_HANA_REF_MSO",
+        "source_partition_column": "",
+        "business_key": "",
+        "target_schema_name": "",
+        "target_table_name": "HANA_REF_MSO",
+        "target_partition_columns": "",
+        "target_sort_columns": "",
+        "target_load_type": "overwrite",
+        "execution_group": 1,
+        "active_yn": "Y"
+    },
+    {
+        "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+        "cfg_source_lakehouse_id": "edw_lakehouse_id",
+        "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+        "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+        "source_file_name": "EDL_HANA_DIM_CHANNEL",
+        "source_partition_column": "",
+        "business_key": "",
+        "target_schema_name": "",
+        "target_table_name": "HANA_DIM_CHANNEL",
+        "target_partition_columns": "",
+        "target_sort_columns": "",
+        "target_load_type": "overwrite",
+        "execution_group": 1,
+        "active_yn": "Y"
+    },
 ]
 
 # schema for table insertion
