@@ -1836,24 +1836,48 @@
     }
   },
   {
-    "name": "gupdiscountclaimtransaction",
+    "name": "metmetcashlicence",
     "path": "/Tables",
     "target": {
       "type": "OneLake",
       "oneLake": {
-        "path": "Tables/gupdiscountclaimtransaction",
+        "path": "Tables/metmetcashlicence",
         "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
         "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
       }
     }
   },
   {
-    "name": "gupdiscountvendorclaimfeecalculation",
+    "name": "gupdiscountclaim",
     "path": "/Tables",
     "target": {
       "type": "OneLake",
       "oneLake": {
-        "path": "Tables/gupdiscountvendorclaimfeecalculation",
+        "path": "Tables/gupdiscountclaim",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "metpaypricingcondition",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/metpaypricingcondition",
+        "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
+      }
+    }
+  },
+  {
+    "name": "metpaypricingcondition",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/metpaypricingcondition",
         "itemId": "$(/**/var_lib/d365_fablink_lakehouse_id)",
         "workspaceId": "$(/**/var_lib/d365_fablink_workspace_id)"
       }

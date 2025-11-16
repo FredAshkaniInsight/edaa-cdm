@@ -155,3 +155,7 @@ sources:
       - name: gupdiscountclaim
       - name: gupdiscountclaimtransaction
       - name: gupdiscountvendorclaimfeecalculation
+      - name: tamrebatepostingcompany
+      - name: metmatchingvariancedetailsheader
+      - name: metmatchingvariancedetaillines
+      - name: metpaypricingcondition
