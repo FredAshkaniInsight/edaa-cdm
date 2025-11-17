@@ -4682,3 +4682,77 @@ models:
       data_type: STRING
     - name: current_fisc_wk_end_dt
       data_type: TIMESTAMP
+  - name: dim_pmg_cd
+    columns: 
+    - name: PRODUCT_MANAGER_GROUP_CD
+      data_type: string
+    - name: SEGMENT_GM
+      data_type: string
+    - name: GENERAL_MANAGER
+      data_type: string
+    - name: SEGMENT_HOM
+      data_type: string
+    - name: HOM
+      data_type: string
+    - name: FRESH_FLAG
+      data_type: string
+    - name: TOBACCO_FLAG
+      data_type: string
+  - name: ref_mso
+    columns: 
+    - name: MSO_CD
+      data_type: string
+    - name: MSO_NM
+      data_type: string
+    - name: MSO_EXCLUSION_IND
+      data_type: string
+    - name: CREATED_BATCH_NO
+      data_type: decimal(10,0)
+    - name: UPDATED_BATCH_NO
+      data_type: decimal(10,0)
+    - name: CREATED_DT
+      data_type: timestamp
+    - name: UPDATED_DT
+      data_type: timestamp
+    - name: CREATED_BY
+      data_type: string
+    - name: UPDATED_BY
+      data_type: string
+    - name: SOURCE_SYSTEM
+      data_type: decimal(10,0)
+  - name: dim_channel
+    columns: 
+    - name: CHANNEL_CD
+      data_type: string
+    - name: CHANNEL_TYPE_CD
+      data_type: string
+    - name: CHAIN_CD
+      data_type: string
+    - name: SUPPLIER_CD
+      data_type: string
+    - name: MAP_INFO_STYLE
+      data_type: string
+    - name: CHANNEL_REF_NUM
+      data_type: decimal(1,0)
+    - name: CHANNEL_REF_STORE_COUNT
+      data_type: decimal(10,0)
+    - name: CHANNEL_REPORT_GRP_CD
+      data_type: string
+    - name: METCASH_IND
+      data_type: string
+    - name: CREATED_BATCH_NO
+      data_type: decimal(10,0)
+    - name: UPDATED_BATCH_NO
+      data_type: decimal(10,0)
+    - name: CREATED_DT
+      data_type: timestamp
+    - name: UPDATED_DT
+      data_type: timestamp
+    - name: CREATED_BY
+      data_type: string
+    - name: UPDATED_BY
+      data_type: string
+    - name: SOURCE_SYSTEM
+      data_type: decimal(10,0)
+    - name: IRI_IND
+      data_type: string

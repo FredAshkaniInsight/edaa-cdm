@@ -553,3 +553,99 @@ models:
         data_type: TIMESTAMP
       - name: source_system_valid_to_datetime
         data_type: TIMESTAMP
+  - name: ref_loyalty_program_member
+    columns:
+    - name: Id
+      data_type: string
+    - name: OwnerId
+      data_type: string
+    - name: IsDeleted
+      data_type: boolean
+    - name: MembershipNumber
+      data_type: string
+    - name: CreatedDate
+      data_type: timestamp
+    - name: CreatedById
+      data_type: string
+    - name: LastModifiedDate
+      data_type: timestamp
+    - name: LastModifiedById
+      data_type: string
+    - name: SystemModstamp
+      data_type: timestamp
+    - name: LastViewedDate
+      data_type: timestamp
+    - name: LastReferencedDate
+      data_type: timestamp
+    - name: ContactId
+      data_type: string
+    - name: ProgramId
+      data_type: string
+    - name: MemberType
+      data_type: string
+    - name: EnrollmentChannel
+      data_type: string
+    - name: StatementMethod
+      data_type: string
+    - name: StatementFrequency
+      data_type: string
+    - name: CanReceivePromotions
+      data_type: boolean
+    - name: CanReceivePartnerPromotions
+      data_type: boolean
+    - name: ReferredById
+      data_type: string
+    - name: EnrollmentDate
+      data_type: timestamp
+    - name: MembershipEndDate
+      data_type: timestamp
+    - name: MembershipLastRenewalDate
+      data_type: timestamp
+    - name: MemberStatus
+      data_type: string
+    - name: LastActivityDate
+      data_type: timestamp
+    - name: AccountId
+      data_type: string
+    - name: RelatedCorporateMembershipId
+      data_type: string
+    - name: StatementLastGeneratedDate
+      data_type: timestamp
+    - name: GroupName
+      data_type: string
+    - name: GroupCreatedByMemberId
+      data_type: string
+    - name: Membership_Autonumber__c
+      data_type: string
+    - name: is_Eligible_for_Inactivation__c
+      data_type: boolean
+    - name: NQP_Points__c
+      data_type: decimal(18,2)
+    - name: QP_points__c
+      data_type: decimal(18,2)
+    - name: Today_is_Birthday__c
+      data_type: boolean
+    - name: Loyalty_Program_Name__c
+      data_type: string
+    - name: Referral_Code__c
+      data_type: string
+    - name: Home_Store__c
+      data_type: string
+    - name: DataLakeModified_DateTime
+      data_type: timestamp
+    - name: DML_Action
+      data_type: string
+    - name: RECID
+      data_type: integer
+    - name: Pipeline_Run_Id
+      data_type: string
+    - name: Is_Delete_Flag
+      data_type: boolean
+    - name: Is_Current_Flag
+      data_type: boolean
+    - name: Batch_Run_Datetime
+      data_type: timestamp
+    - name: Source_System_Valid_From_Datetime
+      data_type: timestamp
+    - name: Source_System_Valid_To_Datetime
+      data_type: timestamp

@@ -108,3 +108,9 @@ sources:
       - name: HANA_DIM_TIME_PERIODS
       - name: FRUGL_Market_Pricing
       - name: HANA_FCT_ALLOWANCE_TYPE
+      - name: HANA_REF_MSO
+      - name: HANA_DIM_CHANNEL
+      - name: RS_Site 
+      - name: RS_TENDER
+      - name: RS_PRODUCT
+      - name: SF_LoyaltyProgramMember

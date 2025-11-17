@@ -343,3 +343,162 @@ models:
         data_type: int
       - name: store_extract_id
         data_type: bigint
+  - name: ref_site
+    columns:
+    - name: SiteId
+      data_type: integer
+    - name: SiteName
+      data_type: string
+    - name: ABN
+      data_type: string
+    - name: POSVendorName
+      data_type: string
+    - name: POSProductName
+      data_type: string
+    - name: POSProductVersion
+      data_type: string
+    - name: EffectiveFrom
+      data_type: timestamp
+    - name: EffectiveUntil
+      data_type: timestamp
+    - name: CreatedTimestamp
+      data_type: timestamp
+    - name: DataLakeModified_DateTime
+      data_type: timestamp
+    - name: DML_Action
+      data_type: string
+    - name: RECID
+      data_type: integer
+    - name: Pipeline_Run_Id
+      data_type: string
+    - name: Is_Delete_Flag
+      data_type: boolean
+    - name: Is_Current_Flag
+      data_type: boolean
+    - name: Batch_Run_Datetime
+      data_type: timestamp
+    - name: Source_System_Valid_From_Datetime
+      data_type: timestamp
+    - name: Source_System_Valid_To_Datetime
+      data_type: timestamp
+    - name: P_YEAR
+      data_type: integer
+    - name: P_MONTH
+  - name: ref_tender
+    columns:
+    - name: SiteId
+      data_type: integer
+    - name: SaleTimeStamp
+      data_type: timestamp
+    - name: POSId
+      data_type: string
+    - name: POSSaleId
+      data_type: string
+    - name: SaleLineNumber
+      data_type: integer
+    - name: SalesDate
+      data_type: timestamp
+    - name: TenderName
+      data_type: string
+    - name: TenderValue
+      data_type: decimal(19,4)
+    - name: LoyaltyProgramName
+      data_type: string
+    - name: TenderCardNumber
+      data_type: string
+    - name: ShopperMobileNumber
+      data_type: string
+    - name: LoyaltyEarned
+      data_type: decimal(19,3)
+    - name: LoyaltyRedeemed
+      data_type: decimal(19,3)
+    - name: CreatedDate
+      data_type: timestamp
+    - name: DataLakeModified_DateTime
+      data_type: timestamp
+    - name: DML_Action
+      data_type: string
+    - name: RECID
+      data_type: integer
+    - name: Pipeline_Run_Id
+      data_type: string
+    - name: Is_Delete_Flag
+      data_type: boolean
+    - name: Is_Current_Flag
+      data_type: boolean
+    - name: Batch_Run_Datetime
+      data_type: timestamp
+    - name: Source_System_Valid_From_Datetime
+      data_type: timestamp
+    - name: Source_System_Valid_To_Datetime
+      data_type: timestamp
+    - name: P_YEAR
+      data_type: integer
+    - name: P_MONTH
+      data_type: integer
+  - name: ref_product
+    columns:
+    - name: SiteId
+      data_type: integer
+    - name: SaleTimeStamp
+      data_type: timestamp
+    - name: POSId
+      data_type: string
+    - name: POSSaleId
+      data_type: string
+    - name: SaleLineNumber
+      data_type: integer
+    - name: SalesDate
+      data_type: timestamp
+    - name: GTINPLU
+      data_type: string
+    - name: ProductName
+      data_type: string
+    - name: ProductMSC
+      data_type: string
+    - name: DeptId
+      data_type: string
+    - name: MetcashProductCode
+      data_type: string
+    - name: BaseSellInc
+      data_type: decimal(19,4)
+    - name: SaleQty
+      data_type: decimal(9,3)
+    - name: SaleUnit
+      data_type: string
+    - name: SellValueInc
+      data_type: decimal(19,4)
+    - name: SellValueEx
+      data_type: decimal(19,4)
+    - name: SellGSTRate
+      data_type: decimal(5,2)
+    - name: CostValueEx
+      data_type: decimal(19,4)
+    - name: CostGSTRate
+      data_type: decimal(5,2)
+    - name: LoyaltyPoints
+      data_type: decimal(19,4)
+    - name: CreatedDate
+      data_type: timestamp
+    - name: DataLakeModified_DateTime
+      data_type: timestamp
+    - name: DML_Action
+      data_type: string
+    - name: RECID
+      data_type: integer
+    - name: Pipeline_Run_Id
+      data_type: string
+    - name: Is_Delete_Flag
+      data_type: boolean
+    - name: Is_Current_Flag
+      data_type: boolean
+    - name: Batch_Run_Datetime
+      data_type: timestamp
+    - name: Source_System_Valid_From_Datetime
+      data_type: timestamp
+    - name: Source_System_Valid_To_Datetime
+      data_type: timestamp
+    - name: P_YEAR
+      data_type: integer
+    - name: P_MONTH
+      data_type: integer

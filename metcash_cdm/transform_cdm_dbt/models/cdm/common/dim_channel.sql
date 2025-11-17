@@ -1,0 +1,29 @@
+{{
+    config(
+        materialized = 'table'
+    )
+}}
+
+WITH HANA_DIM_CHANNEL AS (
+    SELECT *
+    FROM {{ source('lh_cdm_stg', 'HANA_DIM_CHANNEL')}}
+)
+SELECT
+    CHANNEL_CD,
+    CHANNEL_TYPE_CD,
+    CHAIN_CD,
+    SUPPLIER_CD,
+    MAP_INFO_STYLE,
+    CHANNEL_REF_NUM,
+    CHANNEL_REF_STORE_COUNT,
+    CHANNEL_REPORT_GRP_CD,
+    METCASH_IND,
+    CREATED_BATCH_NO,
+    UPDATED_BATCH_NO,
+    CREATED_DT,
+    UPDATED_DT,
+    CREATED_BY,
+    UPDATED_BY,
+    SOURCE_SYSTEM,
+    IRI_IND
+FROM HANA_DIM_CHANNEL

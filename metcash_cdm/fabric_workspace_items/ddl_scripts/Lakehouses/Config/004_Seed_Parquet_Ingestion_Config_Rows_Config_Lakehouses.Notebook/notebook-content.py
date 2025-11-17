@@ -1506,21 +1506,20 @@ def script_to_execute():
             "active_yn": "Y"
         },
         {
-            # TODO: need to get business keys for merge load type
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
             "cfg_source_lakehouse_id": "edw_lakehouse_id",
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDL_MDATA_RS_Tender",
             "source_partition_column": "CreatedDate",
-            "business_key": "",
+            "business_key": "SiteId,SaleTimeStamp,POSId,POSSaleId,SaleLineNumber",
             "target_schema_name": "",
             "target_table_name": "RS_Tender",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
-            "target_load_type": "overwrite",
-            "execution_group": 1,
-            "active_yn": "N"
+            "target_load_type": "merge",
+            "execution_group": 2,
+            "active_yn": "Y"
         },
         {
             "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1529,13 +1528,13 @@ def script_to_execute():
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDL_MDATA_RS_Product",
             "source_partition_column": "CreatedDate",
-            "business_key": "",
+            "business_key": "SiteId,SaleTimeStamp,POSId,POSSaleId,SaleLineNumber",
             "target_schema_name": "",
             "target_table_name": "RS_Product",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
-            "target_load_type": "overwrite",
-            "execution_group": 1,
+            "target_load_type": "merge",
+            "execution_group": 2,
             "active_yn": "Y"
         },
         {
