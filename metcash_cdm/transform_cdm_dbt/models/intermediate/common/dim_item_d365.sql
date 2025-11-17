@@ -192,6 +192,10 @@ metvendsitesettingssetup AS (
     SELECT * FROM {{ source('lh_sc_d365', 'metvendsitesettingssetup') }}
     WHERE isdelete IS NULL OR NOT isdelete
 ),
+globaloptionsetmetadata AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'GlobalOptionsetMetadata') }}
+),
 
 cte_itm_gtins AS (
     SELECT
@@ -221,12 +225,18 @@ cte_itm_attrs AS (
         -- Note: "Australian Made" doesn't exist in the UI, and the names have been
         -- aligned to match the UI: "Brand" from "item brand" and "Private label"
         -- as "Private label Y/N".
-        MAX(CASE WHEN name = 'Australian Made' THEN textvalue ELSE NULL END) AS australian_made,
+        MAX(CASE WHEN name = 'Australian Made' THEN booleanvalue ELSE NULL END) AS australian_made,
         MAX(CASE WHEN name = 'Brand' THEN textvalue ELSE NULL END) AS brand,
-        MAX(CASE WHEN name = 'Private label' THEN textvalue ELSE NULL END) AS private_label,
+        MAX(CASE WHEN name = 'Private label' THEN booleanvalue ELSE NULL END) AS private_label,
         MAX(CASE WHEN name = 'CDS material type' THEN textvalue ELSE NULL END) AS cds_material_type,
-        MAX(CASE WHEN name = 'Unit pricing required' THEN textvalue ELSE NULL END) AS unit_pricing_reqd,
-        MAX(CASE WHEN name = 'Unit pricing UOM' THEN textvalue ELSE NULL END) AS unit_pricing_uom
+        MAX(CASE WHEN name = 'Unit pricing required' THEN booleanvalue ELSE NULL END) AS unit_pricing_reqd,
+        MAX(CASE WHEN name = 'Unit pricing UOM' THEN textvalue ELSE NULL END) AS unit_pricing_uom,
+        MAX(CASE WHEN name = 'Price by weight' THEN booleanvalue ELSE NULL END) AS price_by_weight,
+        MAX(CASE WHEN name = 'Container deposit item' THEN booleanvalue ELSE NULL END) AS container_deposit_item,
+        MAX(CASE WHEN name = 'Levy Type' THEN textvalue ELSE NULL END) AS levy_type,
+        MAX(CASE WHEN name = 'Consumer GST exempt' THEN textvalue ELSE NULL END) AS consumer_gst_exempt,
+        MAX(CASE WHEN name = 'Rateable Item' THEN booleanvalue ELSE NULL END) AS rateable_Item,
+        MAX(CASE WHEN name = 'Department' THEN booleanvalue ELSE NULL END) AS department
     FROM (
         -- Inner query to gather item attributes and their values
         SELECT
@@ -254,7 +264,13 @@ cte_itm_attrs AS (
                     'Private label',
                     'CDS material type',
                     'Unit pricing required',
-                    'Unit pricing UOM'
+                    'Unit pricing UOM',
+                    'Price by weight',
+                    'Container deposit item',
+                    'Levy Type',
+                    'Consumer GST exempt',
+                    'Rateable Item',
+                    'Department'
                 )
         LEFT JOIN ecoresbooleanvalue AS erbv
             ON erav.value = erbv.recid
@@ -364,7 +380,6 @@ final AS (
         CAST(NULL AS STRING) AS brch_long_nm,
         CAST(NULL AS STRING) AS brch_short_nm,
         erpt.name AS product_desc,
-        e.brand AS brand_nm,
         CAST(NULL AS STRING) AS sub_brand_nm,
         l3.code AS msc_section_cd,
         l3.name AS msc_section_nm,
@@ -396,7 +411,7 @@ final AS (
         CASE WHEN msis.substitutioncode = 2 AND msis.accountcode = 2 THEN msis.substitutioncode END AS substitute_prod_cd,
         CAST(NULL AS STRING) AS package_type,
         CAST(NULL AS STRING) AS house_brand_ind,
-        -- CASE WHEN e.name =  'Levy type' THEN e.textvalue END AS LEVY_TYPE,
+        e.levy_type as levy_type,
         CAST(NULL AS STRING) AS levy_type_nm,
         miios.itemtype AS item_type_cd,
         mityp.description AS item_type_desc,
@@ -449,16 +464,11 @@ final AS (
         CAST(NULL AS DECIMAL(17,5)) AS outer_height_mm,
         CAST(NULL AS DECIMAL(17,5)) AS outer_width_mm,
         CAST(NULL AS DECIMAL(17,5)) AS outer_depth_mm,
-        /* CASE WHEN e.name IN ('AustralianMade',
-                                 'Brand',
-                                'Private label Y/N',
-                                'CDS material type',
-                                'Unit pricing required',
-                                'Unit pricing UOM')
-               THEN e.textvalue END AS CORPORATE_BRAND_CD,
-
-         CASE WHEN e.name = 'Brand' THEN RIGHT(e.textvalue,LEN(e.textvalue)-CHARINDEX('-',e.textvalue)) END AS CORPORATE_BRAND_DSC,*/
-        mticb.customsexcise AS customs_excise_cd,
+        e.brand AS corporate_brand_cd,
+        e.brand AS corporate_brand_dsc,
+        e.brand AS brand_cd,
+        e.brand AS brand_nm,
+        gom_cec.localizedlabel AS customs_excise_cd,
         CAST(NULL AS STRING) AS direct_product_ind,
         CAST(NULL AS STRING) AS product_conversion_cd,
         mit.itemstatus AS product_status_national_cd,
@@ -466,21 +476,13 @@ final AS (
         CAST(NULL AS STRING) AS restricted_product_ind,
         CAST(NULL AS DECIMAL(9,0)) AS retail_pack_qty,
         CASE WHEN mticb.customsexcise IS NOT NULL THEN 'Y' ELSE 'N' END AS under_bond_ind,
-        --CASE WHEN e.name = 'Brand' THEN LEFT(e.textvalue,CHARINDEX('-',textvalue)-1) END AS BRAND_CD,
         CAST(NULL AS STRING) AS retail_department_cd,
         CAST(NULL AS STRING) AS retail_department_nm,
         CAST(NULL AS STRING) AS retail_product_cd,
         CAST(NULL AS STRING) AS fresh_ind,
         miios.itemstatus AS product_status_flg,
         miios.retailpacksize AS product_pack_qty,
-        /* CASE WHEN e.name IN ('AustralianMade',
-                                 'Brand',
-                                'Private label Y/N',
-                                'CDS material type',
-                                'Unit pricing required',
-                                'Unit pricing UOM',
-                                'Price by weight')
-                  THEN e.booleanvalue END AS CATCH_WEIGHT_IND,*/
+        e.price_by_weight AS catch_weight_ind,
         erp.pdscwproduct AS random_weight_ind,
         CAST(NULL AS STRING) AS vttg_cd,
         CAST(NULL AS STRING) AS fp_product_cd,
@@ -500,22 +502,8 @@ final AS (
         CAST(NULL AS BIGINT) AS national_category_manager_sk,
         CAST(NULL AS BIGINT) AS state_category_manager_sk,
         CAST(NULL AS BIGINT) AS pdm_category_manager_sk,
-        /* CASE WHEN e.name IN ('AustralianMade',
-                                'Brand',
-                                'Private label Y/N',
-                                'CDS material type',
-                                'Unit pricing required',
-                                'Unit pricing UOM',
-                                'Price by weight',
-                                'Container deposit item')
-               THEN e.booleanvalue END AS CDS_ITEM_IND,
-         CASE WHEN e.name IN ('AustralianMade',
-                                'Brand',
-                                'Private label Y/N',
-                                'CDS material type',
-                                'Unit pricing required',
-                                'Unit pricing UOM')
-                  THEN e.textvalue END AS PROD_MAT_CD,*/
+        e.container_deposit_item AS cds_item_ind,
+        e.cds_material_type AS prod_mat_cd,
         CAST(NULL AS STRING) AS prod_mat_nm,
         miios.consunitpertradeunit AS consumer_unit_qty,
         mrit.slotarea AS slot_area,
@@ -545,7 +533,7 @@ final AS (
         CAST(NULL AS STRING) AS code_dated_flag,
         CAST(NULL AS STRING) AS cool_code,
         CAST(NULL AS STRING) AS cool_code_level,
-        --CASE WHEN e.name = 'Australian Made' THEN e.booleanvalue END AS AUSTRALIAN_MADE_AND_GROWN_FLAG, -- There is no such product attribute
+        e.australian_made AS australian_made_and_grown_flag,
         CAST(NULL AS STRING) AS food_non_food_flag,
         mit.dispatchlimit AS despatch_limit_days,
         it.pdsbestbefore AS receiving_limit_days,
@@ -564,7 +552,7 @@ final AS (
         rit.vendid AS buyfrom_vendor,
         miios.cdscontainerregnumber AS cds_container_regnno,
         mit.cigsleevecontents AS cigs_sleeve_contents,
-        --CASE WHEN e.name = 'Consumer GST exempt' THEN e.textvalue ELSE NULL END AS CONSUMER_GST_EXEMPT,
+        e.consumer_gst_exempt AS consumer_gst_exempt,
         miios.filtercode AS dry_chill_frozen_flg,
         CASE WHEN itm.moduletype = '2' THEN t.gstcode ELSE NULL END AS gst_code,
         puomc.factor AS item_master_pack,
@@ -580,7 +568,7 @@ final AS (
         msispc.parentitemid AS parent_item_number,
         dpt.name AS payto_vendor_name,
         iib3.itembarcode AS plu_code,
-        --CASE WHEN e.name = 'RateableItem' THEN e.booleanvalue ELSE NULL END AS RATABLE_ITEM_FLAG,  -- There is no such product attribute
+        e.rateable_item AS ratable_item_flag,
         miios.registerdept AS register_department,
         mrit.slotloc1area AS slot_location,
         miios.tradeshowonlyitem AS trade_show_only_item,
@@ -609,7 +597,7 @@ final AS (
         CASE WHEN mwpdus.uom = iiss.metsalesunit THEN mwpdus.depth END AS sales_unit_depth,
         CASE WHEN mwpdus.uom = iiss.metsalesunit THEN mwpdus.height END AS sales_unit_height,
         CASE WHEN mwpdus.uom = iiss.metsalesunit THEN mwpdus.width END AS sales_unit_width,
-        -- CASE WHEN e.name = 'Price by weight' THEN e.booleanvalue END AS CATCH_WEIGHT_CODE,
+        e.price_by_weight AS catch_weight_code,
         miios.cdslevydollarsperunitcurrency AS cds_levy_dollars_per_unit,
         him.classcode AS haz_class_code,
         CASE WHEN mwpdus.uom = 'EA' THEN mwpdus.depth END AS unit_depth,
@@ -655,7 +643,7 @@ final AS (
         mrit.pendingvendchangedate AS pending_vend_change_date,
         rit.reqpotype AS planned_order_type,
         mhim.poisonousbyinhalation AS haz_poisonous_by_inhalation,
-        --CASE WHEN e.name = 'Department' THEN e.booleanvalue END AS DEPARTMENT_ID, -- There is no such product attribute
+        e.department AS department_id,
         CASE WHEN mwpdus.uom = 'EA' THEN mwpdus.weight END AS unit_gross_weight,
         erp.producttype AS product_type,
         CASE WHEN mwpdus.uom = iips.metpurchunit THEN mwpdus.depth END AS purch_unit_depth,
@@ -740,10 +728,13 @@ final AS (
     LEFT JOIN metsalesitemsubstitute AS msis
         ON it.itemid = msis.itemid
             AND it.dataareaid = msis.dataareaid
-            AND id1.inventsiteid = msis.inventsiteid -- added this join to get unique record -- still there is a product 369433 with 2 different substitution code - verify the join
+            AND id1.inventsiteid = msis.inventsiteid
+            AND validto >= CURRENT_TIMESTAMP() and validfrom <= CURRENT_TIMESTAMP()
     LEFT JOIN mettariffitemcodebase AS mticb
         ON mticb.recid = mit.mettariffitemcodebaserecid
             AND mticb.dataareaid = mit.dataareaid
+    LEFT JOIN globaloptionsetmetadata gom_cec 
+        ON entityname = 'mettariffitemcodebase' and optionsetname = 'customsexcise' AND gom_cec.option = mticb.customsexcise
     LEFT JOIN inventtablemodule AS itm
         ON it.itemid = itm.itemid
             AND it.dataareaid = itm.dataareaid

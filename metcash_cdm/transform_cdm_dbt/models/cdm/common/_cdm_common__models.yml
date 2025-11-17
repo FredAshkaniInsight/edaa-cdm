@@ -1934,6 +1934,8 @@ models:
         data_type: STRING
       - name: house_brand_ind
         data_type: STRING
+      - name: levy_type
+        data_type: STRING
       - name: levy_type_nm
         data_type: STRING
       - name: item_type_cd
@@ -2038,6 +2040,12 @@ models:
         data_type: DECIMAL(17,5)
       - name: outer_depth_mm
         data_type: DECIMAL(17,5)
+      - name: corporate_brand_cd
+        data_type: STRING
+      - name: corporate_brand_dsc
+        data_type: STRING
+      - name: brand_cd
+        data_type: STRING
       - name: customs_excise_cd
         data_type: STRING
       - name: direct_product_ind
@@ -2066,6 +2074,8 @@ models:
         data_type: STRING
       - name: product_pack_qty
         data_type: DECIMAL(38,6)
+      - name: catch_weight_ind
+        data_type: STRING
       - name: random_weight_ind
         data_type: STRING
       - name: vttg_cd
@@ -2104,6 +2114,10 @@ models:
         data_type: BIGINT
       - name: pdm_category_manager_sk
         data_type: BIGINT
+      - name: cds_item_ind
+        data_type: STRING
+      - name: prod_mat_cd
+        data_type: STRING
       - name: prod_mat_nm
         data_type: STRING
       - name: consumer_unit_qty
@@ -2146,6 +2160,8 @@ models:
         data_type: STRING
       - name: cool_code_level
         data_type: STRING
+      - name: australian_made_and_grown_flag
+        data_type: STRING
       - name: food_non_food_flag
         data_type: STRING
       - name: despatch_limit_days
@@ -2182,6 +2198,8 @@ models:
         data_type: STRING
       - name: cigs_sleeve_contents
         data_type: BIGINT
+      - name: consumer_gst_exempt
+        data_type: STRING
       - name: dry_chill_frozen_flg
         data_type: STRING
       - name: gst_code
@@ -2211,6 +2229,8 @@ models:
       - name: payto_vendor_name
         data_type: STRING
       - name: plu_code
+        data_type: STRING
+      - name: ratable_item_flag
         data_type: STRING
       - name: register_department
         data_type: STRING
@@ -2254,6 +2274,8 @@ models:
         data_type: DECIMAL(38,6)
       - name: sales_unit_width
         data_type: DECIMAL(38,6)
+      - name: catch_weight_code
+        data_type: STRING
       - name: cds_levy_dollars_per_unit
         data_type: DECIMAL(38,6)
       - name: haz_class_code
@@ -2342,6 +2364,8 @@ models:
         data_type: BIGINT
       - name: haz_poisonous_by_inhalation
         data_type: BIGINT
+      - name: department_id
+        data_type: STRING
       - name: unit_gross_weight
         data_type: DECIMAL(38,12)
       - name: product_type
