@@ -63,13 +63,10 @@ LEFT JOIN met_industrykeysetup mik
     ON il.metwhsubentity = mik.met_industrykey
 LEFT JOIN inventlocationlogisticslocation illl
     ON il.recid = illl.inventlocation
-    AND il.partition = illl.partition
 LEFT JOIN logisticslocation ll
     ON illl.location = ll.recid
-    AND il.partition = ll.partition
 LEFT JOIN logisticspostaladdress lpa
     ON ll.recid = lpa.location
-    AND il.partition = lpa.partition
 LEFT JOIN metmetcashlicence mcl
     ON mcl.InventSiteId = il.InventSiteId 
     AND mcl.stateid = lpa.state
