@@ -40,12 +40,12 @@ data = [
         "cfg_target_lakehouse_id": "cdm_lakehouse_id",
         "source_file_name": "EDL_MDATA_RS_Tender",
         "source_partition_column": "CreatedDate",
-        "business_key": "SiteId,SaleTimeStamp,POSId,POSSaleId,SaleLineNumber",
+        "business_key": "" #"SiteId,SaleTimeStamp,POSId,POSSaleId,SaleLineNumber",
         "target_schema_name": "",
         "target_table_name": "RS_Tender",
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
-        "target_load_type": "merge",
+        "target_load_type": "insert_overwrite", # Partition-level overwrite (dynamic partition overwrite)
         "execution_group": 2,
         "active_yn": "Y"
     },
@@ -56,12 +56,12 @@ data = [
         "cfg_target_lakehouse_id": "cdm_lakehouse_id",
         "source_file_name": "EDL_MDATA_RS_Product",
         "source_partition_column": "CreatedDate",
-        "business_key": "SiteId,SaleTimeStamp,POSId,POSSaleId,SaleLineNumber",
+        "business_key": "" #"SiteId,SaleTimeStamp,POSId,POSSaleId,SaleLineNumber",
         "target_schema_name": "",
         "target_table_name": "RS_Product",
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
-        "target_load_type": "merge",
+        "target_load_type": "insert_overwrite", # Partition-level overwrite (dynamic partition overwrite)
         "execution_group": 2,
         "active_yn": "Y"
     },
