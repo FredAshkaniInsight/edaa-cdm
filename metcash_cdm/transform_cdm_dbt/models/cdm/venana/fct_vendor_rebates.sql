@@ -18,6 +18,7 @@ dim_item AS (
     SELECT *
     FROM {{ ref('dim_item') }}
     WHERE active_flag = 'Y'
+    AND source_system_cd IN (1, 20)
 ),
 
 dim_date AS (
@@ -40,7 +41,7 @@ dim_vendor AS (
 metsaleslinepricecomponentdetail AS (
     SELECT 
         *,
-        ROW_NUMBER () OVER (PARTITION BY inventtransid,component,pricecoderef, dataareaid ORDER BY sysrowversion DESC) as rownum
+        ROW_NUMBER () OVER (PARTITION BY inventtransid,component,code, dataareaid ORDER BY sysrowversion DESC) as rownum
     FROM {{ source('lh_sc_d365', 'metsaleslinepricecomponentdetail') }}
  )
 SELECT 
@@ -155,70 +156,20 @@ SELECT
     gibp.price AS proforma_cost,
     -- Platform fields
     GREATEST(
-        COALESCE(trdeal.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+        COALESCE(trt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(trdtrans.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(trdate.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(trline.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(trposting.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(trpc.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         COALESCE(trtrans.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(st.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(mst.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(sl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(msl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(id.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(il.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(mslpcd.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(mcc.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(vt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(mppc.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(vit.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(mmvdh.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(mmvdl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(vij.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(cit.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(mvrt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(mtratet.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(mtrebatet.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(pt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(mpt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(pl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(gibp.sinkmodifiedon, TIMESTAMP('1900-01-01'))
+        COALESCE(cit.sinkmodifiedon, TIMESTAMP('1900-01-01'))
     )                                                                   AS sink_modified_on,
     CURRENT_TIMESTAMP()                                                 AS created_dt,
     CURRENT_TIMESTAMP()                                                 AS updated_dt,
     {{ var('platform_created_by_default') }}                            AS created_by,
     {{ var('platform_created_by_default') }}                            AS updated_by,
     {{ var('source_system_cd_d365') }}                                  AS source_system_cd,
-    (COALESCE(trdeal.isdelete, false) OR
+    (COALESCE(trt.isdelete, false) OR
      COALESCE(trdtrans.isdelete, false) OR
-     COALESCE(trdate.isdelete, false) OR
-     COALESCE(trline.isdelete, false) OR
-     COALESCE(trposting.isdelete, false) OR
-     COALESCE(trpc.isdelete, false) OR
      COALESCE(trtrans.isdelete, false) OR
-     COALESCE(st.isdelete, false) OR
-     COALESCE(mst.isdelete, false) OR
-     COALESCE(sl.isdelete, false) OR
-     COALESCE(msl.isdelete, false) OR
-     COALESCE(id.isdelete, false) OR
-     COALESCE(il.isdelete, false) OR
-     COALESCE(mslpcd.isdelete, false) OR
-     COALESCE(mcc.isdelete, false) OR
-     COALESCE(vt.isdelete, false) OR
-     COALESCE(mppc.isdelete, false) OR
-     COALESCE(vit.isdelete, false) OR
-     COALESCE(mmvdh.isdelete, false) OR
-     COALESCE(mmvdl.isdelete, false) OR
-     COALESCE(vij.isdelete, false) OR
-     COALESCE(cit.isdelete, false) OR
-     COALESCE(mvrt.isdelete, false) OR
-     COALESCE(mtratet.isdelete, false) OR
-     COALESCE(mtrebatet.isdelete, false) OR
-     COALESCE(pt.isdelete, false) OR
-     COALESCE(mpt.isdelete, false) OR
-     COALESCE(pl.isdelete, false) OR
-     COALESCE(gibp.isdelete, false))   AS is_deleted
+     COALESCE(cit.isdelete, false))   AS is_deleted
 
 FROM
 {{ source('lh_sc_d365', 'tamrebatetable') }} trt
@@ -312,7 +263,7 @@ LEFT JOIN {{ source('lh_sc_d365', 'gupitembaseprice') }} gibp on gibp.itemid = t
   AND gibp.inventdimid = trtrans.inventdimid
   and gibp.pricetype = 0 
 
-LEFT JOIN dim_customer ON trdtrans.RemittanceAccount = dim_customer.remittance_vendor_account AND trdtrans.ModuleInventCustVend = 1
+LEFT JOIN dim_customer ON trdtrans.RemittanceAccount = dim_customer.customer_cd AND trdtrans.ModuleInventCustVend = 1
 LEFT JOIN dim_item ON trtrans.ItemId = dim_item.product_cd AND trtrans.RefCompanyId = dim_item.dataareaid AND id.inventlocationid = dim_item.BRCH_NUM  
 LEFT JOIN dim_location ON dim_location.branch_num = id.InventLocationId
 LEFT JOIN dim_vendor ON trdtrans.RemittanceAccount = dim_vendor.supplier_cd AND dim_vendor.assigned_wh = id.inventlocationid AND trdtrans.ModuleInventCustVend = 2 
