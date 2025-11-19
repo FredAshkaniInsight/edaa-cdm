@@ -665,6 +665,10 @@ models:
         data_type: timestamp
       - name: shipping_date_confirmed
         data_type: timestamp
+      - name: fulfillment_cd
+        data_type: varchar(8000)
+      - name: fulfillment_dsc
+        data_type: varchar(8000)
       - name: sales_created_by
         data_type: string
       - name: sales_modified_by

@@ -555,97 +555,97 @@ models:
         data_type: TIMESTAMP
   - name: ref_loyalty_program_member
     columns:
-    - name: Id
+    - name: id
       data_type: string
-    - name: OwnerId
+    - name: ownerid
       data_type: string
-    - name: IsDeleted
+    - name: isdeleted
       data_type: boolean
-    - name: MembershipNumber
+    - name: membershipnumber
       data_type: string
-    - name: CreatedDate
+    - name: createddate
       data_type: timestamp
-    - name: CreatedById
+    - name: createdbyid
       data_type: string
-    - name: LastModifiedDate
+    - name: lastmodifieddate
       data_type: timestamp
-    - name: LastModifiedById
+    - name: lastmodifiedbyid
       data_type: string
-    - name: SystemModstamp
+    - name: systemmodstamp
       data_type: timestamp
-    - name: LastViewedDate
+    - name: lastvieweddate
       data_type: timestamp
-    - name: LastReferencedDate
+    - name: lastreferenceddate
       data_type: timestamp
-    - name: ContactId
+    - name: contactid
       data_type: string
-    - name: ProgramId
+    - name: programid
       data_type: string
-    - name: MemberType
+    - name: membertype
       data_type: string
-    - name: EnrollmentChannel
+    - name: enrollmentchannel
       data_type: string
-    - name: StatementMethod
+    - name: statementmethod
       data_type: string
-    - name: StatementFrequency
+    - name: statementfrequency
       data_type: string
-    - name: CanReceivePromotions
+    - name: canreceivepromotions
       data_type: boolean
-    - name: CanReceivePartnerPromotions
+    - name: canreceivepartnerpromotions
       data_type: boolean
-    - name: ReferredById
+    - name: referredbyid
       data_type: string
-    - name: EnrollmentDate
+    - name: enrollmentdate
       data_type: timestamp
-    - name: MembershipEndDate
+    - name: membershipenddate
       data_type: timestamp
-    - name: MembershipLastRenewalDate
+    - name: membershiplastrenewaldate
       data_type: timestamp
-    - name: MemberStatus
+    - name: memberstatus
       data_type: string
-    - name: LastActivityDate
+    - name: lastactivitydate
       data_type: timestamp
-    - name: AccountId
+    - name: accountid
       data_type: string
-    - name: RelatedCorporateMembershipId
+    - name: relatedcorporatemembershipid
       data_type: string
-    - name: StatementLastGeneratedDate
+    - name: statementlastgenerateddate
       data_type: timestamp
-    - name: GroupName
+    - name: groupname
       data_type: string
-    - name: GroupCreatedByMemberId
+    - name: groupcreatedbymemberid
       data_type: string
-    - name: Membership_Autonumber__c
+    - name: membership_autonumber__c
       data_type: string
-    - name: is_Eligible_for_Inactivation__c
+    - name: is_eligible_for_inactivation__c
       data_type: boolean
-    - name: NQP_Points__c
+    - name: nqp_points__c
       data_type: decimal(18,2)
-    - name: QP_points__c
+    - name: qp_points__c
       data_type: decimal(18,2)
-    - name: Today_is_Birthday__c
+    - name: today_is_birthday__c
       data_type: boolean
-    - name: Loyalty_Program_Name__c
+    - name: loyalty_program_name__c
       data_type: string
-    - name: Referral_Code__c
+    - name: referral_code__c
       data_type: string
-    - name: Home_Store__c
+    - name: home_store__c
       data_type: string
-    - name: DataLakeModified_DateTime
+    - name: datalakemodified_datetime
       data_type: timestamp
-    - name: DML_Action
+    - name: dml_action
       data_type: string
-    - name: RECID
+    - name: recid
       data_type: integer
-    - name: Pipeline_Run_Id
+    - name: pipeline_run_id
       data_type: string
-    - name: Is_Delete_Flag
+    - name: is_delete_flag
       data_type: boolean
-    - name: Is_Current_Flag
+    - name: is_current_flag
       data_type: boolean
-    - name: Batch_Run_Datetime
+    - name: batch_run_datetime
       data_type: timestamp
-    - name: Source_System_Valid_From_Datetime
+    - name: source_system_valid_from_datetime
       data_type: timestamp
-    - name: Source_System_Valid_To_Datetime
+    - name: source_system_valid_to_datetime
       data_type: timestamp

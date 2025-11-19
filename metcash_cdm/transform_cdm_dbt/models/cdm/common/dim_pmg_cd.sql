@@ -10,11 +10,11 @@ WITH HANA_DIM_PMG_CD AS (
 )
 
 SELECT
-    PRODUCT_MANAGER_GROUP_CD,
-    SEGMENT_GM,
-    GENERAL_MANAGER,
-    SEGMENT_HOM,
-    HOM,
-    FRESH_FLAG,
-    TOBACCO_FLAG
+    PRODUCT_MANAGER_GROUP_CD AS product_manager_group_cd,
+    SEGMENT_GM AS segment_gm,
+    GENERAL_MANAGER AS general_manager,
+    SEGMENT_HOM AS segment_hom,
+    HOM AS hom,
+    FRESH_FLAG AS fresh_flag,
+    TOBACCO_FLAG AS tobacco_flag
 FROM HANA_DIM_PMG_CD

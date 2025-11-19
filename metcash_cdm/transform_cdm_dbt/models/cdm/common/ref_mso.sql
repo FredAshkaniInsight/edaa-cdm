@@ -10,14 +10,14 @@ WITH HANA_REF_MSO AS (
 )
 
 SELECT
-    MSO_CD,
-    MSO_NM,
-    MSO_EXCLUSION_IND,
-    CREATED_BATCH_NO,
-    UPDATED_BATCH_NO,
-    CREATED_DT,
-    UPDATED_DT,
-    CREATED_BY,
-    UPDATED_BY,
-    SOURCE_SYSTEM
+    MSO_CD AS mso_cd,
+    MSO_NM AS mso_nm,
+    MSO_EXCLUSION_IND AS mso_exclusion_ind,
+    CREATED_BATCH_NO AS created_batch_no,
+    UPDATED_BATCH_NO AS updated_batch_no,
+    CREATED_DT AS created_dt,
+    UPDATED_DT AS updated_dt,
+    CREATED_BY AS created_by,
+    UPDATED_BY AS updated_by,
+    SOURCE_SYSTEM AS source_system
 FROM HANA_REF_MSO

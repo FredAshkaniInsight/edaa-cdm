@@ -87,6 +87,11 @@ taxtable AS (
     FROM {{ source('lh_sc_d365', 'taxtable') }}
 ),
 
+reasontable AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'reasontable') }}
+),
+
 dim_location AS (
     SELECT *
     FROM {{ ref('dim_location') }}
@@ -250,6 +255,9 @@ final AS (
         cit.qty * COALESCE(di.cigs_sleeve_contents, 0) AS cig_sleeve_qty,
         cit.inventqty * COALESCE(di.standard_cost_per_retailer_case, 0) AS line_cogs_amount,
 
+        msl.reasonid AS fulfillment_cd,  --Iteration 2
+        rt.description AS fulfillment_dsc,  --Iteration 2
+
         -- Dates
         cij.createddatetime AS invoice_created_date_time,
         st.createddatetime AS sales_created_date_time,
@@ -331,6 +339,11 @@ final AS (
     LEFT JOIN dim_vendor dv
         ON dv.supplier_cd = sl.sourcingvendaccount
         AND dv.assigned_wh = st.inventlocationid
+    --Iteration 2 Joins
+    LEFT JOIN reasontable rt 
+        ON msl.reasonid = rt.reason
+        AND msl.dataareaid = rt.dataareaid
+        AND rt.cust = 1
     WHERE st.dataareaid IN ('1000', '2000')
         AND st.salesstatus = 3 -- Invoiced only
         AND st.salestype = 3  -- Sales orders only

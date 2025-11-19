@@ -4688,75 +4688,75 @@ models:
       data_type: TIMESTAMP
   - name: dim_pmg_cd
     columns: 
-    - name: PRODUCT_MANAGER_GROUP_CD
+    - name: product_manager_group_cd
       data_type: string
-    - name: SEGMENT_GM
+    - name: segment_gm
       data_type: string
-    - name: GENERAL_MANAGER
+    - name: general_manager
       data_type: string
-    - name: SEGMENT_HOM
+    - name: segment_hom
       data_type: string
-    - name: HOM
+    - name: hom
       data_type: string
-    - name: FRESH_FLAG
+    - name: fresh_flag
       data_type: string
-    - name: TOBACCO_FLAG
+    - name: tobacco_flag
       data_type: string
   - name: ref_mso
     columns: 
-    - name: MSO_CD
+    - name: mso_cd
       data_type: string
-    - name: MSO_NM
+    - name: mso_nm
       data_type: string
-    - name: MSO_EXCLUSION_IND
+    - name: mso_exclusion_ind
       data_type: string
-    - name: CREATED_BATCH_NO
+    - name: created_batch_no
       data_type: decimal(10,0)
-    - name: UPDATED_BATCH_NO
+    - name: updated_batch_no
       data_type: decimal(10,0)
-    - name: CREATED_DT
+    - name: created_dt
       data_type: timestamp
-    - name: UPDATED_DT
+    - name: updated_dt
       data_type: timestamp
-    - name: CREATED_BY
+    - name: created_by
       data_type: string
-    - name: UPDATED_BY
+    - name: updated_by
       data_type: string
-    - name: SOURCE_SYSTEM
+    - name: source_system
       data_type: decimal(10,0)
   - name: dim_channel
     columns: 
-    - name: CHANNEL_CD
+    - name: channel_cd
       data_type: string
-    - name: CHANNEL_TYPE_CD
+    - name: channel_type_cd
       data_type: string
-    - name: CHAIN_CD
+    - name: chain_cd
       data_type: string
-    - name: SUPPLIER_CD
+    - name: supplier_cd
       data_type: string
-    - name: MAP_INFO_STYLE
+    - name: map_info_style
       data_type: string
-    - name: CHANNEL_REF_NUM
+    - name: channel_ref_num
       data_type: decimal(1,0)
-    - name: CHANNEL_REF_STORE_COUNT
+    - name: channel_ref_store_count
       data_type: decimal(10,0)
-    - name: CHANNEL_REPORT_GRP_CD
+    - name: channel_report_grp_cd
       data_type: string
-    - name: METCASH_IND
+    - name: metcash_ind
       data_type: string
-    - name: CREATED_BATCH_NO
+    - name: created_batch_no
       data_type: decimal(10,0)
-    - name: UPDATED_BATCH_NO
+    - name: updated_batch_no
       data_type: decimal(10,0)
-    - name: CREATED_DT
+    - name: created_dt
       data_type: timestamp
-    - name: UPDATED_DT
+    - name: updated_dt
       data_type: timestamp
-    - name: CREATED_BY
+    - name: created_by
       data_type: string
-    - name: UPDATED_BY
+    - name: updated_by
       data_type: string
-    - name: SOURCE_SYSTEM
+    - name: source_system
       data_type: decimal(10,0)
-    - name: IRI_IND
+    - name: iri_ind
       data_type: string
