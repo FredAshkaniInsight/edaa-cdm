@@ -159,4 +159,5 @@ sources:
       - name: metmatchingvariancedetailsheader
       - name: metmatchingvariancedetaillines
       - name: metpaypricingcondition
-      - name: reasontable
+      - name: reasontable      
+      - name: metcomponentcodedetail

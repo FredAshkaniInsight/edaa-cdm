@@ -68,7 +68,8 @@ select
             'salesline.itemid',
             'salesline.linenum',
             'cij.invoiceid',
-            'metsaleslinepricecomponentdetail.inventtransid'
+            'metsaleslinepricecomponentdetail.inventtransid',
+            'metcomponentcodedetail.code'
         ]) }} AS PK_HASH_SK,
     coalesce(cdl_d.date_sk, -1) AS DATE_SK,
     coalesce(cdl_l.location_sk, -1) AS LOCATION_SK,
@@ -94,6 +95,9 @@ select
     metsaleslinepricecomponentdetail.vendorvalue as VENDOR_ALLOWANCE_AMOUNT, -- ALW-003
 
     cij.custgroup as INTERNAL_SALES_FLAG, -- ALW-013, cdl_Sales_Header.InternalSalesFlag, NEW-035 in "CDL Sales Order & Invoice.xlsx"
+
+    metcomponentcodedetail.code as ALLOWANCE_CD,
+    -- null as ALLOWANCE_DSC, -- Will be part of PE
 
     {{ var('source_system_cd_d365') }} AS SOURCE_SYSTEM_CD,
     {{ var('platform_created_by_default') }} as CREATED_BY,
@@ -148,6 +152,9 @@ left join {{ source('lh_sc_d365', 'metcomponentcode') }}
 left join {{ source('lh_sc_d365', 'inventdim') }}
      on inventdim.inventdimid = salesline.inventdimid
     and inventdim.dataareaid = salesline.dataareaid
+left join {{ source('lh_sc_d365', 'metcomponentcodedetail') }} 
+    on metcomponentcodedetail.Component = metcomponentcode.Component
+    and metcomponentcodedetail.dataareaid = metcomponentcode.dataareaid
 -- dim joins
 LEFT JOIN dim_customer cdl_c 
      ON salestable.custaccount = cdl_c.CUSTOMER_CD
@@ -193,6 +200,7 @@ select
     ic.COMPONENT_INVOICE_INDICATOR as component_invoice_indicator,
     ic.ALLOWANCE_OVERRIDE as allowance_override,
     ic.PRICE_COMPONENT_CODE as price_component_code,
+    ic.ALLOWANCE_CD as allowance_cd,
     ic.CREATED_BATCH_NO as created_batch_no,
     ic.sink_modified_on,
     ic.CREATED_BY as created_by,

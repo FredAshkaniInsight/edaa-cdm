@@ -47,6 +47,8 @@ models:
         data_type: STRING
       - name: price_component_code
         data_type: bigint
+      - name: allowance_cd
+        data_type: STRING
       - name: created_batch_no
         data_type: STRING
       - name: sink_modified_on
