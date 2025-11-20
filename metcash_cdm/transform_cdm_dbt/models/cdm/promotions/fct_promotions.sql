@@ -97,67 +97,67 @@ SELECT DISTINCT
     mslpcd.component AS COMPONENT_CODE,
     mslpcd.code AS ALLOWANCE_TYPE_CODE,
 
-    COALESCE(prom_item.AllowanceDescription, prom_subrange.AllowanceDescription) AS ALLOWANCE_DESCRIPTION,
-    COALESCE(prom_item.itemsubrangeflag, prom_subrange.itemsubrangeflag) AS ITEM_SUBRANGE_FLAG,
-    COALESCE(prom_item.promotionplancode, prom_subrange.promotionplancode) AS PROMOTION_PLAN_CODE,
+    COALESCE(prom_item.allowance_description, prom_subrange.allowance_description) AS ALLOWANCE_DESCRIPTION,
+    COALESCE(prom_item.item_attach_type, prom_subrange.item_attach_type) AS ITEM_SUBRANGE_FLAG,
+    COALESCE(prom_item.promotion_plan_code, prom_subrange.promotion_plan_code) AS PROMOTION_PLAN_CODE,
     --COALESCE(prom_item.description, prom_subrange.description) AS DESCRIPTION, --excluded
-    COALESCE(prom_item.dealtypecode, prom_subrange.dealtypecode) AS DEAL_TYPE_CODE,
-    COALESCE(prom_item.promotiontypecode, prom_subrange.promotiontypecode) AS PROMOTION_TYPE_CODE,
-    COALESCE(prom_item.promotionnumber, prom_subrange.promotionnumber) AS PROMOTION_NUMBER,
-    COALESCE(prom_item.allocationdeal, prom_subrange.allocationdeal) AS ALLOCATION_DEAL,
-    COALESCE(prom_item.scandeal, prom_subrange.scandeal) AS SCAN_DEAL,
-    COALESCE(prom_item.psrp1, prom_subrange.psrp1) AS PSRP1,
-    COALESCE(prom_item.srpamount, prom_subrange.srpamount) AS SRP_AMOUNT,
-    COALESCE(prom_item.deductallowancefromsrp, prom_subrange.deductallowancefromsrp) AS DEDUCT_ALLOWANCE_FROM_SRP,
-    COALESCE(prom_item.mediaplacementcode, prom_subrange.mediaplacementcode) AS MEDIA_PLACEMENT_CODE,
-    COALESCE(prom_item.allocationdealflag, prom_subrange.allocationdealflag) AS ALLOCATION_DEAL_FLAG,
-    COALESCE(prom_item.psrp3, prom_subrange.psrp3) AS PSRP3,
-    COALESCE(prom_item.stylecode, prom_subrange.stylecode) AS STYLE_CODE,
-    COALESCE(prom_item.whsbuystartdate, prom_subrange.whsbuystartdate) AS WHS_BUY_START_DATE,
-    COALESCE(prom_item.whsbuyenddate, prom_subrange.whsbuyenddate) AS WHS_BUY_END_DATE,
-    COALESCE(prom_item.padclaimreviewflag, prom_subrange.padclaimreviewflag) AS PAD_CLAIM_REVIEW_FLAG,
-    COALESCE(prom_item.itemsubrangecode, prom_subrange.itemsubrangecode) AS ITEM_SUBRANGE_CODE,
-    COALESCE(prom_item.qdaflag, prom_subrange.qdaflag) AS QDA_FLAG,
-    COALESCE(prom_item.bonusstockflag, prom_subrange.bonusstockflag) AS BONUS_STOCK_FLAG,
-    COALESCE(prom_item.consumerbuystartweek, prom_subrange.consumerbuystartweek) AS CONSUMER_BUY_START_WEEK,
-    COALESCE(prom_item.consumerbuyendweek, prom_subrange.consumerbuyendweek) AS CONSUMER_BUY_END_WEEK,
-    COALESCE(prom_item.customerbuystartdate, prom_subrange.customerbuystartdate) AS CUSTOMER_BUY_START_DATE,
-    COALESCE(prom_item.customerbuyenddate, prom_subrange.customerbuyenddate) AS CUSTOMER_BUY_END_DATE,
-    COALESCE(prom_item.consumerbuystartdate, prom_subrange.consumerbuystartdate) AS CONSUMER_BUY_START_DATE,
-    COALESCE(prom_item.consumerbuyenddate, prom_subrange.consumerbuyenddate) AS CONSUMER_BUY_END_DATE,
-    COALESCE(prom_item.promoplanheadermessage, prom_subrange.promoplanheadermessage) AS PROMO_PLAN_HEADER_MESSAGE,
-    COALESCE(prom_item.customerallowancepercase, prom_subrange.customerallowancepercase) AS CUSTOMER_ALLOWANCE_PER_CASE,
-    COALESCE(prom_item.customerdollarorpercent, prom_subrange.customerdollarorpercent) AS CUSTOMER_DOLLAROR_PERCENT,
-    COALESCE(prom_item.customernetorgrossflag, prom_subrange.customernetorgrossflag) AS CUSTOMER_NETOR_GROSSFLAG,
-    COALESCE(prom_item.promotionprofilematrixcod, prom_subrange.promotionprofilematrixcod) AS PROMOTION_PROFILE_MATRIX_COD,
-    COALESCE(prom_item.vendorpromoflag, prom_subrange.vendorpromoflag) AS VENDORPROMOFLAG,
-    COALESCE(prom_item.vendorallowancepercase, prom_subrange.vendorallowancepercase) AS VENDOR_ALLOWANCE_PER_CASE,
-    COALESCE(prom_item.vendallowpercasebreakdown1, prom_subrange.vendallowpercasebreakdown1) AS VEND_ALLOW_PER_CASE_BREAKDOWN1,
-    COALESCE(prom_item.vendallowpercasebreakdown2, prom_subrange.vendallowpercasebreakdown2) AS VEND_ALLOW_PER_CASE_BREAKDOWN2,
-    COALESCE(prom_item.vendallowpercasebreakdown3, prom_subrange.vendallowpercasebreakdown3) AS VEND_ALLOW_PER_CASE_BREAKDOWN3,
-    COALESCE(prom_item.vendallowpercasebreakdown4, prom_subrange.vendallowpercasebreakdown4) AS VEND_ALLOW_PER_CASE_BREAKDOWN4,
-    COALESCE(prom_item.vendallowpercasebreakdown5, prom_subrange.vendallowpercasebreakdown5) AS VEND_ALLOW_PER_CASE_BREAKDOWN5,
-    COALESCE(prom_item.vendallowpercasebreakdown6, prom_subrange.vendallowpercasebreakdown6) AS VEND_ALLOW_PER_CASE_BREAKDOWN6,
-    COALESCE(prom_item.allowtypecodebreakdown1, prom_subrange.allowtypecodebreakdown1) AS ALLOW_TYPE_CODE_BREAKDOWN1,
-    COALESCE(prom_item.allowtypecodebreakdown2, prom_subrange.allowtypecodebreakdown2) AS ALLOW_TYPE_CODE_BREAKDOWN2,
-    COALESCE(prom_item.allowtypecodebreakdown3, prom_subrange.allowtypecodebreakdown3) AS ALLOW_TYPE_CODE_BREAKDOWN3,
-    COALESCE(prom_item.allowtypecodebreakdown4, prom_subrange.allowtypecodebreakdown4) AS ALLOW_TYPE_CODE_BREAKDOWN4,
-    COALESCE(prom_item.allowtypecodebreakdown5, prom_subrange.allowtypecodebreakdown5) AS ALLOW_TYPE_CODE_BREAKDOWN5,
-    COALESCE(prom_item.allowtypecodebreakdown6, prom_subrange.allowtypecodebreakdown6) AS ALLOW_TYPE_CODE_BREAKDOWN6,
-    COALESCE(prom_item.scandeal2, prom_subrange.scandeal2) AS SCAN_DEAL2,
-    COALESCE(prom_item.scandeal3, prom_subrange.scandeal3) AS SCAN_DEAL3,
-    COALESCE(prom_item.tradeshownumber, prom_subrange.tradeshownumber) AS TRADE_SHOW_NUMBER,
-    COALESCE(prom_item.psrp2, prom_subrange.psrp2) AS PSRP2,
-    COALESCE(prom_item.psrp4, prom_subrange.psrp4) AS PSRP4,
-    COALESCE(prom_item.psrp5, prom_subrange.psrp5) AS PSRP5,
-    COALESCE(prom_item.invoicevendor, prom_subrange.invoicevendor) AS INVOICE_VENDOR,
-    COALESCE(prom_item.invoicevendorbreakdown1, prom_subrange.invoicevendorbreakdown1) AS INVOICE_VENDOR_BREAKDOWN1,
-    COALESCE(prom_item.invoicevendorbreakdown2, prom_subrange.invoicevendorbreakdown2) AS INVOICE_VENDOR_BREAKDOWN2,
-    COALESCE(prom_item.invoicevendorbreakdown3, prom_subrange.invoicevendorbreakdown3) AS INVOICE_VENDOR_BREAKDOWN3,
-    COALESCE(prom_item.invoicevendorbreakdown4, prom_subrange.invoicevendorbreakdown4) AS INVOICE_VENDOR_BREAKDOWN4,
-    COALESCE(prom_item.invoicevendorbreakdown5, prom_subrange.invoicevendorbreakdown5) AS INVOICE_VENDOR_BREAKDOWN5,
-    COALESCE(prom_item.invoicevendorbreakdown6, prom_subrange.invoicevendorbreakdown6) AS INVOICE_VENDOR_BREAKDOWN6,
-    COALESCE(prom_item.pooractualcostflag, prom_subrange.pooractualcostflag) AS P_OOR_ACTUAL_COST_FLAG0,
+    COALESCE(prom_item.deal_type_code, prom_subrange.deal_type_code) AS DEAL_TYPE_CODE,
+    COALESCE(prom_item.promotion_type_code, prom_subrange.promotion_type_code) AS PROMOTION_TYPE_CODE,
+    COALESCE(prom_item.promotion_number, prom_subrange.promotion_number) AS PROMOTION_NUMBER,
+    COALESCE(prom_item.allocation_deal, prom_subrange.allocation_deal) AS ALLOCATION_DEAL,
+    COALESCE(prom_item.scan_deal, prom_subrange.scan_deal) AS SCAN_DEAL,
+    COALESCE(prom_item.psrp_1, prom_subrange.psrp_1) AS PSRP1,
+    COALESCE(prom_item.srp_amount, prom_subrange.srp_amount) AS SRP_AMOUNT,
+    COALESCE(prom_item.deduct_allowance_from_srp, prom_subrange.deduct_allowance_from_srp) AS DEDUCT_ALLOWANCE_FROM_SRP,
+    COALESCE(prom_item.media_placement_code, prom_subrange.media_placement_code) AS MEDIA_PLACEMENT_CODE,
+    COALESCE(prom_item.allocation_deal_flag, prom_subrange.allocation_deal_flag) AS ALLOCATION_DEAL_FLAG,
+    COALESCE(prom_item.psrp_3, prom_subrange.psrp_3) AS PSRP3,
+    COALESCE(prom_item.style_code, prom_subrange.style_code) AS STYLE_CODE,
+    COALESCE(prom_item.whs_buy_start_date, prom_subrange.whs_buy_start_date) AS WHS_BUY_START_DATE,
+    COALESCE(prom_item.whs_buy_end_date, prom_subrange.whs_buy_end_date) AS WHS_BUY_END_DATE,
+    COALESCE(prom_item.pad_claim_review_flag, prom_subrange.pad_claim_review_flag) AS PAD_CLAIM_REVIEW_FLAG,
+    COALESCE(prom_item.item_attach_code, prom_subrange.item_attach_code) AS ITEM_SUBRANGE_CODE,
+    COALESCE(prom_item.qda_flag, prom_subrange.qda_flag) AS QDA_FLAG,
+    COALESCE(prom_item.bonus_stock_flag, prom_subrange.bonus_stock_flag) AS BONUS_STOCK_FLAG,
+    COALESCE(prom_item.consumer_buy_start_week, prom_subrange.consumer_buy_start_week) AS CONSUMER_BUY_START_WEEK,
+    COALESCE(prom_item.consumer_buy_end_week, prom_subrange.consumer_buy_end_week) AS CONSUMER_BUY_END_WEEK,
+    COALESCE(prom_item.customer_buy_start_date, prom_subrange.customer_buy_start_date) AS CUSTOMER_BUY_START_DATE,
+    COALESCE(prom_item.customer_buy_end_date, prom_subrange.customer_buy_end_date) AS CUSTOMER_BUY_END_DATE,
+    COALESCE(prom_item.consumer_buy_start_date, prom_subrange.consumer_buy_start_date) AS CONSUMER_BUY_START_DATE,
+    COALESCE(prom_item.consumer_buy_end_date, prom_subrange.consumer_buy_end_date) AS CONSUMER_BUY_END_DATE,
+    COALESCE(prom_item.promo_plan_header_message, prom_subrange.promo_plan_header_message) AS PROMO_PLAN_HEADER_MESSAGE,
+    COALESCE(prom_item.customer_allowance_per_case, prom_subrange.customer_allowance_per_case) AS CUSTOMER_ALLOWANCE_PER_CASE,
+    COALESCE(prom_item.customer_dollar_or_percent, prom_subrange.customer_dollar_or_percent) AS CUSTOMER_DOLLAROR_PERCENT,
+    COALESCE(prom_item.customer_net_or_gross_flag, prom_subrange.customer_net_or_gross_flag) AS CUSTOMER_NETOR_GROSSFLAG,
+    COALESCE(prom_item.promotion_profile_matrix_code, prom_subrange.promotion_profile_matrix_code) AS PROMOTION_PROFILE_MATRIX_COD,
+    COALESCE(prom_item.vendor_promo_flag, prom_subrange.vendor_promo_flag) AS VENDORPROMOFLAG,
+    COALESCE(prom_item.vendor_allowance_per_case, prom_subrange.vendor_allowance_per_case) AS VENDOR_ALLOWANCE_PER_CASE,
+    COALESCE(prom_item.vendor_allow_per_case_breakdown_1, prom_subrange.vendor_allow_per_case_breakdown_1) AS VEND_ALLOW_PER_CASE_BREAKDOWN1,
+    COALESCE(prom_item.vendor_allow_per_case_breakdown_2, prom_subrange.vendor_allow_per_case_breakdown_2) AS VEND_ALLOW_PER_CASE_BREAKDOWN2,
+    COALESCE(prom_item.vendor_allow_per_case_breakdown_3, prom_subrange.vendor_allow_per_case_breakdown_3) AS VEND_ALLOW_PER_CASE_BREAKDOWN3,
+    COALESCE(prom_item.vendor_allow_per_case_breakdown_4, prom_subrange.vendor_allow_per_case_breakdown_4) AS VEND_ALLOW_PER_CASE_BREAKDOWN4,
+    COALESCE(prom_item.vendor_allow_per_case_breakdown_5, prom_subrange.vendor_allow_per_case_breakdown_5) AS VEND_ALLOW_PER_CASE_BREAKDOWN5,
+    COALESCE(prom_item.vendor_allow_per_case_breakdown_6, prom_subrange.vendor_allow_per_case_breakdown_6) AS VEND_ALLOW_PER_CASE_BREAKDOWN6,
+    COALESCE(prom_item.allow_type_code_breakdown_1, prom_subrange.allow_type_code_breakdown_1) AS ALLOW_TYPE_CODE_BREAKDOWN1,
+    COALESCE(prom_item.allow_type_code_breakdown_2, prom_subrange.allow_type_code_breakdown_2) AS ALLOW_TYPE_CODE_BREAKDOWN2,
+    COALESCE(prom_item.allow_type_code_breakdown_3, prom_subrange.allow_type_code_breakdown_3) AS ALLOW_TYPE_CODE_BREAKDOWN3,
+    COALESCE(prom_item.allow_type_code_breakdown_4, prom_subrange.allow_type_code_breakdown_4) AS ALLOW_TYPE_CODE_BREAKDOWN4,
+    COALESCE(prom_item.allow_type_code_breakdown_5, prom_subrange.allow_type_code_breakdown_5) AS ALLOW_TYPE_CODE_BREAKDOWN5,
+    COALESCE(prom_item.allow_type_code_breakdown_6, prom_subrange.allow_type_code_breakdown_6) AS ALLOW_TYPE_CODE_BREAKDOWN6,
+    COALESCE(prom_item.scan_deal_2, prom_subrange.scan_deal_2) AS SCAN_DEAL2,
+    COALESCE(prom_item.scan_deal_3, prom_subrange.scan_deal_3) AS SCAN_DEAL3,
+    COALESCE(prom_item.trade_show_number, prom_subrange.trade_show_number) AS TRADE_SHOW_NUMBER,
+    COALESCE(prom_item.psrp_2, prom_subrange.psrp_2) AS PSRP2,
+    COALESCE(prom_item.psrp_4, prom_subrange.psrp_4) AS PSRP4,
+    COALESCE(prom_item.psrp_5, prom_subrange.psrp_5) AS PSRP5,
+    COALESCE(prom_item.invoice_vendor, prom_subrange.invoice_vendor) AS INVOICE_VENDOR,
+    COALESCE(prom_item.invoice_vendor_breakdown_1, prom_subrange.invoice_vendor_breakdown_1) AS INVOICE_VENDOR_BREAKDOWN1,
+    COALESCE(prom_item.invoice_vendor_breakdown_2, prom_subrange.invoice_vendor_breakdown_2) AS INVOICE_VENDOR_BREAKDOWN2,
+    COALESCE(prom_item.invoice_vendor_breakdown_3, prom_subrange.invoice_vendor_breakdown_3) AS INVOICE_VENDOR_BREAKDOWN3,
+    COALESCE(prom_item.invoice_vendor_breakdown_4, prom_subrange.invoice_vendor_breakdown_4) AS INVOICE_VENDOR_BREAKDOWN4,
+    COALESCE(prom_item.invoice_vendor_breakdown_5, prom_subrange.invoice_vendor_breakdown_5) AS INVOICE_VENDOR_BREAKDOWN5,
+    COALESCE(prom_item.invoice_vendor_breakdown_6, prom_subrange.invoice_vendor_breakdown_6) AS INVOICE_VENDOR_BREAKDOWN6,
+    COALESCE(prom_item.po_or_actual_cost_flag, prom_subrange.po_or_actual_cost_flag) AS P_OOR_ACTUAL_COST_FLAG0,
 
     ---ITERATION 2 (PENDING)---
 
@@ -264,21 +264,23 @@ LEFT JOIN dim_vendor cdl_v
     AND cdl_v.assigned_wh = st.inventlocationid
 
 -- Product
-LEFT JOIN {{ source('lh_sc_perep', 'PE_PROM_REF') }} prom_item ON st.inventlocationid = prom_item.LocationID
-    AND mslpc.pricecoderef = prom_item.AllowanceCode
-    AND sl.itemid = prom_item.ItemSubrangeCode
-    AND prom_item.ItemSubrangeFlag = 'I'
+LEFT JOIN {{ ref('src_pe_prom_ref') }} prom_item
+    ON st.inventlocationid = prom_item.location_id
+    AND mslpc.pricecoderef = prom_item.allowance_code
+    AND sl.itemid = prom_item.item_attach_code
+    AND prom_item.item_attach_type = 'I'
 
 --Subrange
-LEFT JOIN {{ source('lh_sc_perep', 'PE_PROM_REF') }} prom_subrange ON st.inventlocationid = prom_subrange.LocationID  --Workspace(FCP_INBOUND_DEV_001), Lakehouse(LH_MDATA_RAW_PEREP)
-    AND mslpc.pricecoderef = prom_subrange.AllowanceCode
-    AND cdl_i.sub_range_cd = prom_subrange.ItemSubrangeCode  --This is joining to the DIM for subrange. Is this correct?
-    AND prom_subrange.ItemSubrangeFlag = 'S'
+LEFT JOIN {{ ref('src_pe_prom_ref') }} prom_subrange 
+    ON st.inventlocationid = prom_subrange.location_id  --Workspace(FCP_INBOUND_DEV_001), Lakehouse(LH_MDATA_RAW_PEREP)
+    AND mslpc.pricecoderef = prom_subrange.allowance_code
+    AND cdl_i.sub_range_cd = prom_subrange.item_attach_code  --This is joining to the DIM for subrange. Is this correct?
+    AND prom_subrange.item_attach_type = 'S'
 
 WHERE st.salesstatus = 3   --Only filter on Invoiced Orders 
   AND st.metsalesordertype IS NOT NULL
   AND st.metsalesordertype NOT IN ('CHARGE THROUGH','') 
-  AND COALESCE(prom_item.AllowanceCode, prom_subrange.AllowanceCode) IS NOT NULL
+  AND COALESCE(prom_item.allowance_code, prom_subrange.allowance_code) IS NOT NULL
 )
 select 
     ic.PK_HASH_SK AS pk_hash_sk,

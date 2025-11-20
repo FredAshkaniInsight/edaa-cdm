@@ -6,7 +6,7 @@
 
 WITH pe_item_ref_cte AS ( 
     SELECT *
-           FROM {{ source('lh_sc_perep', 'PE_ITEM_REF') }}
+           FROM {{ ref('src_pe_item_ref') }}
 ),
 inventitemprice_cte AS(
     SELECT *
@@ -38,23 +38,23 @@ SELECT
     CAST(i.product_pack_qty AS DECIMAL(18,6))                                         AS retail_pack_size,
     CAST(inventitemprice_inventory.price AS DECIMAL(18,4))                            AS case_price_d365,
     CAST(inventitemprice_purchase.price AS DECIMAL(18,4))                             AS base_price_purchase,
-    CAST((inventitemprice_inventory.price * ir.Sales_Item_Pack) AS DECIMAL(18,4))     AS base_price_inventory,
-    ir.Sales_Item_Pack                                                                AS sales_item_pack,
-    CAST(ir.Market_cost AS DECIMAL(18,4))                                             AS market_cost,
-    CAST(ir.Actual_cost_Base_Price_Inventory AS DECIMAL(18,4))                        AS actual_cost,
-    CAST(ir.Proforma_Cost_Base_Price_Purchase AS DECIMAL(18,4))                       AS proforma_cost,
-    CAST(ir.Last_po_cost AS DECIMAL(18,4))                                            AS case_price_pe,
-    CAST(ir.Sales_Rep_Cost AS DECIMAL(18,4))                                          AS sales_rep_cost,
-    CAST(ir.Comp_Retails AS DECIMAL(18,4))                                            AS comp_retail_srp,
-    ir.Act_Mkt_Spread_Calc_Code                                                       AS actual_market_spread_calc_code,
-    CAST(ir.Act_Mkt_Spread_Calc_Rate AS DECIMAL(18,4))                                AS actual_market_spread_calc_rate,
-    ir.Product_Grade                                                                  AS product_grade,
-    ir.Date_added_to_order_guide                                                      AS date_first_available_for_sale,
-    ir.Common_SRP_Flag                                                                AS common_srp,
-    ir.AMAG                                                                           AS australian_made_and_grown,
-    ir.COOL_Code                                                                      AS cool_code,
-    ir.COOL_Code_Level                                                                AS cool_code_level,
-    ir.Active_Record_Flag                                                             AS active_record_flag,
+    CAST((inventitemprice_inventory.price * ir.sales_item_pack) AS DECIMAL(18,4))     AS base_price_inventory,
+    ir.sales_item_pack                                                                AS sales_item_pack,
+    CAST(ir.market_cost AS DECIMAL(18,4))                                             AS market_cost,
+    CAST(ir.actual_cost AS DECIMAL(18,4))                                             AS actual_cost,
+    CAST(ir.proforma_cost AS DECIMAL(18,4))                                           AS proforma_cost,
+    CAST(ir.last_po_cost AS DECIMAL(18,4))                                           AS case_price_pe,
+    CAST(ir.sales_rep_cost AS DECIMAL(18,4))                                          AS sales_rep_cost,
+    CAST(ir.comp_retail_srp AS DECIMAL(18,4))                                         AS comp_retail_srp,
+    ir.actual_market_spread_calc_code                                                 AS actual_market_spread_calc_code,
+    CAST(ir.actual_market_spread_calc_rate AS DECIMAL(18,4))                          AS actual_market_spread_calc_rate,
+    ir.product_grade                                                                  AS product_grade,
+    ir.date_first_available_for_sale                                                  AS date_first_available_for_sale,
+    ir.common_srp                                                                     AS common_srp,
+    ir.australian_made_and_grown                                                      AS australian_made_and_grown,
+    ir.cool_code                                                                      AS cool_code,
+    ir.cool_code_level                                                                AS cool_code_level,
+    ir.active_record_flag                                                             AS active_record_flag,
     GREATEST(
          COALESCE(inventitemprice_inventory.sinkmodifiedon, TIMESTAMP('1900-01-01')),
          COALESCE(inventitemprice_purchase.sinkmodifiedon, TIMESTAMP('1900-01-01')),
@@ -72,8 +72,8 @@ SELECT
      OR COALESCE(inventdim_purchase.isdelete, false))                                 AS is_deleted
 FROM dim_item_cte i
 JOIN pe_item_ref_cte ir
-  ON i.product_cd = TRIM(ir.Item_Id)
- AND i.brch_num   = TRIM(ir.Location_Id)
+  ON i.product_cd = TRIM(ir.item_id)
+ AND i.brch_num   = TRIM(ir.location_id)
 LEFT JOIN inventitemprice_cte AS inventitemprice_inventory
   ON inventitemprice_inventory.itemid  = i.product_cd
  AND inventitemprice_inventory.unitid  = i.inventory_unit

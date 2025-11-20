@@ -10,12 +10,12 @@ WITH deduped_pe_cost_change_cte AS ( -- dedupe PE_COST_CHANGE due to true duplic
             *,
             ROW_NUMBER() OVER (
             PARTITION BY 
-                 TRIM(Location_ID),
-                 TRIM(Item_number),
-                 TRIM(Price_change_date)
+                 TRIM(location_id),
+                 TRIM(item_id),
+                 TRIM(price_change_date)
             ORDER BY Creation_Date DESC
            ) AS rn
-           FROM {{ source('lh_sc_perep', 'PE_COST_CHANGE') }}
+           FROM {{ ref('src_pe_cost_change') }}
 ) t
 WHERE rn = 1
 ),
@@ -37,22 +37,22 @@ SELECT
     {{ generate_hash_key([
             'i.brch_num',
             'i.product_cd',
-            'pe.Price_change_date'
+            'pe.price_change_date'
         ]) }}                                        AS pk_hash_sk,
     d.date_sk                                        AS date_sk,
     l.location_sk                                    AS location_sk,
     i.item_sk                                        AS item_sk,
     i.brch_num                                       AS location_id,
     i.product_cd                                     AS item_id,
-    TO_DATE(TRIM(CAST(pe.Price_change_date AS STRING)), 'yyyyMMdd')   AS price_change_date,               -- PRC-003
-    CAST(pe.Actual_cost AS DECIMAL(18,4))            AS actual_cost,                     -- PRC-004
-    CAST(pe.Market_cost AS DECIMAL(18,4))            AS market_cost,                     -- PRC-005
-    CAST(pe.Last_p_o_cost AS DECIMAL(18,4))          AS last_po_cost,                    -- PRC-006
-    CAST(pe.Act_Mkt_Sprd_Calc_Rate AS DECIMAL(18,4)) AS actual_market_spread_calc_rate,  -- PRC-007
-    pe.Act_Mkt_Sprd_Calc_Code                        AS actual_market_spread_calc_code,  -- PRC-008
-    pe.VTTG_Code                                     AS vttg_code,                       -- PRC-009
-    pe.Price_change_description                      AS price_change_description,        -- PRC-010
-    TO_DATE(TRIM(CAST(pe.Creation_Date AS STRING)), 'yyyyMMdd')       AS pe_create_date,                  -- PRC-011
+    TO_DATE(TRIM(CAST(pe.price_change_date AS STRING)), 'yyyyMMdd')   AS price_change_date,               -- PRC-003
+    CAST(pe.actual_cost AS DECIMAL(18,4))            AS actual_cost,                     -- PRC-004
+    CAST(pe.market_cost AS DECIMAL(18,4))            AS market_cost,                     -- PRC-005
+    CAST(pe.last_po_cost AS DECIMAL(18,4))          AS last_po_cost,                    -- PRC-006
+    CAST(pe.actual_market_spread_calc_rate AS DECIMAL(18,4)) AS actual_market_spread_calc_rate,  -- PRC-007
+    pe.actual_market_spread_calc_code                AS actual_market_spread_calc_code,  -- PRC-008
+    pe.vttg_code                                     AS vttg_code,                       -- PRC-009
+    pe.price_change_description                      AS price_change_description,        -- PRC-010
+    TO_DATE(TRIM(CAST(pe.creation_date AS STRING)), 'yyyyMMdd')       AS pe_create_date,                  -- PRC-011
     NULL                                             AS sink_modified_on,                -- NULL as the driving table is a PE Extract
     CURRENT_TIMESTAMP()                              AS created_dt,       
     CURRENT_TIMESTAMP()                              AS updated_dt,
@@ -62,9 +62,9 @@ SELECT
     NULL                                            AS is_deleted                      -- NULL as the driving table is a PE Extract
 FROM deduped_pe_cost_change_cte pe
 JOIN dim_item_cte i
-  ON i.product_cd = TRIM(pe.Item_number)
- AND i.brch_num   = TRIM(pe.Location_ID)
+  ON i.product_cd = TRIM(pe.item_id)
+ AND i.brch_num   = TRIM(pe.location_id)
 LEFT JOIN dim_date_cte d
-  ON d.greg_date = TO_DATE(TRIM(CAST(pe.Price_change_date AS STRING)), 'yyyyMMdd')
+  ON d.greg_date = TO_DATE(TRIM(CAST(pe.price_change_date AS STRING)), 'yyyyMMdd')
 LEFT JOIN dim_location_cte l
-  ON l.branch_num = TRIM(pe.Location_ID)
+  ON l.branch_num = TRIM(pe.location_id)

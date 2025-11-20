@@ -33,7 +33,7 @@ metsaleslinepricecomponent_cte AS (
 ),
 pe_fee_ref_cte AS (
     SELECT *
-    FROM {{ source('lh_sc_perep', 'PE_FEE_REF') }}
+    FROM {{ ref('src_pe_fee_ref') }}
 ),
 dim_customer_cte AS (
     SELECT *

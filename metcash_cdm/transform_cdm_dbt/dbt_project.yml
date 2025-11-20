@@ -26,6 +26,8 @@ vars:
 models:
   transform_cdm_dbt:
     +file_format: delta
+    _sources:
+      +schema: lh_cdm_int
     intermediate:
       +schema: lh_cdm_int
     cdm:

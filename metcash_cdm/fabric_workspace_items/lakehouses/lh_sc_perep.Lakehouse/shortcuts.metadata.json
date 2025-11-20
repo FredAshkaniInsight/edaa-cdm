@@ -1,62 +1,62 @@
 [
-{
-  "name": "PE_FEE_REF",
-  "path": "/Tables",
-  "target": {
-    "type": "OneLake",
-    "oneLake": {
-      "path": "Tables/PE_FEE_REF",
-      "itemId": "$(/**/var_lib/peextract_lakehouse_id)",
-      "workspaceId": "$(/**/var_lib/peextract_workspace_id)"
-      }
+  {
+    "name": "pe_fee_ref",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/pe_fee_ref",
+        "itemId": "$(/**/var_lib/peextract_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/peextract_workspace_id)"
+        }
+    }
+  },
+  {
+    "name": "pe_prom_ref",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/pe_prom_ref",
+        "itemId": "$(/**/var_lib/peextract_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/peextract_workspace_id)"
+        }
+    }
+  },
+  {
+    "name": "pe_item_ref",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/pe_item_ref",
+        "itemId": "$(/**/var_lib/peextract_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/peextract_workspace_id)"
+        }
+    }
+  },
+  {
+    "name": "pe_cost_change",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/pe_cost_change",
+        "itemId": "$(/**/var_lib/peextract_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/peextract_workspace_id)"
+        }
+    }
+  },
+  {
+    "name": "pe_fee_diamond",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/pe_fee_diamond",
+        "itemId": "$(/**/var_lib/peextract_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/peextract_workspace_id)"
+        }
+    }
   }
-},
-{
-  "name": "PE_PROM_REF",
-  "path": "/Tables",
-  "target": {
-    "type": "OneLake",
-    "oneLake": {
-      "path": "Tables/PE_PROM_REF",
-      "itemId": "$(/**/var_lib/peextract_lakehouse_id)",
-      "workspaceId": "$(/**/var_lib/peextract_workspace_id)"
-      }
-  }
-},
-{
-  "name": "PE_ITEM_REF",
-  "path": "/Tables",
-  "target": {
-    "type": "OneLake",
-    "oneLake": {
-      "path": "Tables/PE_ITEM_REF",
-      "itemId": "$(/**/var_lib/peextract_lakehouse_id)",
-      "workspaceId": "$(/**/var_lib/peextract_workspace_id)"
-      }
-  }
-},
-{
-  "name": "PE_COST_CHANGE",
-  "path": "/Tables",
-  "target": {
-    "type": "OneLake",
-    "oneLake": {
-      "path": "Tables/PE_COST_CHANGE",
-      "itemId": "$(/**/var_lib/peextract_lakehouse_id)",
-      "workspaceId": "$(/**/var_lib/peextract_workspace_id)"
-      }
-  }
-},
-{
-  "name": "PE_FEE_DIAMOND",
-  "path": "/Tables",
-  "target": {
-    "type": "OneLake",
-    "oneLake": {
-      "path": "Tables/PE_FEE_DIAMOND",
-      "itemId": "$(/**/var_lib/peextract_lakehouse_id)",
-      "workspaceId": "$(/**/var_lib/peextract_workspace_id)"
-      }
-  }
-}
 ]

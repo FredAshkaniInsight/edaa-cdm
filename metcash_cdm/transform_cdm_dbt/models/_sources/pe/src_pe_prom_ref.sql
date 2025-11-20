@@ -1,0 +1,76 @@
+{{
+    config(
+        materialized = 'view'
+    )
+}}
+
+WITH PE_PROM_REF AS (
+    SELECT *
+    FROM {{ source('lh_sc_perep', 'PE_PROM_REF') }}
+)
+
+SELECT
+    BPABACD AS allowance_code,
+    BPMDPTN AS location_id,
+    BPMGRTC AS item_attach_type,
+    BPMITMN AS item_attach_code,
+    BPABDSC AS allowance_description,
+    BPADLTC AS deal_type_code,
+    BPAATTC AS allowance_type_code,
+    BPMPROT AS promotion_type_code,
+    BPLPROP AS promotion_plan_code,
+    BPLPRON AS promotion_number,
+    BPLQDAF AS qda_flag,
+    BPLBNST AS bonus_stock_flag,
+    BPLSTYL AS style_code,
+    BPLCBSW AS consumer_buy_start_week,
+    BPLCBXW AS consumer_buy_end_week,
+    BPLWBED AS whs_buy_start_date,
+    BPLWBXD AS whs_buy_end_date,
+    BPERBED AS customer_buy_start_date,
+    BPERBXD AS customer_buy_end_date,
+    BPECBED AS consumer_buy_start_date,
+    BPECBXD AS consumer_buy_end_date,
+    BPAPPHM AS promo_plan_header_message,
+    BPMALBC AS customer_allowance_per_case,
+    BPMALDP AS customer_dollar_or_percent,
+    BPMNORG AS customer_net_or_gross_flag,
+    BPMMPCD AS media_placement_code,
+    BPMPPMC AS promotion_profile_matrix_code,
+    BPMPRMZ AS vendor_promo_flag,
+    BPMSRPA AS srp_amount,
+    BPMALBS AS vendor_allowance_per_case,
+    BPMALBS1 AS vendor_allow_per_case_breakdown_1,
+    BPMALBS2 AS vendor_allow_per_case_breakdown_2,
+    BPMALBS3 AS vendor_allow_per_case_breakdown_3,
+    BPMALBS4 AS vendor_allow_per_case_breakdown_4,
+    BPMALBS5 AS vendor_allow_per_case_breakdown_5,
+    BPMALBS6 AS vendor_allow_per_case_breakdown_6,
+    BPMATTC1 AS allow_type_code_breakdown_1,
+    BPMATTC2 AS allow_type_code_breakdown_2,
+    BPMATTC3 AS allow_type_code_breakdown_3,
+    BPMATTC4 AS allow_type_code_breakdown_4,
+    BPMATTC5 AS allow_type_code_breakdown_5,
+    BPMATTC6 AS allow_type_code_breakdown_6,
+    BPMALFL AS allocation_deal_flag,
+    BPMALDL AS allocation_deal,
+    BPMSCDL AS scan_deal,
+    BPMSCDL2 AS scan_deal_2,
+    BPMSCDL3 AS scan_deal_3,
+    BPMTSHN AS trade_show_number,
+    BPMDFSR AS deduct_allowance_from_srp,
+    BPMPSRP1 AS psrp_1,
+    BPMPSRP2 AS psrp_2,
+    BPMPSRP3 AS psrp_3,
+    BPMPSRP4 AS psrp_4,
+    BPMPSRP5 AS psrp_5,
+    BPMTYBN AS invoice_vendor,
+    BPMTYBN1 AS invoice_vendor_breakdown_1,
+    BPMTYBN2 AS invoice_vendor_breakdown_2,
+    BPMTYBN3 AS invoice_vendor_breakdown_3,
+    BPMTYBN4 AS invoice_vendor_breakdown_4,
+    BPMTYBN5 AS invoice_vendor_breakdown_5,
+    BPMTYBN6 AS invoice_vendor_breakdown_6,
+    BPAPCRW AS pad_claim_review_flag,
+    BPLPORA AS po_or_actual_cost_flag
+FROM PE_PROM_REF

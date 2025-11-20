@@ -86,7 +86,7 @@ pe_fee_diamond_cte AS (
         'I2MP1', 'I2BPM', 4.55, 5.91, 12, 'I2MP1 DIAMOND BOOK RCODE',
         '2025-10-05', '2025-10-05', '2025-10-05'
     UNION ALL 
-    SELECT * FROM {{ source('lh_sc_perep', 'PE_FEE_DIAMOND') }}
+    SELECT * FROM {{ ref('src_pe_fee_diamond') }}
 ),
 dim_item_cte AS (
     SELECT *

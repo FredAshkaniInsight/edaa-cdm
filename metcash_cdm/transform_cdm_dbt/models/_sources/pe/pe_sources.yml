@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: lh_sc_perep
+    tables:
+      - name: PE_FEE_REF
+      - name: PE_PROM_REF
+      - name: PE_ITEM_REF
+      - name: PE_COST_CHANGE
+      - name: PE_FEE_DIAMOND
+      - name: src_pe_fee_ref
+      - name: src_pe_prom_ref
+      - name: src_pe_item_ref
+      - name: src_pe_cost_change
+      - name: src_pe_fee_diamond
