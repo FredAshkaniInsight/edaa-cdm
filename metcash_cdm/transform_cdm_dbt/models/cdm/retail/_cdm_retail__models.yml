@@ -175,6 +175,8 @@ models:
         data_type: varchar(50)
   - name: fct_retail_sales_alm
     columns:
+      - name: pk_hash_sk
+        data_type: string
       - name: transaction_line_num
         data_type: decimal(10, 0)
       - name: transaction_num
@@ -247,8 +249,6 @@ models:
         data_type: timestamp
       - name: updated_dt
         data_type: timestamp
-      - name: pk_hash_sk
-        data_type: varchar(40)
       - name: fisc_year
         data_type: varchar(4)
       - name: rec_hash_sk
