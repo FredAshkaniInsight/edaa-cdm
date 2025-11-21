@@ -1595,9 +1595,9 @@ models:
       - name: gst_code
         data_type: STRING
       - name: item_master_pack
-        data_type: DECIMAL(38,16)
+        data_type: INTEGER
       - name: item_pack
-        data_type: DECIMAL(38,16)
+        data_type: INTEGER
       - name: item_size
         data_type: STRING
       - name: item_weight
@@ -2201,9 +2201,9 @@ models:
       - name: gst_code
         data_type: STRING
       - name: item_master_pack
-        data_type: DECIMAL(38,16)
+        data_type: INTEGER
       - name: item_pack
-        data_type: DECIMAL(38,16)
+        data_type: INTEGER
       - name: item_size
         data_type: STRING
       - name: item_weight
