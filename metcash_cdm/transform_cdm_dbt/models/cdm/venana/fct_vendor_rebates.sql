@@ -43,7 +43,7 @@ metsaleslinepricecomponentdetail AS (
         *,
         ROW_NUMBER () OVER (PARTITION BY inventtransid,component,code, dataareaid ORDER BY sysrowversion DESC) as rownum
     FROM {{ source('lh_sc_d365', 'metsaleslinepricecomponentdetail') }}
- )
+ ), final AS (
 SELECT 
     {{ generate_hash_key([
         'trt.rebatecompanyid', 
@@ -188,6 +188,7 @@ LEFT JOIN {{ source('lh_sc_d365', 'tamrebateposting') }} trposting on trdeal.reb
   AND trdeal.moduleinventcustvend = trposting.moduleinventcustvend
   and trdeal.rebatetype = trposting.rebatetype
 LEFT JOIN {{ source('lh_sc_d365', 'tamrebatepostingcompany') }} trpc ON trpc.rebateposting = trposting.recid
+  AND trpc.dataareaid = trposting.dataareaid
 INNER JOIN {{ source('lh_sc_d365', 'tamrebatetrans') }} trtrans on trtrans.rebatetransid = trdtrans.rebatetransid
 LEFT JOIN {{ source('lh_sc_d365', 'salestable') }} st on trdtrans.refcompanyid = st.dataareaid 
   AND trdtrans.reftableid = st.tableid 
@@ -263,11 +264,23 @@ LEFT JOIN {{ source('lh_sc_d365', 'gupitembaseprice') }} gibp on gibp.itemid = t
   AND gibp.inventdimid = trtrans.inventdimid
   and gibp.pricetype = 0 
 
-LEFT JOIN dim_customer ON trdtrans.RemittanceAccount = dim_customer.customer_cd AND trdtrans.ModuleInventCustVend = 1
 LEFT JOIN dim_item ON trtrans.ItemId = dim_item.product_cd AND trtrans.RefCompanyId = dim_item.dataareaid AND id.inventlocationid = dim_item.BRCH_NUM  
 LEFT JOIN dim_location ON dim_location.branch_num = id.InventLocationId
-LEFT JOIN dim_vendor ON trdtrans.RemittanceAccount = dim_vendor.supplier_cd AND dim_vendor.assigned_wh = id.inventlocationid AND trdtrans.ModuleInventCustVend = 2 
+LEFT JOIN dim_customer 
+  ON trdtrans.RemittanceAccount = dim_customer.customer_cd 
+  AND dim_location.bus_pillar_cd = dim_customer.bus_pillar_cd
+  AND dim_location.pillar_state_cd = dim_customer.pillar_state_cd
+  AND trdtrans.ModuleInventCustVend = 1
+LEFT JOIN dim_vendor 
+  ON trdtrans.RemittanceAccount = dim_vendor.supplier_cd
+  AND dim_location.bus_pillar_cd = dim_vendor.bus_pillar_cd
+  AND dim_location.pillar_state_cd = dim_vendor.pillar_state_cd
+  AND trdtrans.ModuleInventCustVend = 2 
 
-WHERE trt.moduleinventcustvend = 2 --VENDOR
+WHERE 1 = 1
   AND trt.sourcetype = 2 --INVOICE
   AND trdtrans.rebateposted = 1  --POSTED
+ )
+ SELECT *
+ FROM final
+ WHERE sink_modified_on >= COALESCE((SELECT DATE_SUB(MAX(sink_modified_on), 1) FROM {{ this }}), '1900-01-01')
