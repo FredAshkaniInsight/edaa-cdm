@@ -8,9 +8,9 @@ WITH pe_item_ref_cte AS (
     SELECT *
            FROM {{ ref('src_pe_item_ref') }}
 ),
-inventitemprice_cte AS(
+inventitemprice_cte AS(   
     SELECT *
-    FROM {{ source('lh_sc_d365', 'inventitemprice') }}
+    FROM {{ ref('src_d365_inventitemprice') }}
 ),
 inventdim_cte AS(
     SELECT *
@@ -43,7 +43,7 @@ SELECT
     CAST(ir.market_cost AS DECIMAL(18,4))                                             AS market_cost,
     CAST(ir.actual_cost AS DECIMAL(18,4))                                             AS actual_cost,
     CAST(ir.proforma_cost AS DECIMAL(18,4))                                           AS proforma_cost,
-    CAST(ir.last_po_cost AS DECIMAL(18,4))                                           AS case_price_pe,
+    CAST(ir.last_po_cost AS DECIMAL(18,4))                                            AS case_price_pe,
     CAST(ir.sales_rep_cost AS DECIMAL(18,4))                                          AS sales_rep_cost,
     CAST(ir.comp_retail_srp AS DECIMAL(18,4))                                         AS comp_retail_srp,
     ir.actual_market_spread_calc_code                                                 AS actual_market_spread_calc_code,
