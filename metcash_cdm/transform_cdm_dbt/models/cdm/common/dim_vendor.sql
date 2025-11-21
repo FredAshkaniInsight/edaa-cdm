@@ -856,7 +856,7 @@ records_to_update AS (
     FROM incoming_data id
     INNER JOIN existing_data ed
         ON id.vendor_sk = ed.vendor_sk
-    WHERE id.record_type NOT IN ('D365_NEW', 'HANA_HISTORICAL')
+    WHERE id.record_type = 'HANA_ACTIVE'
         AND ed.active_flag = 'Y'
 
     UNION ALL

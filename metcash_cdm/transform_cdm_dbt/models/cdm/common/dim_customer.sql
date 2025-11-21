@@ -1202,7 +1202,7 @@ records_to_update AS (
     FROM incoming_data id
     INNER JOIN existing_data ed
         ON id.customer_sk = ed.customer_sk
-    WHERE id.record_type <> 'D365_NEW'
+    WHERE id.record_type = 'HANA_ACTIVE'
         AND ed.active_flag = 'Y'
 
     UNION ALL
