@@ -113,7 +113,7 @@ final AS (
         itl.QtyReceived AS received_qty,
         it.CostAmountPosted AS cost_amount,
         NULL AS upsert_flag,
-        LEAST(
+        GREATEST(
             COALESCE(itt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(mitl.sinkmodifiedon, TIMESTAMP('1900-01-01'))
         ) AS sink_modified_on,
