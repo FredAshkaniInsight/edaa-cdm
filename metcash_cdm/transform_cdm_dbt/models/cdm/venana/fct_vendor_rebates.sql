@@ -269,7 +269,7 @@ LEFT JOIN dim_location ON dim_location.branch_num = id.InventLocationId
 LEFT JOIN dim_customer 
   ON trdtrans.RemittanceAccount = dim_customer.customer_cd 
   AND dim_location.bus_pillar_cd = dim_customer.bus_pillar_cd
-  AND dim_location.pillar_state_cd = dim_customer.pillar_state_cd
+  --AND dim_location.pillar_state_cd = dim_customer.pillar_state_cd
   AND trdtrans.ModuleInventCustVend = 1
 LEFT JOIN dim_vendor 
   ON trdtrans.RemittanceAccount = dim_vendor.supplier_cd
