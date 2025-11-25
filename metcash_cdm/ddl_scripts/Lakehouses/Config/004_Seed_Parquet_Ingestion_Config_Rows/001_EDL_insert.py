@@ -1168,7 +1168,23 @@ data = [
         "target_load_type": "overwrite",
         "execution_group": 1,
         "active_yn": "Y"
-    },
+    },        
+    {
+        "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+        "cfg_source_lakehouse_id": "edw_lakehouse_id",
+        "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+        "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+        "source_file_name": "EDL_PE_REPORT_Q57",
+        "source_partition_column": "CREATED_DT",
+        "business_key": "",
+        "target_schema_name": "",
+        "target_table_name": "PE_REPORT_Q57",
+        "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
+        "target_sort_columns": "",
+        "target_load_type": "insert_overwrite",
+        "execution_group": 1,
+        "active_yn": "Y"
+    }, 
 ]
 
 # schema for table insertion
