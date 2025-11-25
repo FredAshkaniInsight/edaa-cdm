@@ -161,3 +161,4 @@ sources:
       - name: metpaypricingcondition
       - name: reasontable      
       - name: metcomponentcodedetail
+      - name: markupautotable

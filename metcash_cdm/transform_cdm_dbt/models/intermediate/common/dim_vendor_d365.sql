@@ -258,6 +258,7 @@ vendor_d365 AS (
         mvt.promclaimtype AS prom_claim_type,
         mvt.creditpaymtermid AS credit_paym_term_id,
         mvt.vendprivatelabel AS vend_private_label,
+        mvt.vendorgln AS vendor_gln,  --Iteration 2
         --metvendsitesettingsetup
         mvss.posubmode AS po_sub_mode,
         mvss.defaultbackordersetting AS default_backorder_setting,
@@ -323,6 +324,8 @@ vendor_d365 AS (
         broker_phone.locator AS broker_phone,
         remit_method.type AS remit_advise_method,
         wh_email.locator AS warehouse_email_address,
+        mat.description AS off_remittance,  --Iteration 2
+
         --PLATFORM FIELDS
         CURRENT_TIMESTAMP() AS eff_start_dt,
         {{ var('effective_end_date_default') }} AS eff_end_dt,
@@ -464,6 +467,9 @@ vendor_d365 AS (
     LEFT JOIN CTE_INVOICE cin ON cin.party = dpt.recid
     LEFT JOIN CTE_BUS_PILLAR cbp ON cbp.DATAAREAID = vt.dataareaid
         AND vt.accountnum LIKE '10%%'
+    LEFT JOIN {{ source('lh_sc_d365', 'markupautotable') }} mat ON mat.accountrelation = vt.accountnum 
+        AND mat.accountcode = 0
+        AND mat.moduletype = 2
     WHERE vt.dataareaid IN (1000, 2000)
         AND vt.vendgroup IN ('ZNIC', 'ZTV1', 'TVBF')
         AND vt.IsDelete IS NULL

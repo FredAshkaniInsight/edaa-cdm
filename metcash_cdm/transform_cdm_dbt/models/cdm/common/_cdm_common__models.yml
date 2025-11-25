@@ -1722,6 +1722,8 @@ models:
         data_type: STRING
       - name: vend_private_label
         data_type: BIGINT
+      - name: vendor_gln
+        data_type: STRING
       - name: po_sub_mode
         data_type: STRING
       - name: default_backorder_setting
@@ -1797,6 +1799,8 @@ models:
       - name: remit_advise_method
         data_type: BIGINT
       - name: warehouse_email_address
+        data_type: STRING
+      - name: off_remittance
         data_type: STRING
       - name: eff_start_dt
         data_type: TIMESTAMP

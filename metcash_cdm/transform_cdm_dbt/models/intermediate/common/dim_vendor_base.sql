@@ -183,6 +183,7 @@ AS (
         NULL AS prom_claim_type,
         NULL AS credit_paym_term_id,
         NULL AS vend_private_label,
+        NULL AS vendor_gln,  --Iteration 2
         NULL AS po_sub_mode,
         NULL AS default_backorder_setting,
         NULL AS default_item_cover_lead_time,
@@ -221,6 +222,7 @@ AS (
         NULL AS broker_phone,
         NULL AS remit_advise_method,
         NULL AS warehouse_email_address,
+        NULL AS off_remittance, --Iteration 2
         eff_start_dt,
         eff_end_dt,
         active_flag,
@@ -346,6 +348,7 @@ AS (
         d.prom_claim_type,
         d.credit_paym_term_id,
         d.vend_private_label,
+        d.vendor_gln,  --Iteration 2
         d.po_sub_mode,
         d.default_backorder_setting,
         d.default_item_cover_lead_time,
@@ -384,6 +387,7 @@ AS (
         d.broker_phone,
         d.remit_advise_method,
         d.warehouse_email_address,
+        d.off_remittance, --Iteration 2
         d.eff_start_dt,
         d.eff_end_dt,
         d.active_flag,
@@ -513,6 +517,7 @@ AS (
         d1.prom_claim_type,
         d1.credit_paym_term_id,
         d1.vend_private_label,
+        d1.vendor_gln,  --Iteration 2
         d1.po_sub_mode,
         d1.default_backorder_setting,
         d1.default_item_cover_lead_time,
@@ -551,6 +556,7 @@ AS (
         d1.broker_phone,
         d1.remit_advise_method,
         d1.warehouse_email_address,
+        d1.off_remittance, --Iteration 2
         h1.eff_start_dt,
         h1.eff_end_dt,
         h1.active_flag,
@@ -681,6 +687,7 @@ AS (
         h2.prom_claim_type,
         h2.credit_paym_term_id,
         h2.vend_private_label,
+        h2.vendor_gln,  --Iteration 2
         h2.po_sub_mode,
         h2.default_backorder_setting,
         h2.default_item_cover_lead_time,
@@ -719,6 +726,7 @@ AS (
         h2.broker_phone,
         h2.remit_advise_method,
         h2.warehouse_email_address,
+        h2.off_remittance, --Iteration 2
         h2.eff_start_dt,
         h2.eff_end_dt,
         h2.active_flag,
@@ -840,6 +848,7 @@ AS (
         h3.prom_claim_type,
         h3.credit_paym_term_id,
         h3.vend_private_label,
+        h3.vendor_gln,  --Iteration 2
         h3.po_sub_mode,
         h3.default_backorder_setting,
         h3.default_item_cover_lead_time,
@@ -878,6 +887,7 @@ AS (
         h3.broker_phone,
         h3.remit_advise_method,
         h3.warehouse_email_address,
+        h3.off_remittance, --Iteration 2
         h3.eff_start_dt,
         h3.eff_end_dt,
         h3.active_flag,

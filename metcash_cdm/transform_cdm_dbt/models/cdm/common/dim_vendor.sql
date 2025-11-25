@@ -144,6 +144,7 @@ d365_to_hana_transitions AS (
         ed.prom_claim_type,
         ed.credit_paym_term_id,
         ed.vend_private_label,
+        ed.vendor_gln,  --Iteration 2
         ed.po_sub_mode,
         ed.default_backorder_setting,
         ed.default_item_cover_lead_time,
@@ -182,6 +183,7 @@ d365_to_hana_transitions AS (
         ed.broker_phone,
         ed.remit_advise_method,
         ed.warehouse_email_address,
+        ed.off_remittance, --Iteration 2
         ed.eff_start_dt,
         CURRENT_TIMESTAMP() AS eff_end_dt,
         'N' AS active_flag,
@@ -315,6 +317,7 @@ records_to_insert AS (
         id.prom_claim_type,
         id.credit_paym_term_id,
         id.vend_private_label,
+        id.vendor_gln,  --Iteration 2
         id.po_sub_mode,
         id.default_backorder_setting,
         id.default_item_cover_lead_time,
@@ -353,6 +356,7 @@ records_to_insert AS (
         id.broker_phone,
         id.remit_advise_method,
         id.warehouse_email_address,
+        id.off_remittance, --Iteration 2
         id.eff_start_dt,
         id.eff_end_dt,
         id.active_flag,
@@ -476,6 +480,7 @@ records_to_insert AS (
         id.prom_claim_type,
         id.credit_paym_term_id,
         id.vend_private_label,
+        id.vendor_gln,  --Iteration 2
         id.po_sub_mode,
         id.default_backorder_setting,
         id.default_item_cover_lead_time,
@@ -514,6 +519,7 @@ records_to_insert AS (
         id.broker_phone,
         id.remit_advise_method,
         id.warehouse_email_address,
+        id.off_remittance, --Iteration 2
         id.eff_start_dt,
         id.eff_end_dt,
         id.active_flag,
@@ -647,6 +653,7 @@ records_to_update AS (
         prom_claim_type,
         credit_paym_term_id,
         vend_private_label,
+        vendor_gln,  --Iteration 2
         po_sub_mode,
         default_backorder_setting,
         default_item_cover_lead_time,
@@ -685,6 +692,7 @@ records_to_update AS (
         broker_phone,
         remit_advise_method,
         warehouse_email_address,
+        off_remittance, --Iteration 2
         eff_start_dt,
         eff_end_dt,
         active_flag,
@@ -804,6 +812,7 @@ records_to_update AS (
         id.prom_claim_type,
         id.credit_paym_term_id,
         id.vend_private_label,
+        id.vendor_gln,  --Iteration 2
         id.po_sub_mode,
         id.default_backorder_setting,
         id.default_item_cover_lead_time,
@@ -842,6 +851,7 @@ records_to_update AS (
         id.broker_phone,
         id.remit_advise_method,
         id.warehouse_email_address,
+        id.off_remittance, --Iteration 2
         id.eff_start_dt,
         id.eff_end_dt,
         id.active_flag,
@@ -965,6 +975,7 @@ records_to_update AS (
         id.prom_claim_type,
         id.credit_paym_term_id,
         id.vend_private_label,
+        id.vendor_gln,  --Iteration 2
         id.po_sub_mode,
         id.default_backorder_setting,
         id.default_item_cover_lead_time,
@@ -1003,6 +1014,7 @@ records_to_update AS (
         id.broker_phone,
         id.remit_advise_method,
         id.warehouse_email_address,
+        id.off_remittance, --Iteration 2
         id.eff_start_dt,
         id.eff_end_dt,
         id.active_flag,
@@ -1131,6 +1143,7 @@ records_to_update AS (
         ed.prom_claim_type,
         ed.credit_paym_term_id,
         ed.vend_private_label,
+        ed.vendor_gln,  --Iteration 2
         ed.po_sub_mode,
         ed.default_backorder_setting,
         ed.default_item_cover_lead_time,
@@ -1169,6 +1182,7 @@ records_to_update AS (
         ed.broker_phone,
         ed.remit_advise_method,
         ed.warehouse_email_address,
+        ed.off_remittance, --Iteration 2
         ed.eff_start_dt,
         id.eff_end_dt,
         id.active_flag,
