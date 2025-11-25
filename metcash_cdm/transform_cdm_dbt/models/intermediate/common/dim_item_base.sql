@@ -10,6 +10,126 @@ WITH dim_item_d365 AS (
     WHERE
         COALESCE(product_cd, '') <> '' -- exclude records with null/empty product_cd
         AND COALESCE(brch_num, '') <> '' -- exclude records with null/empty brch_num
+), ref_itemcritical_fields as
+(
+  select src_file_nm
+      ,division
+      ,location
+      ,warehouse
+      ,product_sk as item_sk
+      ,item_number
+      ,item_description
+      ,item_size
+      ,payto_vendor
+      ,payto_vendor_name
+      ,buyfrom_vendor
+      ,buyfrom_vendor_name
+      ,sub_vendor
+      ,mlc
+      ,msc
+      ,class_description
+      ,commodity_desc
+      ,sub_commodity_desc
+      ,national_cat_manager
+      ,state_cat_manager
+      ,inner
+      ,apn
+      ,tun
+      ,plu_code
+      ,register_department
+      ,brand_code
+      ,private_label_code
+      ,sundry_item_code
+      ,item_subrange
+      ,item_subrange_desc
+      ,item_pack
+      ,item_master_pack
+      ,luc_srp_pack
+      ,item_status
+      ,active_record_code
+      ,alm_status
+      ,metcash_item_type
+      ,order_split_category
+      ,dry_chill_frozen_flg
+      ,trade_show_only_item
+      ,legacy_product_grade
+      ,item_alloc_override
+      ,allow_zero_cost
+      ,vttg_code
+      ,proforma_cost
+      ,market_cost
+      ,actual_cost
+      ,po_list_cost
+      , case 
+            when act_mkt_sprd_calc_cd = 'u' then format_number(act_mkt_spread_calc, 4)
+          else concat(format_number(act_mkt_spread_calc * 100, 2), '%%')
+        end as act_mkt_sprd_calc
+      ,act_mkt_sprd_calc_cd
+      ,gst_code
+      ,consumer_gst_exempt
+      ,metcash_levy_type
+      ,broken_case_code
+      ,bc_order_multiple
+      ,max_order_qty
+      ,soh_case_qty
+      ,soh_unit_qty
+      ,slot_location
+      ,warehouse_area_id
+      ,non_stock_flag
+      ,catch_weight_flag
+      ,random_weight_flag
+      ,item_weight
+      ,outer_net_weight
+      ,case 
+         when buyer_number is null then '-'
+        else buyer_number 
+       end as buyer_number
+      ,stock_control_buy_cd
+      ,slow_moving_item_flg
+      ,ratable_item_flag
+      ,dist_fee_catagory
+      ,fresh_flag
+      ,temp_item_number
+      ,substitute_item_no
+      ,security_item
+      ,parent_item_number
+      ,imported_goods
+      ,code_date
+      ,packed_on_date_ind
+      ,incremental_days
+      ,max_shelf_days
+      ,receiving_limit
+      ,dispatch_limit
+      ,cigs_sleeve_contents
+      ,unit_pricing_requird
+      ,unit_pricing_size
+      ,unit_of_measure
+      ,subcommodity_uom
+      ,ext_ranging_flag
+      ,inv_split_cat_code
+      ,aus_made_and_grown
+      ,ndc_item_flag
+      ,ndc_liquid_item_flag
+      ,bargain_buy_item_flg
+      ,item_delete_date
+      ,split_pack_support
+      ,container_dep_item
+      ,consumer_pack_mat
+      ,con_pack_mat_desc
+      ,con_units_per_inner
+      ,cds_supplier_regnno
+      ,cds_container_regnno
+      ,cds_levy
+      ,contract_bottle_flg
+      ,extract_date
+      ,created_dt
+      ,created_by
+      ,updated_dt
+      ,updated_by
+      ,rec_counter
+  from {{ source('lh_cdm_stg', 'PE_REPORT_K48') }} 
+  where extract_date = (select max(extract_date) from {{ source('lh_cdm_stg', 'PE_REPORT_K48') }})
+  and product_sk is not null
 ),
 
 hana_dim_product AS
@@ -710,12 +830,12 @@ SELECT
         d.broken_case_code,
         d.buyfrom_vendor,
         d.cds_container_regnno,
-        d.cigs_sleeve_contents,
+        COALESCE(d.cigs_sleeve_contents, icf.cigs_sleeve_contents) as cigs_sleeve_contents,
         d.consumer_gst_exempt,
         d.dry_chill_frozen_flg,
         d.gst_code,
-        d.item_master_pack,
-        d.item_pack,
+        COALESCE(d.item_master_pack, icf.item_master_pack) as item_master_pack,
+        COALESCE(d.item_pack, icf.item_pack) as item_pack,
         d.item_size,
         d.item_weight,
         d.location,
@@ -842,6 +962,8 @@ SELECT
     INNER JOIN hana_dim_product h
         ON d.product_cd = h.product_cd --229,180
         AND d.brch_num = h.brch_num
+    LEFT JOIN ref_itemcritical_fields icf 
+        ON icf.item_sk = h.item_sk
     WHERE h.active_flag = 'Y'
         AND h.source_system_cd = 1
 ),
@@ -1032,12 +1154,12 @@ hana_only AS
         NULL AS broken_case_code,
         NULL AS buyfrom_vendor,
         NULL AS cds_container_regnno,
-        NULL AS cigs_sleeve_contents,
+        icf.cigs_sleeve_contents AS cigs_sleeve_contents,
         NULL AS consumer_gst_exempt,
         NULL AS dry_chill_frozen_flg,
         NULL AS gst_code,
-        NULL AS item_master_pack,
-        NULL AS item_pack,
+        icf.item_master_pack AS item_master_pack,
+        icf.item_pack AS item_pack,
         NULL AS item_size,
         NULL AS item_weight,
         NULL AS location,
@@ -1157,6 +1279,8 @@ hana_only AS
         h.source_system_cd,
         'HANA_ACTIVE' AS record_type
     FROM hana_dim_product h
+    LEFT JOIN ref_itemcritical_fields icf 
+        ON icf.item_sk = h.item_sk
     LEFT JOIN dim_item_d365  d
         ON d.product_cd = h.product_cd
         AND d.brch_num = h.brch_num
