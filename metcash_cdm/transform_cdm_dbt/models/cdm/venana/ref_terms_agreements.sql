@@ -59,7 +59,10 @@ final AS (
         {{ generate_hash_key([
                     'rl.rebateid',
                     'rl.reflinenum',
-                    'rl.rebateamount'
+                    'rl.rebateamount',
+                    'rl.rebatefrom',
+                    'rl.rebatelimit',
+                    'rl.rebatemethod'
         ]) }}   AS pk_hash_sk,
         -- TODO: CHANGE IN ITERATION 2
         COALESCE(dv.vendor_sk, -1) AS vendor_sk,
