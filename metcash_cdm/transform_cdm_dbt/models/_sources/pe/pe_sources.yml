@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: lh_sc_perep
+  - name: lh_sc_raw_pe
     tables:
       - name: PE_FEE_REF
       - name: PE_PROM_REF

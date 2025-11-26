@@ -6,7 +6,7 @@
 
 WITH PE_FEE_DIAMOND AS (
     SELECT *
-    FROM {{ source('lh_sc_perep', 'PE_FEE_DIAMOND') }}
+    FROM {{ source('lh_sc_raw_pe', 'PE_FEE_DIAMOND') }}
 )
 
 SELECT

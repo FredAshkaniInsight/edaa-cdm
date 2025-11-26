@@ -6,7 +6,7 @@
 
 WITH PE_ITEM_REF AS (
     SELECT *
-    FROM {{ source('lh_sc_perep', 'PE_ITEM_REF') }}
+    FROM {{ source('lh_sc_raw_pe', 'PE_ITEM_REF') }}
 )
 
 SELECT
