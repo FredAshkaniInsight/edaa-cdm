@@ -187,6 +187,8 @@ models:
         data_type: DECIMAL(38,6)
       - name: pds_cw_qty_inv
         data_type: DECIMAL(38,6)
+      - name: qty_sales_units
+        data_type: DECIMAL(38,6)
       - name: purch_units
         data_type: STRING
       - name: purch_price
@@ -197,6 +199,9 @@ models:
         data_type: DECIMAL(38,6)
       - name: invoiced_amount_actual
         data_type: DECIMAL(38,6)
+      - name: retained_amount
+        data_type: DECIMAL(38,6)
+        description: Retained amount (LineAmountMST / InventQty / InventoryCost)
       - name: tax_amount
         data_type: DECIMAL(38,6)
       - name: invoice_amount
@@ -316,9 +321,9 @@ models:
         data_type: TIMESTAMP
       - name: po_sent_flag
         data_type: BIGINT
-      - name: po_yard_d_appointment_id
+      - name: po_yard_appointment_id
         data_type: STRING
-      - name: po_yard_d_appointment_start_date_time
+      - name: po_yard_appointment_date
         data_type: TIMESTAMP
       - name: po_subsource
         data_type: STRING
@@ -388,7 +393,7 @@ models:
         data_type: TIMESTAMP
       - name: received
         data_type: DECIMAL(38,6)
-      - name: purch_line_net_amount
+      - name: ordered_amount
         data_type: DECIMAL(38,6)
       - name: pds_cw_qty_ord
         data_type: DECIMAL(38,6)
@@ -424,6 +429,21 @@ models:
         data_type: DECIMAL(37,4)
       - name: extended_literage
         data_type: DECIMAL(37,4)
+      - name: line_amount_at_base_price_inventory
+        data_type: DECIMAL(38,6)
+        description: Line amount calculated at base inventory price (QtyOrdered / ItemPack * BasePriceInventory)
+      - name: qty_sales_units_ord
+        data_type: DECIMAL(38,6)
+        description: Quantity ordered in sales units (QtyOrdered / ItemPack)
+      - name: proforma_amt_retained_cost
+        data_type: DECIMAL(38,6)
+        description: Proforma retained cost (PurchPrice - BasePriceInventory)
+      - name: sticks_in_sales_unit
+        data_type: DECIMAL(38,6)
+        description: Quantity in sales units multiplied by cigarette sleeve contents
+      - name: sticks_in_invent_unit
+        data_type: DECIMAL(38,6)
+        description: Quantity in inventory units multiplied by cigarette sleeve contents
       - name: sink_modified_on
         data_type: TIMESTAMP
       - name: created_dt
@@ -565,6 +585,12 @@ models:
         data_type: TIMESTAMP
       - name: last_shipment_date
         data_type: TIMESTAMP
+      - name: po_header_created_date
+        data_type: DATE
+        description: PO header creation date
+      - name: updated_expected_delivery_date
+        data_type: DATE
+        description: Updated expected delivery date
       - name: sink_modified_on
         data_type: TIMESTAMP
       - name: created_dt
@@ -750,17 +776,21 @@ models:
         data_type: DECIMAL(38,6)
       - name: purchase_line_line_number
         data_type: BIGINT
-      - name: received_date_time
-        data_type: TIMESTAMP
-      - name: receiving_number
-        data_type: STRING
       - name: remain
         data_type: DECIMAL(38,6)
       - name: value_mst
         data_type: DECIMAL(38,6)
+      - name: value
+        data_type: DECIMAL(38,6)
       - name: qty_invent_units
         data_type: DECIMAL(38,6)
       - name: qty_purch_units
+        data_type: DECIMAL(38,6)
+      - name: qty_sales_units
+        data_type: DECIMAL(38,6)
+      - name: sticks_sale_unit_rec
+        data_type: DECIMAL(38,6)
+      - name: sticks_invent_unit_rec
         data_type: DECIMAL(38,6)
       - name: delivery_status
         data_type: STRING

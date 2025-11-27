@@ -1,6 +1,6 @@
 {{
     config(
-        materialized = 'view'
+        materialized = 'table'
     )
 }}
 WITH inventitemprice AS(    -- multiple rows exist in source (different inventory price with same activation date), so we dedupe here

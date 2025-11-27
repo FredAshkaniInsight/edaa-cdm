@@ -88,11 +88,9 @@ dim_item AS (
 final AS (
     SELECT
         {{ generate_hash_key([
-            'it.dataareaid',
-            'it.shipid',
-            'pt.purchid',
-            'pt.inventlocationid',
-            'pl.itemid'
+            'itl.dataareaid',
+            'itl.shipdataarea',
+            'itl.inventtransid'
         ]) }} AS pk_hash_sk,
         {{ generate_date_surrogate_key('pt.createddatetime') }} AS date_po_ordered_sk,
         {{ generate_date_surrogate_key('pt.deliverydate') }} AS date_po_expected_sk,
@@ -148,6 +146,8 @@ final AS (
         pl.itmstatusid AS itm_status_id,
         mpt.poimpgoodsreadynoltrthandate AS goods_ready_no_later_than,
         mpt.poimplastshipdate AS last_shipment_date,
+        DATE(pt.createddatetime) AS po_header_created_date,
+        DATE(pt.deliverydate) AS updated_expected_delivery_date,
         GREATEST(
             COALESCE(it.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(itl.sinkmodifiedon, TIMESTAMP('1900-01-01')),

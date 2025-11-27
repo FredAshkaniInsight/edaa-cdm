@@ -74,6 +74,26 @@ dirpartytable AS (
     WHERE dataareaid IN (1000, 2000)
 ),
 
+gupiteminventorybaseprice AS (
+    SELECT
+        *,
+        COALESCE(
+            LEAST(
+                NULLIF(todate, DATE('1900-01-01')),
+                LEAD(fromdate) OVER (PARTITION BY itemid, accountrelation, dataareaid, pricetype ORDER BY fromdate)
+            ),
+            todate
+        ) AS effective_todate
+    FROM (
+        SELECT
+            *,
+            ROW_NUMBER() OVER (PARTITION BY itemid, accountrelation, dataareaid, pricetype, fromdate ORDER BY createddatetime DESC) AS rn
+        FROM {{ source('lh_sc_d365', 'gupitembaseprice') }}
+        WHERE pricetype = '2' -- Inventory Base Price
+        AND dataareaid IN (1000, 2000)
+    ) k WHERE rn = 1
+),
+
 dim_location AS (
     SELECT *
     FROM {{ ref('dim_location') }}
@@ -130,9 +150,8 @@ ptv_earliest AS (
 final AS (
     SELECT
         {{ generate_hash_key([
-            'pt.dataareaid',
-            'pt.purchid',
-            'pl.linenumber'
+            'pl.dataareaid',
+            'pl.inventtransid'
         ]) }} AS pk_hash_sk,
         {{ generate_date_surrogate_key('pt.deliverydate') }} AS date_expected_new_sk,
         {{ generate_date_surrogate_key('ptvE.deliverydate') }} AS date_expected_sk,
@@ -164,8 +183,8 @@ final AS (
         mpt.poimpdestinationport AS po_imp_destination_port,
         mpt.poimpgoodsreadynoltrthandate AS po_imp_goods_ready_no_ltr_than_date,
         mpt.posentflag AS po_sent_flag,
-        mpt.poyarddappointmentid AS po_yard_d_appointment_id,
-        mpt.poyarddappointmentstartdatetime AS po_yard_d_appointment_start_date_time,
+        mpt.poyarddappointmentid AS po_yard_appointment_id,
+        mpt.poyarddappointmentstartdatetime AS po_yard_appointment_date,
         mpt.posubsource AS po_subsource,
         mpt.underbond AS under_bond,
         mpt.eventid AS event_id,
@@ -200,7 +219,7 @@ final AS (
         pl.taxgroup AS tax_group,
         pl.deliverydate AS requested_receipt_date, -- Question raised in IssueTracker #5
         pl.purchreceivednow AS received,
-        pl.lineamount AS purch_line_net_amount,
+        pl.lineamount AS ordered_amount,
         pl.pdscwqty AS pds_cw_qty_ord,
         pl.purchprice AS purch_price,
         mpt.poedipoamsg AS po_edi_poa_flag, -- Question raised in IssueTracker #3,4
@@ -209,7 +228,6 @@ final AS (
         pl.qtyordered AS qty_invent_units_ord,
         pl.inventtransid AS invent_trans_id,
         mpcr.changereasoncodetype AS change_reason_code_type,
-        -- New fields added
         CASE 
             WHEN pt.vendgroup = 'Intercmp'
                 THEN 'Internal'
@@ -255,11 +273,9 @@ final AS (
                 THEN 'External'
             ELSE 'UNKNOWN'
             END AS change_reason_code_type_desc,
-        -- (CAST(IFNULL(pl.qtyordered, 0) AS DECIMAL) / di.itemsalespack) * ip.price AS line_amount_at_base_price_inventory,
-        --NULL AS line_amount_at_base_price_inventory,          -- Iteration 2 as the item field does not exist in the source table
-        -- CAST(IFNULL(pl.qtyordered, 0) AS DECIMAL) /di.salesitempack AS QTY_SALES_UNITS_ORD
-        --NULL AS qty_sales_units_ord,                        -- Iteration 2 as the item field does not exist in the source table
-        --NULL AS proforma_amt_retained_cost,
+        TRY_DIVIDE(CAST(pl.qtyordered AS DECIMAL(18,2)), di.item_pack) * gibp.price AS line_amount_at_base_price_inventory,
+        TRY_DIVIDE(CAST(IFNULL(pl.qtyordered, 0) AS DECIMAL(18,2)), di.item_pack) AS qty_sales_units_ord,
+        pl.purchprice - gibp.price AS proforma_amt_retained_cost,
         CASE 
             WHEN pt.purchstatus = 1
                 THEN 'Open Order'
@@ -274,8 +290,8 @@ final AS (
         CAST(IFNULL(pl.qtyordered, 0) AS DECIMAL(18, 2)) - CAST(IFNULL(pl.purchreceivednow, 0) AS DECIMAL(18, 2)) AS remaining_qty,
         CAST(IFNULL(pl.qtyordered, 0) AS DECIMAL(18, 2)) * CAST(IFNULL(di.item_weight, 0) AS DECIMAL(18, 2)) AS invent_weight,
         CAST(IFNULL(pl.qtyordered, 0) AS DECIMAL(18, 2)) * CAST(IFNULL(di.bottle_size, 0) AS DECIMAL(18, 2)) AS extended_literage,
-        --NULL AS sticks_in_sales_unit,
-        --NULL AS sticks_in_invent_unit,
+        TRY_DIVIDE(CAST(IFNULL(pl.qtyordered, 0) AS DECIMAL(18,2)), di.item_pack) * di.cigs_sleeve_contents AS sticks_in_sales_unit,
+        CAST(IFNULL(pl.qtyordered, 0) AS DECIMAL(18,2)) * di.cigs_sleeve_contents AS sticks_in_invent_unit,
         GREATEST(
             COALESCE(pt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(pl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
@@ -310,6 +326,15 @@ final AS (
     LEFT JOIN ptv_earliest AS ptvE ON ptvE.purchid = pt.purchid
         AND ptvE.purchiddataareaid = pt.dataareaid
         AND ptvE.rn = 1
+    LEFT JOIN gupiteminventorybaseprice gibp
+        ON gibp.accountrelation = pt.orderaccount
+        AND gibp.itemid = pl.itemid
+        AND gibp.dataareaid = pt.dataareaid
+        AND pt.createddatetime >= gibp.fromdate
+        AND (
+            COALESCE(gibp.effective_todate, DATE('1900-01-01')) = DATE('1900-01-01')
+            OR pt.createddatetime < gibp.effective_todate
+        )
     LEFT JOIN dim_location dl ON dl.branch_num = pt.inventlocationid
     LEFT JOIN dim_employee de ON de.employee_cd = CONCAT(
         dl.bus_pillar_cd,

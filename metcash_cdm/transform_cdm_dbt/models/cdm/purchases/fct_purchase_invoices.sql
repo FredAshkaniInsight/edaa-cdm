@@ -24,6 +24,12 @@ inventdim AS (
     WHERE dataareaid IN (1000, 2000)
 ),
 
+purchtable AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'purchtable') }}
+    WHERE dataareaid IN (1000, 2000)
+),
+
 dim_location AS (
     SELECT *
     FROM {{ ref('dim_location') }}
@@ -41,6 +47,26 @@ dim_item AS (
     SELECT *
     FROM {{ ref('dim_item') }}
     WHERE active_flag = 'Y'
+),
+
+gupiteminventorybaseprice AS (
+    SELECT
+        *,
+        COALESCE(
+            LEAST(
+                NULLIF(todate, DATE('1900-01-01')),
+                LEAD(fromdate) OVER (PARTITION BY itemid, accountrelation, dataareaid, pricetype ORDER BY fromdate)
+            ),
+            todate
+        ) AS effective_todate
+    FROM (
+        SELECT
+            *,
+            ROW_NUMBER() OVER (PARTITION BY itemid, accountrelation, dataareaid, pricetype, fromdate ORDER BY createddatetime DESC) AS rn
+        FROM {{ source('lh_sc_d365', 'gupitembaseprice') }}
+        WHERE pricetype = '2' -- Inventory Base Price
+        AND dataareaid IN (1000, 2000)
+    ) k WHERE rn = 1
 ),
 
 final AS (
@@ -73,13 +99,13 @@ final AS (
         vit.qty AS qty_purch_units_inv,
         vit.inventqty AS qty_invent_units,
         vit.pdscwqty AS pds_cw_qty_inv,
-        --NULL AS qty_sales_units,  -- Iteration 2: vendinvoicetrans.inventqty / cdl_Item.SalesItemPack
+        TRY_DIVIDE(vit.inventqty, di.item_pack) AS qty_sales_units,
         vit.purchunit AS purch_units,
         vit.purchprice AS purch_price,
         vit.purchprice AS proforma_unit_price,
         vit.lineamount AS invoiced_line_amount,
         vit.lineamountmst AS invoiced_amount_actual,
-        --NULL AS retained_amount,  -- Iteration 2: LineAmountMST/InventQty/InventoryCost
+        TRY_DIVIDE(vit.lineamountmst, vit.inventqty) / gibp.price AS retained_amount,
         vit.taxamount AS tax_amount,
         vij.invoiceamount AS invoice_amount,
         vij.sumtax AS sum_tax,
@@ -113,6 +139,18 @@ final AS (
     LEFT JOIN inventdim AS id
         ON id.dataareaid = vij.dataareaid
         AND id.inventdimid = vit.inventdimid
+    LEFT JOIN purchtable pt
+        ON pt.purchid = vit.purchid
+        AND pt.dataareaid = vit.dataareaid
+    LEFT JOIN gupiteminventorybaseprice gibp
+        ON gibp.accountrelation = vij.orderaccount
+        AND gibp.itemid = vit.itemid
+        AND gibp.dataareaid = vij.dataareaid
+        AND pt.createddatetime >= gibp.fromdate
+        AND (
+            COALESCE(gibp.effective_todate, DATE('1900-01-01')) = DATE('1900-01-01')
+            OR pt.createddatetime < gibp.effective_todate
+        )
     LEFT JOIN dim_location dl
         ON dl.dataarea_id = vij.dataareaid
         AND dl.branch_num = id.inventlocationid

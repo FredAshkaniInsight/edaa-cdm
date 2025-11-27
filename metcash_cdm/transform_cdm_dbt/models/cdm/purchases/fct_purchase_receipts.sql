@@ -73,15 +73,14 @@ final AS (
         vpst.pdscwqty AS pds_cw_qty_rec,
         vpst.pdscwremain AS pds_cw_remain,
         vpst.purchaselinelinenumber AS purchase_line_line_number,
-        vpsj.deliverydate AS received_date_time,
-        vpst.packingslipid AS receiving_number,
         vpst.remain AS remain,
         vpst.valuemst AS value_mst,
+        vpst.lineamount_w AS value,
         vpst.inventqty AS qty_invent_units,
         vpst.qty AS qty_purch_units,
-        --NULL AS qty_sales_units,  -- Iteration 2: VendPackingSlipTrans.InventQty / cdl_Item.SalesItemPack
-        --NULL AS sticks_sale_unit_rec,  -- Iteration 2: ReceivedQtyInSalesUnit*CigSleeveContents
-        --NULL AS sticks_invent_unit_rec,  -- Iteration 2: ReceivedQtyInUnit*CigSleeveContents
+        vpst.inventqty / NULLIF(di.item_pack, 0) AS qty_sales_units,
+        (vpst.inventqty / NULLIF(di.item_pack, 0)) * di.cigs_sleeve_contents AS sticks_sale_unit_rec,
+        vpst.inventqty * di.cigs_sleeve_contents AS sticks_invent_unit_rec,
         CASE 
             WHEN vpst.qty = 0 THEN 'Open'
             WHEN vpst.qty = pl.qtyordered THEN 'Fully Received'
