@@ -48,19 +48,16 @@ inventtable AS (
     WHERE NOT IFNULL(isdelete, False)
 ),
 vendpackingsliptrans AS (
-    SELECT DISTINCT dataareaid, 
-        itemid,
-        inventtransid, 
-        packingslipid, 
-        inventdimid,
-        qty,
-        ordered
-    FROM {{ source('lh_sc_d365', 'vendpackingsliptrans') }}
-    WHERE NOT IFNULL(isdelete, False)
+    SELECT * FROM (
+        SELECT *,
+        ROW_NUMBER () OVER (PARTITION BY  packingslipid, inventtransid, dataareaid ORDER BY createddatetime DESC) as rownum
+        FROM {{ source('lh_sc_d365', 'vendpackingsliptrans') }}
+    )
+    WHERE NOT IFNULL(isdelete, False) AND rownum = 1
 ),
 metinventitemordersetup AS (
     SELECT *
-    FROM {{ source('lh_sc_d365', 'metinventitemordersetup') }}
+    FROM {{ ref('src_d365_metinventitemordersetup') }}
     WHERE NOT IFNULL(isdelete, False)
 ),
 inventdim AS (
@@ -158,7 +155,7 @@ final AS (
                 'meit.ItemId', 
                 'meit.SiteId', 
                 'meit.dataareaid', 
-                'meit.inventtransid', 
+                'meit.inventtransrefrecid', 
                 'meit.lodgement', 
                 'meit.referencenumber'
                                 ]) }}   AS pk_hash_sk,

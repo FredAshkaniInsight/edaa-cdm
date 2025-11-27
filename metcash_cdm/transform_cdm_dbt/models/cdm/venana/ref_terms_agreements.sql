@@ -9,7 +9,7 @@
 
 WITH tamrebateline AS (
     SELECT *
-    FROM {{ source('lh_sc_d365','tamrebateline') }}
+    FROM {{ source('lh_sc_d365', 'tamrebateline') }}
     WHERE NOT IFNULL(isdelete,False)
 ),
 
