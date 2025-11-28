@@ -184,6 +184,7 @@ final AS (
         mit.itemsize                    AS item_size,
         mit.bottlesize                  AS liter_per_unit,
         (mit.ItemPack * mit.BottleSize) AS liters_per_pricing_unit,
+        (di.item_pack * mit.BottleSize) AS liter_per_case,
         mdcoo.DevelopingRate            AS duty_development_rate,
         mticb.StatCode                  AS statistical_code,
         mticb.TariffItem                AS tarrif_item_code,

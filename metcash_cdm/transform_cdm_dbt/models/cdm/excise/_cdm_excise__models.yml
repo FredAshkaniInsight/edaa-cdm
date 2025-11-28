@@ -59,6 +59,8 @@ models:
         data_type: decimal(38,6)
       - name: liters_per_pricing_unit
         data_type: decimal(38,6)
+      - name: liter_per_case
+        data_type: decimal(38,6)
       - name: duty_development_rate
         data_type: decimal(38,6)
       - name: statistical_code

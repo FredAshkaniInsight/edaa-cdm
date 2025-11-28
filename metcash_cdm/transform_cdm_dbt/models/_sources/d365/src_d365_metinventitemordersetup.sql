@@ -1,6 +1,10 @@
 {{
     config(
-        materialized = 'table'
+        materialized = 'table',
+        pre_hook =[ 
+          "SET spark.sql.legacy.parquet.datetimeRebaseModeInWrite = LEGACY",
+          "SET spark.sql.legacy.parquet.datetimeRebaseModeInRead = LEGACY"
+        ]          
     )
 }}
 
