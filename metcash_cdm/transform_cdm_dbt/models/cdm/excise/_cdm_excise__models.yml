@@ -55,11 +55,11 @@ models:
         data_type: varchar(8000)
       - name: item_size
         data_type: varchar(8000)
-      - name: liter_per_unit
+      - name: litre_per_unit
         data_type: decimal(38,6)
-      - name: liters_per_pricing_unit
+      - name: litres_per_pricing_unit
         data_type: decimal(38,6)
-      - name: liter_per_case
+      - name: litre_per_case
         data_type: decimal(38,6)
       - name: duty_development_rate
         data_type: decimal(38,6)
@@ -113,7 +113,7 @@ models:
         data_type: bigint
       - name: alcohol_content
         data_type: decimal(38,6)
-      - name: liters_of_alcohol
+      - name: litres_of_alcohol
         data_type: decimal(38,6)
       - name: customs_value
         data_type: decimal(38,6)

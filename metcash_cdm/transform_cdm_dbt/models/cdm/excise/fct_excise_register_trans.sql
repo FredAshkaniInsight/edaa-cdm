@@ -182,9 +182,9 @@ final AS (
         mit.preferencescheme            AS preferance_scheme,
         mit.preferencerule              AS preferance_rule,
         mit.itemsize                    AS item_size,
-        mit.bottlesize                  AS liter_per_unit,
-        (mit.ItemPack * mit.BottleSize) AS liters_per_pricing_unit,
-        (di.item_pack * mit.BottleSize) AS liter_per_case,
+        mit.bottlesize                  AS litre_per_unit,
+        (mit.ItemPack * mit.BottleSize) AS litres_per_pricing_unit,
+        (di.item_pack * mit.BottleSize) AS litre_per_case,
         mdcoo.DevelopingRate            AS duty_development_rate,
         mticb.StatCode                  AS statistical_code,
         mticb.TariffItem                AS tarrif_item_code,
@@ -219,7 +219,7 @@ final AS (
         mere.tiuv                       AS tiuv,
         mere.origintype                 AS origin_type,
         mit.alcoholcontent              AS alcohol_content,
-        mere.receiptquantity            AS liters_of_alcohol,
+        mere.receiptquantity            AS litres_of_alcohol,
         CASE 
             WHEN mticb.customsexcise = 1 THEN mdvl.totaldutypercase -- 1 being 'C'
             ELSE NULL
