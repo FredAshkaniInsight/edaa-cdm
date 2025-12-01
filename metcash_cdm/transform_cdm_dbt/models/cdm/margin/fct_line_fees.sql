@@ -31,6 +31,14 @@ metsaleslinepricecomponent_cte AS (
     SELECT *
     FROM {{ source('lh_sc_d365', 'metsaleslinepricecomponent') }}
 ),
+metsalestable_cte AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'metsalestable') }}
+),
+metsalesline_cte AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'metsalesline') }}
+),
 pe_fee_ref_cte AS (
     SELECT *
     FROM {{ ref('src_pe_fee_ref') }}
@@ -110,6 +118,16 @@ SELECT
     pfr.Fee_Taxable_Flag                        AS fee_taxable_flag,
     pfr.Code_Type_Flag_Description              AS code_type_flag_description,
     'N'                                         AS header_fee_indicator,
+    -----Iteration 2-----
+
+     CASE WHEN st.salestype = 4 THEN 'Y' ELSE 'N' 
+     END                                        AS claim_ind,
+     CASE WHEN st.salesoriginid = 'PHONE' AND msl.turninlinetype = '3' AND msl.bonustype = '1' THEN st.metsalesordertype 
+     END                                        AS org_cl_ord,
+     sl.salesprice                              AS itm_price_bef_dfee,
+     mst.internalcrossdockorder                 AS inter_branch_cd,
+     msl.substitutioncode                       AS add_sub_flg,
+        -----------------
     GREATEST(
          COALESCE(st.sinkmodifiedon, TIMESTAMP('1900-01-01')),
          COALESCE(sl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
@@ -151,6 +169,11 @@ LEFT JOIN dim_customer_cte cdl_c
        ON st.custaccount = cdl_c.customer_cd
       AND cdl_c.dataareaid = st.dataareaid
       AND cdl_c.source_system_cd IN (1, 20)
+        -----Iteration 2-----
+
+LEFT JOIN metsalestable_cte mst ON mst.salestable = st.recid AND st.dataareaid = mst.dataareaid
+LEFT JOIN metsalesline_cte msl ON msl.salesline = sl.recid AND msl.dataareaid = sl.dataareaid
+        -----------------
 LEFT JOIN dim_item_cte cdl_i
        ON cij.inventlocationid = cdl_i.brch_num
       AND cit.itemid = cdl_i.product_cd
