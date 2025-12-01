@@ -49,6 +49,8 @@ models:
         data_type: bigint
       - name: allowance_cd
         data_type: STRING
+      - name: allowance_dsc
+        data_type: STRING
       - name: created_batch_no
         data_type: STRING
       - name: sink_modified_on

@@ -54,6 +54,13 @@ metsaleslinepricecomponentdetail AS (
     FROM {{ source('lh_sc_d365', 'metsaleslinepricecomponentdetail') }}
  ),
 
+pr_prom_ref AS (
+    SELECT 
+        allowance_code,
+        allowance_description
+    FROM {{ ref('src_pe_prom_ref') }}
+ ),
+
 
 cte_final AS
 (
@@ -97,7 +104,7 @@ select
     cij.custgroup as INTERNAL_SALES_FLAG, -- ALW-013, cdl_Sales_Header.InternalSalesFlag, NEW-035 in "CDL Sales Order & Invoice.xlsx"
 
     metcomponentcodedetail.code as ALLOWANCE_CD,
-    -- null as ALLOWANCE_DSC, -- Will be part of PE
+    pepr.allowance_description as ALLOWANCE_DSC, -- part of PE
 
     {{ var('source_system_cd_d365') }} AS SOURCE_SYSTEM_CD,
     {{ var('platform_created_by_default') }} as CREATED_BY,
@@ -114,16 +121,17 @@ select
     end as ALLOWANCE_OVERRIDE, -- 11108
 
     metcomponentcode.pricecomponent as PRICE_COMPONENT_CODE, -- ALW-004
-    GREATEST(
-        COALESCE(salestable.SinkModifiedOn, TIMESTAMP('1900-01-01')),
-        COALESCE(salesline.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(metsaleslinepricecomponent.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(metsaleslinepricecomponentdetail.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(metcomponentcode.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(cij.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+    --GREATEST(
+        COALESCE(salestable.SinkModifiedOn, TIMESTAMP('1900-01-01'))--,
+        --COALESCE(salesline.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+        --COALESCE(metsaleslinepricecomponent.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+        --COALESCE(metsaleslinepricecomponentdetail.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+        --COALESCE(metcomponentcode.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+        --COALESCE(cij.sinkmodifiedon, TIMESTAMP('1900-01-01')),
         --COALESCE(cit.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-        COALESCE(inventdim.sinkmodifiedon, TIMESTAMP('1900-01-01'))
-    ) AS sink_modified_on,
+        --COALESCE(inventdim.sinkmodifiedon, TIMESTAMP('1900-01-01'))
+    --) 
+    AS sink_modified_on,
     (COALESCE(salestable.isdelete, false) OR COALESCE(salesline.isdelete, false) OR COALESCE(cij.isdelete, false)/* OR COALESCE(cit.isdelete, false)*/) AS is_deleted
 
 from {{ source('lh_sc_d365', 'salestable') }}
@@ -155,6 +163,10 @@ left join {{ source('lh_sc_d365', 'inventdim') }}
 left join {{ source('lh_sc_d365', 'metcomponentcodedetail') }} 
     on metcomponentcodedetail.Component = metcomponentcode.Component
     and metcomponentcodedetail.dataareaid = metcomponentcode.dataareaid
+
+-- PE Join
+LEFT JOIN pr_prom_ref pepr
+    ON pepr.allowance_code = metcomponentcodedetail.code
 -- dim joins
 LEFT JOIN dim_customer cdl_c 
      ON salestable.custaccount = cdl_c.CUSTOMER_CD
@@ -201,6 +213,7 @@ select
     ic.ALLOWANCE_OVERRIDE as allowance_override,
     ic.PRICE_COMPONENT_CODE as price_component_code,
     ic.ALLOWANCE_CD as allowance_cd,
+    ic.ALLOWANCE_DSC as allowance_dsc,
     ic.CREATED_BATCH_NO as created_batch_no,
     ic.sink_modified_on,
     ic.CREATED_BY as created_by,
