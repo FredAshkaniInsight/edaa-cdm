@@ -93,7 +93,7 @@ final AS (
         vpst.linenum AS line_number,
         GREATEST(
             COALESCE(vpsj.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(vpst.sinkmodifiedon, TIMESTAMP('1900-01-01')),
+            COALESCE(vpst.sinkmodifiedon, TIMESTAMP('1900-01-01'))
         ) AS sink_modified_on,
         CURRENT_TIMESTAMP() AS created_dt,
         CURRENT_TIMESTAMP() AS updated_dt,
