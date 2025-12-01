@@ -8,3 +8,4 @@ sources:
       - name: pe_item_ref
       - name: pe_cost_change
       - name: pe_fee_diamond
+      - name: pe_item_mpc

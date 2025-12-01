@@ -58,5 +58,17 @@
         "workspaceId": "$(/**/var_lib/peextract_workspace_id)"
         }
     }
+  },
+  {
+    "name": "pe_item_mpc",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/pe_item_mpc",
+        "itemId": "$(/**/var_lib/peextract_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/peextract_workspace_id)"
+        }
+    }
   }
 ]

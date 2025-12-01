@@ -54,7 +54,7 @@ metsaleslinepricecomponentdetail AS (
     FROM {{ source('lh_sc_d365', 'metsaleslinepricecomponentdetail') }}
  ),
 
-pr_prom_ref AS (
+pe_prom_ref AS (
     SELECT 
         allowance_code,
         allowance_description
@@ -165,7 +165,7 @@ left join {{ source('lh_sc_d365', 'metcomponentcodedetail') }}
     and metcomponentcodedetail.dataareaid = metcomponentcode.dataareaid
 
 -- PE Join
-LEFT JOIN pr_prom_ref pepr
+LEFT JOIN pe_prom_ref pepr
     ON pepr.allowance_code = metcomponentcodedetail.code
 -- dim joins
 LEFT JOIN dim_customer cdl_c 

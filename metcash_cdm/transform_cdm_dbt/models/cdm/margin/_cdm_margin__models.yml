@@ -675,6 +675,48 @@ models:
         data_type: varchar(8000)
       - name: sales_created_by
         data_type: string
+      - name: order_type
+        data_type: varchar(8000)
+      - name: invoice_typ
+        data_type: varchar(8000)
+      - name: total_cost_xmt
+        data_type: decimal(38,6)
+      - name: broken_load_xmt
+        data_type: decimal(38,6)
+      - name: orig_ordered_qty
+        data_type: decimal(38,6)
+      - name: gst_amt
+        data_type: decimal(38,6)
+      - name: extended_gross_sales
+        data_type: decimal(38,6)
+      - name: base_case_rate
+        data_type: decimal(38,6)
+      - name: margin_xmt
+        data_type: decimal(38,6)
+      - name: warehouse_sales_fee_xmt
+        data_type: decimal(38,6)
+      - name: duty_free_cost_xmt
+        data_type: decimal(38,6)
+      - name: warehouse_sales_xmt
+        data_type: decimal(38,6)
+      - name: claim_vendor_xmt
+        data_type: decimal(38,6)
+      - name: mpo_allowance_xmt
+        data_type: decimal(38,6)
+      - name: price_override_amt
+        data_type: decimal(38,6)
+      - name: sco_allowance_xmt
+        data_type: decimal(38,6)
+      - name: shorten_buy_income_xmt
+        data_type: decimal(38,6)
+      - name: ullage_allowance_xmt
+        data_type: decimal(38,6)
+      - name: vendor_price_match_xmt
+        data_type: decimal(38,6)
+      - name: price_override_cd
+        data_type: varchar(8000)
+      - name: wave_number
+        data_type: varchar(8000)
       - name: sales_modified_by
         data_type: string
       - name: sink_modified_on

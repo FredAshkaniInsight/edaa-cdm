@@ -92,6 +92,345 @@ reasontable AS (
     FROM {{ source('lh_sc_d365', 'reasontable') }}
 ),
 
+custconfirmtrans AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'custconfirmtrans') }}
+),
+
+custconfirmjour AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'custconfirmjour') }}
+),
+
+metsaleslinepricecomponent AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'metsaleslinepricecomponent') }}
+),
+
+metcomponentcode AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'metcomponentcode') }}
+),
+
+metsaleslinepricecomponentdetail AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'metsaleslinepricecomponentdetail') }}
+),
+
+metwaveline AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'metwaveline') }}
+),
+
+-- SUBQUERIES --
+
+_custconfirmjour AS (
+    SELECT 
+        trans.qty, 
+        trans.inventtransid, 
+        jour.salesid 
+    FROM custconfirmtrans AS trans
+    INNER JOIN custconfirmjour AS jour
+        ON jour.confirmid = trans.confirmid
+        AND jour.confirmdate = trans.confirmdate
+        AND jour.salesid = trans.salesid
+    ORDER BY jour.createddatetime ASC
+    LIMIT 1
+),
+
+_metsaleslinepricecomponent_a AS (
+    SELECT 
+        mslpc.inventtransid, 
+        mslpc.dataareaid, 
+        SUM(mslpc.value) AS value
+    FROM metsaleslinepricecomponent AS mslpc
+    INNER JOIN metcomponentcode AS mcc
+        ON mslpc.component = mcc.component
+        AND mcc.dataareaid = mslpc.dataareaid
+    INNER JOIN globaloptionsetmetadata AS g_pc
+        ON g_pc.EntityName = 'metcomponentcode'
+        AND g_pc.OptionSetName = 'pricecomponent' 
+        AND g_pc.Option = mcc.pricecomponent
+    WHERE g_pc.LocalizedLabel = 'Base Price'
+        AND mcc.component IN ('Actual Cost', 'Market Cost', 'PBH')
+    GROUP BY mslpc.inventtransid, mslpc.dataareaid
+),
+
+_metsaleslinepricecomponent_b AS (
+    SELECT 
+        mslpc.inventtransid, 
+        mslpc.dataareaid, 
+        SUM(mslpc.value) AS value
+    FROM metsaleslinepricecomponent AS mslpc
+    INNER JOIN metcomponentcode AS mcc 
+        ON mslpc.component = mcc.component 
+        AND mcc.dataareaid = mslpc.dataareaid
+    INNER JOIN globaloptionsetmetadata AS g_pc 
+        ON g_pc.EntityName = 'metcomponentcode' 
+        AND g_pc.OptionSetName = 'pricecomponent' 
+        AND g_pc.Option = mcc.pricecomponent
+    WHERE g_pc.LocalizedLabel = 'Discounts' 
+        AND mslpc.component IN ('Promotion', 'Deal')
+    GROUP BY mslpc.inventtransid, mslpc.dataareaid
+),
+
+_metsaleslinepricecomponent_c AS (
+    SELECT 
+        mslpc.inventtransid, 
+        mslpc.dataareaid, 
+        SUM(mslpc.value) AS value
+    FROM metsaleslinepricecomponent AS mslpc
+    INNER JOIN metcomponentcode AS mcc 
+        ON mslpc.component = mcc.component 
+        AND mcc.dataareaid = mslpc.dataareaid
+    INNER JOIN globaloptionsetmetadata AS g_pc 
+        ON g_pc.EntityName = 'metcomponentcode' 
+        AND g_pc.OptionSetName = 'pricecomponent' 
+        AND g_pc.Option = mcc.pricecomponent
+    WHERE g_pc.LocalizedLabel = 'Line Charges' 
+        AND mslpc.component IN ('Admin Fee',
+                                'Base Deal',
+                                'Broken case Fee',
+                                'CCC TIC Nat Rebate',
+                                'Credit Card Fee',
+                                'Delivery Fee',
+                                'Finance Fee',
+                                'Foodworks PP',
+                                'Handling Fee',
+                                'Levy Charge',
+                                'Pick Fee',
+                                'Price Match',
+                                'Refrigeration Fee',
+                                'RMS Fee',
+                                'Service Fee',
+                                'Short term Supply Fee',
+                                'Tobacco Imports',
+                                'Tobacco Levy',
+                                'Tobacco Levy',
+                                'Tobacco OIR',
+                                'Tobacco Service Fee',
+                                'Ullage Allowance', 
+                                'Volumetric Rebate')
+    GROUP BY mslpc.inventtransid, mslpc.dataareaid
+),
+
+_metsaleslinepricecomponent_d AS (
+    SELECT 
+        mslpc.inventtransid, 
+        mslpc.dataareaid, 
+        SUM(mslpc.value) AS value
+    FROM metsaleslinepricecomponent AS mslpc
+    INNER JOIN metcomponentcode AS mcc 
+        ON mslpc.component = mcc.component 
+        AND mcc.dataareaid = mslpc.dataareaid
+    INNER JOIN globaloptionsetmetadata AS g_pc 
+        ON g_pc.EntityName = 'metcomponentcode' 
+        AND g_pc.OptionSetName = 'pricecomponent' 
+        AND g_pc.Option = mcc.pricecomponent
+    WHERE g_pc.LocalizedLabel = 'Discounts' 
+        AND mslpc.component IN ('Promotion', 'Deal')
+    GROUP BY mslpc.inventtransid, mslpc.dataareaid
+),
+
+_metsaleslinepricecomponent_e AS (
+    SELECT 
+        mslpc.inventtransid, 
+        mslpc.dataareaid, 
+        SUM(mslpc.value) AS value
+    FROM metsaleslinepricecomponent AS mslpc
+    INNER JOIN metcomponentcode AS mcc
+        ON mslpc.component = mcc.component 
+        AND mcc.dataareaid = mslpc.dataareaid
+    INNER JOIN globaloptionsetmetadata AS g_pc 
+        ON g_pc.EntityName = 'metcomponentcode' 
+        AND g_pc.OptionSetName = 'pricecomponent' 
+        AND g_pc.Option = mcc.pricecomponent
+    WHERE (g_pc.LocalizedLabel = 'Line Charges' 
+        AND mslpc.component IN ('Foodworks PP', 'Tobacco OIR')) 
+        OR (g_pc.LocalizedLabel = 'Margins' AND mslpc.component IN ('B&G Fee', 'B&G PM', 'B&G PRR'))
+    GROUP BY mslpc.inventtransid, mslpc.dataareaid
+),
+
+_metsaleslinepricecomponent_f AS (
+    SELECT 
+        mslpc.inventtransid, 
+        mslpc.dataareaid, 
+        SUM(mslpc.value) AS value
+    FROM metsaleslinepricecomponent AS mslpc
+    INNER JOIN metcomponentcode AS mcc 
+        ON mslpc.component = mcc.component 
+        AND mcc.dataareaid = mslpc.dataareaid
+    INNER JOIN globaloptionsetmetadata AS g_pc 
+        ON g_pc.EntityName = 'metcomponentcode' 
+        AND g_pc.OptionSetName = 'pricecomponent' 
+        AND g_pc.Option = mcc.pricecomponent
+    WHERE g_pc.LocalizedLabel = 'Margins' 
+        AND mslpc.component IN ('Excise')
+    GROUP BY mslpc.inventtransid, mslpc.dataareaid
+),
+
+_metsaleslinepricecomponent_g AS (
+    SELECT 
+        mslpc.inventtransid, 
+        mslpc.dataareaid, 
+        SUM(mslpc.value) AS value
+    FROM metsaleslinepricecomponent AS mslpc
+    INNER JOIN metcomponentcode AS mcc
+        ON mslpc.component = mcc.component
+        AND mcc.dataareaid = mslpc.dataareaid
+    INNER JOIN globaloptionsetmetadata AS g_pc 
+        ON g_pc.EntityName = 'metcomponentcode' 
+        AND g_pc.OptionSetName = 'pricecomponent' 
+        AND g_pc.Option = mcc.pricecomponent
+    WHERE g_pc.LocalizedLabel = 'Line Charges' 
+        AND mslpc.component IN ('Admin Fee', 
+                                'Base Deal', 
+                                'Broken case Fee', 
+                                'CCC TIC Nat Rebate', 
+                                'Credit Card Fee', 
+                                'Delivery Fee', 
+                                'Finance Fee', 
+                                'Foodworks PP', 
+                                'Handling Fee', 
+                                'Levy Charge', 
+                                'Pick Fee', 
+                                'Price Match', 
+                                'Refrigeration Fee', 
+                                'RMS Fee', 
+                                'Service Fee', 
+                                'Short term Supply Fee', 
+                                'Tobacco Imports', 
+                                'Tobacco Levy', 
+                                'Tobacco OIR', 
+                                'Tobacco Service Fee', 
+                                'Ullage Allowance', 
+                                'Volumetric Rebate')
+    GROUP BY mslpc.inventtransid, mslpc.dataareaid
+),
+
+_metsaleslinepricecomponent_aa AS (
+    SELECT 
+        mslpcd.inventtransid, 
+        mslpcd.dataareaid, 
+        SUM(mslpcd.vendorvalue) as vendorvalue
+    FROM metsaleslinepricecomponent AS mslpc
+    INNER JOIN metsaleslinepricecomponentdetail AS mslpcd 
+        ON mslpcd.inventtransid = mslpc.inventtransid 
+        AND mslpcd.component = mslpc.component 
+        AND mslpcd.pricecoderef = mslpc.pricecoderef 
+        AND mslpcd.dataareaid = mslpc.dataareaid
+    WHERE mslpcd.component = 'Promotion'
+    GROUP BY mslpcd.inventtransid, mslpcd.dataareaid
+
+),
+
+_metsaleslinepricecomponent_bb AS (
+    SELECT 
+        mslpcd.inventtransid, 
+        mslpcd.dataareaid, 
+        SUM(mslpcd.value) as value
+    FROM metsaleslinepricecomponent AS mslpc
+    INNER JOIN metsaleslinepricecomponentdetail AS mslpcd 
+        ON mslpcd.inventtransid = mslpc.inventtransid 
+        AND mslpcd.component = mslpc.component 
+        AND mslpcd.pricecoderef = mslpc.pricecoderef 
+        AND mslpcd.dataareaid = mslpc.dataareaid
+    WHERE mslpcd.component = 'Promotion' AND mslpcd.code = 'MPO'
+    GROUP BY mslpcd.inventtransid, mslpcd.dataareaid
+
+),
+
+_metsaleslinepricecomponent_cc AS (
+    SELECT 
+        mslpcd.inventtransid, 
+        mslpcd.dataareaid, 
+        SUM(mslpcd.value) as value
+    FROM metsaleslinepricecomponent AS mslpc
+    INNER JOIN metsaleslinepricecomponentdetail AS mslpcd 
+        ON mslpcd.inventtransid = mslpc.inventtransid 
+        AND mslpcd.component = mslpc.component 
+        AND mslpcd.pricecoderef = mslpc.pricecoderef 
+        AND mslpcd.dataareaid = mslpc.dataareaid
+    WHERE mslpcd.component = 'Override'
+    GROUP BY mslpcd.inventtransid, mslpcd.dataareaid
+),
+
+_metsaleslinepricecomponent_dd AS (
+    SELECT 
+        mslpcd.inventtransid,
+        mslpcd.dataareaid, 
+        SUM(mslpcd.value) as value
+    FROM metsaleslinepricecomponent AS mslpc
+    INNER JOIN metsaleslinepricecomponentdetail AS mslpcd 
+        ON mslpcd.inventtransid = mslpc.inventtransid 
+        AND mslpcd.component = mslpc.component 
+        AND mslpcd.pricecoderef = mslpc.pricecoderef 
+        AND mslpcd.dataareaid = mslpc.dataareaid
+    WHERE mslpcd.component = 'Promotion' AND mslpcd.code = 'SCO'
+    GROUP BY mslpcd.inventtransid, mslpcd.dataareaid
+),
+
+_metsaleslinepricecomponent_ee AS (
+    SELECT 
+        mslpcd.inventtransid, 
+        mslpcd.dataareaid, 
+        SUM(mslpcd.vendorvalue) AS vendorvalue
+    FROM metsaleslinepricecomponent AS mslpc
+    INNER JOIN metsaleslinepricecomponentdetail AS mslpcd 
+        ON mslpcd.inventtransid = mslpc.inventtransid 
+        AND mslpcd.component = mslpc.component 
+        AND mslpcd.pricecoderef = mslpc.pricecoderef 
+        AND mslpcd.dataareaid = mslpc.dataareaid
+    WHERE mslpcd.component IN ('Promotion','Deal') AND mslpcd.code = 'CLM' AND mslpcd.value = '0'
+    GROUP BY mslpcd.inventtransid, mslpcd.dataareaid
+),
+
+_metsaleslinepricecomponent_ff AS (
+    SELECT 
+        mslpcd.inventtransid, 
+        mslpcd.dataareaid, 
+        SUM(mslpcd.value) AS value
+    FROM metsaleslinepricecomponent AS mslpc
+    INNER JOIN metsaleslinepricecomponentdetail AS mslpcd 
+        ON mslpcd.inventtransid = mslpc.inventtransid 
+        AND mslpcd.component = mslpc.component 
+        AND mslpcd.pricecoderef = mslpc.pricecoderef 
+        AND mslpcd.dataareaid = mslpc.dataareaid
+    WHERE mslpcd.component = 'Ullage Allowance'
+    GROUP BY mslpcd.inventtransid, mslpcd.dataareaid
+),
+
+_metsaleslinepricecomponent_gg AS (
+    SELECT 
+        mslpcd.inventtransid, 
+        mslpcd.dataareaid, 
+        SUM(mslpcd.value) as value
+    FROM metsaleslinepricecomponent AS mslpc
+    INNER JOIN metsaleslinepricecomponentdetail AS mslpcd 
+        ON mslpcd.inventtransid = mslpc.inventtransid 
+        AND mslpcd.component = mslpc.component 
+        AND mslpcd.pricecoderef = mslpc.pricecoderef 
+        AND mslpcd.dataareaid = mslpc.dataareaid
+    WHERE mslpcd.component = 'Price Match'
+    GROUP BY mslpcd.inventtransid, mslpcd.dataareaid
+),
+
+_metsaleslinepricecomponent_hh AS (
+    SELECT 
+        mslpcd.inventtransid, 
+        mslpcd.dataareaid, 
+        mslpcd.code
+    FROM metsaleslinepricecomponent AS mslpc
+    INNER JOIN metsaleslinepricecomponentdetail AS mslpcd 
+        ON mslpcd.inventtransid = mslpc.inventtransid 
+        AND mslpcd.component = mslpc.component 
+        AND mslpcd.pricecoderef = mslpc.pricecoderef 
+        AND mslpcd.dataareaid = mslpc.dataareaid
+    WHERE mslpcd.component = 'Override'
+),
+
+-- MASTER TABLES --
+
 dim_location AS (
     SELECT *
     FROM {{ ref('dim_location') }}
@@ -267,6 +606,48 @@ final AS (
         st.shippingdaterequested AS shipping_date_requested,
         st.shippingdateconfirmed AS shipping_date_confirmed,
 
+        ----Iteration 2-----
+        g_st.LocalizedLabel AS order_type,
+        st.metsalesordertype AS invoice_typ,
+        (sl.salesprice*sl.salesqty) - COALESCE(
+            (SELECT 
+                SUM(ttrans.taxamount)
+            FROM taxtrans AS ttrans
+            JOIN taxtable AS tt
+                ON ttrans.taxcode = tt.taxcode
+                AND ttrans.dataareaid = tt.dataareaid
+            WHERE ttrans.inventtransid = cit.inventtransid
+                AND ttrans.dataareaid = cit.dataareaid
+                AND tt.taxaccountgroup = 'GST'
+            ), 0) AS total_cost_xmt, --Total Cost Amount
+        COALESCE((
+            SELECT
+                SUM(value)
+            FROM markuptrans AS mt
+            WHERE mt.transtableid = st.tableid
+                AND mt.transrecid = st.recid
+                AND mt.dataareaid = st.dataareaid
+            ), 0)*cit.qty AS broken_load_xmt,
+        cct.qty AS orig_ordered_qty, --Ordered Quantity (Original)
+        cij.sumtax AS gst_amt, --Actual GST Amount
+        (sl.salesprice*sl.salesqty) AS extended_gross_sales, --Extended Gross Sales
+        a.value AS base_case_rate,
+        --CASE WHEN pe_im.price_match_flag = 'Y' THEN b.value END AS funded_claim_xmt, --no longer required
+        c.value AS margin_xmt,
+        --CASE WHEN pe_im.price_match_flag = 'N' THEN d.value END AS unfunded_claim_xmt, -no longer required
+        e.value AS warehouse_sales_fee_xmt,
+        f.value AS duty_free_cost_xmt,
+        g.value AS warehouse_sales_xmt,
+        aa.vendorvalue AS claim_vendor_xmt,
+        bb.value AS mpo_allowance_xmt,
+        cc.value AS price_override_amt,
+        dd.value AS sco_allowance_xmt,
+        ee.vendorvalue AS shorten_buy_income_xmt,
+        ff.value AS ullage_allowance_xmt,
+        gg.value AS vendor_price_match_xmt,
+        hh.code AS price_override_cd,
+        mwl.waveid AS wave_number,
+
         -- User Tracking
         st.createdby AS sales_created_by,
         st.modifiedby AS sales_modified_by,
@@ -339,11 +720,67 @@ final AS (
     LEFT JOIN dim_vendor dv
         ON dv.supplier_cd = sl.sourcingvendaccount
         AND dv.assigned_wh = st.inventlocationid
-    --Iteration 2 Joins
     LEFT JOIN reasontable rt 
         ON msl.reasonid = rt.reason
         AND msl.dataareaid = rt.dataareaid
         AND rt.cust = 1
+    -- Iteration 2 --
+    LEFT JOIN globaloptionsetmetadata AS g_st 
+        ON g_st.EntityName = 'salestable'
+        AND g_st.OptionSetName = 'salestype'
+        AND st.salestype = g_st.Option
+    LEFT JOIN _custconfirmjour AS cct 
+        ON cct.inventtransid = sl.inventtransid
+        AND cct.salesid = sl.salesid
+    LEFT JOIN _metsaleslinepricecomponent_a AS a
+        ON a.inventtransid = sl.inventtransid
+        AND a.dataareaid = sl.dataareaid
+    LEFT JOIN _metsaleslinepricecomponent_b AS b
+        ON b.inventtransid = sl.inventtransid
+        AND b.dataareaid = sl.dataareaid
+    LEFT JOIN _metsaleslinepricecomponent_c AS c
+        ON c.inventtransid = sl.inventtransid
+        AND c.dataareaid = sl.dataareaid
+    LEFT JOIN _metsaleslinepricecomponent_d AS d
+        ON d.inventtransid = sl.inventtransid
+        AND d.dataareaid = sl.dataareaid
+    LEFT JOIN _metsaleslinepricecomponent_e AS e
+        ON e.inventtransid = sl.inventtransid
+        AND e.dataareaid = sl.dataareaid
+    LEFT JOIN _metsaleslinepricecomponent_f AS f
+        ON f.inventtransid = sl.inventtransid
+        AND f.dataareaid = sl.dataareaid
+    LEFT JOIN _metsaleslinepricecomponent_g AS g 
+        ON g.inventtransid = sl.inventtransid
+        AND g.dataareaid = sl.dataareaid
+    LEFT JOIN _metsaleslinepricecomponent_aa AS aa
+        ON aa.inventtransid = sl.inventtransid
+        AND aa.dataareaid = sl.dataareaid
+    LEFT JOIN _metsaleslinepricecomponent_bb AS bb
+        ON bb.inventtransid = sl.inventtransid
+        AND bb.dataareaid = sl.dataareaid
+    LEFT JOIN _metsaleslinepricecomponent_cc AS cc
+        ON cc.inventtransid = sl.inventtransid
+        AND cc.dataareaid = sl.dataareaid
+    LEFT JOIN _metsaleslinepricecomponent_dd AS dd
+        ON dd.inventtransid = sl.inventtransid
+        AND dd.dataareaid = sl.dataareaid
+    LEFT JOIN _metsaleslinepricecomponent_ee AS ee
+        ON ee.inventtransid = sl.inventtransid
+        AND ee.dataareaid = sl.dataareaid
+    LEFT JOIN _metsaleslinepricecomponent_ff AS ff
+        ON ff.inventtransid = sl.inventtransid 
+        AND ff.dataareaid = sl.dataareaid
+    LEFT JOIN _metsaleslinepricecomponent_gg AS gg
+        ON gg.inventtransid = sl.inventtransid
+        AND gg.dataareaid = sl.dataareaid
+    LEFT JOIN _metsaleslinepricecomponent_hh AS hh 
+        ON hh.inventtransid = sl.inventtransid 
+        AND hh.dataareaid = sl.dataareaid
+    LEFT JOIN metwaveline AS mwl
+        ON mwl.docnumrefrecid = sl.recid
+        AND mwl.dataareaid = sl.dataareaid
+    -- filters --
     WHERE st.dataareaid IN ('1000', '2000')
         AND st.salesstatus = 3 -- Invoiced only
         AND st.salestype = 3  -- Sales orders only

@@ -162,3 +162,6 @@ sources:
       - name: reasontable      
       - name: metcomponentcodedetail
       - name: markupautotable
+      - name: custconfirmtrans
+      - name: custconfirmjour
+      - name: metwaveline

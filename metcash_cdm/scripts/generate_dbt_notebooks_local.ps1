@@ -1,11 +1,15 @@
+param([switch]$skip_metadata)
+
 $ErrorActionPreference = 'Stop'
 
+if (-not $skip_metadata) {
 # Generate and convert metadata
 ingen_fab deploy get-metadata --all
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 ingen_fab dbt convert-metadata --dbt-project transform_cdm_dbt --skip-profile-confirmation
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
 
 # Clean target directory for local build activities
 ECHO 'Y' | ingen_fab dbt exec --skip-profile-confirmation -- stage run clean --project-dir transform_cdm_dbt
