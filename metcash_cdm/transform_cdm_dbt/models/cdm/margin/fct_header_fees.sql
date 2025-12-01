@@ -23,6 +23,10 @@ globaloptionsetmetadata_cte AS (
     SELECT *
     FROM {{ source('lh_sc_d365', 'GlobalOptionsetMetadata') }}
 ),
+metsalestable_cte AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'metsalestable') }}
+),
 dim_customer_cte AS (
     SELECT *
     FROM {{ ref('dim_customer') }}
@@ -86,6 +90,12 @@ SELECT
     gom_cm.localizedlabel                       AS charges_method,
     gom_ds.localizedlabel                       AS document_status,
     gom_mc.localizedlabel                       AS markup_category,
+    ---Iteration 2---
+    CASE WHEN st.salestype = 4 THEN 'Y' 
+    ELSE 'N' 
+    END                                         AS claim_ind,
+    mst.internalcrossdockorder                  AS inter_branch_cd, 
+    -----------------     
     mt.createddatetime                          AS erp_created_dt,
     mt.createdby                                AS erp_created_by,
     GREATEST(
@@ -120,6 +130,9 @@ LEFT JOIN globaloptionsetmetadata_cte gom_mc
        ON gom_mc.entityname = 'markuptrans'
       AND gom_mc.optionsetname = 'markupcategory'
       AND gom_mc.option = mt.markupcategory
+    ---Iteration 2---
+LEFT JOIN metsalestable_cte mst on mst.salestable = st.recid AND st.dataareaid = mst.dataareaid
+    -----------------
 LEFT JOIN dim_customer_cte cdl_c
        ON st.custaccount = cdl_c.customer_cd
       AND cdl_c.dataareaid = st.dataareaid

@@ -103,8 +103,13 @@ select
 
     cij.custgroup as INTERNAL_SALES_FLAG, -- ALW-013, cdl_Sales_Header.InternalSalesFlag, NEW-035 in "CDL Sales Order & Invoice.xlsx"
 
-    metcomponentcodedetail.code as ALLOWANCE_CD,
+    CASE WHEN metcomponentcodedetail.component IN ('Bonus','Deal','Override','Promotion','QDA') THEN metcomponentcodedetail.code END as ALLOWANCE_CD,
     pepr.allowance_description as ALLOWANCE_DSC, -- part of PE
+
+        -----ITERATION 2------
+
+    CASE WHEN metsaleslinepricecomponentdetail.component IN ('Bonus','Deal','Override','Promotion','Deal') THEN metsaleslinepricecomponentdetail.vendorvalue END AS ALLOWANCE_PER_CASE,
+    CASE WHEN metsaleslinepricecomponentdetail.component IN ('Bonus','Deal','Override','Promotion','Deal') THEN metsaleslinepricecomponentdetail.value END AS ALLOWANCE_PER_CASE_PASSED,
 
     {{ var('source_system_cd_d365') }} AS SOURCE_SYSTEM_CD,
     {{ var('platform_created_by_default') }} as CREATED_BY,
@@ -214,6 +219,8 @@ select
     ic.PRICE_COMPONENT_CODE as price_component_code,
     ic.ALLOWANCE_CD as allowance_cd,
     ic.ALLOWANCE_DSC as allowance_dsc,
+    ic.ALLOWANCE_PER_CASE as allowance_per_case,
+    ic.ALLOWANCE_PER_CASE_PASSED as allowance_per_case_passed,
     ic.CREATED_BATCH_NO as created_batch_no,
     ic.sink_modified_on,
     ic.CREATED_BY as created_by,
