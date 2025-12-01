@@ -151,18 +151,14 @@ final AS (
             OR pt.createddatetime < gibp.effective_todate
         )
     LEFT JOIN dim_location dl
-        ON dl.dataarea_id = vij.dataareaid
-        AND dl.branch_num = id.inventlocationid
+        ON dl.branch_num = id.inventlocationid
     LEFT JOIN dim_vendor dv
-        ON dv.dataarea_id = vij.dataareaid
-        AND dv.supplier_cd = vij.orderaccount
+        ON dv.supplier_cd = vij.orderaccount
         AND dv.assigned_wh = id.inventlocationid
     LEFT JOIN dim_item di
         ON di.product_cd = vit.itemid
         AND di.brch_num = id.inventlocationid
-        --AND di.dataareaid = vij.dataareaid
         AND di.source_system_cd IN (1, 20)
-    
 )
 
 SELECT *
