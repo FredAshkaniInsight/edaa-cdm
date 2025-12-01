@@ -6,7 +6,7 @@
 
 WITH PE_PROM_REF AS (
     SELECT *
-    FROM {{ source('lh_sc_raw_pe', 'PE_PROM_REF') }}
+    FROM {{ source('lh_sc_raw_pe', 'pe_prom_ref') }}
 )
 
 SELECT

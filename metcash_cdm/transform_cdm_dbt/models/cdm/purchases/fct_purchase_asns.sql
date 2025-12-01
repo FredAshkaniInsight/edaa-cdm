@@ -137,10 +137,7 @@ final AS (
         COUNT(ec.met_asnerrorcodeid) OVER (PARTITION BY asn.met_ponumber) AS error_count,
         GREATEST(
             COALESCE(asn.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(asnl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(vl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(ec.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(pt.sinkmodifiedon, TIMESTAMP('1900-01-01'))
+            COALESCE(asnl.sinkmodifiedon, TIMESTAMP('1900-01-01'))
         ) AS sink_modified_on,
         CURRENT_TIMESTAMP() AS created_dt,
         CURRENT_TIMESTAMP() AS updated_dt,

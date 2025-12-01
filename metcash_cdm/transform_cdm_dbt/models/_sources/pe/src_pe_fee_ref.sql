@@ -6,7 +6,7 @@
 
 WITH PE_FEE_REF AS (
     SELECT *
-    FROM {{ source('lh_sc_raw_pe', 'PE_FEE_REF') }}
+    FROM {{ source('lh_sc_raw_pe', 'pe_fee_ref') }}
 )
 
 SELECT

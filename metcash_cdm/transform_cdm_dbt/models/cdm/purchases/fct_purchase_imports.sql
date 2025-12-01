@@ -150,14 +150,7 @@ final AS (
         DATE(pt.deliverydate) AS updated_expected_delivery_date,
         GREATEST(
             COALESCE(it.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(itl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(pt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(pl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(icat.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(icont.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(icost.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(ijt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(mpt.sinkmodifiedon, TIMESTAMP('1900-01-01'))
+            COALESCE(itl.sinkmodifiedon, TIMESTAMP('1900-01-01'))
         ) AS sink_modified_on,
         CURRENT_TIMESTAMP() AS created_dt,
         CURRENT_TIMESTAMP() AS updated_dt,

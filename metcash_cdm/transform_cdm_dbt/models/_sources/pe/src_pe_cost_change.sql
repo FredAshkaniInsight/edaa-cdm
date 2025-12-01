@@ -6,7 +6,7 @@
 
 WITH PE_COST_CHANGE AS (
     SELECT *
-    FROM {{ source('lh_sc_raw_pe', 'PE_COST_CHANGE') }}
+    FROM {{ source('lh_sc_raw_pe', 'pe_cost_change') }}
 )
 
 SELECT

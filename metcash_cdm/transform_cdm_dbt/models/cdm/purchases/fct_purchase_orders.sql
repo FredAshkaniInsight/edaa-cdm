@@ -294,11 +294,7 @@ final AS (
         CAST(IFNULL(pl.qtyordered, 0) AS DECIMAL(18,2)) * di.cigs_sleeve_contents AS sticks_in_invent_unit,
         GREATEST(
             COALESCE(pt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(pl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(mpl.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(mpt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(mpcr.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(rtr.sinkmodifiedon, TIMESTAMP('1900-01-01'))
+            COALESCE(pl.sinkmodifiedon, TIMESTAMP('1900-01-01'))
         ) AS sink_modified_on,
         CURRENT_TIMESTAMP() AS created_dt,
         CURRENT_TIMESTAMP() AS updated_dt,

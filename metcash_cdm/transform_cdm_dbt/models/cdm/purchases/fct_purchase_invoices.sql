@@ -122,8 +122,7 @@ final AS (
         vij.createdby AS inv_created_by,
         GREATEST(
             COALESCE(vij.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(vit.sinkmodifiedon, TIMESTAMP('1900-01-01')),
-            COALESCE(id.sinkmodifiedon, TIMESTAMP('1900-01-01'))
+            COALESCE(vit.sinkmodifiedon, TIMESTAMP('1900-01-01'))
         ) AS sink_modified_on,
         CURRENT_TIMESTAMP() AS created_dt,
         CURRENT_TIMESTAMP() AS updated_dt,
