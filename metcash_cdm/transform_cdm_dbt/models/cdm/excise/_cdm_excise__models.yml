@@ -55,11 +55,11 @@ models:
         data_type: varchar(8000)
       - name: item_size
         data_type: varchar(8000)
-      - name: litre_per_unit
+      - name: litres_per_unit
         data_type: decimal(38,6)
       - name: litres_per_pricing_unit
         data_type: decimal(38,6)
-      - name: litre_per_case
+      - name: litres_per_case
         data_type: decimal(38,6)
       - name: duty_development_rate
         data_type: decimal(38,6)
