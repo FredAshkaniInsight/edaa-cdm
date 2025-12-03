@@ -173,16 +173,17 @@ left join {{ source('lh_sc_d365', 'metcomponentcodedetail') }}
 LEFT JOIN pe_prom_ref pepr
     ON pepr.allowance_code = metcomponentcodedetail.code
 -- dim joins
+--Commented out dataareaid join on request from data engineering team
 LEFT JOIN dim_customer cdl_c 
      ON salestable.custaccount = cdl_c.CUSTOMER_CD
-    AND cdl_c.dataareaid = salestable.dataareaid
+    --AND cdl_c.dataareaid = salestable.dataareaid
 LEFT JOIN dim_item cdl_i 
      ON cij.inventlocationid = cdl_i.BRCH_NUM 
     AND salesline.itemid = cdl_i.PRODUCT_CD
     AND cdl_i.source_system_cd IN (1, 20)
 LEFT JOIN dim_location cdl_l 
      ON cdl_l.BRANCH_NUM = cij.inventlocationid
-    AND cdl_l.dataarea_id = salestable.dataareaid
+    --AND cdl_l.dataarea_id = salestable.dataareaid
 LEFT JOIN dim_date cdl_d 
      ON cdl_d.GREG_DATE = cij.invoicedate
 LEFT JOIN dim_vendor cdl_v 

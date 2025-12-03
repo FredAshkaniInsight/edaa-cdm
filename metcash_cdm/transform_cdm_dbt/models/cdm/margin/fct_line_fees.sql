@@ -174,21 +174,23 @@ LEFT JOIN dim_customer_cte cdl_c
 LEFT JOIN metsalestable_cte mst ON mst.salestable = st.recid AND st.dataareaid = mst.dataareaid
 LEFT JOIN metsalesline_cte msl ON msl.salesline = sl.recid AND msl.dataareaid = sl.dataareaid
         -----------------
+--Commented out dataareaid join on request from data engineering team
 LEFT JOIN dim_item_cte cdl_i
        ON cij.inventlocationid = cdl_i.brch_num
       AND cit.itemid = cdl_i.product_cd
-      AND cdl_i.dataareaid = cij.dataareaid
-      AND cdl_i.dataareaid = cit.dataareaid
+      AND cdl_i.source_system_cd IN (1, 20)
+      --AND cdl_i.dataareaid = cij.dataareaid
+      --AND cdl_i.dataareaid = cit.dataareaid
 LEFT JOIN dim_location_cte cdl_l
        ON cdl_l.branch_num = st.inventlocationid
-      AND cdl_l.dataarea_id = st.dataareaid
+      --AND cdl_l.dataarea_id = st.dataareaid
 LEFT JOIN dim_date_cte cdl_d
        ON cdl_d.greg_date = cij.invoicedate
 LEFT JOIN dim_vendor_cte cdl_v
        ON cdl_v.supplier_cd = sl.sourcingvendaccount
       AND cdl_v.assigned_wh = st.inventlocationid
-      AND cdl_v.dataarea_id = sl.dataareaid
-      AND cdl_v.dataarea_id = st.dataareaid
+      --AND cdl_v.dataarea_id = sl.dataareaid
+      --AND cdl_v.dataarea_id = st.dataareaid
 WHERE st.salesstatus = 3
   AND st.metsalesordertype IS NOT NULL
   AND st.metsalesordertype NOT IN ('CHARGE THROUGH', '')
