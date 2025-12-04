@@ -4764,3 +4764,455 @@ models:
       data_type: decimal(10,0)
     - name: iri_ind
       data_type: string
+  - name: ref_stibo_locationitem_ext
+    columns: 
+    - name: id
+      data_type: long
+    - name: name
+      data_type: string
+    - name: parent_id
+      data_type: long
+    - name: object_type_name
+      data_type: string
+    - name: attr_itemnumber
+      data_type: integer
+    - name: attr_loc_pillar
+      data_type: string
+    - name: attr_loc_state
+      data_type: string
+    - name: attr_loc_location
+      data_type: string
+    - name: attr_fullitemdescription
+      data_type: string
+    - name: attr_itemdescription
+      data_type: string
+    - name: attr_paytosupplierid
+      data_type: string
+    - name: attr_paytosuppliername
+      data_type: string
+    - name: attr_ptspdetails
+      data_type: string
+    - name: attr_itemstatus
+      data_type: string
+    - name: attr_itemdelete_status
+      data_type: string
+    - name: attr_packsize
+      data_type: integer
+    - name: attr_outergtin
+      data_type: long
+    - name: attr_innergtin
+      data_type: long
+    - name: attr_consumergtin
+      data_type: long
+    - name: attr_alternateitemnumber
+      data_type: integer
+    - name: attr_bonusstockflag
+      data_type: string
+    - name: attr_cpy_smt_brandchonlydiscontinue
+      data_type: string
+    - name: attr_brokencaseflag
+      data_type: string
+    - name: attr_brokencaseordermultiple
+      data_type: integer
+    - name: attr_bulkintiatedate
+      data_type: string
+    - name: attr_buyfromsuppliername
+      data_type: string
+    - name: attr_cartonsperlayer_ti
+      data_type: integer
+    - name: attr_cartonsperpallet_tixhi
+      data_type: integer
+    - name: attr_productregistration_num
+      data_type: string
+    - name: attr_cdslevy_dollar_perunit
+      data_type: decimal(18,4)
+    - name: attr_commonsrpflag
+      data_type: string
+    - name: attr_item_consumer_dim_dt
+      data_type: string
+    - name: attr_item_consumer_dim_gross_wt
+      data_type: string
+    - name: attr_item_consumer_dim_ht
+      data_type: string
+    - name: attr_item_consumer_dim_net_wt
+      data_type: string
+    - name: attr_item_consumer_pack_form
+      data_type: string
+    - name: attr_item_consumer_dim_width
+      data_type: string
+    - name: attr_containerdepositvalue
+      data_type: decimal(18,4)
+    - name: attr_contractbottlingflag
+      data_type: string
+    - name: attr_productgrade_crfmt
+      data_type: string
+    - name: attr_countryoforigin_duty
+      data_type: string
+    - name: attr_deletionreason
+      data_type: string
+    - name: attr_dispatchlimit
+      data_type: string
+    - name: attr_dispatchlimitrule
+      data_type: string
+    - name: attr_displaylocationorder
+      data_type: string
+    - name: attr_displayorderlocationspe
+      data_type: integer
+    - name: attr_distributionnotes
+      data_type: string
+    - name: attr_distributionfeecategory
+      data_type: string
+    - name: attr_excisable_customs
+      data_type: string
+    - name: attr_exclda_feecalc_ratable
+      data_type: string
+    - name: attr_expectedavgweeklysales
+      data_type: integer
+    - name: attr_ext_rangingflag
+      data_type: string
+    - name: attr_firstorderquantity
+      data_type: integer
+    - name: attr_firstpromobrochure_ind
+      data_type: string
+    - name: attr_firstpromodate
+      data_type: timestamp
+    - name: attr_govtcdsagreementnumber
+      data_type: string
+    - name: attr_initiatedfordiscontinuation
+      data_type: string
+    - name: attr_item_inner_dt_pack_config
+      data_type: integer
+    - name: attr_item_inner_dim_dt
+      data_type: string
+    - name: attr_item_inner_dim_gross_wt
+      data_type: string
+    - name: attr_item_inner_dim_ht
+      data_type: string
+    - name: attr_item_inner_ht_pack_config
+      data_type: integer
+    - name: attr_innerlistcost
+      data_type: string
+    - name: attr_item_inner_dim_net_wt
+      data_type: string
+    - name: attr_item_inner_pack_form
+      data_type: string
+    - name: attr_item_inner_pack_mat
+      data_type: string
+    - name: attr_item_inner_wd_pack_config
+      data_type: integer
+    - name: attr_item_inner_dim_width
+      data_type: string
+    - name: attr_distributionmethod
+      data_type: string
+    - name: attr_itemendstatusdate
+      data_type: string
+    - name: attr_itemmarkfordelete_dt
+      data_type: timestamp
+    - name: attr_productgrade_lrgfmt
+      data_type: string
+    - name: attr_layers_hi
+      data_type: integer
+    - name: attr_leadtime
+      data_type: string
+    - name: attr_maximumorderqty
+      data_type: integer
+    - name: attr_metcashitemtype
+      data_type: string
+    - name: attr_minimumorderquantity
+      data_type: integer
+    - name: attr_mlc
+      data_type: string
+    - name: attr_newitemimpactedstatus
+      data_type: string
+    - name: attr_newlinesrp
+      data_type: string
+    - name: attr_masterpack
+      data_type: integer
+    - name: attr_ordersplitcategorycode
+      data_type: string
+    - name: attr_item_outer_dt_pack_config
+      data_type: integer
+    - name: attr_item_outer_dim_dt
+      data_type: string
+    - name: attr_item_outer_dim_gross_wt
+      data_type: string
+    - name: attr_item_outer_dim_ht
+      data_type: string
+    - name: attr_item_outer_ht_pack_config
+      data_type: integer
+    - name: attr_item_outer_dim_net_wt
+      data_type: string
+    - name: attr_item_outer_pack_form
+      data_type: string
+    - name: attr_item_outer_pack_mat
+      data_type: string
+    - name: attr_item_outer_wd_pack_config
+      data_type: integer
+    - name: attr_item_outer_dim_width
+      data_type: string
+    - name: attr_perkilolistcost
+      data_type: string
+    - name: attr_perm_dispatchlimit
+      data_type: string
+    - name: attr_perm_receivinglimit
+      data_type: string
+    - name: attr_preventreinstate
+      data_type: string
+    - name: attr_purchasingitemavailabledate
+      data_type: timestamp
+    - name: attr_receivinglimit
+      data_type: string
+    - name: attr_retailpacksize
+      data_type: integer
+    - name: attr_productgrade_smlfrmt
+      data_type: string
+    - name: attr_stockcontrolbuyflag
+      data_type: string
+    - name: attr_subvendor
+      data_type: integer
+    - name: attr_vendoritemnumber
+      data_type: string
+    - name: attr_supplierabsorbinglevy
+      data_type: string
+    - name: attr_supplierpillar
+      data_type: string
+    - name: attr_targetinstoredate
+      data_type: timestamp
+    - name: attr_tariffcode
+      data_type: string
+    - name: attr_tempitemforpackchange
+      data_type: string
+    - name: attr_temp_receivinglimit
+      data_type: string
+    - name: attr_temp_receivinglimitdt
+      data_type: string
+    - name: attr_tradeshowonlyitem
+      data_type: string
+    - name: attr_sbrg_tmcomments
+      data_type: string
+    - name: attr_underbondproduct_ind
+      data_type: string
+    - name: attr_rangeextension
+      data_type: string
+    - name: attr_productgrade_whlsale
+      data_type: string
+    - name: attr_masterbuyingpack
+      data_type: integer
+    - name: attr_retailunit_lucpack
+      data_type: integer
+    - name: attr_subrangecomments
+      data_type: string
+    - name: attr_suppliercomments
+      data_type: string
+    - name: attr_productsection
+      data_type: string
+    - name: attr_ui_msc_category
+      data_type: string
+    - name: attr_ui_msc_commodity
+      data_type: string
+    - name: attr_ui_msc_department
+      data_type: string
+    - name: attr_ui_msc_subcommodity
+      data_type: string
+    - name: attr_regdept
+      data_type: string
+    - name: attr_po_listcost
+      data_type: string
+    - name: attr_marketcost
+      data_type: string
+    - name: attr_act_mktspreadcalccode
+      data_type: string
+    - name: attr_act_mktspreadcalcrate
+      data_type: decimal(18,4)
+    - name: attr_proformacost
+      data_type: string
+    - name: attr_alcoholstrength_percentage
+      data_type: string
+    - name: attr_valueforduty
+      data_type: string
+    - name: attr_materialtype
+      data_type: string
+    - name: attr_consumerunitspertradeunit
+      data_type: integer
+    - name: attr_containerdeposititem_ind
+      data_type: string
+    - name: attr_vendorttgdesc
+      data_type: string
+    - name: attr_gstcode
+      data_type: string
+    - name: attr_importedgoodflag
+      data_type: string
+    - name: attr_maximumshelflife
+      data_type: string
+    - name: attr_hasshelflifeinfo_ind
+      data_type: string
+    - name: attr_item_price_eff_dt
+      data_type: timestamp
+    - name: attr_alwnc_alm_comm_co
+      data_type: string
+    - name: attr_alwnc_arnot
+      data_type: string
+    - name: attr_alwnc_campbells_tob_rebate
+      data_type: string
+    - name: attr_item_price_status
+      data_type: integer
+    - name: attr_alwnc_castlemaine_perkins_frt
+      data_type: string
+    - name: attr_alwnc_coop
+      data_type: string
+    - name: attr_alwnc_freight_actual
+      data_type: string
+    - name: attr_alwnc_freight_fee_n
+      data_type: string
+    - name: attr_alwnc_freight_fee_y
+      data_type: string
+    - name: attr_gp
+      data_type: string
+    - name: attr_alwnc_iba_retained_disc
+      data_type: string
+    - name: attr_alwnc_ignt_freight
+      data_type: string
+    - name: attr_alwnc_inv_serv_fee_ex_iga2
+      data_type: string
+    - name: attr_alwnc_mkt
+      data_type: string
+    - name: attr_alwnc_ntnl_rbt_off_inv
+      data_type: string
+    - name: attr_alwnc_non_trade_tpr
+      data_type: string
+    - name: attr_price_pillar
+      data_type: string
+    - name: attr_alwnc_qld_cont_ret_schm
+      data_type: string
+    - name: attr_alwnc_retain_disc
+      data_type: string
+    - name: attr_alwnc_service_fee
+      data_type: string
+    - name: attr_alwnc_smiths_minus_1
+      data_type: string
+    - name: attr_alwnc_smiths_minus_3
+      data_type: string
+    - name: attr_price_state
+      data_type: string
+    - name: attr_alwnc_sup_tpr
+      data_type: string
+    - name: attr_alwnc_tobacco_rebate
+      data_type: string
+    - name: attr_alwnc_ullage_off_inv
+      data_type: string
+    - name: attr_alwnc_underbond
+      data_type: string
+    - name: attr_alwnc_whs_disc_1
+      data_type: string
+    - name: attr_alwnc_whs_disc_2
+      data_type: string
+    - name: attr_alwnc_whs_disc_3
+      data_type: string
+    - name: attr_alwnc_comm_co_contri
+      data_type: string
+    - name: attr_itemdelete_status_dt
+      data_type: timestamp
+    - name: attr_warehousecategory
+      data_type: string
+    - name: attr_supplierstate
+      data_type: string
+    - name: attr_buyfromsupplierid
+      data_type: string
+    - name: attr_allwnce_seq
+      data_type: string
+    - name: attr_catchweight
+      data_type: string
+    - name: attr_randomweight
+      data_type: string
+    - name: attr_item_consumer_pckg_tare_wt
+      data_type: string
+    - name: attr_deletelocation
+      data_type: string
+    - name: attr_dimensionsupdatedate
+      data_type: timestamp
+    - name: attr_isgs1item
+      data_type: string
+    - name: attr_gstrate
+      data_type: string
+    - name: attr_haspackedondateinfo_ind
+      data_type: string
+    - name: attr_liquorage
+      data_type: string
+    - name: attr_listpricevariationnreason
+      data_type: string
+    - name: attr_childtype
+      data_type: string
+    - name: attr_multi_pack_item_flag
+      data_type: string
+    - name: attr_newpacksize
+      data_type: integer
+    - name: attr_parentmasterbuyingpack
+      data_type: integer
+    - name: attr_parentitemnumber
+      data_type: integer
+    - name: attr_action_pricechange
+      data_type: string
+    - name: attr_currentworkflowcycleid
+      data_type: string
+    - name: attr_standardcost
+      data_type: string
+    - name: attr_sbrg_add
+      data_type: string
+    - name: attr_supplieritemnumber
+      data_type: long
+    - name: alternate_location_item_to_location_item_classification_product_reference_id
+      data_type: string
+    - name: alternate_location_item_to_location_item_classification_product_reference_description
+      data_type: string
+    - name: buy_from_supplier_classification_reference_id
+      data_type: string
+    - name: buy_from_supplier_classification_reference_description
+      data_type: string
+    - name: location_classification_reference_id
+      data_type: string
+    - name: location_classification_reference_description
+      data_type: string
+    - name: location_item_to_temp_item_product_reference_id
+      data_type: string
+    - name: location_item_to_temp_item_product_reference_description
+      data_type: string
+    - name: multipack_inner_locitm_to_locitm_product_reference_id
+      data_type: string
+    - name: multipack_inner_locitm_to_locitm_product_reference_description
+      data_type: string
+    - name: multipack_outer_locitm_to_locitm_product_reference_id
+      data_type: string
+    - name: multipack_outer_locitm_to_locitm_product_reference_description
+      data_type: string
+    - name: subranges_linked_classification_reference_id
+      data_type: string
+    - name: subranges_linked_classification_reference_description
+      data_type: string
+    - name: attr_preferencerule
+      data_type: string
+    - name: attr_preferencescheme
+      data_type: string
+    - name: attr_regdept_not_iga_sa
+      data_type: string
+    - name: attr_releasedate
+      data_type: timestamp
+    - name: supplier_change_status
+      data_type: string
+    - name: datalakemodified_datetime
+      data_type: timestamp
+    - name: dml_action
+      data_type: string
+    - name: recid
+      data_type: integer
+    - name: pipeline_run_id
+      data_type: string
+    - name: is_delete_flag
+      data_type: boolean
+    - name: is_current_flag
+      data_type: boolean
+    - name: batch_run_datetime
+      data_type: timestamp
+    - name: source_system_valid_from_datetime
+      data_type: timestamp
+    - name: source_system_valid_to_datetime
+      data_type: timestamp
