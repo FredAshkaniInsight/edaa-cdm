@@ -482,6 +482,16 @@ models:
         data_type: string
       - name: sales_name
         data_type: string
+      - name: cds_item_ind
+        data_type: string
+      - name: prod_mat_nm
+        data_type: string
+      - name: consumer_unit_qty
+        data_type: integer
+      - name: hist_contract_bottler_flg
+        data_type: string
+      - name: prod_mat_cd
+        data_type: string
       - name: sales_created_date_time
         data_type: timestamp
       - name: sales_modified_date_time
@@ -659,6 +669,16 @@ models:
         data_type: decimal(38,6)
       - name: line_cogs_amount
         data_type: double
+      - name: cds_item_ind
+        data_type: string
+      - name: prod_mat_nm
+        data_type: string
+      - name: consumer_unit_qty
+        data_type: integer
+      - name: hist_contract_bottler_flg
+        data_type: string
+      - name: prod_mat_cd
+        data_type: string
       - name: invoice_created_date_time
         data_type: timestamp
       - name: sales_created_date_time

@@ -161,6 +161,13 @@ final AS (
         dpt.name AS sales_rep_name,
         st.salesname AS sales_name,
 
+        -- Dimensional Attributes
+        di.cds_item_ind AS cds_item_ind,
+        di.prod_mat_nm AS prod_mat_nm,
+        di.consumer_unit_qty AS consumer_unit_qty,
+        di.contract_bottler_flg AS hist_contract_bottler_flg,
+        di.prod_mat_cd AS prod_mat_cd,
+
         -- Dates
         st.createddatetime AS sales_created_date_time,
         st.modifieddatetime AS sales_modified_date_time,
@@ -223,17 +230,15 @@ final AS (
         AND gom_orderprocessingstatus.option = mst.orderprocessingstatus
     LEFT JOIN dim_location dl
         ON dl.branch_num = st.inventlocationid
-        AND dl.dataarea_id = st.dataareaid
     LEFT JOIN dim_customer dc
         ON dc.customer_cd = st.custaccount
-        AND dc.dataareaid = st.dataareaid
-        AND dc.source_system_cd IN (1, 20)
+        AND dc.bus_pillar_cd = dl.bus_pillar_cd -- get business pillar from dim location
     LEFT JOIN dim_item di
         ON di.product_cd = sl.itemid
-        AND di.brch_num = st.inventlocationid
+        AND di.brch_num = dl.bus_pillar_cd
         AND di.source_system_cd IN (1, 20)
     LEFT JOIN dim_vendor dv
-        ON dv.supplier_cd = sl.sourcingvendaccount
+        ON dv.supplier_cd = di.buyfrom_vendor
         AND dv.assigned_wh = st.inventlocationid
     WHERE st.dataareaid IN ('1000', '2000')
         AND st.salestype = 3  -- Sales orders only
