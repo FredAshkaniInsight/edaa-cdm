@@ -323,19 +323,16 @@ final AS (
         AND mdvl.validto >= current_date() AND mdvl.validfrom <= current_date()
     LEFT JOIN lh_cdm_cmn.dim_location dl
         ON dl.branch_num = pt.inventlocationid
-        AND dl.dataarea_id = pt.dataareaid
     LEFT JOIN lh_cdm_cmn.dim_vendor dv 
         ON dv.supplier_cd = pt.OrderAccount
         AND dv.assigned_wh = pt.inventlocationid
-        AND dv.dataarea_id = pt.dataareaid
     LEFT JOIN lh_cdm_cmn.dim_item di
         ON di.product_cd = meit.itemid
         AND di.brch_num = pt.inventlocationid
-        AND di.dataareaid = meit.dataareaid
+        AND di.source_system_cd IN (1,20)
     LEFT JOIN lh_cdm_cmn.dim_customer dc
         ON dc.customer_cd = st.custaccount
-        AND dc.warehouse = st.inventlocationid
-        AND dc.dataareaid = st.dataareaid
+        AND dc.bus_pillar_cd = dl.bus_pillar_cd
     LEFT JOIN lh_cdm_cmn.dim_date AS dd
         ON dd.greg_date = to_date(it.CreatedDateTime)
 )
