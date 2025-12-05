@@ -145,6 +145,11 @@ dim_customer AS (
     FROM {{ ref('dim_customer') }}
     WHERE active_flag = 'Y'
 ),
+dim_location AS (
+    SELECT *
+    FROM {{ ref('dim_location') }}
+    WHERE active_flag = 'Y'
+),
 dim_date AS (
     SELECT *
     FROM {{ ref('dim_date') }}
@@ -321,19 +326,19 @@ final AS (
         ON mdvl.itemid = meit.itemid
         AND mdvl.site = meit.siteid
         AND mdvl.validto >= current_date() AND mdvl.validfrom <= current_date()
-    LEFT JOIN lh_cdm_cmn.dim_location dl
+    LEFT JOIN dim_location dl
         ON dl.branch_num = pt.inventlocationid
-    LEFT JOIN lh_cdm_cmn.dim_vendor dv 
+    LEFT JOIN dim_vendor dv 
         ON dv.supplier_cd = pt.OrderAccount
         AND dv.assigned_wh = pt.inventlocationid
-    LEFT JOIN lh_cdm_cmn.dim_item di
+    LEFT JOIN dim_item di
         ON di.product_cd = meit.itemid
         AND di.brch_num = pt.inventlocationid
         AND di.source_system_cd IN (1,20)
-    LEFT JOIN lh_cdm_cmn.dim_customer dc
+    LEFT JOIN dim_customer dc
         ON dc.customer_cd = st.custaccount
         AND dc.bus_pillar_cd = dl.bus_pillar_cd
-    LEFT JOIN lh_cdm_cmn.dim_date AS dd
+    LEFT JOIN dim_date AS dd
         ON dd.greg_date = to_date(it.CreatedDateTime)
 )
 SELECT *
