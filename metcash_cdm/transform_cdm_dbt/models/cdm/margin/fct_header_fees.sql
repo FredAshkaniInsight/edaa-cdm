@@ -134,10 +134,11 @@ LEFT JOIN globaloptionsetmetadata_cte gom_mc
 LEFT JOIN metsalestable_cte mst on mst.salestable = st.recid AND st.dataareaid = mst.dataareaid
     -----------------
 --Commented out dataareaid join on request from data engineering team
-LEFT JOIN dim_customer_cte cdl_c
-       ON st.custaccount = cdl_c.customer_cd
 LEFT JOIN dim_location_cte cdl_l
        ON cdl_l.branch_num = st.inventlocationid
+LEFT JOIN dim_customer_cte cdl_c
+       ON st.custaccount = cdl_c.customer_cd
+      AND cdl_c.bus_pillar_cd = cdl_l.bus_pillar_cd
 LEFT JOIN dim_date_cte cdl_d
        ON cdl_d.greg_date = cij.invoicedate
 WHERE st.salesstatus = 3

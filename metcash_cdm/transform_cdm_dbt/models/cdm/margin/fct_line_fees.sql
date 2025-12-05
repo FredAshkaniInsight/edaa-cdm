@@ -165,10 +165,6 @@ LEFT JOIN pe_fee_ref_cte pfr
        ON st.inventlocationid = pfr.Location_ID
       AND mslpc.pricecoderef = pfr.Rate_Code
       AND COALESCE (mslpc.feecode, 'FF000') = pfr.Fee_Code
-LEFT JOIN dim_customer_cte cdl_c
-       ON st.custaccount = cdl_c.customer_cd
-      AND cdl_c.dataareaid = st.dataareaid
-      AND cdl_c.source_system_cd IN (1, 20)
         -----Iteration 2-----
 
 LEFT JOIN metsalestable_cte mst ON mst.salestable = st.recid AND st.dataareaid = mst.dataareaid
@@ -181,6 +177,9 @@ LEFT JOIN dim_item_cte cdl_i
       AND cdl_i.source_system_cd IN (1, 20)
 LEFT JOIN dim_location_cte cdl_l
        ON cdl_l.branch_num = st.inventlocationid
+LEFT JOIN dim_customer_cte cdl_c
+       ON st.custaccount = cdl_c.customer_cd
+      AND cdl_c.bus_pillar_cd = cdl_l.bus_pillar_cd
 LEFT JOIN dim_date_cte cdl_d
        ON cdl_d.greg_date = cij.invoicedate
 LEFT JOIN dim_vendor_cte cdl_v
