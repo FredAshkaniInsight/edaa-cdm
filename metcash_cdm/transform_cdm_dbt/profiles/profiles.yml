@@ -9,7 +9,7 @@ transform_cdm_dbt:
       lakehouse: lh_cdm_cmn
       lakehousedatapath: /lakehouse
       lakehouseid: ''
-      log_lakehouse: lh_cdm_cmn
+      log_lakehouse: config
       method: livy
       retry_all: true
       schema: dbo
@@ -30,7 +30,7 @@ transform_cdm_dbt:
       lakehouse: lh_cdm_cmn
       lakehousedatapath: /lakehouse
       lakehouseid: ''
-      log_lakehouse: lh_cdm_cmn
+      log_lakehouse: config
       method: livy
       retry_all: true
       schema: dbo
@@ -42,22 +42,3 @@ transform_cdm_dbt:
         conf:
           spark.native.enabled: 'true'
         name: cdm
-  
-    session:
-      authentication: CLI
-      connect_retries: 0
-      connect_timeout: 10
-      endpoint: https://api.fabric.microsoft.com/v1
-      lakehouseid: "{{ env_var('FABRIC_LAKEHOUSE_ID') }}"
-      workspaceid: "{{ env_var('FABRIC_WORKSPACE_ID') }}"
-      lakehouse: lh_cdm_cmn
-      log_lakehouse: lh_cdm_cmn
-      method: session
-      retry_all: true
-      schema: dbo
-      spark_config:
-        conf:
-          spark.native.enabled: 'true'
-        name: cdm
-      threads: 15
-      type: fabricspark
