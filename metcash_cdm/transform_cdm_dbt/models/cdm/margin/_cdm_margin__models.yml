@@ -2239,3 +2239,102 @@ models:
         data_type: int
       - name: p_month
         data_type: int
+
+  - name: fct_consolidated_wholesales
+    columns:
+    - name: date_sk
+      data_type: bigint
+    - name: branch_sk
+      data_type: bigint
+    - name: branch_num
+      data_type: VARCHAR(8000)
+    - name: customer_sk
+      data_type: bigint
+    - name: customer_cd
+      data_type: VARCHAR(8000)
+    - name: product_sk
+      data_type: bigint
+    - name: product_cd
+      data_type: VARCHAR(8000)
+    - name: supplier_sk
+      data_type: bigint
+    - name: supplier_cd
+      data_type: VARCHAR(8000)
+    - name: sa_cd
+      data_type: VARCHAR(8000)
+    - name: banner_group_cd
+      data_type: VARCHAR(8000)
+    - name: doc_num
+      data_type: VARCHAR(8000)
+    - name: allowance_type
+      data_type: VARCHAR(8000)
+    - name: fees_type
+      data_type: VARCHAR(8000)
+    - name: fees_desc
+      data_type: VARCHAR(8000)
+    - name: trans_type
+      data_type: VARCHAR(8000)
+    - name: external_sales_ind
+      data_type: VARCHAR(8000)
+    - name: direct_query_flag
+      data_type: int
+    - name: updated_date
+      data_type: timestamp
+    - name: warehouse_sale_incl_fees
+      data_type: float
+    - name: warehouse_sales_excl_fees
+      data_type: float
+    - name: gst_xmt
+      data_type: float
+    - name: wet_xmt
+      data_type: float
+    - name: customer_allowance_amount
+      data_type: float
+    - name: fee_amt
+      data_type: float
+    - name: cogs_amt
+      data_type: float
+    - name: le_amt
+      data_type: float
+    - name: warehouse_sale_sticks_sold
+      data_type: float
+    - name: warehouse_sale_funded_subsidy
+      data_type: float
+    - name: broken_load_amount
+      data_type: float
+    - name: standard_sales_unit_qty
+      data_type: float
+    - name: standard_sales_case_qty
+      data_type: float
+    - name: extended_litreage_qty
+      data_type: float
+    - name: claim_gst_amt
+      data_type: float
+    - name: claim_wet_amt
+      data_type: float
+    - name: vendor_allowance_amount
+      data_type: float
+    - name: claim_amount_incl_fees
+      data_type: float
+    - name: claim_case_qty
+      data_type: float
+    - name: claim_extended_literage
+      data_type: float
+    - name: claim_delivery_fee
+      data_type: float
+    - name: claim_other_fee
+      data_type: float
+    - name: claim_broken_load
+      data_type: float
+    - name: delivery_fee
+      data_type: float
+    - name: other_fee
+      data_type: float
+    - name: ckf_min_delivery_fee
+      data_type: float
+    - name: standard_unit_claim_qty
+      data_type: float
+    - name: funded_claim_xmt
+      data_type: float
+    - name: unfunded_claim_xmt
+      data_type: float
