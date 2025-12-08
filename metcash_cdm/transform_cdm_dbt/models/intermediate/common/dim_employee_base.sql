@@ -26,7 +26,36 @@ d365 AS (
 ),
 
 hana_dim_employee AS (
-  SELECT *
+  SELECT
+    employee_sk,
+    employee_cd,
+    first_name,
+    middle_name,
+    last_name,
+    warehouse_num,
+    hire_date,
+    stock_controller_flg,
+    warehouse_employee_flg,
+    associate_num,
+    CASE
+      WHEN associate_birth_date < '1900-01-01' THEN NULL
+      ELSE associate_birth_date
+    END AS associate_birth_date,
+    social_security_num,
+    employment_typ,
+    supervisor_flg,
+    work_schedule_cd,
+    associate_status_id,
+    reporting_group_cd,
+    extract_dtm,
+    pk_hash_sk,
+    created_batch_no,
+    updated_batch_no,
+    created_dt,
+    updated_dt,
+    created_by,
+    updated_by,
+    source_system_cd
   FROM (
     SELECT *,
       ROW_NUMBER() OVER(PARTITION BY employee_cd ORDER BY employee_sk DESC) AS rn
