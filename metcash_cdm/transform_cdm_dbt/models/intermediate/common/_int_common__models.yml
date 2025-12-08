@@ -1278,6 +1278,18 @@ models:
         data_type: STRING
       - name: product_desc
         data_type: STRING
+      - name: product_code_description
+        data_type: STRING
+      - name: corporate_brand_cd
+        data_type: STRING
+      - name: corporate_brand_dsc
+        data_type: STRING
+      - name: corporate_brand_type
+        data_type: STRING
+      - name: private_label_type
+        data_type: STRING
+      - name: brand_cd
+        data_type: STRING
       - name: brand_nm
         data_type: STRING
       - name: sub_brand_nm
@@ -1550,9 +1562,7 @@ models:
         data_type: TIMESTAMP
       - name: code_dated_flag
         data_type: STRING
-      - name: cool_code
-        data_type: STRING
-      - name: cool_code_level
+      - name: australian_made_and_grown_flag
         data_type: STRING
       - name: food_non_food_flag
         data_type: STRING
@@ -1580,7 +1590,13 @@ models:
         data_type: STRING
       - name: units_per_pallet
         data_type: DOUBLE
-      - name: buyer_number
+      - name: units_per_layer
+        data_type: DOUBLE
+      - name: units_per_outer
+        data_type: DOUBLE
+      - name: loc_chamber_capacity_key
+        data_type: STRING
+      - name: portfolio_key
         data_type: STRING
       - name: broken_case_code
         data_type: STRING
@@ -1750,6 +1766,12 @@ models:
         data_type: BIGINT
       - name: haz_poisonous_by_inhalation
         data_type: BIGINT
+      - name: department_id
+        data_type: STRING
+      - name: finance_department_cd
+        data_type: STRING
+      - name: finance_department_nm
+        data_type: STRING
       - name: unit_gross_weight
         data_type: DECIMAL(38,12)
       - name: product_type
@@ -1804,6 +1826,54 @@ models:
         data_type: STRING
       - name: ti_hi
         data_type: DECIMAL(38,6)
+      - name: country_of_origin
+        data_type: STRING
+      - name: scan_code_item_flag
+        data_type: STRING
+      - name: item_description
+        data_type: STRING
+      - name: proforma_cost
+        data_type: DECIMAL(38,12)
+      - name: last_po_cost
+        data_type: DECIMAL(38,12)
+      - name: sales_rep_cost
+        data_type: DECIMAL(38,12)
+      - name: comp_srp
+        data_type: DECIMAL(38,12)
+      - name: actual_market_spread_calc_code
+        data_type: DECIMAL(38,12)
+      - name: actual_market_spread_calc_rate
+        data_type: DECIMAL(38,12)
+      - name: product_grade
+        data_type: STRING
+      - name: date_first_available_for_sale
+        data_type: STRING
+      - name: australian_made_and_grown
+        data_type: STRING
+      - name: cool_code
+        data_type: STRING
+      - name: cool_code_level
+        data_type: STRING
+      - name: state_category_code
+        data_type: STRING
+      - name: state_category_code_description
+        data_type: STRING
+      - name: national_category_code
+        data_type: STRING
+      - name: national_category_code_description
+        data_type: STRING
+      - name: national_category_manager_code
+        data_type: STRING
+      - name: national_category_manager_name
+        data_type: STRING
+      - name: state_category_manager_code
+        data_type: STRING
+      - name: state_category_manager_name
+        data_type: STRING
+      - name: state
+        data_type: STRING
+      - name: product_dept
+        data_type: STRING
       - name: eff_start_dt
         data_type: TIMESTAMP
       - name: eff_end_dt
@@ -1866,9 +1936,15 @@ models:
         data_type: STRING
       - name: product_desc
         data_type: STRING
+      - name: product_code_description
+        data_type: STRING
       - name: corporate_brand_cd
         data_type: STRING
       - name: corporate_brand_dsc
+        data_type: STRING
+      - name: corporate_brand_type
+        data_type: STRING
+      - name: private_label_type
         data_type: STRING
       - name: brand_cd
         data_type: STRING
@@ -2152,10 +2228,6 @@ models:
         data_type: TIMESTAMP
       - name: code_dated_flag
         data_type: STRING
-      - name: cool_code
-        data_type: STRING
-      - name: cool_code_level
-        data_type: STRING
       - name: australian_made_and_grown_flag
         data_type: STRING
       - name: food_non_food_flag
@@ -2178,10 +2250,12 @@ models:
         data_type: STRING
       - name: temporary_product_flag
         data_type: STRING
-      - name: common_srp
-        data_type: STRING
       - name: unit_of_measure
         data_type: STRING
+      - name: units_per_layer
+        data_type: DOUBLE
+      - name: units_per_outer
+        data_type: DOUBLE
       - name: units_per_pallet
         data_type: DOUBLE
       - name: buyer_number
@@ -2362,6 +2436,10 @@ models:
         data_type: BIGINT
       - name: department_id
         data_type: STRING
+      - name: finance_department_cd
+        data_type: STRING
+      - name: finance_department_nm
+        data_type: STRING
       - name: unit_gross_weight
         data_type: DECIMAL(38,12)
       - name: product_type
@@ -2416,6 +2494,58 @@ models:
         data_type: STRING
       - name: ti_hi
         data_type: DECIMAL(38,6)
+      - name: country_of_origin
+        data_type: STRING
+      - name: product_grade
+        data_type: STRING
+      - name: scan_code_item_flag
+        data_type: STRING
+      - name: item_description
+        data_type: STRING
+      - name: proforma_cost
+        data_type: DECIMAL(38,12)
+      - name: last_po_cost
+        data_type: DECIMAL(38,12)
+      - name: sales_rep_cost
+        data_type: DECIMAL(38,12)
+      - name: comp_srp
+        data_type: DECIMAL(38,12)
+      - name: actual_market_spread_calc_code
+        data_type: DECIMAL(38,12)
+      - name: actual_market_spread_calc_rate
+        data_type: DECIMAL(38,12)
+      - name: date_first_available_for_sale
+        data_type: STRING
+      - name: common_srp
+        data_type: STRING
+      - name: australian_made_and_grown
+        data_type: STRING
+      - name: cool_code
+        data_type: STRING
+      - name: cool_code_level
+        data_type: STRING
+      - name: state_category_code
+        data_type: STRING
+      - name: state_category_code_description
+        data_type: STRING
+      - name: national_category_code
+        data_type: STRING
+      - name: national_category_code_description
+        data_type: STRING
+      - name: national_category_manager_code
+        data_type: STRING
+      - name: national_category_manager_name
+        data_type: STRING
+      - name: state_category_manager_code
+        data_type: STRING
+      - name: state_category_manager_name
+        data_type: STRING
+      - name: state
+        data_type: STRING
+      - name: product_dept
+        data_type: STRING
+      - name: external_ranging_flag
+        data_type: STRING
       - name: eff_start_dt
         data_type: TIMESTAMP
       - name: eff_end_dt

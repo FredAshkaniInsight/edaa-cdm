@@ -165,3 +165,5 @@ sources:
       - name: custconfirmtrans
       - name: custconfirmjour
       - name: metwaveline
+      - name: dimensionfinancialtag
+      - name: coorule

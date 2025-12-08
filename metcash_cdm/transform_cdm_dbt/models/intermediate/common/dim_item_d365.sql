@@ -196,6 +196,38 @@ globaloptionsetmetadata AS (
     SELECT *
     FROM {{ source('lh_sc_d365', 'GlobalOptionsetMetadata') }}
 ),
+dimensionattribute AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'dimensionattribute') }}
+),
+dimensionattributevalue AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'dimensionattributevalue') }}
+),
+dimensionattributevalueset AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'dimensionattributevalueset') }}
+),
+dimensionattributevaluesetitem AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'dimensionattributevaluesetitem') }}
+),
+dimensionfinancialtag AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'dimensionfinancialtag') }}
+),
+coorule AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'coorule') }}
+),
+pe_item_ref AS (
+    SELECT *
+    FROM {{ ref('src_pe_item_ref') }}
+ ),
+pe_item_categorymanager AS (
+    SELECT *
+    FROM {{ ref('src_pe_item_categorymanager') }}
+ ),
 
 cte_itm_gtins AS (
     SELECT
@@ -227,6 +259,7 @@ cte_itm_attrs AS (
         -- as "Private label Y/N".
         MAX(CASE WHEN name = 'Australian Made' THEN booleanvalue ELSE NULL END) AS australian_made,
         MAX(CASE WHEN name = 'Brand' THEN textvalue ELSE NULL END) AS brand,
+        MAX(CASE WHEN name = 'Item brand' THEN textvalue ELSE NULL END) AS brand_cd,
         MAX(CASE WHEN name = 'Private label' THEN booleanvalue ELSE NULL END) AS private_label,
         MAX(CASE WHEN name = 'CDS material type' THEN textvalue ELSE NULL END) AS cds_material_type,
         MAX(CASE WHEN name = 'Unit pricing required' THEN booleanvalue ELSE NULL END) AS unit_pricing_reqd,
@@ -236,14 +269,22 @@ cte_itm_attrs AS (
         MAX(CASE WHEN name = 'Levy Type' THEN textvalue ELSE NULL END) AS levy_type,
         MAX(CASE WHEN name = 'Consumer GST exempt' THEN textvalue ELSE NULL END) AS consumer_gst_exempt,
         MAX(CASE WHEN name = 'Rateable Item' THEN booleanvalue ELSE NULL END) AS rateable_Item,
-        MAX(CASE WHEN name = 'Department' THEN booleanvalue ELSE NULL END) AS department
+        MAX(CASE WHEN name = 'Department' THEN booleanvalue ELSE NULL END) AS department,
+        MAX(displayvalue) as finance_department_cd,
+        MAX(description) as finance_department_nm
+
+
+
     FROM (
         -- Inner query to gather item attributes and their values
         SELECT
             it.itemid,
             era.name,
             ertv.textvalue,
-            erbv.booleanvalue
+            erbv.booleanvalue,
+            davsi.displayvalue,
+            dft.description
+
         FROM inventtable AS it
         JOIN ecoresproduct AS erp
             ON erp.recid = it.product
@@ -276,6 +317,17 @@ cte_itm_attrs AS (
             ON erav.value = erbv.recid
         LEFT JOIN ecorestextvalue AS ertv
             ON erav.value = ertv.recid
+        LEFT JOIN
+            dimensionattributevalueset AS davs ON davs.recid = it.defaultdimension
+        LEFT JOIN
+            dimensionattributevaluesetitem AS davsi ON davsi.dimensionattributevalueset = davs.recid
+        LEFT JOIN
+            dimensionfinancialtag dft on dft.value = davsi.displayvalue
+        LEFT JOIN
+            dimensionattributevalue AS dav ON dav.recid = davsi.dimensionattributevalue
+        LEFT JOIN
+            dimensionattribute AS da ON da.recid = dav.dimensionattribute
+                                 AND da.name = 'Department'
     ) AS pattrs
     -- Group by itemid to aggregate the attributes for each item
     GROUP BY
@@ -380,6 +432,7 @@ final AS (
         CAST(NULL AS STRING) AS brch_long_nm,
         CAST(NULL AS STRING) AS brch_short_nm,
         erpt.name AS product_desc,
+        CONCAT(it.itemid, erpt.name) as product_code_description,
         CAST(NULL AS STRING) AS sub_brand_nm,
         l3.code AS msc_section_cd,
         l3.name AS msc_section_nm,
@@ -464,10 +517,15 @@ final AS (
         CAST(NULL AS DECIMAL(17,5)) AS outer_height_mm,
         CAST(NULL AS DECIMAL(17,5)) AS outer_width_mm,
         CAST(NULL AS DECIMAL(17,5)) AS outer_depth_mm,
-        e.brand AS corporate_brand_cd,
-        e.brand AS corporate_brand_dsc,
-        e.brand AS brand_cd,
-        e.brand AS brand_nm,
+        split(e.brand, '-')[0] AS corporate_brand_cd,
+        split(e.brand, '-')[1] AS corporate_brand_dsc,
+        case
+            when e.private_label = 'Y' then 'Proprietary'
+            when e.private_label = 'N' then 'Corporate'
+            else NULL
+        end AS corporate_brand_type,
+        e.brand_cd AS brand_cd,
+        e.brand_cd AS brand_nm,
         gom_cec.localizedlabel AS customs_excise_cd,
         CAST(NULL AS STRING) AS direct_product_ind,
         CAST(NULL AS STRING) AS product_conversion_cd,
@@ -479,7 +537,13 @@ final AS (
         CAST(NULL AS STRING) AS retail_department_cd,
         CAST(NULL AS STRING) AS retail_department_nm,
         CAST(NULL AS STRING) AS retail_product_cd,
-        CAST(NULL AS STRING) AS fresh_ind,
+        case
+            when l3.code = 'S04' then '1'
+            when l3.code = 'S05' then '1'
+            when l3.code = 'S06' then '1'
+            when l3.code = 'S07' then '1'
+         else '0'
+        end AS fresh_ind,
         miios.itemstatus AS product_status_flg,
         miios.retailpacksize AS product_pack_qty,
         e.price_by_weight AS catch_weight_ind,
@@ -531,22 +595,22 @@ final AS (
         miios.deletestatusdate AS deletion_date,
         CAST(NULL AS TIMESTAMP) AS discontinued_date,
         CAST(NULL AS STRING) AS code_dated_flag,
-        CAST(NULL AS STRING) AS cool_code,
-        CAST(NULL AS STRING) AS cool_code_level,
         e.australian_made AS australian_made_and_grown_flag,
         CAST(NULL AS STRING) AS food_non_food_flag,
+        e.private_label AS private_label_flag,
         mit.dispatchlimit AS despatch_limit_days,
         it.pdsbestbefore AS receiving_limit_days,
-        CAST(NULL AS DOUBLE) AS market_cost_per_retailer_case,
-        CAST(NULL AS DOUBLE) AS standard_cost_per_retailer_case,
+        pir.market_cost AS market_cost_per_retailer_case,
+        pir.actual_cost AS standard_cost_per_retailer_case,
         CAST(NULL AS DOUBLE) AS new_line_base_srp,
         CAST(NULL AS DOUBLE) AS strata_amount,
         miios.tempitempackchg AS temporary_product_code,
         CAST(NULL AS STRING) AS final_product_code,
         CAST(NULL AS STRING) AS temporary_product_flag,
-        CAST(NULL AS STRING) AS common_srp,
-        CAST(NULL AS STRING) AS unit_of_measure,
-        CAST(NULL AS DOUBLE) AS units_per_pallet,
+        CAST(NULL AS STRING) AS unit_of_measure,	
+        (miios.retailpacksize * coalesce(puomc.factor,1) * miios.cartonperlayer)  as units_per_layer,
+        (miios.retailpacksize * coalesce(puomc.factor,1)) as units_per_outer,
+        (miios.retailpacksize * coalesce(puomc.factor,1) * miios.cartonperlayer) * miios.layers AS units_per_pallet,
         mrit.itembuyergroupid AS buyer_number,
         CASE WHEN iiss.metaltsalesunit IS NOT NULL THEN 'Y' ELSE 'N' END AS broken_case_code,
         rit.vendid AS buyfrom_vendor,
@@ -644,6 +708,8 @@ final AS (
         rit.reqpotype AS planned_order_type,
         mhim.poisonousbyinhalation AS haz_poisonous_by_inhalation,
         e.department AS department_id,
+        e.finance_department_cd AS finance_department_cd,
+        e.finance_department_nm AS finance_department_nm,
         CASE WHEN mwpdus.uom = 'EA' THEN mwpdus.weight END AS unit_gross_weight,
         erp.producttype AS product_type,
         CASE WHEN mwpdus.uom = iips.metpurchunit THEN mwpdus.depth END AS purch_unit_depth,
@@ -671,6 +737,36 @@ final AS (
         CAST(NULL AS STRING) AS wet_code,
         CAST(NULL AS STRING) AS wet_desc,
         (miios.cartonperlayer * 100) + miios.layers AS ti_hi,
+        cr.origcountryregionid as country_of_origin,
+        case
+         when erpt.name like '%% S/C' or erpt.name like '%% S/C %%' then 'Y'
+         else 'N'
+        end as scan_code_item_flag,
+        erpt.description as item_description,
+        pir.proforma_cost AS proforma_cost,
+        pir.last_po_cost as last_po_cost,
+        pir.sales_rep_cost AS sales_rep_cost,
+        pir.comp_retail_srp as comp_srp,
+        pir.actual_market_spread_calc_code as actual_market_spread_calc_code,
+        pir.actual_market_spread_calc_rate as actual_market_spread_calc_rate,
+        pir.product_grade as product_grade,
+        pir.date_first_available_for_sale as date_first_available_for_sale,
+        pir.common_srp as common_srp,
+        pir.australian_made_and_grown as australian_made_and_grown,
+        pir.cool_code as cool_code,
+        pir.cool_code_level as cool_code_level,
+        pic.state_category_code,
+        pic.state_category_code_description,
+        pic.national_category_code,
+        pic.national_category_code_description,
+        pic.national_category_manager_code,     
+        pic.national_category_manager_name,
+        pic.state_category_manager_code,
+        pic.state_category_manager_name,
+        pic.state,
+        e.department AS product_dept,
+        --pir.external_ranging_flag,
+        null as external_ranging_flag,
         CAST(NULL AS TIMESTAMP) AS eff_start_dt,
         CAST(NULL AS TIMESTAMP) AS eff_end_dt,
         'Y' AS active_flag,
@@ -682,6 +778,8 @@ final AS (
         'MANUAL' AS updated_by,
         20 AS source_system_cd
     FROM inventtable AS it
+    LEFT JOIN coorule AS cr
+        ON it.Itemid  = cr.Itemid
     LEFT JOIN (
         SELECT DISTINCT
             itemid,
@@ -702,6 +800,9 @@ final AS (
         ON it.itemid = gtins.itemid
             AND rit.vendid = gtins.metvendaccount
             AND it.dataareaid = gtins.dataareaid
+    LEFT JOIN pe_item_categorymanager pic
+        ON it.itemid=pic.item_id
+            AND id1.inventlocationid = pic.location_id
     -- LEFT JOIN lh_sc_d365.inventitembarcode iib2
     --  ON it.itemid = iib2.itemid
     -- AND iib2.metvendaccount = rit.vendid
@@ -916,6 +1017,9 @@ final AS (
             AND id1.inventsiteid = mvsss.assignedsite
             AND id1.inventlocationid = mvsss.assignedwh
             AND mvsss.dataareaid = rit.dataareaid
+    LEFT JOIN pe_item_ref AS pir
+        ON it.itemid = pir.item_id
+            AND pir.location_id = id1.inventlocationid
     WHERE
         it.dataareaid IN ('1000', '2000')
 ),
