@@ -360,12 +360,12 @@ LEFT JOIN metsalesline AS msl
 LEFT JOIN dim_item AS di
     ON di.product_cd = trtrans.ItemId
     AND di.brch_num = id.InventLocationId
-    AND di.legal_entity = trtrans.RefCompanyId
-LEFT JOIN dim_customer AS dc
-    ON trdt.remittanceaccount = dc.customer_cd
-    AND trdt.ModuleInventCustVend = 1
-    AND dc.dataareaid = trdt.refcompanyid
+    AND di.source_system_cd IN (1, 20) 
 LEFT JOIN dim_location AS dl
     ON dl.branch_num = id.InventLocationId
+LEFT JOIN dim_customer AS dc
+    ON trdt.remittanceaccount = dc.customer_cd
+    AND dc.bus_pillar_cd = dl.bus_pillar_cd 
+    AND trdt.ModuleInventCustVend = 1
 -- filter on the module_name
 WHERE trt.moduleinventcustvend = 1;
