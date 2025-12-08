@@ -117,3 +117,4 @@ sources:
       - name: PE_REPORT_Q57
       - name: STIBO_LocationItem
       - name: HANA_REF_PRODUCT_SCAN
+      - name: FCT_CONSOLIDATED_WHOLESALES
