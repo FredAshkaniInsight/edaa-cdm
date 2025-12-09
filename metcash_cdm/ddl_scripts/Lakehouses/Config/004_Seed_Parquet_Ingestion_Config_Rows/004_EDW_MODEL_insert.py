@@ -77,7 +77,7 @@ data = [
         "target_table_name": "BY_FCT_OrderSkuDCToDC",
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
-        "target_load_type": "overwrite",
+        "target_load_type": "merge",
         "execution_group": 1,
         "active_yn": "Y"
     },
@@ -93,7 +93,7 @@ data = [
         "target_table_name": "BY_FCT_FcstSpecs",
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
-        "target_load_type": "overwrite",
+        "target_load_type": "merge",
         "execution_group": 1,
         "active_yn": "Y"
     },
@@ -104,12 +104,12 @@ data = [
         "cfg_target_lakehouse_id": "cdm_lakehouse_id",
         "source_file_name": "EDW_MODEL_BY_FCT_FcstPerfStatic",
         "source_partition_column": "CreatedDt",
-        "business_key": "",
+        "business_key": "dmdunit,dmdgroup,loc,model,fcstdate,startdate",
         "target_schema_name": "",
         "target_table_name": "BY_FCT_FcstPerfStatic",
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
-        "target_load_type": "overwrite",
+        "target_load_type": "merge",
         "execution_group": 1,
         "active_yn": "Y"
     },
