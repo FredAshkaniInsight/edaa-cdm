@@ -79,7 +79,7 @@
       "oneLake": {
         "path": "Tables/pe_item_categorymanager",
         "itemId": "$(/**/var_lib/peextract_lakehouse_id)",
-        "workspaceId": "$(/**/var_lib/peextract_workspace_id)"
+        "workspaceId": "$(/**/var_lib/inbound_workspace_id)"
         }
     }
   }
