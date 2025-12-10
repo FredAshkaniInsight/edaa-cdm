@@ -98,13 +98,19 @@
       "value": "EIM_EDW_PROD_COPY_CURRENT"
     },
     {
-      "name": "peextract_workspace_id",
+      "name": "inbound_workspace_id",
       "note": "GUID of the workspace containing PE extract tables.",
       "type": "String",
       "value": ""
     },
     {
       "name": "peextract_lakehouse_id",
+      "note": "GUID of the lakehouse containing PE extract tables.",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "dallasextract_lakehouse_id",
       "note": "GUID of the lakehouse containing PE extract tables.",
       "type": "String",
       "value": ""

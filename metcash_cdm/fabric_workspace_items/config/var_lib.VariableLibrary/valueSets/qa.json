@@ -67,12 +67,16 @@
       "value": "EIM_EDW_PROD_COPY_CURRENT"
     },
     {
-      "name": "peextract_workspace_id",
+      "name": "inbound_workspace_id",
       "value": "d21bc379-0b1d-46fa-8dd9-02fef8a58a21"
     },
     {
       "name": "peextract_lakehouse_id",
       "value": "42890181-44a6-4300-8274-8fd02c976704"
+    },
+    {
+      "name": "dallasextract_lakehouse_id",
+      "value": "TODO: UPDATE WHEN QA DALLAS LAKEHOUSES ARE CREATED"
     }
   ]
 }

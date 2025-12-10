@@ -1,0 +1,26 @@
+[
+  {
+    "name": "dallas_7010_daily",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dallas_7010_daily",
+        "itemId": "$(/**/var_lib/dallasextract_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/inbound_workspace_id)"
+        }
+    }
+  },
+  {
+    "name": "dallas_7039_daily",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dallas_7039_daily",
+        "itemId": "$(/**/var_lib/dallasextract_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/inbound_workspace_id)"
+        }
+    }
+  }
+]

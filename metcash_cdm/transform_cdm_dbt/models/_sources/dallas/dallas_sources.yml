@@ -1,0 +1,7 @@
+version: 2
+
+sources:
+  - name: lh_sc_raw_dallas
+    tables:
+      - name: dallas_7010_daily
+      - name: dallas_7039_daily
