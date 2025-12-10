@@ -2056,6 +2056,10 @@ models:
         data_type: STRING
       - name: private_label_type
         data_type: STRING
+      - name: corporate_brand_type
+        data_type: STRING
+      - name: private_label_type
+        data_type: STRING
       - name: brand_cd
         data_type: STRING
       - name: customs_excise_cd
@@ -2168,7 +2172,7 @@ models:
         data_type: TIMESTAMP
       - name: code_dated_flag
         data_type: STRING
-      - name: aus_made_and_grown_flag
+      - name: australian_made_and_grown_flag
         data_type: STRING
       - name: food_non_food_flag
         data_type: STRING
@@ -2176,12 +2180,12 @@ models:
         data_type: DOUBLE
       - name: receiving_limit_days
         data_type: DOUBLE
-      - name: market_cost
-        data_type: STRING
-      - name: actual_cost
-        data_type: STRING
+      - name: market_cost_per_retailer_case
+        data_type: DOUBLE
+      - name: standard_cost_per_retailer_case
+        data_type: DOUBLE
       - name: new_line_base_srp
-        data_type: STRING
+        data_type: DOUBLE
       - name: strata_amount
         data_type: DOUBLE
       - name: temporary_product_code
@@ -2214,7 +2218,7 @@ models:
         data_type: STRING
       - name: cigs_sleeve_contents
         data_type: BIGINT
-      - name: consumer_gst_exempt_flag
+      - name: consumer_gst_exempt
         data_type: STRING
       - name: dry_chill_frozen_flg
         data_type: STRING
