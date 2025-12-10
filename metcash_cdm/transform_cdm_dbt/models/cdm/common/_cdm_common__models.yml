@@ -153,7 +153,7 @@ models:
       - name: updated_by
         data_type: STRING
       - name: source_system_cd
-        data_type: STRING
+        data_type: INT
       - name: upsert_flag
         data_type: STRING
 
