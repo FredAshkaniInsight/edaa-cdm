@@ -118,3 +118,4 @@ sources:
       - name: STIBO_LocationItem
       - name: HANA_REF_PRODUCT_SCAN
       - name: FCT_CONSOLIDATED_WHOLESALES
+      - name: HANA_DIM_PRODUCT_ALM_DENORM

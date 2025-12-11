@@ -251,7 +251,12 @@ SELECT
     CAST(NULL AS STRING) AS cds_item_ind,
     CAST(NULL AS STRING) AS corporate_brand_cd,
     CAST(NULL AS STRING) AS corporate_brand_dsc,
-    CAST(NULL AS STRING) AS mso_brand,
+    CASE 
+        WHEN 
+            dcb.mso_brand = '' OR dcb.mso_brand = '-' OR dcb.mso_brand IS NULL
+            THEN 'Unknown' 
+            ELSE dcb.mso_brand
+    END AS mso_brand,
     CAST(NULL AS STRING) AS corporate_brand_type,
     CAST(NULL AS STRING) AS private_label_type
     /*
@@ -299,7 +304,6 @@ LEFT JOIN category_manager dcm
     ON dp.national_category_manager_sk = dcm.product_manager_sk
 LEFT JOIN product_manager dpc
     ON dp.pdm_category_manager_sk = dpc.product_manager_sk
-/* 
+--added for MSO_BRAND for dim_item itra2
 LEFT JOIN dim_corporate_brand dcb
 ON dp.corporate_brand_cd = dcb.corporate_brand_cd 
-*/
