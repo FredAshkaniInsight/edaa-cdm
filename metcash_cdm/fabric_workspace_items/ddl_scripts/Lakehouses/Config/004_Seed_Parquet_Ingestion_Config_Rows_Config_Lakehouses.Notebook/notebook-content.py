@@ -476,11 +476,11 @@ def script_to_execute():
             "cfg_source_lakehouse_id": "edw_lakehouse_id",
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
-            "source_file_name": "EDL_PE_REPORT_G34R3",
+            "source_file_name": "EDL_PE_FCT_REPORT_G34R3",
             "source_partition_column": "CREATED_DT",
             "business_key": "",
             "target_schema_name": "",
-            "target_table_name": "PE_REPORT_G34R3",
+            "target_table_name": "PE_FCT_REPORT_G34R3",
             "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
             "target_sort_columns": "",
             "target_load_type": "insert_overwrite",
@@ -1414,6 +1414,54 @@ def script_to_execute():
             "target_load_type": "overwrite",
             "execution_group": 1,
             "active_yn": "Y"
+        },        
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_PE_REPORT_Q57",
+            "source_partition_column": "CREATED_DT",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "PE_REPORT_Q57",
+            "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
+            "target_sort_columns": "",
+            "target_load_type": "insert_overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },        
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_REF_PRODUCT_SCAN",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "HANA_REF_PRODUCT_SCAN",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_FCT_ALLOWANCE_TYPE",
+            "source_partition_column": "CREATED_DT",
+            "business_key": "PK_HASH_SK",
+            "target_schema_name": "",
+            "target_table_name": "HANA_FCT_ALLOWANCE_TYPE",
+            "target_partition_columns": "P_YEAR,P_MONTH",
+            "target_sort_columns": "",
+            "target_load_type": "merge",
+            "execution_group": 1,
+            "active_yn": "Y"
         },
     ]
     
@@ -1495,11 +1543,11 @@ def script_to_execute():
             "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDL_MDATA_RS_Site",
-            "source_partition_column": "CreatedDate",
+            "source_partition_column": "",
             "business_key": "",
             "target_schema_name": "",
             "target_table_name": "RS_Site",
-            "target_partition_columns": "P_YEAR,P_MONTH",
+            "target_partition_columns": "",
             "target_sort_columns": "",
             "target_load_type": "overwrite",
             "execution_group": 1,
@@ -1512,12 +1560,12 @@ def script_to_execute():
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDL_MDATA_RS_Tender",
             "source_partition_column": "CreatedDate",
-            "business_key": "SiteId,SaleTimeStamp,POSId,POSSaleId,SaleLineNumber",
+            "business_key": "", #"SiteId,SaleTimeStamp,POSId,POSSaleId,SaleLineNumber",
             "target_schema_name": "",
             "target_table_name": "RS_Tender",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
-            "target_load_type": "merge",
+            "target_load_type": "insert_overwrite", # Partition-level overwrite (dynamic partition overwrite)
             "execution_group": 2,
             "active_yn": "Y"
         },
@@ -1528,12 +1576,12 @@ def script_to_execute():
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDL_MDATA_RS_Product",
             "source_partition_column": "CreatedDate",
-            "business_key": "SiteId,SaleTimeStamp,POSId,POSSaleId,SaleLineNumber",
+            "business_key": "", #"SiteId,SaleTimeStamp,POSId,POSSaleId,SaleLineNumber",
             "target_schema_name": "",
             "target_table_name": "RS_Product",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
-            "target_load_type": "merge",
+            "target_load_type": "insert_overwrite", # Partition-level overwrite (dynamic partition overwrite)
             "execution_group": 2,
             "active_yn": "Y"
         },
@@ -1547,6 +1595,22 @@ def script_to_execute():
             "business_key": "",
             "target_schema_name": "",
             "target_table_name": "SF_LoyaltyProgramMember",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_MDATA_STIBO_LocationItem",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "STIBO_LocationItem",
             "target_partition_columns": "",
             "target_sort_columns": "",
             "target_load_type": "overwrite",
@@ -1793,7 +1857,7 @@ def script_to_execute():
             "target_table_name": "BY_FCT_OrderSkuDCToDC",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
-            "target_load_type": "overwrite",
+            "target_load_type": "merge",
             "execution_group": 1,
             "active_yn": "Y"
         },
@@ -1809,7 +1873,7 @@ def script_to_execute():
             "target_table_name": "BY_FCT_FcstSpecs",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
-            "target_load_type": "overwrite",
+            "target_load_type": "merge",
             "execution_group": 1,
             "active_yn": "Y"
         },
@@ -1820,12 +1884,12 @@ def script_to_execute():
             "cfg_target_lakehouse_id": "cdm_lakehouse_id",
             "source_file_name": "EDW_MODEL_BY_FCT_FcstPerfStatic",
             "source_partition_column": "CreatedDt",
-            "business_key": "",
+            "business_key": "dmdunit,dmdgroup,loc,model,fcstdate,startdate",
             "target_schema_name": "",
             "target_table_name": "BY_FCT_FcstPerfStatic",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
-            "target_load_type": "overwrite",
+            "target_load_type": "merge",
             "execution_group": 1,
             "active_yn": "Y"
         },
@@ -1921,7 +1985,7 @@ def script_to_execute():
             "target_table_name": "SF_FCT_Loyalty",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
-            "target_load_type": "merge",
+            "target_load_type": "overwrite",
             "execution_group": 1,
             "active_yn": "Y"
         },
@@ -1937,7 +2001,7 @@ def script_to_execute():
             "target_table_name": "SF_FCT_OrderItem",
             "target_partition_columns": "P_YEAR,P_MONTH",
             "target_sort_columns": "",
-            "target_load_type": "merge",
+            "target_load_type": "overwrite",
             "execution_group": 1,
             "active_yn": "Y"
         },
@@ -2158,6 +2222,80 @@ def script_to_execute():
 
 # MARKDOWN ********************
 
+# ## 📄 Cell for 006_ALM_DW_insert.py
+
+# CELL ********************
+
+guid="24258ca768e6"
+object_name = "006_ALM_DW_insert"
+
+def script_to_execute():
+    # Schema: ALM_DW
+    
+    data = [
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "ALM_DW_FCT_CONSOLIDATED_WHOLESALES",
+            "source_partition_column": "UPDATED_DATE",
+            "business_key": "",             
+            "target_schema_name": "",
+            "target_table_name": "FCT_CONSOLIDATED_WHOLESALES",
+            "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
+            "target_sort_columns": "",
+            "target_load_type": "insert_overwrite", 
+            "execution_group": 2,
+            "active_yn": "Y"
+        }
+    ]
+    
+    # schema for table insertion
+    schema = StructType([
+        StructField("cfg_source_lakehouse_workspace_id", StringType(), False),
+        StructField("cfg_source_lakehouse_id", StringType(), False),
+        StructField("cfg_target_lakehouse_workspace_id", StringType(), False),
+        StructField("cfg_target_lakehouse_id", StringType(), False),
+        StructField("source_file_name", StringType(), False),
+        StructField("source_partition_column", StringType(), True),
+        StructField("business_key", StringType(), True),
+        StructField("target_schema_name", StringType(), True),
+        StructField("target_table_name", StringType(), False),
+        StructField("target_partition_columns", StringType(), True),
+        StructField("target_sort_columns", StringType(), True),
+        StructField("target_load_type", StringType(), False),
+        StructField("execution_group", IntegerType(), False),
+        StructField("active_yn", StringType(), False)
+    ])
+    
+    df = target_lakehouse.spark.createDataFrame(data, schema)
+    
+    target_lakehouse.write_to_table(
+        df=df,
+        table_name="parquet_load_objects",
+        mode="append"
+    )
+    
+    
+    
+
+du.run_once(script_to_execute, "006_ALM_DW_insert","24258ca768e6")
+
+def script_to_execute():
+    print("Script block is empty. No action taken.")
+
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# MARKDOWN ********************
+
 # ## 📄 Cell for 007_REF_insert.py
 
 # CELL ********************
@@ -2327,6 +2465,78 @@ def script_to_execute():
     
 
 du.run_once(script_to_execute, "007_REF_insert","ae513da15c35")
+
+def script_to_execute():
+    print("Script block is empty. No action taken.")
+
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# MARKDOWN ********************
+
+# ## 📄 Cell for 008_MATADATA_insert.py
+
+# CELL ********************
+
+guid="db325230ab33"
+object_name = "008_MATADATA_insert"
+
+def script_to_execute():
+    # Schema: metadata
+    
+    data = [
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "metadata_MTD_SOURCE_TRANSLATION",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "MTD_SOURCE_TRANSLATION",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        }
+    ]
+    
+    # schema for table insertion
+    schema = StructType([
+        StructField("cfg_source_lakehouse_workspace_id", StringType(), False),
+        StructField("cfg_source_lakehouse_id", StringType(), False),
+        StructField("cfg_target_lakehouse_workspace_id", StringType(), False),
+        StructField("cfg_target_lakehouse_id", StringType(), False),
+        StructField("source_file_name", StringType(), False),
+        StructField("source_partition_column", StringType(), True),
+        StructField("business_key", StringType(), True),
+        StructField("target_schema_name", StringType(), True),
+        StructField("target_table_name", StringType(), False),
+        StructField("target_partition_columns", StringType(), True),
+        StructField("target_sort_columns", StringType(), True),
+        StructField("target_load_type", StringType(), False),
+        StructField("execution_group", IntegerType(), False),
+        StructField("active_yn", StringType(), False)
+    ])
+    
+    df = target_lakehouse.spark.createDataFrame(data, schema)
+    
+    target_lakehouse.write_to_table(
+        df=df,
+        table_name="parquet_load_objects",
+        mode="append"
+    )
+    
+
+du.run_once(script_to_execute, "008_MATADATA_insert","db325230ab33")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")

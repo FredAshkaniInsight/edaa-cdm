@@ -5575,3 +5575,41 @@ models:
       data_type: INT
     - name: is_deleted
       data_type: STRING
+  - name: ref_source_translation
+    columns:
+    - name: source_system
+      data_type: string
+    - name: column_name_1
+      data_type: string
+    - name: source_value_1
+      data_type: string
+    - name: column_name_2
+      data_type: string
+    - name: source_value_2
+      data_type: string
+    - name: column_name_3
+      data_type: string
+    - name: source_value_3
+      data_type: string
+    - name: column_name_4
+      data_type: string
+    - name: source_value_4
+      data_type: string
+    - name: column_name_5
+      data_type: string
+    - name: source_value_5
+      data_type: string
+    - name: target_column_name_1
+      data_type: string
+    - name: target_value_1
+      data_type: string
+    - name: target_column_name_2
+      data_type: string
+    - name: target_value_2
+      data_type: string
+    - name: target_column_name_3
+      data_type: string
+    - name: target_value_3
+      data_type: string
+    - name: target_system
+      data_type: string

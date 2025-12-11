@@ -1627,86 +1627,90 @@ models:
 
   - name: ref_volumetric_rebates_ext
     columns:
-      - name: SRC_FILE_NM
-        data_type: string
-      - name: DIVISION_CD
-        data_type: string
-      - name: DEPARTMENT_NO
-        data_type: string
-      - name: LOCATION_NAME
-        data_type: string
-      - name: FISC_YEAR
-        data_type: int
-      - name: FISC_PERIOD
-        data_type: int
-      - name: BRANCH_CD
-        data_type: string
-      - name: BRANCH_NM
-        data_type: string
-      - name: STATE_CD
-        data_type: string
-      - name: ITEM_EXCLUSION
-        data_type: string
-      - name: VENDOR_NO
-        data_type: string
-      - name: VENDOR_NM
-        data_type: string
-      - name: ITEM_NO
-        data_type: string
-      - name: ITEM_DESC
-        data_type: string
-      - name: REBATE_NO
-        data_type: string
-      - name: REBATE_CD
-        data_type: string
-      - name: REBATE_DESC
-        data_type: string
-      - name: REBATE_RATE
-        data_type: float
-      - name: DOLLAR_OR_PERCENT
-        data_type: string
-      - name: EXT_CATCH_WEIGHT
-        data_type: float
-      - name: CASES
-        data_type: float
-      - name: PURCHASE_VALUE
-        data_type: float
-      - name: REBATE_AMOUNT
-        data_type: float
-      - name: GST
-        data_type: float
-      - name: EXTENDED_TOTAL
-        data_type: float
-      - name: CLAIM_NO
-        data_type: string
-      - name: GENERIC_FLG
-        data_type: string
-      - name: METCASH_ITEM_TYPE
-        data_type: string
-      - name: ITEM_TYPE_DESC
-        data_type: string
-      - name: CLASS_CD
-        data_type: string
-      - name: ITEM_CLASS_DESC
-        data_type: string
-      - name: PO_NO
-        data_type: string
-      - name: RECEIVER
-        data_type: string
-      - name: CREATED_DT
-        data_type: TIMESTAMP
-      - name: CREATED_BY
-        data_type: string
-      - name: UPDATED_DT
-        data_type: TIMESTAMP
-      - name: UPDATED_BY
-        data_type: string
-      - name: REC_COUNTER
-        data_type: bigint
-      - name: P_YEAR
-        data_type: int
-      - name: P_MONTH
-        data_type: int
+    - name: FISC_WK_END_DT_SK
+      data_type: long
+    - name: PRODUCT_SK
+      data_type: long
+    - name: BRANCH_SK
+      data_type: long
+    - name: SUPPLIER_SK
+      data_type: long
+    - name: BUS_PILLAR_CD
+      data_type: string
+    - name: BRANCH_CODE
+      data_type: string
+    - name: FISC_YEAR
+      data_type: integer
+    - name: FISC_PERIOD
+      data_type: integer
+    - name: BRANCH_NM
+      data_type: string
+    - name: STATE_CD
+      data_type: string
+    - name: ITEM_EXCLUSION
+      data_type: string
+    - name: VENDOR_NO
+      data_type: string
+    - name: VENDOR_NM
+      data_type: string
+    - name: ITEM_NO
+      data_type: string
+    - name: ITEM_DESC
+      data_type: string
+    - name: REBATE_NO
+      data_type: string
+    - name: REBATE_CD
+      data_type: string
+    - name: REBATE_DESC
+      data_type: string
+    - name: REBATE_RATE
+      data_type: double
+    - name: DOLLAR_OR_PERCENT
+      data_type: string
+    - name: EXT_CATCH_WEIGHT
+      data_type: double
+    - name: CASES
+      data_type: double
+    - name: PURCHASE_VALUE
+      data_type: double
+    - name: REBATE_AMOUNT
+      data_type: double
+    - name: GST
+      data_type: double
+    - name: EXTENDED_TOTAL
+      data_type: double
+    - name: CLAIM_NO
+      data_type: string
+    - name: GENERIC_FLG
+      data_type: string
+    - name: METCASH_ITEM_TYPE
+      data_type: string
+    - name: ITEM_TYPE_DESC
+      data_type: string
+    - name: CLASS_CD
+      data_type: string
+    - name: ITEM_CLASS_DESC
+      data_type: string
+    - name: PO_NO
+      data_type: string
+    - name: RECEIVER
+      data_type: string
+    - name: CREATED_DT
+      data_type: timestamp
+    - name: CREATED_BY
+      data_type: string
+    - name: UPDATED_DT
+      data_type: timestamp
+    - name: UPDATED_BY
+      data_type: string
+    - name: rec_counter
+      data_type: long
+    - name: P_YEAR
+      data_type: integer
+    - name: P_MONTH
+      data_type: integer
+    - name: P_DATE
+      data_type: integer
 
   - name: ref_vendor_claims_ext
     columns:

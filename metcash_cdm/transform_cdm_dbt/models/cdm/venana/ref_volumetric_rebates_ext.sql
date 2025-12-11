@@ -4,14 +4,15 @@
     )
 }}
 
-SELECT    
-    SRC_FILE_NM,
-    DIVISION_CD,
-    DEPARTMENT_NO,
-    LOCATION_NAME,
+SELECT
+    FISC_WK_END_DT_SK,
+    PRODUCT_SK,
+    BRANCH_SK,
+    SUPPLIER_SK,
+    BUS_PILLAR_CD,
+    BRANCH_CODE,
     FISC_YEAR,
     FISC_PERIOD,
-    BRANCH_CD,
     BRANCH_NM,
     STATE_CD,
     ITEM_EXCLUSION,
@@ -38,11 +39,12 @@ SELECT
     ITEM_CLASS_DESC,
     PO_NO,
     RECEIVER,
-    REC_COUNTER,
-    P_YEAR,
-    P_MONTH,
     CREATED_DT,
     CREATED_BY,
     UPDATED_DT,
-    UPDATED_BY
-FROM {{ source('lh_cdm_stg', 'PE_REPORT_G34R3') }}
+    UPDATED_BY,
+    rec_counter,
+    P_YEAR,
+    P_MONTH,
+    P_DATE
+FROM {{ source('lh_cdm_stg', 'PE_FCT_REPORT_G34R3') }}

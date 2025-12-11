@@ -320,7 +320,7 @@ data = [
     {
         "synapse_connection_name": "EIMUATG2LAKE",
         "source_schema_name": "EDL",
-        "source_table_name": "PE_REPORT_G34R3",
+        "source_table_name": "PE_FCT_REPORT_G34R3",
         "export_base_dir": "exports",
         "extract_mode": "incremental",
         "single_date_filter": "WHERE CREATED_DT >= '@date' AND CREATED_DT < DATEADD(DAY, 1, '@date')",

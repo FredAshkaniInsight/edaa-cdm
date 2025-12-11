@@ -566,7 +566,7 @@ def script_to_execute():
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
-            "source_table_name": "PE_REPORT_G34R3",
+            "source_table_name": "PE_FCT_REPORT_G34R3",
             "export_base_dir": "exports",
             "extract_mode": "incremental",
             "single_date_filter": "WHERE CREATED_DT >= '@date' AND CREATED_DT < DATEADD(DAY, 1, '@date')",
@@ -1358,6 +1358,51 @@ def script_to_execute():
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
         },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL",
+            "source_table_name": "PE_REPORT_Q57",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE CREATED_DT >= '@date' AND CREATED_DT < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE CREATED_DT >= '@start_date' AND CREATED_DT < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL",
+            "source_table_name": "HANA_REF_PRODUCT_SCAN",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": "",
+            "date_range_filter": "",
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL",
+            "source_table_name": "HANA_FCT_ALLOWANCE_TYPE",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE CREATED_DT >= '@date' AND CREATED_DT < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE CREATED_DT >= '@start_date' AND CREATED_DT < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
     ]
     
     # Define schema for the table
@@ -1451,10 +1496,9 @@ def script_to_execute():
             "source_table_name": "RS_Tender",
             "export_base_dir": "exports",
             "extract_mode": "incremental",
-            "single_date_filter": "WHERE DataLakeModified_DateTime >= '@date' AND DataLakeModified_DateTime < DATEADD(DAY, 1, '@date')",
-            "date_range_filter": "WHERE DataLakeModified_DateTime >= '@start_date' AND DataLakeModified_DateTime < DATEADD(DAY, 1, '@end_date')",
-            # Only taking active recent records from synapse
-            "custom_select_sql": "CreatedDate >= '2025-01-01' AND Is_Current_Flag = 1",
+            "single_date_filter": "WHERE CreatedDate >= '@date' AND CreatedDate < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE CreatedDate >= '@start_date' AND CreatedDate < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": "",
             "execution_group": 2,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
@@ -1467,10 +1511,9 @@ def script_to_execute():
             "source_table_name": "RS_Product",
             "export_base_dir": "exports",
             "extract_mode": "incremental",
-            "single_date_filter": "WHERE DataLakeModified_DateTime >= '@date' AND DataLakeModified_DateTime < DATEADD(DAY, 1, '@date')",
-            "date_range_filter": "WHERE DataLakeModified_DateTime >= '@start_date' AND DataLakeModified_DateTime < DATEADD(DAY, 1, '@end_date')",
-            # Only taking active records from synapse (1 month)
-            "custom_select_sql": "CreatedDate >= '2025-04-01' and CreatedDate < '2025-05-01' and Is_Current_Flag = 1",
+            "single_date_filter": "WHERE CreatedDate >= '@date' AND CreatedDate < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE CreatedDate >= '@start_date' AND CreatedDate < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": "",
             "execution_group": 2,
             "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
@@ -1481,6 +1524,21 @@ def script_to_execute():
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL_MDATA",
             "source_table_name": "SF_LoyaltyProgramMember",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL_MDATA",
+            "source_table_name": "STIBO_LocationItem",
             "export_base_dir": "exports",
             "extract_mode": "snapshot",
             "single_date_filter": None,
@@ -1864,9 +1922,9 @@ def script_to_execute():
             "source_schema_name": "EDW_MODEL",
             "source_table_name": "SF_FCT_Loyalty",
             "export_base_dir": "exports",
-            "extract_mode": "incremental",
-            "single_date_filter": "WHERE UpdatedDate >= '@date' AND UpdatedDate < DATEADD(DAY, 1, '@date')",
-            "date_range_filter": "WHERE UpdatedDate >= '@start_date' AND UpdatedDate < DATEADD(DAY, 1, '@end_date')",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
@@ -1879,9 +1937,9 @@ def script_to_execute():
             "source_schema_name": "EDW_MODEL",
             "source_table_name": "SF_FCT_OrderItem",
             "export_base_dir": "exports",
-            "extract_mode": "incremental",
-            "single_date_filter": "WHERE UpdatedDate >= '@date' AND UpdatedDate < DATEADD(DAY, 1, '@date')",
-            "date_range_filter": "WHERE UpdatedDate >= '@start_date' AND UpdatedDate < DATEADD(DAY, 1, '@end_date')",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
@@ -2051,6 +2109,77 @@ def script_to_execute():
     
 
 du.run_once(script_to_execute, "005_FOOD_DW_insert","30959b75d264")
+
+def script_to_execute():
+    print("Script block is empty. No action taken.")
+
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# MARKDOWN ********************
+
+# ## 📄 Cell for 006_ALM_DW_insert.py
+
+# CELL ********************
+
+guid="d6002bf38327"
+object_name = "006_ALM_DW_insert"
+
+def script_to_execute():
+    # Schema: ALM_DW
+    
+    data = [
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "ALM_DW",
+            "source_table_name": "FCT_CONSOLIDATED_WHOLESALES",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE UPDATED_DATE >= '@date' AND UPDATED_DATE < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE UPDATED_DATE >= '@start_date' AND UPDATED_DATE < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        }
+    ]
+    
+    # Define schema for the table
+    schema = StructType([
+        StructField("synapse_connection_name", StringType(), False),
+        StructField("source_schema_name", StringType(), False),
+        StructField("source_table_name", StringType(), False),
+        StructField("export_base_dir", StringType(), True),
+        StructField("extract_mode", StringType(), False),
+        StructField("single_date_filter", StringType(), True),
+        StructField("date_range_filter", StringType(), True),
+        StructField("custom_select_sql", StringType(), True),
+        StructField("execution_group", IntegerType(), False),
+        StructField("active_yn", StringType(), False),
+        # Pipeline/datasource now inferred from varlib; keep nullable in config
+        StructField("synapse_sync_fabric_pipeline_id", StringType(), True),
+        StructField("synapse_datasource_name", StringType(), True),
+        StructField("synapse_datasource_location", StringType(), True)
+    ])
+    
+    df = target_lakehouse.spark.createDataFrame(data, schema)
+    
+    target_lakehouse.write_to_table(
+        df=df,
+        table_name="synapse_extract_objects",
+        mode="append"
+    )
+    
+
+du.run_once(script_to_execute, "006_ALM_DW_insert","d6002bf38327")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -2242,6 +2371,77 @@ def script_to_execute():
     
 
 du.run_once(script_to_execute, "007_REF_insert","6dd893f5343f")
+
+def script_to_execute():
+    print("Script block is empty. No action taken.")
+
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# MARKDOWN ********************
+
+# ## 📄 Cell for 008_METADATA_insert.py
+
+# CELL ********************
+
+guid="73a49478b5af"
+object_name = "008_METADATA_insert"
+
+def script_to_execute():
+    # Schema: metadata
+    
+    data = [
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "metadata",
+            "source_table_name": "MTD_SOURCE_TRANSLATION",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        }
+    ]
+    
+    # Define schema for the table
+    schema = StructType([
+        StructField("synapse_connection_name", StringType(), False),
+        StructField("source_schema_name", StringType(), False),
+        StructField("source_table_name", StringType(), False),
+        StructField("export_base_dir", StringType(), True),
+        StructField("extract_mode", StringType(), False),
+        StructField("single_date_filter", StringType(), True),
+        StructField("date_range_filter", StringType(), True),
+        StructField("custom_select_sql", StringType(), True),
+        StructField("execution_group", IntegerType(), False),
+        StructField("active_yn", StringType(), False),
+        # Pipeline/datasource now inferred from varlib; keep nullable in config
+        StructField("synapse_sync_fabric_pipeline_id", StringType(), True),
+        StructField("synapse_datasource_name", StringType(), True),
+        StructField("synapse_datasource_location", StringType(), True)
+    ])
+    
+    df = target_lakehouse.spark.createDataFrame(data, schema)
+    
+    target_lakehouse.write_to_table(
+        df=df,
+        table_name="synapse_extract_objects",
+        mode="append"
+    )
+    
+
+du.run_once(script_to_execute, "008_METADATA_insert","73a49478b5af")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
