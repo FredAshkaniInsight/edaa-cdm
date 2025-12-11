@@ -601,7 +601,7 @@ models:
         data_type: varchar(8000)
       - name: customer_channel_nm
         data_type: varchar(8000)
-      - name: super_channel
+      - name: super_channel_cd
         data_type: varchar(8000)
       - name: super_channel_nm
         data_type: varchar(8000)
