@@ -134,6 +134,37 @@ WHERE
     ) D
     WHERE rn=1
 ),
+ pe_cust_detail AS (    
+    SELECT
+    ROW_NUMBER () OVER (PARTITION BY CUSTNO , INVENTSITE ORDER BY ORDGUIDE DESC) as rownum , *
+    FROM {{ source('lh_sc_d365', 'PE_CUST_DETAIL') }}
+),
+ pe_cust_ref_group AS (    
+    SELECT
+    ROW_NUMBER () OVER (PARTITION BY ATTCODE ORDER BY Record_Start_Date DESC) as rownum , *
+    FROM {{ source('lh_sc_d365', 'PE_CUST_REF_GROUP') }}
+),
+cte_invoice_email AS
+(
+SELECT 
+    *
+FROM
+        (SELECT ROW_NUMBER() Over(PARTITION BY dlvpartyLocation.party order by dlvpartyLocation.party) as rn,
+        dlvpartyLocation.party  as party ,
+        dlvpartyLocation.recid as dpl_recid,
+		dplrdi.*
+FROM {{ source('lh_sc_d365', 'dirpartylocation') }}  as dlvpartyLocation 
+    LEFT JOIN
+        (SELECT dplrd.*,llrd.name as llrd_name,llrd.type as llrd_type 
+           FROM {{ source('lh_sc_d365', 'dirpartylocationrole') }}  dplrd
+           JOIN {{ source('lh_sc_d365', 'logisticslocationrole') }} llrd  
+             ON llrd.recid=dplrd.locationrole
+            AND llrd.type = 2 ) dplrdi
+        ON dplrdi.partylocation=dlvpartyLocation.recid  
+WHERE  llrd_type = 2
+    ) D
+    WHERE rn=1
+),
 final AS 
 (
 SELECT --count(*)
@@ -153,7 +184,7 @@ CAST(NULL AS STRING) BUS_PILLAR_NM,
 cd.state AS PILLAR_STATE_CD,
 las.metstateprefixstr AS PILLAR_STATE_NUM,
 las.name AS PILLAR_STATE_NM,
-CAST(NULL AS STRING) SUPP_DIVISION_CD,
+mik.industrykey AS SUPP_DIVISION_CD, --it2
 CAST(NULL AS STRING) SUPP_DIVISION_NM,
 dpt.name AS CUSTOMER_NM,
 leap.locator AS CUSTOMER_PHONE_NUM,
@@ -273,7 +304,7 @@ CAST(NULL AS STRING) STORE_SMTRS,
 CAST(NULL AS STRING) BUSINESS_TYPE_CD,
 CAST(NULL AS STRING) BUSINESS_TYPE_DSC,
 CAST(NULL AS STRING) CUSTOMER_CLASS_CD,
-CAST(NULL AS STRING) CUSTOMER_CLASS_DSC,
+mct.wholesalecustomerclassification AS CUSTOMER_CLASS_DSC, --it2
 CAST(NULL AS STRING) BARON_CD,
 ct.paymtermid AS TERM_CD,
 pt.description AS TERM_DESC,
@@ -281,13 +312,13 @@ ct.companychainid AS MSO_CD,
 sbrcg.description AS MSO_DESC,
 mst.custfirstorderdate AS FIRST_ORD_DT,
 CAST(NULL AS TIMESTAMP) LAST_ORD_DT,
-CAST(NULL AS STRING) TRADE_MODEL_FLAG,
+CASE ct.custgroup WHEN 'MT01' THEN 'Y' ELSE 'N' END AS TRADE_MODEL_FLAG, --it2
 CASE ct.custgroup WHEN 'MT11' THEN 'Y' ELSE 'N' END AS INTERNAL_FLAG,
 CAST(NULL AS STRING) CUSTOMER_INT_BRANCH,
 -- Additional D365 fields not in HANA
 CASE WHEN mct.allowchargethrough = 0 THEN 'No' Else 'Yes' END AS APPROVED_DIRECT_SHIP,
 ct.credmanaccountstatusid AS ACCOUNT_STATUS_ID,
-cvei.externalitemid AS ALLOW_ITEM_MAP,
+CASE WHEN cvei.externalitemid IS NOT NULL THEN 'Y' ELSE 'N' END AS ALLOW_ITEM_MAP, --it2
 dpt.name AS AR_CONTACT_DETAILS_NAME,
 CASE WHEN leae.electronicaddressroles LIKE '%%Statement%%' THEN leae.locator ELSE NULL END AS AR_CONTACT_DETAILS_EMAIL_ADDRESS,
 CASE WHEN leap.electronicaddressroles LIKE '%%Bill to%%' THEN leap.locator ELSE NULL END AS PHONE,
@@ -301,7 +332,6 @@ CASE WHEN leae.electronicaddressroles LIKE '%%Delivery%%' THEN leae.locator ELSE
 mct.salesrepname AS SALES_REP_NAME,
 CASE WHEN ertv.name = 'Store number' THEN ertv.textvalue ELSE NULL END AS STORE_NUMBER,
 mct.excisenumber AS EXCISE_NUMBER,
-tr.registrationnumber AS ACN,
 cmcgi.value AS BANK_G_TEE_AMOUNT,
 cmcgi.validto AS BANK_G_TEE_END_DATE,
 cmcgi.validfrom AS BANK_G_TEE_START_DATE,
@@ -309,7 +339,6 @@ COALESCE(mcl_l.licenceexpirydate,NULL) AS LIQUOR_LIC_EXPIRY,
 CASE WHEN leap.electronicaddressroles LIKE '%%Business%%' THEN leap.locator ELSE NULL END AS OWNERS_CONTACT_MOBILE_NUMBER,
 CASE WHEN leap.electronicaddressroles LIKE '%%Business%%' THEN leap.locator ELSE NULL END AS OWNERS_CONTACT_PHONE_NUMBER,
 CASE WHEN leae.electronicaddressroles LIKE '%%Business%%' THEN leae.locator ELSE NULL END AS OWNERS_DETAILS_EMAIL,
-tr.registrationnumber AS TRUST_ABN,
 COALESCE(mcl_t.licenceexpirydate,NULL) AS TOBACCO_LIC_EXPIRY,
 ct.accountstatement AS STATEMENT_ID,
 mct.tobaccopaymtermid AS TOBACCO_GRACE_DAYS,
@@ -330,8 +359,8 @@ mct.csaccountnum AS CS_ACCOUNT_NUM,
 ct.currency AS CURRENCY,
 cg.custgroup AS CUSTGROUP,
 CASE WHEN ertv.name = 'Customer Super Group' THEN ertv.textvalue ELSE NULL END AS CUSTOMER_SUPER_GROUP,
-CASE WHEN da.name = 'department' THEN davsi.displayvalue ELSE NULL END AS DEPARTMENT,
-CASE WHEN da.name = 'departmentvalue' THEN davsi.displayvalue ELSE NULL END AS DEPARTMENTVALUE,
+CASE WHEN da.name = 'Department' THEN davsi.displayvalue ELSE NULL END AS DEPARTMENT, --it2
+CASE WHEN da.name = 'DepartmentValue' THEN davsi.displayvalue ELSE NULL END AS DEPARTMENT_VALUE, --it2
 hcmw.personnelnumber AS EMPLOYEE_RESPONSIBLE,
 ct.taxgroup AS GST_GROUP,
 mct.industrykey AS INDUSTRY_KEY,
@@ -346,10 +375,9 @@ mct.loanvaluenotduedate AS LOAN_VALUE_NOT_DUE_DATE,
 ct.paymmode AS METHOD_OF_PAYMENT,
 mct.multipillar AS MULTI_PILLAR,
 CASE WHEN da.name = 'pillarvalue' THEN davsi.displayvalue ELSE NULL END AS PILLARVALUE,
-trt.taxregstrationtype AS REGISTRATION_TYPE,
 ct.vendaccount AS REMITTANCE_VENDOR_ACCOUNT,
 ct.segmentid AS SEGMENT,
-CASE WHEN da.name = 'statevalue' THEN davsi.displayvalue ELSE NULL END AS STATE_VALUE,
+CASE WHEN da.name = 'State' THEN davsi.displayvalue ELSE NULL END AS STATE_VALUE, --it2
 ct.inventlocation AS WAREHOUSE,
 ct.modifieddatetime AS MODIFIED_DATE_AND_TIME,
 ct.modifiedby AS ERP_MODIFIED_BY,
@@ -359,6 +387,25 @@ COALESCE(cb.address,NULL) AS REGISTERED_ADDRESS,
 mct.retailerchannelid AS RETAILER_CHANNEL_ID,
 mrc.description AS RETAILER_CHANNEL_DESCRIPTION,
 CASE WHEN ertv.name =  'Duty Free' THEN ertv.booleanvalue END AS DUTY_FREE_CUSTOMER_FLAG,
+---- Iteration-2
+CASE ct.metcustopergroupid WHEN 'I2031' THEN 'Y' ELSE 'N' END AS CDS_INCLUDE_FLG,  --(PDM - CDS Include Flag)
+ct.einvoice AS E_Invoice, --(PDM - Einvoice Flag)
+CASE WHEN da.name = 'Pillar' THEN davsi.displayvalue ELSE NULL END AS PILLAR_VALUE, -- (PDM - Pillar Value)
+CASE WHEN cp.title = 'Store Owner' AND cp.inactive = 0 THEN dpt.name END AS Account_Owner_Name,  --(PDM - Account Owner Name)
+mcl_l.stateid AS Liquor_Licence_State, -- (PDM - Customer Liquor Licence State)
+--mict.accounttype AS Account_Type, -- (PDM - Account Type)        -- not required confirmed my modeller
+CASE WHEN pe_crg.GRPCODE LIKE 'FIN%%' THEN pe_crg.GRPCODE ELSE NULL END AS CUSTOMER_CHANNEL_CD, -- (PDM - ALM Customer Channel Code)
+CASE WHEN pe_crg.GRPCODE LIKE 'FIN%%' THEN pe_crg.GRPDESC ELSE NULL END AS CUSTOMER_CHANNEL_NM, -- (PDM - ALM Customer Channel Desc)
+pe_crc.MEGCHNCODE AS SUPER_CHANNEL, -- (PDM - Mega Channel ID)
+pe_crc.MEGCHNDESC AS SUPER_CHANNEL_NM, -- (PDM - Super Channel Desc)
+pe_cd.ORDGUIDE AS Order_Guide, -- (PDM - Order Guide Id)
+pe_cd.TRANSBRNCH AS Transfer_Branch, -- (PDM - Transfer Branch)
+pe_cr.host_flag AS Host_Cust_Flag, -- (PDM - Host Customer Indicator)
+CASE WHEN lea.type = 6 AND lea.electronicaddressroles = 'Bill to' THEN lea.locator END AS BILL_TO_FAX_NUM, -- (PDM - Bill To Fax)
+CASE WHEN llrd_name = 'Invoice' THEN lea.locator END AS INVOICE_EMAIL, -- (PDM - Invoice Email)
+ctrans.transdate AS Last_Order_Date, -- (PDM - Date of last order)
+CASE WHEN ct.metcustopergroupid IN('I2032') THEN 'Y' ELSE CASE WHEN ct.accountnum IS NULL THEN 'N' ELSE 'Y' END END AS QLD_CDS_INCLUDE_FLG, -- (PDM - Qld CDS Include Indicator)
+-- Platform Fileds
 CAST(NULL AS TIMESTAMP) EFF_START_DT,
 CAST(NULL AS TIMESTAMP) EFF_END_DT,
 'Y' AS ACTIVE_FLAG,
@@ -454,12 +501,6 @@ FROM  {{ source('lh_sc_d365', 'custtable') }} ct--230590
     LEFT JOIN {{ source('lh_sc_d365', 'dirpartylocation') }} dpl
         ON ct.party = dpl.party
         AND dpl.isprimary=1
-    LEFT JOIN {{ source('lh_sc_d365', 'taxregistration') }} tr
-        ON dpl.recid = tr.dirpartylocation
-        AND ct.dataareaid = tr.dataareaid
-    LEFT JOIN {{ source('lh_sc_d365', 'taxregistrationtype') }} trt
-        ON tr.taxregistrationtypeapplicabilityrule = trt.recid
-        AND ct.dataareaid = trt.dataareaid
     LEFT JOIN (SELECT DISTINCT civ.accountnum, era.name, ertv.textvalue, erbv.booleanvalue
                FROM {{ source('lh_sc_d365', 'customerinstancevalue') }} civ
                INNER JOIN {{ source('lh_sc_d365', 'ecoresattributevalue') }} erav   
@@ -472,6 +513,38 @@ FROM  {{ source('lh_sc_d365', 'custtable') }} ct--230590
                     ON era.recid = erav.attribute   
                WHERE era.name in ('Duty Free','Customer Super Group','Store Number','Mail Brochure','PSRP Type','SRP compliance','Control Brands (PRR)')
              ) ertv ON ct.accountnum = ertv.accountnum 
+    ----------Iteration 2-----------
+    LEFT JOIN {{ ref('src_d365_metindustrykeytable') }} AS mik
+        ON mik.industrykey = mct.industrykey
+        AND mik.dataareaid = mct.dataareaid
+   /* LEFT JOIN {{ source('lh_sc_d365', 'metinternalcusttable') }} AS mict    -- not required confirmed by modeller
+        ON ct.accountnum = mict.accountnum             
+        AND mik.dataareaid = mict.dataareaid */
+    LEFT JOIN pe_cust_ref_group AS pe_crg
+        ON ct.metcustopergroupid = pe_crg.ATTCODE
+        AND pe_crg.ATTTYPE = 'G'
+        AND pe_crg.rownum =1    -- deduplicating as multiple records exist for same ATTCODE and Record_Start_Date . Picking a random record
+    LEFT JOIN {{ source('lh_sc_d365', 'PE_CUST_REF_CHANNEL') }} AS pe_crc
+        ON mct.retailerchannelid = pe_crc.CHNCODE
+    LEFT JOIN pe_cust_detail AS pe_cd
+        ON ct.accountnum = pe_cd.CUSTNO 
+        AND ct.inventsiteid = pe_cd.INVENTSITE
+        AND pe_cd.rownum =1                      -- deduplicating as multiple records exist for same cust+site with different order guide 
+    LEFT JOIN {{ ref('src_pe_cust_ref') }} AS pe_cr
+        ON pe_cr.customer_id = ct.accountnum
+       AND pe_cr.location_id = ct.InventLocation
+    LEFT JOIN {{ source('lh_sc_d365', 'logisticselectronicaddress') }} AS lea 
+        ON dpt.primarycontactemail = lea.recid     --type=2
+    LEFT JOIN cte_invoice_email as inv_e
+        on inv_e.dpl_recid = dpl.recid
+    LEFT JOIN (
+            SELECT accountnum, MAX(transdate) AS transdate, dataareaid
+            FROM {{ source('lh_sc_d365', 'custtrans') }}
+            GROUP BY accountnum, dataareaid 
+        ) AS ctrans
+        ON ctrans.accountnum = ct.accountnum
+        AND ctrans.dataareaid = ct.dataareaid
+    ---------------------------------------------
     WHERE ct.dataareaid in ('1000','2000')  --and ct.accountnum='73344022' and ct.dataareaid='2000'
        -- and ct.accountnum not like '99%%' --internal branch transfer customer from hana has 2 records with different pillar.And 2 records in D365 with 1000 and 2000 causing cartesian join
  ) 

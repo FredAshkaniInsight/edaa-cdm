@@ -587,8 +587,38 @@ models:
         data_type: STRING
       - name: duty_free_customer_flag
         data_type: BIGINT
-      - name: customer_hash_key
-        data_type: STRING
+      - name: cds_include_flg
+        data_type: varchar(1)
+      - name: e_invoice
+        data_type: bigint
+      - name: pillar_value
+        data_type: varchar(8000)
+      - name: account_owner_name
+        data_type: varchar(8000)
+      - name: liquor_licence_state
+        data_type: varchar(8000)
+      - name: customer_channel_cd
+        data_type: varchar(8000)
+      - name: customer_channel_nm
+        data_type: varchar(8000)
+      - name: super_channel
+        data_type: varchar(8000)
+      - name: super_channel_nm
+        data_type: varchar(8000)
+      - name: order_guide
+        data_type: varchar(8000)
+      - name: transfer_branch
+        data_type: varchar(8000)
+      - name: host_cust_flag
+        data_type: varchar(1)
+      - name: bill_to_fax_num
+        data_type: varchar(8000)
+      - name: invoice_email
+        data_type: varchar(8000)
+      - name: last_order_date
+        data_type: datetime2(6)
+      - name: qld_cds_include_flg
+        data_type: varchar(1)
       - name: eff_start_dt
         data_type: TIMESTAMP
       - name: eff_end_dt

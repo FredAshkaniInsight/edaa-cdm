@@ -9,4 +9,5 @@ sources:
       - name: pe_cost_change
       - name: pe_fee_diamond
       - name: pe_item_mpc
-      - name: pe_item_categorymanager
+      - name: pe_item_categorymanager     
+      - name: pe_cust_ref
