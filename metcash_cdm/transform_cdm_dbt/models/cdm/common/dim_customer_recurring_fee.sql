@@ -43,4 +43,3 @@ SELECT
     )
 SELECT *
   FROM final
-WHERE sink_modified_on >= COALESCE((SELECT DATE_SUB(MAX(sink_modified_on), 1) FROM {{ this }}), '1900-01-01')
