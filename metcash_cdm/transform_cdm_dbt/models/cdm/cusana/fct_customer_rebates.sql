@@ -160,6 +160,10 @@ dim_location AS (
     SELECT *
     FROM {{ ref('dim_location') }}
     WHERE active_flag = 'Y'
+),
+dim_date AS (
+    SELECT *
+    FROM {{ ref('dim_date') }}
 )
 
 SELECT
@@ -177,6 +181,7 @@ SELECT
     COALESCE(di.item_sk, -1) AS item_sk,
     COALESCE(dc.customer_sk, -1) AS customer_sk,
     COALESCE(dl.location_sk, -1) AS location_sk,
+    COALESCE(dd.date_sk, -1) AS date_sk,
     trt.minimumamount AS minimum_amount,
     trt.moduleinventcustvend AS module_name,
     trt.description AS account_description,
@@ -367,5 +372,7 @@ LEFT JOIN dim_customer AS dc
     ON trdt.remittanceaccount = dc.customer_cd
     AND dc.bus_pillar_cd = dl.bus_pillar_cd 
     AND trdt.ModuleInventCustVend = 1
+LEFT JOIN dim_date AS dd
+    ON dd.greg_date = trtrans.rebaterefdate
 -- filter on the module_name
 WHERE trt.moduleinventcustvend = 1;
