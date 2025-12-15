@@ -252,7 +252,6 @@ d365_to_hana_transitions AS (
         -- Iteration 2 --
         ed.cds_include_flg,
         ed.e_invoice,
-        ed.pillar_value,
         ed.account_owner_name,
         ed.liquor_licence_state,
         ed.customer_channel_cd,
@@ -504,7 +503,6 @@ records_to_insert AS (
         -- Iteration 2 --
         id.cds_include_flg,
         id.e_invoice,
-        id.pillar_value,
         id.account_owner_name,
         id.liquor_licence_state,
         id.customer_channel_cd,
@@ -750,7 +748,6 @@ records_to_insert AS (
         -- Iteration 2 --
         id.cds_include_flg,
         id.e_invoice,
-        id.pillar_value,
         id.account_owner_name,
         id.liquor_licence_state,
         id.customer_channel_cd,
@@ -1003,7 +1000,6 @@ records_to_update AS (
         -- Iteration 2 --
         cds_include_flg,
         e_invoice,
-        pillar_value,
         account_owner_name,
         liquor_licence_state,
         customer_channel_cd,
@@ -1244,7 +1240,6 @@ records_to_update AS (
             -- Iteration 2 --
         id.cds_include_flg,
         id.e_invoice,
-        id.pillar_value,
         id.account_owner_name,
         id.liquor_licence_state,
         id.customer_channel_cd,
@@ -1489,7 +1484,6 @@ records_to_update AS (
         -- Iteration 2 --
         id.cds_include_flg,
         id.e_invoice,
-        id.pillar_value,
         id.account_owner_name,
         id.liquor_licence_state,
         id.customer_channel_cd,
@@ -1735,7 +1729,6 @@ records_to_update AS (
         -- Iteration 2 --
         ed.cds_include_flg,
         ed.e_invoice,
-        ed.pillar_value,
         ed.account_owner_name,
         ed.liquor_licence_state,
         ed.customer_channel_cd,

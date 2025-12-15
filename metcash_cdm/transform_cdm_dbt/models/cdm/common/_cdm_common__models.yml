@@ -591,8 +591,6 @@ models:
         data_type: varchar(1)
       - name: e_invoice
         data_type: bigint
-      - name: pillar_value
-        data_type: varchar(8000)
       - name: account_owner_name
         data_type: varchar(8000)
       - name: liquor_licence_state
