@@ -390,7 +390,6 @@ CASE WHEN ertv.name =  'Duty Free' THEN ertv.booleanvalue END AS DUTY_FREE_CUSTO
 ---- Iteration-2
 CASE ct.metcustopergroupid WHEN 'I2031' THEN 'Y' ELSE 'N' END AS CDS_INCLUDE_FLG,  --(PDM - CDS Include Flag)
 ct.einvoice AS E_Invoice, --(PDM - Einvoice Flag)
-CASE WHEN da.name = 'Pillar' THEN davsi.displayvalue ELSE NULL END AS PILLAR_VALUE, -- (PDM - Pillar Value)
 CASE WHEN cp.title = 'Store Owner' AND cp.inactive = 0 THEN dpt.name END AS Account_Owner_Name,  --(PDM - Account Owner Name)
 mcl_l.stateid AS Liquor_Licence_State, -- (PDM - Customer Liquor Licence State)
 --mict.accounttype AS Account_Type, -- (PDM - Account Type)        -- not required confirmed my modeller

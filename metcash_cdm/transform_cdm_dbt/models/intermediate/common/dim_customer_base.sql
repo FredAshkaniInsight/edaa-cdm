@@ -379,7 +379,6 @@ SELECT
     -- Iteration 2 --
     d.cds_include_flg,
     d.e_invoice,
-    d.pillar_value,
     d.account_owner_name,
     d.liquor_licence_state,
     d.customer_channel_cd,
@@ -625,7 +624,6 @@ WHERE h.CUSTOMER_CD IS NULL --1298
         -- Iteration 2 --
         d.cds_include_flg,
         d.e_invoice,
-        d.pillar_value,
         d.account_owner_name,
         d.liquor_licence_state,
         d.customer_channel_cd,
@@ -873,7 +871,6 @@ SELECT
         -- Iteration 2 --
         NULL AS cds_include_flg,
         NULL AS e_invoice,
-        NULL AS pillar_value,
         NULL AS account_owner_name,
         NULL AS liquor_licence_state,
         NULL AS customer_channel_cd,
@@ -1117,7 +1114,6 @@ SELECT
         -- Iteration 2 --
         NULL AS cds_include_flg,
         NULL AS e_invoice,
-        NULL AS pillar_value,
         NULL AS account_owner_name,
         NULL AS liquor_licence_state,
         NULL AS customer_channel_cd,
