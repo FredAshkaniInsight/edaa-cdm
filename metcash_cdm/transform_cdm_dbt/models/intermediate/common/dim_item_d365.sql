@@ -766,7 +766,7 @@ final AS (
         pic.state,
         e.department AS product_dept,
         --pir.external_ranging_flag,
-        null as external_ranging_flag,
+        CAST(NULL AS STRING) as external_ranging_flag,
         CAST(NULL AS TIMESTAMP) AS eff_start_dt,
         CAST(NULL AS TIMESTAMP) AS eff_end_dt,
         'Y' AS active_flag,

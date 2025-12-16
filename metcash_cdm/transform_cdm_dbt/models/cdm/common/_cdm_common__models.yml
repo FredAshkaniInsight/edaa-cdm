@@ -2081,9 +2081,7 @@ models:
         data_type: STRING
       - name: private_label_type
         data_type: STRING
-      - name: corporate_brand_type
-        data_type: STRING
-      - name: private_label_type
+      - name: mso_brand
         data_type: STRING
       - name: brand_cd
         data_type: STRING
@@ -2414,6 +2412,10 @@ models:
       - name: finance_department_cd
         data_type: STRING
       - name: finance_department_nm
+        data_type: STRING
+      - name: alm_category_cd
+        data_type: STRING
+      - name: alm_category_nm
         data_type: STRING
       - name: unit_gross_weight
         data_type: DECIMAL(38,12)

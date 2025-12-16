@@ -10,9 +10,13 @@ WITH dim_item_d365 AS (
     WHERE
         COALESCE(product_cd, '') <> '' -- exclude records with null/empty product_cd
         AND COALESCE(brch_num, '') <> '' -- exclude records with null/empty brch_num
+), dim_corporate_brand AS 
+(
+    SELECT *
+    FROM {{ source('lh_cdm_stg', 'HANA_DIM_CORPORATE_BRAND')}}
 ), ref_itemcritical_fields as
 (
-  select src_file_nm
+  SELECT src_file_nm
       ,division
       ,location
       ,warehouse
@@ -127,9 +131,9 @@ WITH dim_item_d365 AS (
       ,updated_dt
       ,updated_by
       ,rec_counter
-  from {{ source('lh_cdm_stg', 'PE_REPORT_K48') }} 
-  where extract_date = (select max(extract_date) from {{ source('lh_cdm_stg', 'PE_REPORT_K48') }})
-  and product_sk is not null
+  FROM {{ source('lh_cdm_stg', 'PE_REPORT_K48') }} 
+  WHERE extract_date = (SELECT max(extract_date) FROM {{ source('lh_cdm_stg', 'PE_REPORT_K48') }})
+  AND product_sk IS NOT NULL
 ),
 
 hana_dim_product AS
@@ -335,6 +339,12 @@ hana_dim_product AS
         r.consumer_gst_exempt,
         r.legacy_product_grade as product_grade,
         r.item_description,
+        CASE 
+            WHEN 
+                dcb.mso_brand = '' OR dcb.mso_brand = '-' OR dcb.mso_brand IS NULL
+                THEN 'Unknown' 
+                ELSE dcb.mso_brand
+        END AS mso_brand,
         h.active_flag,
         h.created_batch_no,
         h.updated_batch_no,
@@ -346,6 +356,7 @@ hana_dim_product AS
         h.source_system_cd
     FROM {{ source('lh_cdm_stg', 'HANA_DIM_PRODUCT') }} h
     LEFT JOIN ref_itemcritical_fields r ON r.item_sk = h.product_sk
+LEFT JOIN dim_corporate_brand dcb ON h.corporate_brand_cd = dcb.corporate_brand_cd 
 ),
 d365_new AS
 (
@@ -461,6 +472,7 @@ SELECT
         d.corporate_brand_dsc,
         d.corporate_brand_type,
         d.private_label_flag as private_label_type,
+        NULL AS mso_brand,
         d.customs_excise_cd,
         d.direct_product_ind,
         d.product_conversion_cd,
@@ -627,6 +639,8 @@ SELECT
         d.department_id,
         d.finance_department_cd,
         d.finance_department_nm,
+        CAST(null AS STRING) AS alm_category_cd,
+        CAST(null AS STRING) AS alm_category_nm,
         d.unit_gross_weight,
         d.product_type,
         d.purch_unit_depth,
@@ -809,6 +823,7 @@ SELECT
         COALESCE(d.corporate_brand_dsc,h.corporate_brand_dsc) AS corporate_brand_dsc,
         d.corporate_brand_type AS corporate_brand_type,
         d.private_label_flag AS private_label_type,
+        h.mso_brand AS mso_brand,
         COALESCE(d.customs_excise_cd,h.customs_excise_cd) AS customs_excise_cd,
         COALESCE(d.direct_product_ind,h.direct_product_ind) AS direct_product_ind,
         COALESCE(d.product_conversion_cd,h.product_conversion_cd) AS product_conversion_cd,
@@ -975,6 +990,8 @@ SELECT
         d.department_id,
         d.finance_department_cd,
         d.finance_department_nm,
+        NULL AS alm_category_cd,
+        NULL AS alm_category_nm,
         d.unit_gross_weight,
         d.product_type,
         d.purch_unit_depth,
@@ -1162,6 +1179,7 @@ hana_only AS
         h.corporate_brand_dsc,
         NULL AS corporate_brand_type,
         NULL AS private_label_type,
+        h.mso_brand,
         h.customs_excise_cd,
         h.direct_product_ind,
         h.product_conversion_cd,
@@ -1328,6 +1346,8 @@ hana_only AS
         NULL AS department_id,
         NULL AS finance_department_cd,
         NULL AS finance_department_nm,
+        NULL AS alm_category_cd,
+        NULL AS alm_category_nm,
         NULL AS unit_gross_weight,
         NULL AS product_type,
         NULL AS purch_unit_depth,
