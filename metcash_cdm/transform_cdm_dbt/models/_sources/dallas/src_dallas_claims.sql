@@ -15,14 +15,14 @@ splits AS (
         substring(SOURCE_TEXT, 5, 2) AS distribution_center,
         substring(SOURCE_TEXT, 7, 2) AS warehouse,
         substring(SOURCE_TEXT, 9, 8) AS date_assignment_completed,
-        substring(SOURCE_TEXT, 17, 8) AS time_assignment_copmleted,
+        substring(SOURCE_TEXT, 17, 8) AS time_assignment_completed,
         substring(SOURCE_TEXT, 25, 9) AS customers_invoice_number,
         substring(SOURCE_TEXT, 34, 8) AS customer_id,
         substring(SOURCE_TEXT, 42, 30) AS customer_name,
         substring(SOURCE_TEXT, 72, 9) AS assignment_number,
         substring(SOURCE_TEXT, 81, 8) AS begin_location,
         substring(SOURCE_TEXT, 89, 8) AS end_location,
-        substring(SOURCE_TEXT, 97, 10) AS assiciate_id,
+        substring(SOURCE_TEXT, 97, 10) AS associate_id,
         substring(SOURCE_TEXT, 107, 13) AS associate_name,
         substring(SOURCE_TEXT, 120, 9) AS split_assign_number,
         substring(SOURCE_TEXT, 129, 8) AS assign_start_date,
@@ -42,7 +42,7 @@ SELECT
     distribution_center,
     warehouse,
     date_assignment_completed,
-    time_assignment_copmleted,
+    time_assignment_completed,
     customers_invoice_number,
     customer_id,
     customer_name,
@@ -53,9 +53,9 @@ SELECT
     begin_location,
     end_location,
     CASE 
-        WHEN TRIM(assiciate_id) == "" THEN NULL
-        ELSE assiciate_id
-    END AS assiciate_id,
+        WHEN TRIM(associate_id) == "" THEN NULL
+        ELSE associate_id
+    END AS associate_id,
     associate_name,
     CASE 
         WHEN TRIM(split_assign_number) == "" THEN NULL
