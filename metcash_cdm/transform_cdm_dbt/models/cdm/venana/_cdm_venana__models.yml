@@ -2114,6 +2114,8 @@ models:
         data_type: VARCHAR(8000)
       - name: rebate_management_number
         data_type: VARCHAR(8000)
+      - name: item_exclusion
+        data_type: BIGINT
       - name: transaction_type_2
         data_type: VARCHAR(8000)
       - name: type
@@ -2266,8 +2268,6 @@ models:
         data_type: BIGINT
       - name: vendor_rebate_attach_code
         data_type: BIGINT
-      - name: rebate_amount
-        data_type: DECIMAL(38,6)
       - name: po_number
         data_type: VARCHAR(8000)
       - name: po_sent_flag
@@ -2278,6 +2278,10 @@ models:
         data_type: DECIMAL(38,6)
       - name: proforma_cost
         data_type: DECIMAL(38,16)
+      - name: cases_received
+        data_type: DECIMAL(38,16)
+      - name: invoice_number
+        data_type: varchar(8000)
       # platform fields
       - name: sink_modified_on
         data_type: TIMESTAMP
