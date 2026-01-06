@@ -68,6 +68,12 @@
       "value": ""
     },
     {
+      "name": "synapse_adls_account",
+      "note": "The Target location of the ADLS Gen2 datasource.",
+      "type": "String",
+      "value": ""
+    },
+    {
       "name": "synapse_datasource_connection_id",
       "note": "The GUID of the Synapse Data Lake connection.",
       "type": "String",
@@ -88,6 +94,12 @@
     {
       "name": "synapse_exports_container",
       "note": "The name of the container for Synapse exports.",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "synapse_exports_full_path",
+      "note": "The full path for Synapse exports.",
       "type": "String",
       "value": ""
     },

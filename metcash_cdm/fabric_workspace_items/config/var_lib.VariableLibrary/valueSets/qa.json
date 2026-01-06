@@ -47,8 +47,12 @@
       "value": "abfss://synapse-exports-cdm-qa@eimuatg2lake.dfs.core.windows.net"
     },
     {
+      "name": "synapse_adls_account",
+      "value": "https://eimuatg2lake.dfs.core.windows.net"
+    },
+    {
       "name": "synapse_datasource_connection_id",
-      "value": "a9b75688-7564-48dd-b8f6-900711b4e061"
+      "value": "0c938d2f-2630-47f4-8dec-5bd48c26cf7b"
     },
     {
       "name": "synapse_external_table_schema",
@@ -61,6 +65,10 @@
     {
       "name": "synapse_exports_container",
       "value": "synapse-exports-cdm-qa"
+    },
+    {
+      "name": "synapse_exports_full_path",
+      "value": "synapse-exports-cdm-qa/exports"
     },
     {
       "name": "synapse_database_name",
