@@ -10,7 +10,7 @@
 WITH metexciseinformationtable AS (
     SELECT *
     FROM {{ source('lh_sc_d365', 'metexciseinformationtable') }}
-    WHERE (packingslipid IS NOT NULL) AND (NOT IFNULL(isdelete, False))
+    WHERE NOT IFNULL(isdelete, False)
 ),
 metexciseregisterentry AS (
     SELECT *
@@ -214,7 +214,7 @@ final AS (
         miios.mtclegacycodedesc         AS mtc_legacy_description,
         CAST(IFNULL(suomc.factor, 1) AS INT) AS sales_item_pack,
         pt.OrderAccount                 AS vendor_id,
-        st.CustAccount                  AS customer_number,
+        sl.CustAccount                  AS customer_number,
         it.CreatedDateTime              AS creation_date,
         it.CreatedBy                    AS user_id,
         mdr.dutyvalue                   AS duty_value,
@@ -327,17 +327,17 @@ final AS (
         AND mdvl.site = meit.siteid
         AND mdvl.validto >= current_date() AND mdvl.validfrom <= current_date()
     LEFT JOIN dim_location dl
-        ON dl.branch_num = pt.inventlocationid
-    LEFT JOIN dim_vendor dv 
-        ON dv.supplier_cd = pt.OrderAccount
-        AND dv.assigned_wh = pt.inventlocationid
-    LEFT JOIN dim_item di
-        ON di.product_cd = meit.itemid
-        AND di.brch_num = pt.inventlocationid
-        AND di.source_system_cd IN (1,20)
+        ON dl.branch_num = st.inventlocationid
     LEFT JOIN dim_customer dc
         ON dc.customer_cd = st.custaccount
         AND dc.bus_pillar_cd = dl.bus_pillar_cd
+    LEFT JOIN dim_item di
+        ON di.product_cd = meit.itemid
+        AND di.brch_num = st.inventlocationid
+        AND di.source_system_cd IN (1,20)
+    LEFT JOIN dim_vendor dv 
+        ON dv.supplier_cd = di.buyfrom_vendor
+        AND dv.assigned_wh = st.inventlocationid
     LEFT JOIN dim_date AS dd
         ON dd.greg_date = to_date(it.CreatedDateTime)
 )
