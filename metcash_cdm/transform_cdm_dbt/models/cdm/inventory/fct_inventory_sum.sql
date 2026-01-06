@@ -104,7 +104,7 @@ FROM (
         ivts.itemid                                                 AS item_id,
         ivts.inventdimid                                            AS invent_dim_id,
         CAST(SUM(ivts.physicalinvent) AS INT)                       AS total_stock_on_hand_in_cases,
-        CAST(SUM(ivts.physicalinvent) / MAX(i.item_pack) AS INT)    AS qty_stock_on_hand_in_cases,
+        CAST(SUM(ivts.physicalinvent) / MAX(i.item_pack) AS DECIMAL(7,0))    AS qty_stock_on_hand_in_cases,
         CAST(SUM(ivts.onorder) / MAX(i.item_pack) AS INT) * MAX(gbp.price) AS total_stock_on_order_case_value,
         (SUM(ivts.physicalinvent) %% MAX(i.item_pack))              AS qty_stock_on_hand_in_broken_cases,
         SUM(ivts.physicalinvent)                                    AS total_stock_on_hand_in_units,

@@ -52,12 +52,11 @@ metinventtable_cte AS (
     LEFT JOIN {{ ref('dim_item') }} i
            ON i.brch_num    = v.inventlocationid
           AND i.product_cd = v.itemid
-          AND i.dataareaid = v.dataareaid
+          AND i.source_system_cd in (1,20)
     LEFT JOIN gupitembaseprice_cte gbp
            ON gbp.itemid = v.itemid
           AND gbp.accountrelation = i.buyfrom_vendor
           AND gbp.dataareaid      = v.dataareaid
-          AND gbp.dataareaid      = i.dataareaid
           AND RankWithinItem =1
     LEFT JOIN metinventtable_cte mt
            ON v.inventsiteid   = mt.inventsiteid
@@ -75,6 +74,7 @@ dim_item_cte AS (
     select *
     from {{ ref('dim_item') }}
     where active_flag = 'Y'
+    and source_system_cd in (1,20)
 ),
 
 dim_location_cte AS (
@@ -97,10 +97,10 @@ select
         'sdb.warehouse',
         'sdb.product'
     ]) }}  as pk_hash_sk,
-    dim_date_cte.date_sk,
-    dim_location_cte.LOCATION_SK as location_sk,
-    dim_item_cte.item_sk, -- currently no overlap between dim_item and src_dallas_balanceonhand
-    dim_vendor_cte.VENDOR_SK as vendor_sk, -- currently no overlap between dim_vendor and src_dallas_balanceonhand
+    coalesce(dim_date_cte.date_sk, -1) as date_sk,
+    coalesce(dim_location_cte.LOCATION_SK, -1) as location_sk,
+    coalesce(dim_item_cte.item_sk, -1) as item_sk, -- currently no overlap between dim_item and src_dallas_balanceonhand
+    coalesce(dim_vendor_cte.VENDOR_SK, -1) as vendor_sk, -- currently no overlap between dim_vendor and src_dallas_balanceonhand
 
     -- src_dallas_balanceonhand
     sdb.record_id,

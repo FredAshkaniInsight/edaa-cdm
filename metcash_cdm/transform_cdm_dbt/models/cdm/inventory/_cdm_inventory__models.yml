@@ -528,8 +528,8 @@ models:
         description: Indicates if the record has been deleted
 
 
-  - name: fct_inventory_dallas_operational
-    description: "Dallas operational inventory fact table"
+  - name: fct_inventory_operational
+    description: "Operational inventory fact table sourced from DALLAS"
     columns:
       - name: pk_hash_sk
         data_type: STRING
