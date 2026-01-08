@@ -26,6 +26,7 @@ MAX_CONCURRENCY = 15
 INCLUDE_SNAPSHOTS = True  # include snapshot tables in the extraction
 EXTRACTION_START_DATE = None  # string YYYY-MM-DD; defaults to current date - 4 days
 EXTRACTION_END_DATE = None    # string YYYY-MM-DD; defaults to current date
+BATCH_SIZE = 1 # number of days to process per work item
 
 
 
@@ -439,7 +440,8 @@ work_items = orchestrator.prepare_work_items(
     work_items_json=None,  # None for daily mode
     include_snapshots=INCLUDE_SNAPSHOTS,
     extraction_start_date=str(EXTRACTION_START_DATE),
-    extraction_end_date=str(EXTRACTION_END_DATE)
+    extraction_end_date=str(EXTRACTION_END_DATE),
+    batch_size=BATCH_SIZE
 )
 
 if not work_items:
