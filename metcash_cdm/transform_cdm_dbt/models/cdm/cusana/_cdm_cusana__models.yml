@@ -145,6 +145,10 @@ models:
         data_type: decimal(38,6)
       - name: ullage_taxable
         data_type: decimal(38,6)
+      - name: suppliercode
+        data_type: varchar(8000)
+      - name: invoice_number
+        data_type: varchar(8000)
       # platform fields
       - name: sink_modified_on
         data_type: TIMESTAMP

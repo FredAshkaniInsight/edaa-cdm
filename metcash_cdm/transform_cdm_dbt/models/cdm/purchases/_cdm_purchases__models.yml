@@ -371,6 +371,10 @@ models:
         data_type: BIGINT
       - name: qty_orig_purch_units
         data_type: DECIMAL(38,6)
+      - name: qty_orig_invent_units
+        data_type: DECIMAL(38,6)
+      - name: qty_orig_sales_units
+        data_type: DECIMAL(38,6)
       - name: reason_code
         data_type: STRING
       - name: reason_comment
@@ -406,6 +410,8 @@ models:
       - name: qty_purch_units_ord
         data_type: DECIMAL(38,6)
       - name: qty_invent_units_ord
+        data_type: DECIMAL(38,6)
+      - name: qty_sales_units_ord
         data_type: DECIMAL(38,6)
       - name: invent_trans_id
         data_type: STRING

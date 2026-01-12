@@ -22,6 +22,10 @@ dim_vendor AS (
 dim_item AS (
     SELECT * FROM {{ ref('dim_item') }}
     WHERE active_flag = 'Y'
+),
+
+dim_date AS (
+    SELECT * FROM {{ ref('dim_date') }}
 )
 
 SELECT
@@ -29,6 +33,7 @@ SELECT
     COALESCE(dl.location_sk, -1) AS location_sk,
     COALESCE(dv.vendor_sk, -1) AS vendor_sk,
     COALESCE(di.item_sk, -1) AS item_sk,
+    COALESCE(dd.date_sk, -1) AS date_sk,
     rvc.FISC_WK_END_DT_SK AS fisc_wk_end_dt_sk,
     rvc.PROMO_START_DT_SK AS promo_start_dt_sk,
     rvc.PROMO_END_DT_SK AS promo_end_dt_sk,
@@ -83,6 +88,8 @@ SELECT
     rvc.UPDATED_DT AS updated_dt,
     rvc.UPDATED_BY AS updated_by
 FROM ref_vendor_claims AS rvc
+LEFT JOIN dim_location AS dl
+    ON dl.branch_num = TRIM(rvc.BRANCH_CODE)
 LEFT JOIN dim_item AS di
     ON di.product_cd = TRIM(rvc.ITEM_NO)
     AND di.brch_num = TRIM(rvc.BRANCH_CODE)
@@ -92,5 +99,5 @@ LEFT JOIN dim_vendor AS dv
     AND dv.sa_cd = rvc.VENDOR_NO
     AND dv.assigned_wh = TRIM(rvc.BRANCH_CODE)
     AND dv.row_num = 1 --any vendor will suffice for this model
-LEFT JOIN dim_location AS dl
-    ON dl.branch_num = TRIM(rvc.BRANCH_CODE)
+LEFT JOIN dim_date AS dd
+    ON dd.date_sk = rvc.FISC_WK_END_DT_SK

@@ -259,6 +259,8 @@ SELECT
     (((sl.salesqty * sl.salesprice)) - tt.taxamount) AS sales_gst_free,
     msl.salesunitvolume AS ullage_tax_free,
     msl.actualunitvolume AS ullage_taxable,
+    msl.supplierreference AS suppliercode,
+    cit.invoiceid AS invoice_number,
     -- Platform fields
     GREATEST(
         COALESCE(trt.sinkmodifiedon, TIMESTAMP('1900-01-01')),

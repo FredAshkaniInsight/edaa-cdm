@@ -1498,6 +1498,8 @@ models:
         data_type: bigint
       - name: item_sk
         data_type: bigint
+      - name: date_sk
+        data_type: bigint
       - name: src_file_nm
         data_type: string
       - name: bus_pillar_cd
@@ -1886,6 +1888,18 @@ models:
 
   - name: fct_vendor_claims_history_ext
     columns:
+      - name: row_num
+        data_type: bigint
+        tests:
+          - unique
+      - name: location_sk
+        data_type: bigint
+      - name: date_sk
+        data_type: bigint
+      - name: item_sk
+        data_type: bigint
+      - name: date_sk
+        data_type: bigint
       - name: division_cd
         data_type: string
       - name: location

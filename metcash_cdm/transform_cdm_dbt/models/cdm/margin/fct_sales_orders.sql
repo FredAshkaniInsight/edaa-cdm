@@ -235,7 +235,7 @@ final AS (
         AND dc.bus_pillar_cd = dl.bus_pillar_cd -- get business pillar from dim location
     LEFT JOIN dim_item di
         ON di.product_cd = sl.itemid
-        AND di.brch_num = dl.bus_pillar_cd
+        AND di.brch_num=st.inventlocationid
         AND di.source_system_cd IN (1, 20)
     LEFT JOIN dim_vendor dv
         ON dv.supplier_cd = di.buyfrom_vendor

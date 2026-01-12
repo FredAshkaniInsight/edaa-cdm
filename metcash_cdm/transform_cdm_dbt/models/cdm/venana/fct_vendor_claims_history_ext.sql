@@ -4,11 +4,35 @@
     )
 }}
 
-WITH ref_vendor_claims_ext AS (
-    SELECT * FROM {{ source('lh_cdm_stg', 'PE_REPORT_V71') }}
+WITH fct_vendor_claims_history_ext AS (
+    SELECT ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) AS row_num, * FROM {{ source('lh_cdm_stg', 'PE_REPORT_V71') }}
+),
+
+dim_location AS (
+    SELECT * FROM {{ ref('dim_location') }}
+    WHERE active_flag = 'Y'
+),
+
+dim_vendor AS (
+    SELECT ROW_NUMBER() OVER (PARTITION BY SUBSTRING(supplier_cd, 3) ORDER BY updated_dt DESC) AS row_num, * FROM {{ ref('dim_vendor') }}
+    WHERE active_flag = 'Y'
+),
+
+dim_item AS (
+    SELECT * FROM {{ ref('dim_item') }}
+    WHERE active_flag = 'Y'
+),
+
+dim_date AS (
+    SELECT * FROM {{ ref('dim_date') }}
 )
 
 SELECT
+    rvce.row_num AS row_num,
+    COALESCE(dl.location_sk, -1) AS location_sk,
+    COALESCE(dv.vendor_sk, -1) AS vendor_sk,
+    COALESCE(di.item_sk, -1) AS item_sk,
+    COALESCE(dd.date_sk, -1) AS date_sk,
     rvce.DIVISION_CD AS division_cd,
     rvce.LOCATION AS location,
     rvce.FISC_YEAR AS fisc_year,
@@ -101,4 +125,17 @@ SELECT
     rvce.P_MONTH AS p_month,
     rvce.CREATED_DT AS created_dt,
     rvce.CREATED_BY AS created_by
-FROM ref_vendor_claims_ext AS rvce
+FROM fct_vendor_claims_history_ext AS rvce
+LEFT JOIN dim_location AS dl
+    ON dl.branch_num = TRIM(rvce.LOCATION)
+LEFT JOIN dim_item AS di
+    ON di.product_cd = TRIM(rvce.ITEM_NO)
+    AND di.brch_num = TRIM(rvce.LOCATION)
+    AND di.source_system_cd IN (1, 20)
+LEFT JOIN dim_vendor AS dv
+    ON SUBSTRING(dv.supplier_cd, 3) = SUBSTRING(rvce.VENDOR_NO, 3)
+    AND dv.sa_cd = rvce.VENDOR_NO
+    AND dv.assigned_wh = TRIM(rvce.LOCATION)
+    AND dv.row_num = 1 --any vendor will suffice for this model
+LEFT JOIN dim_date AS dd
+    ON LAST_DAY(TO_DATE(CONCAT(rvce.FISC_YEAR, '-', rvce.FISC_PERIOD))) = dd.greg_date

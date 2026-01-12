@@ -137,6 +137,7 @@ ptv_earliest AS (
         ptv.purchid,
         ptv.purchiddataareaid,
         plh.purchqty,
+        plh.qtyordered, 					-- new line added DN 05/01/2026
         plh.deliverydate,
         ptv.versiondatetime,
         ROW_NUMBER() OVER (
@@ -207,7 +208,9 @@ final AS (
         pt.dlvterm AS delivery_terms,
         pt.documentstatus AS document_status,
         pt.purchstatus AS purch_status_code,
-        ptvE.purchqty AS qty_orig_purch_units, -- earliest version per PO (ptv_earliest)
+        ptvE.purchqty AS qty_orig_purch_units, 									-- modified DN 05/01/2025
+        ptvE.qtyordered AS qty_orig_invent_units,								-- new line added DN 05/01/2026
+        TRY_DIVIDE(CAST(IFNULL(ptvE.qtyordered, 0) AS DECIMAL(18,2)), di.item_pack) AS qty_orig_sales_units, 	-- new line added DN 05/01/2026
         rtr.reason AS reason_code,
         rtr.reasoncomment AS reason_comment,
         pl.name AS item_name,
@@ -226,6 +229,7 @@ final AS (
         mpt.poedipoamsg AS poa_confirm_flag,
         pl.purchqty AS qty_purch_units_ord,
         pl.qtyordered AS qty_invent_units_ord,
+        TRY_DIVIDE(CAST(IFNULL(pl.qtyordered, 0) AS DECIMAL(18,2)), di.item_pack) AS qty_sales_units_ord,
         pl.inventtransid AS invent_trans_id,
         mpcr.changereasoncodetype AS change_reason_code_type,
         CASE 
@@ -274,7 +278,6 @@ final AS (
             ELSE 'UNKNOWN'
             END AS change_reason_code_type_desc,
         TRY_DIVIDE(CAST(pl.qtyordered AS DECIMAL(18,2)), di.item_pack) * gibp.price AS line_amount_at_base_price_inventory,
-        TRY_DIVIDE(CAST(IFNULL(pl.qtyordered, 0) AS DECIMAL(18,2)), di.item_pack) AS qty_sales_units_ord,
         pl.purchprice - gibp.price AS proforma_amt_retained_cost,
         CASE 
             WHEN pt.purchstatus = 1
