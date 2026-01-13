@@ -40,6 +40,18 @@ CDM_LAKEHOUSE_NAME = "lh_cdm_stg"
 
 # CELL ********************
 
+# Upgrade semantic-link to latest version to support SPN authentication
+%pip install -U semantic-link
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
 params = dict(**locals())
 
 # METADATA ********************
