@@ -114,6 +114,18 @@ BATCH_SIZE = 1 # number of days to process per work item
 
 # CELL ********************
 
+# Upgrade semantic-link to latest version to support SPN authentication
+%pip install -U semantic-link
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
 import sys
 
 # Check if running in Fabric environment

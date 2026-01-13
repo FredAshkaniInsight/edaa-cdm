@@ -74,6 +74,18 @@ STATUS_FILTER = ["Failed", "Cancelled"]  # Statuses to consider for retry
 
 # CELL ********************
 
+# Upgrade semantic-link to latest version to support SPN authentication
+%pip install -U semantic-link
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
 import sys
 
 # Check if running in Fabric environment
