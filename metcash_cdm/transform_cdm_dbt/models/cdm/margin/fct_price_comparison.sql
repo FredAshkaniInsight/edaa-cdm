@@ -31,8 +31,8 @@ SELECT
             'i.brch_num',
             'i.product_cd'
         ]) }}                                                                         AS pk_hash_sk,
-    l.location_sk                                                                     AS location_sk,
-    i.item_sk                                                                         AS item_sk,
+    COALESCE(l.location_sk, -1)                                                       AS location_sk,
+    COALESCE(i.item_sk, -1)                                                           AS item_sk,
     i.brch_num                                                                        AS location_id,   
     i.product_cd                                                                      AS item_id,       
     CAST(i.product_pack_qty AS DECIMAL(18,6))                                         AS retail_pack_size,

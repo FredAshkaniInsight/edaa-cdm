@@ -109,9 +109,9 @@ SELECT
             'mslpc.pricecoderef',
             'mslpc.feecode'
         ]) }}                                      AS pk_hash_sk,
-    d.date_sk                                      AS date_sk,
-    l.location_sk                                  AS location_sk,
-    i.item_sk                                      AS item_sk,
+    COALESCE(d.date_sk , -1)                       AS date_sk,
+    COALESCE(l.location_sk, -1)                    AS location_sk,
+    COALESCE(i.item_sk, -1)                        AS item_sk,
     mslpc.inventlocationid                         AS location_id,
     mslpc.feecode                                  AS d_fee_attach_code_r_code,
     mslpc.pricecoderef                             AS d_fee_rate_code_d_code,

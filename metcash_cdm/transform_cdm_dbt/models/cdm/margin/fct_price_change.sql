@@ -39,9 +39,9 @@ SELECT
             'i.product_cd',
             'pe.price_change_date'
         ]) }}                                        AS pk_hash_sk,
-    d.date_sk                                        AS date_sk,
-    l.location_sk                                    AS location_sk,
-    i.item_sk                                        AS item_sk,
+    COALESCE(d.date_sk , -1)                         AS date_sk,
+    COALESCE(l.location_sk, -1)                      AS location_sk,
+    COALESCE(i.item_sk, -1)                          AS item_sk,
     i.brch_num                                       AS location_id,
     i.product_cd                                     AS item_id,
     TO_DATE(TRIM(CAST(pe.price_change_date AS STRING)), 'yyyyMMdd')   AS price_change_date,               -- PRC-003
@@ -59,7 +59,7 @@ SELECT
     {{ var('platform_created_by_default')}}          AS created_by,
     {{ var('platform_created_by_default') }}         AS updated_by,
     {{ var('source_system_cd_pe') }}                 AS source_system_cd,
-    NULL                                            AS is_deleted                      -- NULL as the driving table is a PE Extract
+    NULL                                             AS is_deleted                      -- NULL as the driving table is a PE Extract
 FROM deduped_pe_cost_change_cte pe
 JOIN dim_item_cte i
   ON i.product_cd = TRIM(pe.item_id)
