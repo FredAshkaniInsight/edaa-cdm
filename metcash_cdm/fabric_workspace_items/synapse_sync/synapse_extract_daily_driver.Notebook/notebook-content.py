@@ -115,7 +115,7 @@ BATCH_SIZE = 1 # number of days to process per work item
 # CELL ********************
 
 # Upgrade semantic-link to latest version to support SPN authentication
-%pip install -U semantic-link
+!pip install -U semantic-link
 
 # METADATA ********************
 

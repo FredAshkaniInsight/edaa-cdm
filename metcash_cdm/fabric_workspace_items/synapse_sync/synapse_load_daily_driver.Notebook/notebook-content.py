@@ -41,7 +41,7 @@ CDM_LAKEHOUSE_NAME = "lh_cdm_stg"
 # CELL ********************
 
 # Upgrade semantic-link to latest version to support SPN authentication
-%pip install -U semantic-link
+!pip install -U semantic-link
 
 # METADATA ********************
 

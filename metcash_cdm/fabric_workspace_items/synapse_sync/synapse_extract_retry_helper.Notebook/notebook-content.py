@@ -75,7 +75,7 @@ STATUS_FILTER = ["Failed", "Cancelled"]  # Statuses to consider for retry
 # CELL ********************
 
 # Upgrade semantic-link to latest version to support SPN authentication
-%pip install -U semantic-link
+!pip install -U semantic-link
 
 # METADATA ********************
 
