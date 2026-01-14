@@ -323,6 +323,7 @@ final AS (
         COALESCE(di.item_sk, -1) AS item_sk,
         COALESCE(dl.location_sk, -1) AS location_sk,
         COALESCE(dv.vendor_sk, -1) AS vendor_sk,
+        COALESCE(dd.date_sk, -1) AS date_sk,
         trt.rebatecompanyid AS data_area_id,
         trt.metvendaccount AS vendor_number,
         trt.documentnotes AS adj_note_ext_catch_weight,
@@ -601,6 +602,8 @@ final AS (
     LEFT JOIN dim_vendor AS dv
         ON dv.assigned_wh = id.inventlocationid
         AND dv.supplier_cd = di.buyfrom_vendor
+    LEFT JOIN dim_date AS dd
+        ON dd.greg_date = ljt.documentdate
 	-- FILTERS
     WHERE trt.moduleinventcustvend = 2 --VENDOR
         AND trt.sourcetype = 2         --INVOICE

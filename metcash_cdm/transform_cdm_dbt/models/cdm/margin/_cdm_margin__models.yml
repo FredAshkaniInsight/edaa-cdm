@@ -95,13 +95,13 @@ models:
       - name: sales_id
         data_type: string
       - name: order_line_number
-        data_type: decimal(38,16)
+        data_type: int
       - name: invent_trans_id
         data_type: string
       - name: invoice_id
         data_type: string
       - name: invoice_line_number
-        data_type: decimal(38,16)
+        data_type: int
       - name: invoice_line_sequence_num
         data_type: bigint
       - name: sales_origin_id
@@ -151,7 +151,7 @@ models:
       - name: pds_cw_expected_ret_qty
         data_type: decimal(38,6)
       - name: unit_price
-        data_type: double
+        data_type: decimal(38,6)
       - name: order_line_amount
         data_type: decimal(38,6)
       - name: line_charge
@@ -187,7 +187,7 @@ models:
       - name: advance_exchange
         data_type: bigint
       - name: do_not_process_flg
-        data_type: bigint
+        data_type: int
       - name: deduction_id
         data_type: string
       - name: buy_from_vend_id
@@ -207,7 +207,7 @@ models:
       - name: invoiced_qty
         data_type: decimal(38,6)
       - name: extended_litres
-        data_type: string
+        data_type: decimal(38,6)
       - name: gross_weight
         data_type: decimal(38,12)
       - name: line_amount_incl_tax
@@ -228,6 +228,92 @@ models:
         data_type: string
       - name: cig_sleeve_qty
         data_type: double
+      - name: fulfillment_cd
+        data_type: varchar(8000)
+      - name: fulfillment_dsc
+        data_type: varchar(8000)
+      - name: broken_load_xmt
+        data_type: decimal(38,6)
+      - name: total_cost_xmt
+        data_type: decimal(38,6)
+      - name: base_case_rate
+        data_type: decimal(38,6)
+      #- name: funded_claim_xmt
+      #  data_type: decimal(38,6)
+      #- name: unfunded_claim_xmt
+      #  data_type: decimal(38,6)
+      - name: duty_free_cost_xmt
+        data_type: decimal(38,6)
+      - name: claim_vendor_xmt
+        data_type: decimal(38,6)
+      - name: mpo_allowance_xmt
+        data_type: decimal(38,6)
+      - name: price_override_amt
+        data_type: decimal(38,6)
+      - name: sco_allowance_xmt
+        data_type: decimal(38,6)
+      - name: shorten_buy_income_xmt
+        data_type: decimal(38,6)
+      - name: ullage_allowance_xmt
+        data_type: decimal(38,6)
+      - name: vendor_price_match_xmt
+        data_type: decimal(38,6)
+      - name: price_override_cd
+        data_type: varchar(8000)
+      - name: standard_unit_qty
+        data_type: decimal(38,6)
+      - name: orig_ordered_qty
+        data_type: decimal(38,6)
+      - name: extended_gross_sales
+        data_type: decimal(38,6)
+      - name: claim_xmt
+        data_type: decimal(38,6)
+      - name: claimed_cogs_xmt
+        data_type: decimal(38,6)
+      - name: nett_claim_qty
+        data_type: decimal(38,6)
+      - name: standard_case_claim_qty
+        data_type: decimal(38,6)
+      - name: standard_unit_claim
+        data_type: varchar(8000)
+      - name: class_type
+        data_type: varchar(8000)
+      - name: date_authorised
+        data_type: timestamp
+      - name: claim_return_status
+        data_type: bigint
+      - name: pickup_number
+        data_type: varchar(8000)
+      - name: claim_category_dsc
+        data_type: varchar(8000)
+      - name: goods_gst_xmt
+        data_type: decimal(38,6)
+      - name: contact
+        data_type: bigint
+      - name: original_invent_location_id
+        data_type: varchar(8000)
+      - name: claim_fee_xmt
+        data_type: decimal(38,6)
+      - name: return_deadline
+        data_type: timestamp
+      - name: case_qty_allocated
+        data_type: decimal(38,6)
+      - name: wet_xmt
+        data_type: decimal(38,6)
+      - name: wet_amt
+        data_type: decimal(38,6)
+      - name: gst_amt
+        data_type: decimal(38,6)
+      - name: allowance_per_case
+        data_type: decimal(38,6)
+      - name: ext_bid_allowance_amt
+        data_type: decimal(38,6)
+      - name: markup_code
+        data_type: varchar(8000)
+      - name: order_type
+        data_type: varchar(8000)
+      - name: cigarette_sleeve_count_qty
+        data_type: decimal(38,6)
       - name: sales_created_date_time
         data_type: timestamp
       - name: sales_modified_date_time
@@ -274,7 +360,7 @@ models:
       - name: sales_id
         data_type: string
       - name: order_line_number
-        data_type: decimal(38,16)
+        data_type: int
       - name: invent_trans_id
         data_type: string
       - name: sales_origin_id
@@ -358,7 +444,7 @@ models:
       - name: advance_exchange
         data_type: bigint
       - name: do_not_process_flg
-        data_type: bigint
+        data_type: int
       - name: deduction_id
         data_type: string
       - name: buy_from_vend_id
@@ -369,6 +455,76 @@ models:
         data_type: string
       - name: sales_name
         data_type: string
+      - name: fulfillment_cd
+        data_type: varchar(8000)
+      - name: fulfillment_dsc
+        data_type: varchar(8000)
+      - name: base_case_rate
+        data_type: decimal(38,6)
+      #- name: funded_claim_xmt
+      #  data_type: decimal(38,6)
+      #- name: unfunded_claim_xmt
+      #  data_type: decimal(38,6)
+      - name: duty_free_cost_xmt
+        data_type: decimal(38,6)
+      - name: claim_vendor_xmt
+        data_type: decimal(38,6)
+      - name: mpo_allowance_xmt
+        data_type: decimal(38,6)
+      - name: price_override_amt
+        data_type: decimal(38,6)
+      - name: sco_allowance_xmt
+        data_type: decimal(38,6)
+      - name: shorten_buy_income_xmt
+        data_type: decimal(38,6)
+      - name: ullage_allowance_xmt
+        data_type: decimal(38,6)
+      - name: vendor_price_match_xmt
+        data_type: decimal(38,6)
+      - name: price_override_cd
+        data_type: varchar(8000)
+      - name: orig_ordered_qty
+        data_type: decimal(38,6)
+      - name: extended_gross_sales
+        data_type: decimal(38,6)
+      - name: claim_xmt
+        data_type: decimal(38,6)
+      - name: claimed_cogs_xmt
+        data_type: decimal(38,6)
+      - name: nett_claim_qty
+        data_type: decimal(38,6)
+      - name: standard_case_claim_qty
+        data_type: decimal(38,6)
+      - name: standard_unit_claim
+        data_type: varchar(8000)
+      - name: class_type
+        data_type: varchar(8000)
+      - name: date_authorised
+        data_type: timestamp
+      - name: claim_return_status
+        data_type: bigint
+      - name: pickup_number
+        data_type: varchar(8000)
+      - name: claim_category_dsc
+        data_type: varchar(8000)
+      - name: contact
+        data_type: bigint
+      - name: original_invent_location_id
+        data_type: varchar(8000)
+      - name: claim_fee_xmt
+        data_type: decimal(38,6)
+      - name: return_deadline
+        data_type: timestamp
+      - name: case_qty_allocated
+        data_type: decimal(38,6)
+      - name: allowance_per_case
+        data_type: decimal(38,6)
+      - name: ext_bid_allowance_amt
+        data_type: decimal(38,6)
+      - name: markup_code
+        data_type: varchar(8000)
+      - name: order_type
+        data_type: varchar(8000)
       - name: sales_created_date_time
         data_type: timestamp
       - name: sales_modified_date_time
@@ -552,9 +708,9 @@ models:
       - name: invoice_id
         data_type: string
       - name: invoice_line_number
-        data_type: decimal(38,16)
+        data_type: int
       - name: invoice_line_sequence_num
-        data_type: bigint
+        data_type: int
       - name: qty_shipped
         data_type: decimal(38,6)
       - name: sales_origin_id
@@ -639,8 +795,6 @@ models:
         data_type: decimal(38,6)
       - name: invoice_line_amount
         data_type: decimal(38,6)
-      - name: standard_unit_qty
-        data_type: decimal(38,6)
       - name: extended_catch_weight
         data_type: decimal(38,6)
       - name: extended_non_inventory_sales
@@ -662,7 +816,7 @@ models:
       - name: inter_company_purch_id
         data_type: string
       - name: extended_litres
-        data_type: string
+        data_type: decimal(38,6)
       - name: discount_amount
         data_type: decimal(38,6)
       - name: cig_sleeve_qty
@@ -878,7 +1032,7 @@ models:
     - name: invoice_id
       data_type: STRING
     - name: invoice_line_number
-      data_type: DECIMAL(38,0)
+      data_type: int
     - name: location_id
       data_type: string
     - name: credit_ord_flag
@@ -1484,7 +1638,7 @@ models:
       - name: cch_vendor_xmt
         data_type: DOUBLE
       - name: cigarette_sleeve_count_qty
-        data_type: DOUBLE
+        data_type: decimal(38,6)
       - name: claim_xmt
         data_type: DOUBLE
       - name: claim_broken_load_xmt
@@ -2226,11 +2380,11 @@ models:
       - name: extract_date
         data_type: bigint
       - name: created_dt
-        data_type: datetime2
+        data_type: timestamp
       - name: created_by
         data_type: varchar(8000)
       - name: updated_dt
-        data_type: datetime2
+        data_type: timestamp
       - name: updated_by
         data_type: varchar(8000)
       - name: rec_counter

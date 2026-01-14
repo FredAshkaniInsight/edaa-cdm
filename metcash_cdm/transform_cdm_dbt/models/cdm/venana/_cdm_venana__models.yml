@@ -2280,6 +2280,8 @@ models:
         data_type: BIGINT
       - name: vendor_sk
         data_type: BIGINT
+      - name: date_sk
+        data_type: BIGINT
       - name: data_area_id
         data_type: VARCHAR(8000)
       - name: vendor_number
