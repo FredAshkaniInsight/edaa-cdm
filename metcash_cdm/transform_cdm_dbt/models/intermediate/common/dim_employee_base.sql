@@ -2,8 +2,11 @@
     config(
         materialized = 'table',
         pre_hook=[
-          "SET spark.sql.legacy.parquet.datetimeRebaseModeInWrite = CORRECTED",
-          "SET spark.sql.legacy.parquet.datetimeRebaseModeInRead = CORRECTED"
+          "SET spark.sql.parquet.datetimeRebaseModeInWrite = CORRECTED",
+          "SET spark.sql.parquet.datetimeRebaseModeInRead = LEGACY",
+          "SET spark.sql.parquet.int96RebaseModeInRead = LEGACY",
+          "SET spark.sql.parquet.int96RebaseModeInWrite = CORRECTED",
+          "SET spark.sql.parquet.timeParserPolicy = CORRECTED"
         ]
     )
 }}
