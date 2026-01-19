@@ -1183,7 +1183,7 @@ data = [
         "custom_select_sql": None,
         "execution_group": 2,
         "active_yn": "Y",
-        "pipeline_id": None,
+        "synapse_sync_fabric_pipeline_id": None,
         "synapse_datasource_name": None,
         "synapse_datasource_location": None
     },
@@ -1198,7 +1198,7 @@ data = [
         "custom_select_sql": None,
         "execution_group": 1,
         "active_yn": "Y",
-        "pipeline_id": None,
+        "synapse_sync_fabric_pipeline_id": None,
         "synapse_datasource_name": None,
         "synapse_datasource_location": None
     },
@@ -1213,7 +1213,7 @@ data = [
         "custom_select_sql": None,
         "execution_group": 2,
         "active_yn": "Y",
-        "pipeline_id": None,
+        "synapse_sync_fabric_pipeline_id": None,
         "synapse_datasource_name": None,
         "synapse_datasource_location": None
     },
@@ -1228,25 +1228,10 @@ data = [
         "custom_select_sql": None,
         "execution_group": 1,
         "active_yn": "Y",
-        "pipeline_id": None,
+        "synapse_sync_fabric_pipeline_id": None,
         "synapse_datasource_name": None,
         "synapse_datasource_location": None
-    },
-    {
-        "synapse_connection_name": "EIMUATG2LAKE",
-        "source_schema_name": "EDL",
-        "source_table_name": "HANA_DIM_PRODUCT_ALM_DENORM",
-        "export_base_dir": "exports",
-        "extract_mode": "snapshot",
-        "single_date_filter": None,
-        "date_range_filter": None,
-        "custom_select_sql": None,
-        "execution_group": 2,
-        "active_yn": "Y",
-        "pipeline_id": None,
-        "synapse_datasource_name": None,
-        "synapse_datasource_location": None
-    },
+    }
     {
         "synapse_connection_name": "EIMUATG2LAKE",
         "source_schema_name": "EDL",
@@ -1258,7 +1243,7 @@ data = [
         "custom_select_sql": None,
         "execution_group": 2,
         "active_yn": "Y",
-        "pipeline_id": None,
+        "synapse_sync_fabric_pipeline_id": None,
         "synapse_datasource_name": None,
         "synapse_datasource_location": None
     },
@@ -1273,7 +1258,7 @@ data = [
         "custom_select_sql": None,
         "execution_group": 1,
         "active_yn": "Y",
-        "pipeline_id": None,
+        "synapse_sync_fabric_pipeline_id": None,
         "synapse_datasource_name": None,
         "synapse_datasource_location": None
     },
@@ -1288,7 +1273,7 @@ data = [
         "custom_select_sql": None,
         "execution_group": 1,
         "active_yn": "Y",
-        "pipeline_id": None,
+        "synapse_sync_fabric_pipeline_id": None,
         "synapse_datasource_name": None,
         "synapse_datasource_location": None
     },
@@ -1303,7 +1288,7 @@ data = [
         "custom_select_sql": None,
         "execution_group": 1,
         "active_yn": "Y",
-        "pipeline_id": None,
+        "synapse_sync_fabric_pipeline_id": None,
         "synapse_datasource_name": None,
         "synapse_datasource_location": None
     },
@@ -1318,7 +1303,7 @@ data = [
         "custom_select_sql": None,
         "execution_group": 1,
         "active_yn": "Y",
-        "pipeline_id": None,
+        "synapse_sync_fabric_pipeline_id": None,
         "synapse_datasource_name": None,
         "synapse_datasource_location": None
     },
@@ -1333,7 +1318,7 @@ data = [
         "custom_select_sql": None,
         "execution_group": 1,
         "active_yn": "Y",
-        "pipeline_id": None,
+        "synapse_sync_fabric_pipeline_id": None,
         "synapse_datasource_name": None,
         "synapse_datasource_location": None
     },
@@ -1348,7 +1333,7 @@ data = [
         "custom_select_sql": None,
         "execution_group": 1,
         "active_yn": "Y",
-        "pipeline_id": None,
+        "synapse_sync_fabric_pipeline_id": None,
         "synapse_datasource_name": None,
         "synapse_datasource_location": None
     },
@@ -1363,7 +1348,7 @@ data = [
         "custom_select_sql": None,
         "execution_group": 1,
         "active_yn": "Y",
-        "pipeline_id": None,
+        "synapse_sync_fabric_pipeline_id": None,
         "synapse_datasource_name": None,
         "synapse_datasource_location": None
     },
@@ -1378,7 +1363,7 @@ data = [
         "custom_select_sql": None,
         "execution_group": 1,
         "active_yn": "Y",
-        "pipeline_id": None,
+        "synapse_sync_fabric_pipeline_id": None,
         "synapse_datasource_name": None,
         "synapse_datasource_location": None
     },
@@ -1393,7 +1378,7 @@ data = [
         "custom_select_sql": None,
         "execution_group": 1,
         "active_yn": "Y",
-        "pipeline_id": None,
+        "synapse_sync_fabric_pipeline_id": None,
         "synapse_datasource_name": None,
         "synapse_datasource_location": None
     },
@@ -1408,7 +1393,7 @@ data = [
         "custom_select_sql": None,
         "execution_group": 1,
         "active_yn": "Y",
-        "pipeline_id": None,
+        "synapse_sync_fabric_pipeline_id": None,
         "synapse_datasource_name": None,
         "synapse_datasource_location": None
     },
