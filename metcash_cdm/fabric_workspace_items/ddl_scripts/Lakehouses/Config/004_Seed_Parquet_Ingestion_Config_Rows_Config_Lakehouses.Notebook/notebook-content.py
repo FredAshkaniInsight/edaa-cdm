@@ -240,7 +240,7 @@ from pyspark.sql.types import (
 
 # CELL ********************
 
-guid="590d4c9d731a"
+guid="aaa1e83373c7"
 object_name = "001_EDL_insert"
 
 def script_to_execute():
@@ -1463,6 +1463,278 @@ def script_to_execute():
             "execution_group": 1,
             "active_yn": "Y"
         },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_DIM_PRODUCT_ALM_DENORM",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "HANA_DIM_PRODUCT_ALM_DENORM",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 2,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_BW_PURCHASE_IBS",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "BW_PURCHASE_IBS",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_BW_PURCHASE_NT",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "BW_PURCHASE_NT",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_DIM_PRODUCT_DENORM_CDS_AUDIT",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "DIM_PRODUCT_DENORM_CDS_AUDIT",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_DIM_PRODUCT_ALM_DENORM",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "HANA_DIM_PRODUCT_ALM_DENORM",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_DIM_PRODUCT_CAT_DENORM",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "HANA_DIM_PRODUCT_CAT_DENORM",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_DIM_PRODUCT_DENORM",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "HANA_DIM_PRODUCT_DENORM",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_FCT_BRANCH_TEC_HOUR",
+            "source_partition_column": "UPDATED_DT",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "HANA_FCT_BRANCH_TEC_HOUR",
+            "target_partition_columns": "P_YEAR,P_MONTH",
+            "target_sort_columns": "",
+            "target_load_type": "merge",
+            "execution_group": 2,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_FCT_DIRECTS_ALLOCATION",
+            "source_partition_column": "CREATED_DT",
+            "business_key": "PK_HASH_SK",
+            "target_schema_name": "",
+            "target_table_name": "HANA_FCT_DIRECTS_ALLOCATION",
+            "target_partition_columns": "P_YEAR,P_MONTH",
+            "target_sort_columns": "",
+            "target_load_type": "merge",
+            "execution_group": 2,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_FCT_ETRADE",
+            "source_partition_column": "UPDATED_DT",
+            "business_key": "PK_HASH_SK",
+            "target_schema_name": "",
+            "target_table_name": "HANA_FCT_ETRADE",
+            "target_partition_columns": "P_YEAR,P_MONTH",
+            "target_sort_columns": "",
+            "target_load_type": "merge",
+            "execution_group": 2,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_FCT_ETRADE_ERROR",
+            "source_partition_column": "UPDATED_DT",
+            "business_key": "PK_HASH_SK",
+            "target_schema_name": "",
+            "target_table_name": "HANA_FCT_ETRADE_ERROR",
+            "target_partition_columns": "P_YEAR,P_MONTH",
+            "target_sort_columns": "",
+            "target_load_type": "merge",
+            "execution_group": 2,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_FCT_PURCHASE_ORDER_LINE",
+            "source_partition_column": "CREATED_DT",
+            "business_key": "PK_HASH_SK",
+            "target_schema_name": "",
+            "target_table_name": "HANA_FCT_PURCHASE_ORDER_LINE",
+            "target_partition_columns": "P_YEAR,P_MONTH",
+            "target_sort_columns": "",
+            "target_load_type": "merge",
+            "execution_group": 2,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_HANA_FCT_STORELINE_POS",
+            "source_partition_column": "CREATED_DT",
+            "business_key": "PK_HASH_SK",
+            "target_schema_name": "",
+            "target_table_name": "HANA_FCT_STORELINE_POS",
+            "target_partition_columns": "P_YEAR,P_MONTH",
+            "target_sort_columns": "",
+            "target_load_type": "merge",
+            "execution_group": 2,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_PE_REPORT_B65",
+            "source_partition_column": "UPDATED_DT",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "PE_REPORT_B65",
+            "target_partition_columns": "P_YEAR,P_MONTH",
+            "target_sort_columns": "",
+            "target_load_type": "merge",
+            "execution_group": 2,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_PE_REPORT_G34R3",
+            "source_partition_column": "UPDATED_DT",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "PE_REPORT_G34R3",
+            "target_partition_columns": "P_YEAR,P_MONTH",
+            "target_sort_columns": "",
+            "target_load_type": "merge",
+            "execution_group": 2,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_PE_REPORT_MT01R30",
+            "source_partition_column": "UPDATED_DT",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "PE_REPORT_MT01R30",
+            "target_partition_columns": "P_YEAR,P_MONTH",
+            "target_sort_columns": "",
+            "target_load_type": "merge",
+            "execution_group": 2,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDL_PE_REPORT_P53",
+            "source_partition_column": "UPDATED_DT",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "PE_REPORT_P53",
+            "target_partition_columns": "P_YEAR,P_MONTH",
+            "target_sort_columns": "",
+            "target_load_type": "merge",
+            "execution_group": 2,
+            "active_yn": "Y"
+        }
     ]
     
     # schema for table insertion
@@ -1494,7 +1766,7 @@ def script_to_execute():
     
     
 
-du.run_once(script_to_execute, "001_EDL_insert","590d4c9d731a")
+du.run_once(script_to_execute, "001_EDL_insert","aaa1e83373c7")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -1514,7 +1786,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="7410ddf697fa"
+guid="7a22d54c7c76"
 object_name = "002_EDL_MDATA_insert"
 
 def script_to_execute():
@@ -1648,7 +1920,7 @@ def script_to_execute():
     
     
 
-du.run_once(script_to_execute, "002_EDL_MDATA_insert","7410ddf697fa")
+du.run_once(script_to_execute, "002_EDL_MDATA_insert","7a22d54c7c76")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -1668,7 +1940,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="535ee5ff8c76"
+guid="e397c6a8f02f"
 object_name = "003_EDW_insert"
 
 def script_to_execute():
@@ -1722,6 +1994,38 @@ def script_to_execute():
             "target_load_type": "overwrite",
             "execution_group": 1,
             "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDW_FCT_MAN_POA_SALES",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "FCT_MAN_POA_SALES",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "EDW_HANA_FCT_INVENTORYOPN_CODEDATE_INT",
+            "source_partition_column": "CODE_DATE",
+            "business_key": "PK_HASH_SK",
+            "target_schema_name": "",
+            "target_table_name": "HANA_FCT_INVENTORYOPN_CODEDATE_INT",
+            "target_partition_columns": "P_YEAR,P_MONTH",
+            "target_sort_columns": "",
+            "target_load_type": "merge",
+            "execution_group": 2,
+            "active_yn": "Y"
         }
     ]
     
@@ -1754,7 +2058,7 @@ def script_to_execute():
     
     
 
-du.run_once(script_to_execute, "003_EDW_insert","535ee5ff8c76")
+du.run_once(script_to_execute, "003_EDW_insert","e397c6a8f02f")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -1774,7 +2078,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="0d44dcf1fe23"
+guid="0978a7dd4831"
 object_name = "004_EDW_MODEL_insert"
 
 def script_to_execute():
@@ -2068,7 +2372,7 @@ def script_to_execute():
     
     
 
-du.run_once(script_to_execute, "004_EDW_MODEL_insert","0d44dcf1fe23")
+du.run_once(script_to_execute, "004_EDW_MODEL_insert","0978a7dd4831")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -2088,7 +2392,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="c597494097d9"
+guid="6297ffa3ea49"
 object_name = "005_FOOD_DW_insert"
 
 def script_to_execute():
@@ -2174,7 +2478,23 @@ def script_to_execute():
             "target_load_type": "overwrite",
             "execution_group": 1,
             "active_yn": "Y"
-        }
+        },
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "FOOD_DW_FCT_AGG_MIPS_WKLY",
+            "source_partition_column": "",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "FCT_AGG_MIPS_WKLY",
+            "target_partition_columns": "",
+            "target_sort_columns": "",
+            "target_load_type": "overwrite",
+            "execution_group": 1,
+            "active_yn": "Y"
+      }
     ]
     
     # schema for table insertion
@@ -2206,7 +2526,7 @@ def script_to_execute():
     
     
 
-du.run_once(script_to_execute, "005_FOOD_DW_insert","c597494097d9")
+du.run_once(script_to_execute, "005_FOOD_DW_insert","6297ffa3ea49")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -2226,7 +2546,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="24258ca768e6"
+guid="12a4d0568b45"
 object_name = "006_ALM_DW_insert"
 
 def script_to_execute():
@@ -2280,7 +2600,7 @@ def script_to_execute():
     
     
 
-du.run_once(script_to_execute, "006_ALM_DW_insert","24258ca768e6")
+du.run_once(script_to_execute, "006_ALM_DW_insert","12a4d0568b45")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -2300,7 +2620,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="ae513da15c35"
+guid="b57ee7429bdc"
 object_name = "007_REF_insert"
 
 def script_to_execute():
@@ -2464,7 +2784,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "007_REF_insert","ae513da15c35")
+du.run_once(script_to_execute, "007_REF_insert","b57ee7429bdc")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -2484,7 +2804,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="db325230ab33"
+guid="bb93bf96d9dd"
 object_name = "008_MATADATA_insert"
 
 def script_to_execute():
@@ -2536,7 +2856,80 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "008_MATADATA_insert","db325230ab33")
+du.run_once(script_to_execute, "008_MATADATA_insert","bb93bf96d9dd")
+
+def script_to_execute():
+    print("Script block is empty. No action taken.")
+
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# MARKDOWN ********************
+
+# ## 📄 Cell for 009_LOGISTICS_insert.py
+
+# CELL ********************
+
+guid="04751ff10dfb"
+object_name = "009_LOGISTICS_insert"
+
+def script_to_execute():
+    # Schema: LOGISTICS
+    
+    data = [
+        {
+            "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
+            "cfg_source_lakehouse_id": "edw_lakehouse_id",
+            "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
+            "cfg_target_lakehouse_id": "cdm_lakehouse_id",
+            "source_file_name": "LOGISTICS_FCT_CONSOLIDATED_EVENTS_COMPLIANCE",
+            "source_partition_column": "UPDATED_DT",
+            "business_key": "",
+            "target_schema_name": "",
+            "target_table_name": "FCT_CONSOLIDATED_EVENTS_COMPLIANCE",
+            "target_partition_columns": "P_YEAR,P_MONTH",
+            "target_sort_columns": "",
+            "target_load_type": "merge",
+            "execution_group": 2,
+            "active_yn": "Y"
+        }
+    ]
+    
+    
+    # schema for table insertion
+    schema = StructType([
+        StructField("cfg_source_lakehouse_workspace_id", StringType(), False),
+        StructField("cfg_source_lakehouse_id", StringType(), False),
+        StructField("cfg_target_lakehouse_workspace_id", StringType(), False),
+        StructField("cfg_target_lakehouse_id", StringType(), False),
+        StructField("source_file_name", StringType(), False),
+        StructField("source_partition_column", StringType(), True),
+        StructField("business_key", StringType(), True),
+        StructField("target_schema_name", StringType(), True),
+        StructField("target_table_name", StringType(), False),
+        StructField("target_partition_columns", StringType(), True),
+        StructField("target_sort_columns", StringType(), True),
+        StructField("target_load_type", StringType(), False),
+        StructField("execution_group", IntegerType(), False),
+        StructField("active_yn", StringType(), False)
+    ])
+    
+    df = target_lakehouse.spark.createDataFrame(data, schema)
+    
+    target_lakehouse.write_to_table(
+        df=df,
+        table_name="parquet_load_objects",
+        mode="append"
+    )
+    
+
+du.run_once(script_to_execute, "009_LOGISTICS_insert","04751ff10dfb")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")

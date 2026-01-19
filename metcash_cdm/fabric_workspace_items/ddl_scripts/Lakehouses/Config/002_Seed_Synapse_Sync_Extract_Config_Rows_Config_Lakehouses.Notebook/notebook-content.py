@@ -240,7 +240,7 @@ from pyspark.sql.types import (
 
 # CELL ********************
 
-guid="09324c4a0826"
+guid="03d5d72c901a"
 object_name = "001_EDL_insert"
 
 def script_to_execute():
@@ -1403,6 +1403,261 @@ def script_to_execute():
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
         },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL",
+            "source_table_name": "HANA_DIM_PRODUCT_ALM_DENORM",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": "",
+            "date_range_filter": "",
+            "custom_select_sql": None,
+            "execution_group": 2,
+            "active_yn": "Y",
+            "synapse_sync_fabric_pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None,
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL",
+            "source_table_name": "HANA_FCT_DIRECTS_ALLOCATION",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 2,
+            "active_yn": "Y",
+            "pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL",
+            "source_table_name": "HANA_DIM_PRODUCT_DENORM",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL",
+            "source_table_name": "HANA_FCT_PURCHASE_ORDER_LINE",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE CREATED_DT >= '@date' AND CREATED_DT < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE CREATED_DT >= '@start_date' AND CREATED_DT < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 2,
+            "active_yn": "Y",
+            "pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL",
+            "source_table_name": "HANA_FCT_ETRADE",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL",
+            "source_table_name": "HANA_DIM_PRODUCT_ALM_DENORM",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 2,
+            "active_yn": "Y",
+            "pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL",
+            "source_table_name": "HANA_DIM_PRODUCT_CAT_DENORM",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 2,
+            "active_yn": "Y",
+            "pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL",
+            "source_table_name": "DIM_PRODUCT_DENORM_CDS_AUDIT",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL",
+            "source_table_name": "PE_REPORT_B65",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL",
+            "source_table_name": "PE_REPORT_P53",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL",
+            "source_table_name": "PE_REPORT_G34R3",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL",
+            "source_table_name": "BW_PURCHASE_IBS",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL",
+            "source_table_name": "BW_PURCHASE_NT",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL",
+            "source_table_name": "PE_REPORT_MT01R30",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL",
+            "source_table_name": "HANA_FCT_STORELINE_POS",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE CREATED_DT >= '@date' AND CREATED_DT < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE CREATED_DT >= '@start_date' AND CREATED_DT < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL",
+            "source_table_name": "HANA_FCT_ETRADE_ERROR",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDL",
+            "source_table_name": "HANA_FCT_BRANCH_TEC_HOUR",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None
+        },
     ]
     
     # Define schema for the table
@@ -1433,7 +1688,7 @@ def script_to_execute():
     
     
 
-du.run_once(script_to_execute, "001_EDL_insert","09324c4a0826")
+du.run_once(script_to_execute, "001_EDL_insert","03d5d72c901a")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -1453,7 +1708,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="bba10f019f51"
+guid="52fa6e584350"
 object_name = "002_EDL_MDATA_insert"
 
 def script_to_execute():
@@ -1579,7 +1834,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "002_EDL_MDATA_insert","bba10f019f51")
+du.run_once(script_to_execute, "002_EDL_MDATA_insert","52fa6e584350")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -1599,7 +1854,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="04525972ac8f"
+guid="877503fb4dfc"
 object_name = "003_EDW_insert"
 
 def script_to_execute():
@@ -1651,6 +1906,36 @@ def script_to_execute():
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
         },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW",
+            "source_table_name": "HANA_FCT_INVENTORYOPN_CODEDATE_INT",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None
+        },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "EDW",
+            "source_table_name": "FCT_MAN_POA_SALES",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None
+        },
     ]
     
     # Define schema for the table
@@ -1680,7 +1965,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "003_EDW_insert","04525972ac8f")
+du.run_once(script_to_execute, "003_EDW_insert","877503fb4dfc")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -1700,7 +1985,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="5d1b9ad0ba0d"
+guid="0ac1b0aa75f0"
 object_name = "004_EDW_MODEL_insert"
 
 def script_to_execute():
@@ -1977,7 +2262,7 @@ def script_to_execute():
     
     
 
-du.run_once(script_to_execute, "004_EDW_MODEL_insert","5d1b9ad0ba0d")
+du.run_once(script_to_execute, "004_EDW_MODEL_insert","0ac1b0aa75f0")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -1997,7 +2282,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="30959b75d264"
+guid="0bf2a5a4c4e7"
 object_name = "005_FOOD_DW_insert"
 
 def script_to_execute():
@@ -2079,6 +2364,21 @@ def script_to_execute():
             "synapse_datasource_name": None,
             "synapse_datasource_location": None,
         },
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "FOOD_DW",
+            "source_table_name": "FCT_AGG_MIPS_WKLY",
+            "export_base_dir": "exports",
+            "extract_mode": "snapshot",
+            "single_date_filter": None,
+            "date_range_filter": None,
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None
+        },
     ]
     
     # Define schema for the table
@@ -2108,7 +2408,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "005_FOOD_DW_insert","30959b75d264")
+du.run_once(script_to_execute, "005_FOOD_DW_insert","0bf2a5a4c4e7")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -2128,7 +2428,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="d6002bf38327"
+guid="42725e7f629d"
 object_name = "006_ALM_DW_insert"
 
 def script_to_execute():
@@ -2179,7 +2479,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "006_ALM_DW_insert","d6002bf38327")
+du.run_once(script_to_execute, "006_ALM_DW_insert","42725e7f629d")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -2199,7 +2499,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="6dd893f5343f"
+guid="7be9cbca0b2f"
 object_name = "007_REF_insert"
 
 def script_to_execute():
@@ -2370,7 +2670,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "007_REF_insert","6dd893f5343f")
+du.run_once(script_to_execute, "007_REF_insert","7be9cbca0b2f")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -2390,7 +2690,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="73a49478b5af"
+guid="43d9d7c8010c"
 object_name = "008_METADATA_insert"
 
 def script_to_execute():
@@ -2441,7 +2741,80 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "008_METADATA_insert","73a49478b5af")
+du.run_once(script_to_execute, "008_METADATA_insert","43d9d7c8010c")
+
+def script_to_execute():
+    print("Script block is empty. No action taken.")
+
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# MARKDOWN ********************
+
+# ## 📄 Cell for 009_LOGISTICS_insert.py
+
+# CELL ********************
+
+guid="efee4eb4c2e2"
+object_name = "009_LOGISTICS_insert"
+
+def script_to_execute():
+    # Schema: LOGISTICS
+    
+    data = [
+        {
+            "synapse_connection_name": "EIMUATG2LAKE",
+            "source_schema_name": "LOGISTICS",
+            "source_table_name": "FCT_CONSOLIDATED_EVENTS_COMPLIANCE",
+            "export_base_dir": "exports",
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE UPDATED_DT >= '@date' AND UPDATED_DT < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
+            "custom_select_sql": None,
+            "execution_group": 1,
+            "active_yn": "Y",
+            "pipeline_id": None,
+            "synapse_datasource_name": None,
+            "synapse_datasource_location": None
+        }
+    ]
+    
+    
+    
+    # Define schema for the table
+    schema = StructType([
+        StructField("synapse_connection_name", StringType(), False),
+        StructField("source_schema_name", StringType(), False),
+        StructField("source_table_name", StringType(), False),
+        StructField("export_base_dir", StringType(), True),
+        StructField("extract_mode", StringType(), False),
+        StructField("single_date_filter", StringType(), True),
+        StructField("date_range_filter", StringType(), True),
+        StructField("custom_select_sql", StringType(), True),
+        StructField("execution_group", IntegerType(), False),
+        StructField("active_yn", StringType(), False),
+        # Pipeline/datasource now inferred from varlib; keep nullable in config
+        StructField("synapse_sync_fabric_pipeline_id", StringType(), True),
+        StructField("synapse_datasource_name", StringType(), True),
+        StructField("synapse_datasource_location", StringType(), True)
+    ])
+    
+    df = target_lakehouse.spark.createDataFrame(data, schema)
+    
+    target_lakehouse.write_to_table(
+        df=df,
+        table_name="synapse_extract_objects",
+        mode="append"
+    )
+    
+
+du.run_once(script_to_execute, "009_LOGISTICS_insert","efee4eb4c2e2")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")

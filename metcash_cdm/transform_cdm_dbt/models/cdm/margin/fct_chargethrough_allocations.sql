@@ -52,7 +52,7 @@ category_split AS (
         CASE 
             WHEN (CATEGORY_MANAGER_CD IS NULL OR CATEGORY_MANAGER_CD = '' OR CATEGORY_MANAGER_CD = '-') 
             THEN 'Unknown' 
-            ELSE LTRIM('0', CATEGORY_MANAGER_CD) 
+            ELSE LTRIM(CATEGORY_MANAGER_CD, '0') 
         END AS mcatm,
         SUM(CATEGORY_SPLIT_PERCENTAGE) AS mrper
     FROM {{ source('lh_cdm_stg', 'MAN_REF_CATEGORY_SPLIT') }} 
@@ -182,6 +182,7 @@ hana_allocations_base AS (
         DPM.TOBACCO_FLAG                                                AS TOBACCO_FLAG,
         DB.BRANCH_NUM                                                   AS BRANCH_NUM,
         DC.STORE_SK                                                     AS STORE_SK,
+        DC.CUSTOMER_CD                                                  AS CUSTOMER_CD,  
         FDIL.created_dt                                                 AS CREATED_DT,
         FDIL.updated_dt                                                 AS UPDATED_DT,
         FDIL.created_by                                                 AS CREATED_BY,
@@ -211,6 +212,7 @@ hana_allocations AS (
         SUPPLIER_SK                                                         AS supplier_sk,
         PRODUCT_SK                                                          AS product_sk,
         STORE_SK                                                            AS store_sk,
+        CUSTOMER_CD                                                         AS customer_cd,
         INTERNAL_SALES_IND                                                  AS internal_sales_ind,
         TO_TIMESTAMP(
             CONCAT(
@@ -316,6 +318,7 @@ hana_allocations AS (
         SUPPLIER_SK,
         PRODUCT_SK,
         STORE_SK,
+        CUSTOMER_CD,
         INTERNAL_SALES_IND,
         PRO_MGR_GRP_CD,
         PRO_MGR_NM,
@@ -347,7 +350,7 @@ hana_allocations AS (
 deduped_mth AS (
     SELECT *
     FROM (
-        SELECT *, row_number() OVER (PARTITION BY refsalesid ORDER BY SinkCreatedON DESC) AS rn
+        SELECT *, row_number() OVER (PARTITION BY refsalesid ORDER BY SinkCreatedOn DESC) AS rn
         FROM {{ source('lh_sc_d365', 'metcbctinvoiceheadertable') }}
     ) k
     WHERE
@@ -356,7 +359,8 @@ deduped_mth AS (
         AND error = 0
 ),
 ct_invoice_lines_d365 AS (
-    SELECT 
+    SELECT
+        mth.recid,
         mth.customeraccount,
         mtc.inventlocationid,
         mth.vendoraccount,
@@ -369,10 +373,11 @@ ct_invoice_lines_d365 AS (
     FROM deduped_mth AS mth
     LEFT JOIN {{ source('lh_sc_d365', 'metcbctinvoiceline') }} mtc
         ON mtc.headernumber = mth.number
+        AND mtc.recid = mth.recid
     WHERE
         mth.dataareaid = '1000'
-        AND mtc.dataareaid = '1000'
-        AND mtc.vendcusttype = 1 -- filter for customer Charge Through lines
+        -- AND mtc.dataareaid = '1000'
+        -- AND mtc.vendcusttype = 1 -- filter for customer Charge Through lines
 ),
 
 ---------------- d365 enriched with hana reference tables ----------------
@@ -418,12 +423,10 @@ enriched_ct_lines AS (
         ct.refsalesid,
         ct.SinkModifiedOn
 
-
-
-
     FROM ct_invoice_lines_d365 ct
     INNER JOIN {{ ref('dim_vendor') }} dv
         ON dv.supplier_cd = ct.vendoraccount
+        AND dv.assigned_wh = ct.inventlocationid
     LEFT OUTER JOIN category_split cs
         ON dv.sa_cd = cs.sa_cd
     LEFT OUTER JOIN product_managers pm
@@ -445,7 +448,8 @@ d365_allocations AS (
                 'ect.inventlocationid',
                 'ect.customeraccount',
                 'ect.vendoraccount',
-                'ect.refsalesid'
+                'ect.refsalesid',
+                'ect.MGR_TYP'
             ])
         }}                                                              AS pk_hash_sk,
         cdl_d.date_sk                                                   AS date_sk,
@@ -545,14 +549,11 @@ d365_allocations AS (
         ON cdl_d.greg_date = cij.invoicedate
     LEFT JOIN {{ ref('dim_location') }} cdl_l 
         ON cdl_l.branch_num = ect.inventlocationid
-        AND cdl_l.dataarea_id = ect.dataareaid
     LEFT JOIN {{ ref('dim_customer') }} cdl_c
         ON cdl_c.customer_cd = ect.customeraccount
-        AND cdl_c.dataareaid = ect.dataareaid
     LEFT JOIN {{ ref('dim_vendor') }} cdl_v
         ON cdl_v.supplier_cd = ect.vendoraccount
         AND cdl_v.assigned_wh = ect.inventlocationid
-        AND cdl_v.dataarea_id = ect.dataareaid
 
     GROUP BY
         pk_hash_sk,
@@ -590,7 +591,7 @@ SELECT
     COALESCE(store_sk, -1)          AS store_sk,   
     transaction_date,
     warehouse, -- inventlocationid/branch_num from dim_location
-    NULL AS customer_account, -- not mapped in HANA
+    customer_cd AS customer_account, -- not mapped in HANA
     supplier_cd AS vendor_account, -- vendor_account from d365 joined on supplier_cd, so this effectively a duplicate column?
     supplier_cd,
     supplier_nm,      
