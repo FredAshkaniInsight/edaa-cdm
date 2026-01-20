@@ -22,6 +22,19 @@ WITH deduped_mth AS (
         rn = 1
         AND 
         refsalesid IS NOT NULL
+),
+deduped_cij AS (
+    SELECT *
+    FROM (
+        SELECT 
+        *, 
+        row_number() OVER (PARTITION BY salesid ORDER BY recid DESC) AS rn
+        FROM {{ source('lh_sc_d365', 'custinvoicejour') }}
+    ) k
+    WHERE
+        rn = 1
+        AND 
+        salesid IS NOT NULL
 )
 
 SELECT
@@ -33,7 +46,8 @@ SELECT
             'mth.vendoraccount',
             'met_invc.taxitemgroup',
             'mth.transactiondate',
-            'met_invc.itemid'
+            'met_invc.itemid',
+            'met_invc.inventlocationid'
         ])
     }}                                                              AS pk_hash_sk,
     COALESCE(date_sk, -1)           AS date_sk,  
@@ -145,26 +159,28 @@ LEFT JOIN {{ source('lh_sc_d365', 'metcbctdeptalloctable') }} mal
     ON mal.vendaccount = mth.vendoraccount
     AND mal.serviceitemid = met_invc.itemid
 
-LEFT JOIN {{ source('lh_sc_d365', 'custinvoicejour') }} cij
+LEFT JOIN deduped_cij cij
     ON cij.salesid = mth.refsalesid
 
 -- masters joins
 LEFT JOIN {{ ref('dim_date') }} cdl_d 
-    ON cdl_d.greg_date = cij.invoicedate
+    ON cdl_d.greg_date = mth.transactiondate
 
 LEFT JOIN {{ ref('dim_location') }} cdl_l 
     ON cdl_l.branch_num = met_invc.inventlocationid
-    AND cdl_l.dataarea_id = met_invc.dataareaid
+    --AND cdl_l.dataarea_id = met_invc.dataareaid
 
 LEFT JOIN {{ ref('dim_customer') }} cdl_c
     ON cdl_c.customer_cd = mth.customeraccount
-    AND cdl_c.dataareaid = met_invc.dataareaid
+    --AND cdl_c.dataareaid = met_invc.dataareaid
+    AND cdl_c.bus_pillar_cd = cdl_l.bus_pillar_cd
 
 LEFT JOIN {{ ref('dim_vendor') }} cdl_v
     ON cdl_v.supplier_cd = mth.vendoraccount
     AND cdl_v.assigned_wh = met_invc.inventlocationid
-    AND cdl_v.dataarea_id = met_invc.dataareaid
-    
+    --AND cdl_v.dataarea_id = met_invc.dataareaid
+
+
 WHERE
     mth.dataareaid = '1000'
     AND met_invc.dataareaid = '1000'
@@ -177,5 +193,3 @@ WHERE
     AND cdl_c.active_flag = 'Y'
     AND cdl_v.active_flag = 'Y'
 -- throwaway comment to stop compilation of notebook failing due to query ending on apostrophe
-
-
