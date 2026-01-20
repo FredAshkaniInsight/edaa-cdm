@@ -533,6 +533,7 @@ spark.conf.set("spark.sql.parquet.datetimeRebaseModeInRead", "CORRECTED")
 spark.conf.set("spark.sql.parquet.datetimeRebaseModeInWrite", "CORRECTED")
 spark.conf.set("spark.sql.files.maxPartitionBytes", 134217728)
 spark.conf.set("spark.sql.shuffle.partitions", 200)
+spark.conf.set("spark.sql.autoBroadcastJoinThreshold", -1)
 
 # METADATA ********************
 
@@ -704,7 +705,7 @@ logging.basicConfig(level=logging.INFO, format='[%(levelname)s] %(message)s')
 # Store logs for post-processing
 log_records = []
 
-def process_entry(entry, retries=2, delay=5):
+def process_entry(entry, retries=1, delay=5):
 
     attempt = 0
 
