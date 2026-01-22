@@ -2201,53 +2201,131 @@ models:
       data_type: BIGINT
     - name: invoice_date_sk
       data_type: BIGINT
-    - name: claim_created_by
+    - name: discount_claim_id
       data_type: string
-    - name: discount_id
-      data_type: string
-    - name: sales_invoice
-      data_type: string
-    - name: site_id
-      data_type: string
-    - name: invoice_account
-      data_type: string
-    - name: vendor_claim_component_type
-      data_type: string
-    - name: vendor_claim_invoice
-      data_type: string
-    - name: claim_date
-      data_type: timestamp
-    - name: claim_amount
-      data_type: decimal(38,6)
-    - name: total_claim_amount
-      data_type: decimal(38,6)
-    - name: vendor_claim_item_id
-      data_type: string
-    - name: qty_invoiced
-      data_type: decimal(38,6)
-    - name: invoice_description
-      data_type: string
-    - name: invoice_date
-      data_type: timestamp
-    - name: line_num
-      data_type: decimal(38,16)
-    - name: invent_location_id
-      data_type: string
-    - name: component
-      data_type: string
-    - name: main_account_id
-      data_type: string
-    - name: invoice_id
-      data_type: string
-    - name: allowance_value
-      data_type: decimal(38,6)
     - name: invent_trans_id
       data_type: string
     - name: ledger_account
       data_type: bigint
+    - name: vendor_claim_item_id
+      data_type: string
+    - name: claim_amount
+      data_type: decimal(38, 6)
+    - name: gst_amount
+      data_type: decimal(38, 6)
     - name: admin_fee_amount
-      data_type: decimal(38,6)
+      data_type: decimal(38, 6)
+    - name: total_claim_amount
+      data_type: decimal(38, 6)
+    - name: ext_deal_amount
+      data_type: decimal(38, 6)
+    - name: pad_change_date
+      data_type: timestamp
+    - name: bus_pillar_code
+      data_type: string
     - name: pad_code
+      data_type: string
+    - name: site_id
+      data_type: string
+    - name: invoice_account
+      data_type: int
+    - name: vendor_claim_component_type
+      data_type: string
+    - name: vendor_claim_invoice
+      data_type: string
+    - name: sales_invoice
+      data_type: string
+    - name: claim_created_by
+      data_type: string
+    - name: claim_created_date
+      data_type: timestamp
+    - name: discount_end_date
+      data_type: timestamp
+    - name: claim_posting_profile_type
+      data_type: string
+    - name: status
+      data_type: string
+    - name: claim_type
+      data_type: string
+    - name: invoice_id
+      data_type: string
+    - name: invoice_vendor_account
+      data_type: string
+    - name: qty_invoiced
+      data_type: integer
+    - name: invoice_description
+      data_type: string
+    - name: invoice_date
+      data_type: timestamp
+    - name: quantity_shipped
+      data_type: integer
+    - name: order_number
+      data_type: string
+    - name: broken_case_flag
+      data_type: string
+    - name: transfer_number
+      data_type: string
+    - name: main_account
+      data_type: string
+    - name: allowance_value
+      data_type: decimal(38, 6)
+    - name: inventorydim_id
+      data_type: string
+    - name: payment_reference
+      data_type: string
+    - name: cost_centre
+      data_type: string
+    - name: profit_centre
+      data_type: string
+    - name: pillar
+      data_type: string
+    - name: department
+      data_type: string
+    - name: allowance_type_code
+      data_type: string
+    - name: allowance_description
+      data_type: string
+    - name: item_attach_type
+      data_type: string
+    - name: promotion_plan_code
+      data_type: string
+    - name: deal_type_code
+      data_type: string
+    - name: promotion_type_code
+      data_type: string
+    - name: promotion_number
+      data_type: string
+    - name: allocation_deal
+      data_type: string
+    - name: media_placement_code
+      data_type: string
+    - name: allocation_deal_flag
+      data_type: string
+    - name: whs_buy_start_date
+      data_type: string
+    - name: whs_buy_end_date
+      data_type: string
+    - name: pad_claim_review_flag
+      data_type: string
+    - name: consumer_buy_start_week
+      data_type: string
+    - name: consumer_buy_end_week
+      data_type: string
+    - name: customer_buy_start_date
+      data_type: string
+    - name: customer_buy_end_date
+      data_type: string
+    - name: consumer_buy_start_date
+      data_type: string
+    - name: consumer_buy_end_date
+      data_type: string
+    - name: customer_allowance_per_case
+      data_type: string
+    - name: customer_dollar_or_percent
+      data_type: string
+    - name: promo_plan_header_message
+      data_type: string
+    - name: vendor_promo_flag
       data_type: string
     - name: sink_modified_on
       data_type: timestamp
@@ -2469,6 +2547,30 @@ models:
       - name: cases_received
         data_type: DECIMAL(38,16)
       - name: invoice_number
+        data_type: varchar(8000)
+      - name: dsi_code
+        data_type: bigint
+      - name: exclude_flag
+        data_type: bigint
+      - name: fiscal_period
+        data_type: bigint
+      - name: handling_charge_flag
+        data_type: bigint
+      - name: invoice_date
+        data_type: timestamp
+      - name: voucher
+        data_type: varchar(8000)
+      - name: item_types
+        data_type: varchar(8000)
+      - name: manual_deal_sheet
+        data_type: bigint
+      - name: vendor_transaction_code
+        data_type: bigint
+      - name: vendor_tracking_code
+        data_type: varchar(8000)
+      - name: account_display_value
+        data_type: varchar(8000)
+      - name: gl_sub_account_number
         data_type: varchar(8000)
       # platform fields
       - name: sink_modified_on

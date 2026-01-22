@@ -179,3 +179,4 @@ sources:
       - name: met_routestop
       - name: met_warehousecarriercustomer
       - name: custtrans
+      - name: vendtrans

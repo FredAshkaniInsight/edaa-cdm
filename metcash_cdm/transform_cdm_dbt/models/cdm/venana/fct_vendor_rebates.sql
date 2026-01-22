@@ -241,6 +241,11 @@ metsaleslinepricecomponentdetail AS (
 	WHERE NOT COALESCE(IsDelete, False)
 ),
 
+dimensionattributevaluecombination AS  (
+    SELECT * FROM {{ source('lh_sc_d365', 'dimensionattributevaluecombination')}}
+    WHERE NOT COALESCE(IsDelete, False)
+),
+
 -- SUBQUERIES
 ledgerjournaltrans_v AS (
 	SELECT DISTINCT trdtljt.rebatedatetransrecid,ljt.documentdate,
@@ -418,6 +423,19 @@ final AS (
         gibp.price AS proforma_cost,
         CASE WHEN trtrans.refunitid <> 'EA' THEN trtrans.rebaterefqty END AS cases_received,  -- ITR 2
         vij1.invoiceid AS invoice_number, -- ITR 2
+        --------ITR 3---------
+        trt.rebatedeal AS dsi_code,
+        trtrans.excluderebatemanagement AS exclude_flag,
+        trdate.rebateperiodcode AS fiscal_period,
+        trtrans.mark AS handling_charge_flag,
+        vij1.invoicedate AS invoice_date,
+        vij1.ledgervoucher AS voucher,
+        trtrans.metitemtypes AS item_types,
+        trdtrans.rebatedeal AS manual_deal_sheet,
+        trdtrans.rebatetransactiontype AS vendor_transaction_code,
+        id.inventserialid AS vendor_tracking_code,
+        davc1.displayvalue AS account_display_value,
+        davc2.displayvalue AS gl_sub_account_number,
         -- PLATFORM FIELDS
         GREATEST(
             COALESCE(trt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
@@ -589,6 +607,11 @@ final AS (
         ON gibp.itemid = trtrans.itemid 
         AND gibp.inventdimid = trtrans.inventdimid
         AND gibp.pricetype = 0
+    -------ITR 3--------
+    LEFT JOIN dimensionattributevaluecombination AS davc1
+        ON trposting.rebateledgerdimension = davc1.recid
+    LEFT JOIN dimensionattributevaluecombination AS davc2
+        ON trposting.creditledgerdimension = davc2.recid
     -- JOINS TO DIM TABLES
     LEFT JOIN dim_location AS dl
         ON dl.branch_num = id.InventLocationId
