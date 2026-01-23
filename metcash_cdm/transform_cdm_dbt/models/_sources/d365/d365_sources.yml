@@ -179,4 +179,6 @@ sources:
       - name: met_routestop
       - name: met_warehousecarriercustomer
       - name: custtrans
+      - name: markuptable
+      - name: guppricetermtable
       - name: vendtrans
