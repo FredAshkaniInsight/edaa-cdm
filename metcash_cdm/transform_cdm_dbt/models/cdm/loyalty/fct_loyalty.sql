@@ -2,7 +2,7 @@
     config(
         materialized = 'incremental',
         incremental_strategy = 'merge',
-        unique_key = ['loyalty_id']
+        unique_key = ['loyalty_id', 'orderitemsort']
     )
 }}
 
