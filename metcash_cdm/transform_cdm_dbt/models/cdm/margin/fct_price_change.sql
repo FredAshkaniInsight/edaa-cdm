@@ -63,7 +63,8 @@ SELECT
 FROM deduped_pe_cost_change_cte pe
 JOIN dim_item_cte i
   ON i.product_cd = TRIM(pe.item_id)
- AND i.brch_num   = TRIM(pe.location_id)
+  AND i.brch_num   = TRIM(pe.location_id)
+  AND i.source_system_cd IN (1, 20) 
 LEFT JOIN dim_date_cte d
   ON d.greg_date = TO_DATE(TRIM(CAST(pe.price_change_date AS STRING)), 'yyyyMMdd')
 LEFT JOIN dim_location_cte l

@@ -74,6 +74,7 @@ FROM dim_item_cte i
 JOIN pe_item_ref_cte ir
   ON i.product_cd = TRIM(ir.item_id)
  AND i.brch_num   = TRIM(ir.location_id)
+ AND i.source_system_cd IN (1, 20)
 LEFT JOIN inventitemprice_cte AS inventitemprice_inventory
   ON inventitemprice_inventory.itemid  = i.product_cd
  AND inventitemprice_inventory.unitid  = i.inventory_unit
@@ -94,7 +95,6 @@ LEFT JOIN inventdim_cte AS inventdim_purchase
  AND inventdim_inventory.dataareaid = i.dataareaid
 LEFT JOIN dim_location_cte AS l
   ON l.branch_num = i.brch_num
- AND l.dataarea_id = i.dataareaid
 WHERE inventitemprice_inventory.activationdate <= CAST(CURRENT_TIMESTAMP() AS date) -- active prices only
   AND inventitemprice_purchase.activationdate <= CAST(CURRENT_TIMESTAMP() AS date) -- active prices only
   AND inventitemprice_inventory.costingtype = 2 -- standard cost

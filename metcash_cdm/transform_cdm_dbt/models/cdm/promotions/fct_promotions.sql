@@ -246,17 +246,15 @@ LEFT JOIN {{ source('lh_sc_d365', 'taxtable') }} tt
 
 
 -- dims
+LEFT JOIN dim_location cdl_l 
+     on cdl_l.BRANCH_NUM = st.inventlocationid
 LEFT JOIN dim_customer cdl_c 
      on st.custaccount = cdl_c.CUSTOMER_CD 
-    and st.inventlocationid = cdl_c.WAREHOUSE
-    AND cdl_c.dataareaid = st.dataareaid
+       AND cdl_c.bus_pillar_cd = cdl_l.bus_pillar_cd
 LEFT JOIN dim_item cdl_i 
      on cij.inventlocationid = cdl_i.BRCH_NUM 
     and cit.itemid = cdl_i.PRODUCT_CD
     AND cdl_i.source_system_cd IN (1, 20)
-LEFT JOIN dim_location cdl_l 
-     on cdl_l.BRANCH_NUM = st.inventlocationid
-    AND cdl_l.dataarea_id = st.dataareaid
 LEFT JOIN dim_date cdl_d 
      on cdl_d.GREG_DATE = cij.invoicedate
 LEFT JOIN dim_vendor cdl_v 

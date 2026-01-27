@@ -149,22 +149,19 @@ final AS (
     -- dim tables
     LEFT JOIN dim_location AS dl_frm
         ON dl_frm.branch_num = itt.InventLocationIdFrom
-        AND dl_frm.dataarea_id = itt.dataareaid
     LEFT JOIN dim_location AS dl_to
         ON dl_to.branch_num = itt.InventLocationIdTo
-        AND dl_to.dataarea_id = itt.dataareaid
     LEFT JOIN dim_item AS di
         ON di.product_cd = itl.ItemId
-        AND di.dataareaid = itt.dataareaid
         AND di.brch_num = itt.InventLocationIdTo
+        AND di.source_system_cd IN (1, 20)
     LEFT JOIN dim_date AS dd_rec
         ON dd_rec.GREG_DATE = itl.receivedate
     LEFT JOIN dim_date AS dd_shp
         ON dd_shp.GREG_DATE = itl.shipdate
    LEFT JOIN dim_customer AS dc
        ON dc.customer_cd = mitte.InternalCustomer
-       AND dc.dataareaid = itt.dataareaid
-       AND dc.source_system_cd IN (1, 20)
+       AND dc.bus_pillar_cd = dl_to.bus_pillar_cd
     WHERE itt.TransferStatus = 2 -- created = 0, shipped = 1, received = 2
 )
 

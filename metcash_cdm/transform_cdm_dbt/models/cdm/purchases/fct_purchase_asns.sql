@@ -164,11 +164,9 @@ final AS (
     LEFT JOIN dim_vendor dv
         ON dv.supplier_cd = asn.met_vendornumber
         AND dv.assigned_wh = asn.met_warehouseidentifier
-        AND dv.dataarea_id = pt.dataareaid 
     LEFT JOIN dim_item di
         ON di.product_cd = asnl.met_itemnumber
         AND di.brch_num = asn.met_warehouseidentifier
-        --AND di.dataareaid = pt.dataareaid
         AND di.source_system_cd IN (1, 20)
     WHERE IFNULL(asn.met_ponumber,'') <> ''
 )

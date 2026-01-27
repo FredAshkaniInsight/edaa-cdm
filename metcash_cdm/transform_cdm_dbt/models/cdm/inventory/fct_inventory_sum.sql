@@ -95,9 +95,9 @@ SELECT
 FROM (
     SELECT
         {{ generate_date_surrogate_key('current_timestamp()') }}    AS date_sk,
-        location_sk,
-        item_sk,
-        vendor_sk,
+        COALESCE(l.location_sk, -1) AS location_sk,
+        COALESCE(i.item_sk, -1) AS item_sk,
+        COALESCE(v.vendor_sk, -1) AS vendor_sk,
         ivts.dataareaid                                             AS dataarea_id,
         ivts.inventlocationid                                       AS inventlocation_id,
         ivts.inventsiteid                                           AS inventsite_id,
@@ -129,7 +129,7 @@ FROM (
     LEFT JOIN dim_item_cte i
            ON i.brch_num    = ivts.inventlocationid
           AND i.product_cd = ivts.itemid
-          AND i.dataareaid = ivts.dataareaid
+          AND i.source_system_cd IN (1, 20)
     LEFT JOIN gupitembaseprice_cte gbp
            ON gbp.itemid = ivts.itemid
           AND gbp.accountrelation = i.buyfrom_vendor
@@ -141,12 +141,9 @@ FROM (
           AND ivts.itemid         = mt.itemid
     LEFT JOIN dim_location_cte l
            ON l.branch_num   = ivts.inventlocationid
-          AND l.dataarea_id = ivts.dataareaid
-         JOIN dim_vendor_cte v
+    LEFT JOIN dim_vendor_cte v
            ON i.buyfrom_vendor       = v.supplier_cd
-          AND ivts.inventlocationid = v.assigned_wh
-          AND i.dataareaid          = v.dataarea_id
-          AND ivts.dataareaid       = v.dataarea_id
+           AND ivts.inventlocationid = v.assigned_wh
     GROUP BY
         date_sk,
         location_sk,

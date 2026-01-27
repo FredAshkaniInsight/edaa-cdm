@@ -148,8 +148,7 @@ LEFT JOIN dim_date_cte d
     ON d.greg_date = CAST(pfd.Date_of_ACD as TIMESTAMP)
 LEFT JOIN dim_location_cte l
     ON l.branch_num = mslpc.inventlocationid
-   AND l.dataarea_id = mslpc.dataareaid
 LEFT JOIN dim_item_cte as i
     ON i.brch_num = mslpc.inventlocationid
    AND i.product_cd = mslpc.itemid
-   AND i.dataareaid = mslpc.dataareaid
+   AND i.source_system_cd IN (1, 20)

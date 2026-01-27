@@ -652,8 +652,7 @@ final AS (
         ON dl.branch_num = st.inventlocationid
     LEFT JOIN dim_customer AS dc
         ON dc.customer_cd = st.custaccount
-        AND dc.dataareaid = st.dataareaid
-        AND dc.source_system_cd IN (1, 20)
+       AND dc.bus_pillar_cd = dl.bus_pillar_cd
     LEFT JOIN dim_item AS di
         ON di.product_cd = sl.itemid
         AND di.brch_num = st.inventlocationid
