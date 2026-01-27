@@ -795,6 +795,8 @@ models:
         data_type: decimal(38,6)
       - name: invoice_line_amount
         data_type: decimal(38,6)
+      - name: standard_unit_qty
+        data_type: decimal(38,6)
       - name: extended_catch_weight
         data_type: decimal(38,6)
       - name: extended_non_inventory_sales
