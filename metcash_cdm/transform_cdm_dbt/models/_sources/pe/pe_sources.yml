@@ -11,3 +11,4 @@ sources:
       - name: pe_item_mpc
       - name: pe_item_categorymanager     
       - name: pe_cust_ref
+      - name: pe_coop_ref

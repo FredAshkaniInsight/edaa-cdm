@@ -22,6 +22,7 @@ vars:
   platform_created_by_default: "'MANUAL'"
   effective_end_date_default: "'9999-12-31'"
   pipeline_name: "'EDAA_DBT_ETL'"
+  fiscal_month_days: 35
 
 models:
   transform_cdm_dbt:

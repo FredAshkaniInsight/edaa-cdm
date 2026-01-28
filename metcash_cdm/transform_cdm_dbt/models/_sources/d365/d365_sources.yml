@@ -182,3 +182,4 @@ sources:
       - name: markuptable
       - name: guppricetermtable
       - name: vendtrans
+      - name: ledgerjournaltable

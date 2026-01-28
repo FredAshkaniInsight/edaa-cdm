@@ -94,5 +94,17 @@
         "workspaceId": "$(/**/var_lib/inbound_workspace_id)"
         }
     }
+  },
+  {
+    "name": "pe_coop_ref",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/pe_coop_ref",
+        "itemId": "$(/**/var_lib/peextract_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/inbound_workspace_id)"
+        }
+    }
   }
 ]
