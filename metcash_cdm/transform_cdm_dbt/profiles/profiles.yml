@@ -16,7 +16,7 @@ transform_cdm_dbt:
       threads: 15
       type: fabricsparknb
       workspaceid: ''
-      workspacename: "EDAA_CDM_MAIN_DEV_001"
+      workspacename: "EDAA_CDM_DEV_021"
       spark_config:
         conf:
           spark.native.enabled: 'true'

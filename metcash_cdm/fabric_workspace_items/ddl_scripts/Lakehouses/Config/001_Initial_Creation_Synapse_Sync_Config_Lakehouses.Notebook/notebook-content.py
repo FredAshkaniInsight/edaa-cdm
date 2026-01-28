@@ -240,7 +240,7 @@ from pyspark.sql.types import (
 
 # CELL ********************
 
-guid="2c106544314d"
+guid="1a169df1290d"
 object_name = "001_synapse_extract_objects_create"
 
 def script_to_execute():
@@ -275,7 +275,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "001_synapse_extract_objects_create","2c106544314d")
+du.run_once(script_to_execute, "001_synapse_extract_objects_create","1a169df1290d")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -295,7 +295,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="db3b12a53b43"
+guid="b7f755d78f7e"
 object_name = "002_synapse_extract_run_log_create"
 
 def script_to_execute():
@@ -343,7 +343,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "002_synapse_extract_run_log_create","db3b12a53b43")
+du.run_once(script_to_execute, "002_synapse_extract_run_log_create","b7f755d78f7e")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")

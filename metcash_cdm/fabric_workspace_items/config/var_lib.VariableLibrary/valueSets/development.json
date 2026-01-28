@@ -8,15 +8,15 @@
     },
     {
       "name": "fabric_deployment_workspace_id",
-      "value": "59610d23-1a5b-47f7-a925-2beae4f7a7d8"
+      "value": "eecff319-c4b2-41e9-a37e-d5a494120b25"
     },
     {
       "name": "config_workspace_name",
-      "value": "EDAA_CDM_MAIN_DEV_001"
+      "value": "EDAA_CDM_DEV_021"
     },
     {
       "name": "config_workspace_id",
-      "value": "59610d23-1a5b-47f7-a925-2beae4f7a7d8"
+      "value": "eecff319-c4b2-41e9-a37e-d5a494120b25"
     },
     {
       "name": "config_lakehouse_name",
@@ -24,7 +24,7 @@
     },
     {
       "name": "config_lakehouse_id",
-      "value": "ed3ff211-47c2-4a8f-845a-fca3d5c615df"
+      "value": "4259c00e-5c9f-49ed-826b-630e77674237"
     },
     {
       "name": "d365_fablink_workspace_id",

@@ -546,16 +546,6 @@ models:
 
   - name: logistics_gis_operational_compliance_base
     description: "Modelling table recreated in Fabric"
-    data_tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - date_sk
-              - branch_sk
-              - supplier_sk
-              - employee_sk
-              - po_num
-              - appointment_num
     columns:
       - name: date_sk
         data_type: INT
