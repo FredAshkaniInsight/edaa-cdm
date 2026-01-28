@@ -41,6 +41,7 @@
     )
 }}
 
+
 WITH purchtable AS (
     SELECT *
     FROM {{ source('lh_sc_d365', 'purchtable') }}
