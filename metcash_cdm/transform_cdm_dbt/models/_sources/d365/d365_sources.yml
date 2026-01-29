@@ -183,3 +183,6 @@ sources:
       - name: guppricetermtable
       - name: vendtrans
       - name: ledgerjournaltable
+      - name: guppricingrulecondition
+      - name: guppricetermjournaltable
+      - name: guppricetermjournaltrans

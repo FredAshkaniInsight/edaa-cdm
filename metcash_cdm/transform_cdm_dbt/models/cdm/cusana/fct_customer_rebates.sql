@@ -354,7 +354,7 @@ final AS (
         AND mtratet.dataareaid = trdt.refcompanyid
     LEFT JOIN mettierrebatetrans AS mtrebatet
         ON mtrebatet.mettierratetransrecid = mtratet.recid
-        AND trtrans.rebaterefid = mtrebatet.rebaterefid
+        AND (mtrebatet.rebatefromdate <= trtrans.rebaterefdate AND trtrans.rebaterefdate <= mtrebatet.rebatetodate)
         AND trtrans.refrecid = mtrebatet.refrecid
     LEFT JOIN custinvoicetable AS citable
         ON trdt.refcompanyid = cit.dataareaid 
