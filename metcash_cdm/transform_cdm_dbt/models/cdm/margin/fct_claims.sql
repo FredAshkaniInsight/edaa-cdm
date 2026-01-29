@@ -397,6 +397,12 @@ dim_vendor AS (
     WHERE active_flag = 'Y'
 ),
 
+dim_store AS (
+    SELECT *
+    FROM {{ ref('dim_store') }}
+    WHERE active_flag = 'Y'
+),
+
 final AS (
     SELECT
         {{ generate_hash_key([
@@ -519,6 +525,20 @@ final AS (
 
         ---Iteration 3---
         st.salestype AS order_type,  --PDM Sales Order Type
+
+        --- new fields for RS 085
+        di.sales_rep_cost AS sales_rep_cost,
+        di.standard_cost_per_retailer_case AS actual_cost,
+        di.market_cost_per_retailer_case AS market_cost,
+        di.msc_category_cd AS class_code,
+        di.msc_sub_comm_cd  AS price_book_heading,
+        di.trade_show_only_item  AS trade_show_only,                                         
+        di.consumer_unit_qty AS consumer_units_per_tradeable_unit,
+        di.contract_bottler_flg AS contract_bottling_flag,
+        di.cds_item_ind AS cds_item_flag,
+        di.prod_mat_cd AS cds_material_type,
+        ds.main_address_line AS store_address,
+        ds.main_address_suburb AS store_suburb,
 
         -- Dates
         st.createddatetime AS sales_created_date_time,
@@ -660,6 +680,8 @@ final AS (
     LEFT JOIN dim_vendor AS dv
         ON dv.supplier_cd = di.buyfrom_vendor
         AND dv.assigned_wh = st.inventlocationid
+    LEFT JOIN dim_store AS ds
+        ON ds.store_sk = dc.store_sk
     WHERE st.salestype = 4  -- Claims/Returns only
         AND st.dataareaid IN ('1000', '2000')
         AND st.metsalesordertype IS NOT NULL -- No missing order types

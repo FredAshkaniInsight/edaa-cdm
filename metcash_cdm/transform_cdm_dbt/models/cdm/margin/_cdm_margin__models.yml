@@ -314,6 +314,30 @@ models:
         data_type: varchar(8000)
       - name: cigarette_sleeve_count_qty
         data_type: decimal(38,6)
+      - name: sales_rep_cost
+        data_type: DECIMAL(38,12)
+      - name: actual_cost
+        data_type: double
+      - name: market_cost
+        data_type: double
+      - name: class_code
+        data_type: STRING
+      - name: price_book_heading      
+        data_type: STRING
+      - name: trade_show_only
+        data_type: BIGINT
+      - name: consumer_units_per_tradeable_unit
+        data_type: DECIMAL(38,6)
+      - name: contract_bottling_flag
+        data_type: STRING
+      - name: cds_item_flag
+        data_type: STRING
+      - name: cds_material_type
+        data_type: STRING
+      - name: store_address
+        data_type: STRING
+      - name: store_suburb
+        data_type: STRING
       - name: sales_created_date_time
         data_type: timestamp
       - name: sales_modified_date_time
@@ -525,6 +549,30 @@ models:
         data_type: varchar(8000)
       - name: order_type
         data_type: varchar(8000)
+      - name: sales_rep_cost
+        data_type: DECIMAL(38,12)
+      - name: actual_cost
+        data_type: double
+      - name: market_cost
+        data_type: double
+      - name: class_code
+        data_type: STRING
+      - name: price_book_heading      
+        data_type: STRING
+      - name: trade_show_only
+        data_type: BIGINT
+      - name: consumer_units_per_tradeable_unit
+        data_type: DECIMAL(38,6)
+      - name: contract_bottling_flag
+        data_type: STRING
+      - name: cds_item_flag
+        data_type: STRING
+      - name: cds_material_type
+        data_type: STRING
+      - name: store_address
+        data_type: STRING
+      - name: store_suburb
+        data_type: STRING
       - name: sales_created_date_time
         data_type: timestamp
       - name: sales_modified_date_time
