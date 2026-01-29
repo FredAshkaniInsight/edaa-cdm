@@ -1897,7 +1897,7 @@ models:
         data_type: bigint
       - name: item_sk
         data_type: bigint
-      - name: date_sk
+      - name: vendor_sk
         data_type: bigint
       - name: division_cd
         data_type: string
