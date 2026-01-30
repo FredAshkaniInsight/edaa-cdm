@@ -2,7 +2,7 @@
     config(
         materialized = 'incremental',
         incremental_strategy = 'merge',
-        unique_key = ['dmdunit', 'dmdgroup', 'loc', 'model', 'fcstdate', 'startdate']
+        unique_key = ['dmdunit', 'dmdgroup', 'loc', 'model', 'fcstdate', 'startdate', 'dur','mediatype','createddt', 'updateddt']
     )
 }}
 SELECT
