@@ -1,0 +1,10 @@
+name: Deploy to SIT
+on:
+  workflow_dispatch:
+  
+jobs:
+  call-deploy:
+    uses: ./.github/workflows/_deploy.yml
+    with:
+      environment: sit
+    secrets: inherit

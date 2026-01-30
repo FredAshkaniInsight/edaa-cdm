@@ -42,3 +42,24 @@ transform_cdm_dbt:
         conf:
           spark.native.enabled: 'true'
         name: cdm
+
+    sit:
+      authentication: CLI
+      connect_retries: 0
+      connect_timeout: 10
+      endpoint: https://api.fabric.microsoft.com/v1
+      lakehouse: lh_cdm_cmn
+      lakehousedatapath: /lakehouse
+      lakehouseid: ''
+      log_lakehouse: config
+      method: livy
+      retry_all: true
+      schema: dbo
+      threads: 15
+      type: fabricsparknb
+      workspaceid: ''
+      workspacename: "EDAA_CDM_MAIN_SIT_001"
+      spark_config:
+        conf:
+          spark.native.enabled: 'true'
+        name: cdm
