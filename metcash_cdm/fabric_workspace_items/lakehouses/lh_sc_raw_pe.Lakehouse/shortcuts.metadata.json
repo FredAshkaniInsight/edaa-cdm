@@ -106,5 +106,29 @@
         "workspaceId": "$(/**/var_lib/inbound_workspace_id)"
         }
     }
+  },
+  {
+    "name": "pe_cust_channel",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/pe_cust_channel",
+        "itemId": "$(/**/var_lib/peextract_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/inbound_workspace_id)"
+        }
+    }
+  },
+  {
+    "name": "pe_cust_reportinggroup",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/pe_cust_reportinggroup",
+        "itemId": "$(/**/var_lib/peextract_lakehouse_id)",
+        "workspaceId": "$(/**/var_lib/inbound_workspace_id)"
+        }
+    }
   }
 ]

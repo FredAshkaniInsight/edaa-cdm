@@ -173,9 +173,6 @@ sources:
       - name: custinvoicestandardlinetemplate
       - name: metindustrykeytable
       - name: metinternalcusttable
-      - name: PE_CUST_REF_GROUP
-      - name: PE_CUST_REF_CHANNEL
-      - name: PE_CUST_DETAIL 
       - name: met_routestop
       - name: met_warehousecarriercustomer
       - name: custtrans
