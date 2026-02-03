@@ -125,7 +125,7 @@ data = [
         "target_table_name": "PE_REPORT_K48",
         "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
-        "target_load_type": "insert_overwrite",
+        "target_load_type": "overwrite",
         "execution_group": 1,
         "active_yn": "Y"
     },        
@@ -141,7 +141,7 @@ data = [
         "target_table_name": "PE_REPORT_K49",
         "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
-        "target_load_type": "insert_overwrite",
+        "target_load_type": "overwrite",
         "execution_group": 1,
         "active_yn": "Y"
     },        
@@ -205,7 +205,7 @@ data = [
         "target_table_name": "PE_FFDCSTBP",
         "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
-        "target_load_type": "insert_overwrite",
+        "target_load_type": "overwrite",
         "execution_group": 1,
         "active_yn": "Y"
     },        
@@ -221,7 +221,7 @@ data = [
         "target_table_name": "PE_REPORT_G34",
         "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
-        "target_load_type": "insert_overwrite",
+        "target_load_type": "overwrite",
         "execution_group": 1,
         "active_yn": "Y"
     },
@@ -237,7 +237,7 @@ data = [
         "target_table_name": "PE_FCT_REPORT_G34R3",
         "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
-        "target_load_type": "insert_overwrite",
+        "target_load_type": "overwrite",
         "execution_group": 1,
         "active_yn": "Y"
     },
@@ -253,7 +253,7 @@ data = [
         "target_table_name": "PE_REPORT_G63",
         "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
-        "target_load_type": "insert_overwrite",
+        "target_load_type": "overwrite",
         "execution_group": 1,
         "active_yn": "Y"
     },        
@@ -269,7 +269,7 @@ data = [
         "target_table_name": "PE_REPORT_V70",
         "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
-        "target_load_type": "insert_overwrite",
+        "target_load_type": "overwrite",
         "execution_group": 1,
         "active_yn": "Y"
     },
@@ -285,7 +285,7 @@ data = [
         "target_table_name": "PE_REPORT_V71",
         "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
-        "target_load_type": "insert_overwrite",
+        "target_load_type": "overwrite",
         "execution_group": 1,
         "active_yn": "Y"
     },
@@ -1181,7 +1181,7 @@ data = [
         "target_table_name": "PE_REPORT_Q57",
         "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
-        "target_load_type": "insert_overwrite",
+        "target_load_type": "overwrite",
         "execution_group": 1,
         "active_yn": "Y"
     },        
@@ -1325,7 +1325,7 @@ data = [
         "target_table_name": "HANA_FCT_BRANCH_TEC_HOUR",
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
-        "target_load_type": "merge",
+        "target_load_type": "overwrite",
         "execution_group": 2,
         "active_yn": "Y"
     },
@@ -1469,7 +1469,7 @@ data = [
         "target_table_name": "PE_REPORT_P53",
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
-        "target_load_type": "merge",
+        "target_load_type": "overwrite",
         "execution_group": 2,
         "active_yn": "Y"
     }

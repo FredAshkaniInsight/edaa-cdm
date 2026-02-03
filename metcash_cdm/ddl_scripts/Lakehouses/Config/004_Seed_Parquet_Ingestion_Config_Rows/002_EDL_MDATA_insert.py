@@ -45,7 +45,7 @@ data = [
         "target_table_name": "RS_Tender",
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
-        "target_load_type": "insert_overwrite", # Partition-level overwrite (dynamic partition overwrite)
+        "target_load_type": "overwrite", # Partition-level overwrite (dynamic partition overwrite)
         "execution_group": 2,
         "active_yn": "Y"
     },
@@ -61,7 +61,7 @@ data = [
         "target_table_name": "RS_Product",
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
-        "target_load_type": "insert_overwrite", # Partition-level overwrite (dynamic partition overwrite)
+        "target_load_type": "overwrite", # Partition-level overwrite (dynamic partition overwrite)
         "execution_group": 2,
         "active_yn": "Y"
     },

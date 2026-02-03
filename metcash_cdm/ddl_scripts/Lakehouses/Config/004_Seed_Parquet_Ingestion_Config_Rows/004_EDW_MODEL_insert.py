@@ -61,7 +61,7 @@ data = [
         "target_table_name": "BY_FCT_SkuSpecifications",
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
-        "target_load_type": "merge",
+        "target_load_type": "overwrite",
         "execution_group": 1,
         "active_yn": "Y"
     },
@@ -93,7 +93,7 @@ data = [
         "target_table_name": "BY_FCT_FcstSpecs",
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
-        "target_load_type": "merge",
+        "target_load_type": "overwrite",
         "execution_group": 1,
         "active_yn": "Y"
     },

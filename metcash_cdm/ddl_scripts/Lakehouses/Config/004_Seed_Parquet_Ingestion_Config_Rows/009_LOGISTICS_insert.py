@@ -13,7 +13,7 @@ data = [
         "target_table_name": "FCT_CONSOLIDATED_EVENTS_COMPLIANCE",
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
-        "target_load_type": "merge",
+        "target_load_type": "overwrite",
         "execution_group": 2,
         "active_yn": "Y"
     }
