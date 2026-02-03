@@ -8,7 +8,27 @@
 # META   }
 # META }
 
+# MARKDOWN ********************
 
+# [comment]: # (Attach Default Lakehouse Markdown Cell)
+# # 📌 Attach Default Lakehouse
+# ❗**Note the code in the cell that follows is required to programatically attach the lakehouse and enable the running of spark.sql(). If this cell fails simply restart your session as this cell MUST be the first command executed on session start.**
+
+# CELL ********************
+
+# MAGIC %%configure
+# MAGIC {
+# MAGIC     "defaultLakehouse": {  
+# MAGIC         "name": "config",
+# MAGIC     }
+# MAGIC }
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
 
 # METADATA ********************
 
