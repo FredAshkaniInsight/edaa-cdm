@@ -2,7 +2,7 @@
     config(
         materialized = 'incremental',
         incremental_strategy = 'merge',
-        unique_key = ['pk_hash_sk', 'fisc_year']
+        unique_key = ['pk_hash_sk']
     )
 }}
 

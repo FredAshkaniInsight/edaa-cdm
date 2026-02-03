@@ -163,6 +163,9 @@ models:
     columns:
       - name: pk_hash_sk
         data_type: VARCHAR(40)
+        tests:
+          - not_null
+          - unique
       - name: fct_rec_hash_key
         data_type: VARCHAR(40)
       - name: reporting_date_sk
