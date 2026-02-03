@@ -1231,7 +1231,7 @@ data = [
         "synapse_sync_fabric_pipeline_id": None,
         "synapse_datasource_name": None,
         "synapse_datasource_location": None
-    }
+    },
     {
         "synapse_connection_name": "EIMUATG2LAKE",
         "source_schema_name": "EDL",
