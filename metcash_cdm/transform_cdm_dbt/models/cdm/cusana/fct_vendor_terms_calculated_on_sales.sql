@@ -74,6 +74,7 @@ custinvoice_v AS (
         cit.dataareaid,
         cit.metfreeitemexcisevendclaimstatus,
         cit.inventtransid,
+        id.inventsiteid,
         GREATEST(
             COALESCE(cit.sinkmodifiedon, TIMESTAMP('1900-01-01')),
             COALESCE(cj.sinkmodifiedon, TIMESTAMP('1900-01-01'))
@@ -86,6 +87,18 @@ custinvoice_v AS (
         AND cj.invoiceid = cit.invoiceid
         AND cj.invoicedate = cit.invoicedate
         AND cj.dataareaid = cit.dataareaid
+    LEFT JOIN inventdim AS id
+        ON id.inventdimid = cit.inventdimid
+        AND id.dataareaid = cit.dataareaid
+),
+
+guppricetermjournaltrans_v AS (
+    SELECT * FROM 
+        (SELECT
+            *,
+            ROW_NUMBER() OVER (PARTITION BY inventdimid, pricingrule, validfrom, validto, dataareaid ORDER BY linenum DESC) AS rn
+        FROM guppricetermjournaltrans ) -- linenum, inventdimid, pricingrule, validfrom, validto, dataareaid
+    WHERE rn = 1
 ),
 
 -- DIM TABLES
@@ -122,9 +135,6 @@ dim_vendor AS (
 final AS (
     SELECT
         {{ generate_hash_key([
-            'gptjtr.linenum',
-            'gptjtr.agreementid',
-            'gptjtr.code',
             'gptjtr.inventdimid',
             'gptjtr.pricingrule',
             'gptjtr.validfrom',
@@ -132,10 +142,8 @@ final AS (
             'gptjtr.dataareaid',
             'civ.inventtransid', 
             'civ.invoiceid', 
-            'civ.invoicedate', 
-            'civ.invoiceid' , 
-            'civ.salesid', 
-            'civ.dataareaid'
+            'civ.salesid',
+            'civ.itemid'
                                 ]) }} AS pk_hash_sk,
         -- SURROGATE KEYS
         COALESCE(di.item_sk, -1) AS item_sk, --item_sk  civ.itemid 
@@ -195,27 +203,28 @@ final AS (
         {{ var('source_system_cd_d365') }}            AS source_system_cd,
         (COALESCE(gptjtr.isdelete, false)
         OR COALESCE(civ.isdelete, false))            AS is_deleted
-    FROM guppricetermjournaltrans AS gptjtr       -- linenum, agreementid, code, inventdimid, pricingrule, validfrom, validto, dataareaid
+    FROM guppricetermjournaltrans_v AS gptjtr       -- inventdimid, pricingrule, validfrom, validto, dataareaid
     LEFT JOIN guppricetermjournaltable AS gptt    -- agreementid, dataareaid
         ON gptt.agreementid = gptjtr.agreementid
         AND gptt.dataareaid = gptjtr.dataareaid
     LEFT JOIN guppricetermtable AS gpt            -- code, dataareaid
         ON gpt.code = gptjtr.code 
         AND gptjtr.dataareaid = gpt.dataareaid
+    LEFT JOIN inventdim AS id                      -- inventdimid, dataareaid
+        ON id.inventdimid = gptjtr.inventdimid
+        AND id.dataareaid = gptjtr.dataareaid
     LEFT JOIN guppricingrulecondition AS gprc      -- ruleid, conditionattribute, dataareaid
         ON gprc.ruleid = gptjtr.pricingrule
         AND gprc.dataareaid = gptjtr.dataareaid
         AND gprc.conditionvalue IS NOT NULL
-    INNER JOIN custinvoice_v AS civ                  -- businesskeys: civ.inventtransid, civ.invoiceid, civ.invoicedate, civ.invoiceid , civ.salesid, civ.dataareaid
+    INNER JOIN custinvoice_v AS civ                  -- businesskeys: civ.inventtransid (id.inventsiteid), civ.invoiceid, civ.salesid, civ.dataareaid
         ON civ.itemid = gprc.conditionvalue
+        AND civ.inventsiteid = id.inventsiteid
         AND ((civ.invoicedate BETWEEN gptjtr.validfrom AND gptjtr.validto) OR (gptjtr.validto = TO_DATE('1900-01-01') AND civ.invoicedate >= gptjtr.validfrom))
         AND civ.dataareaid = gprc.dataareaid
     LEFT JOIN salestable AS st                      -- salesid, dataareaid
         ON st.salesid = civ.salesid
         AND st.dataareaid = civ.dataareaid
-    LEFT JOIN inventdim AS id                      -- inventdimid, dataareaid
-        ON id.inventdimid = gptjtr.inventdimid
-        AND id.dataareaid = gptjtr.dataareaid
     -- JOINS TO DIM TABLES
     LEFT JOIN dim_location AS dl
         ON dl.branch_num = civ.inventlocationid
