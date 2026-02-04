@@ -191,6 +191,9 @@ final AS (
             WHEN gpt.calculatemethod =1 THEN civ.qty * gptjtr.value
             WHEN gpt.calculatemethod = 0 THEN civ.qty * gptjtr.value/100 * civ.salesprice 
         END                                                     AS total_amount,
+        -- Add new fields for RS 087 
+        di.product_pack_qty                                     As pack_size,
+        di.product_desc                                         AS item_description,
         -- Platform Feilds --
         GREATEST(
             COALESCE(gptjtr.sinkmodifiedon, TIMESTAMP('1900-01-01')),

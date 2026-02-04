@@ -246,6 +246,10 @@ models:
         data_type: decimal(38, 6)
       - name: total_amount
         data_type: decimal(38, 6)
+      - name: pack_size        
+        data_type: decimal(38,6)
+      - name: item_description
+        data_type: string
       # platform fields
       - name: sink_modified_on
         data_type: TIMESTAMP
