@@ -500,15 +500,6 @@ def get_latest_table_meta_data():
                         AND lse.source_table_name = lpl2.table_name
     """)
 
-    loads.createOrReplaceTempView("loads")
-    
-    spark.sql("""
-        MERGE INTO config.synapse_extract_run_log AS t
-        USING (SELECT DISTINCT source_file_name FROM loads WHERE master_execution_id = 'historic-data') l
-        ON t.extract_file_name = l.source_file_name
-        WHEN MATCHED THEN UPDATE SET t.master_execution_id = 'historic-data'
-    """)
-
 
     # Convert the loads DF into a typed list for easy iteration and feed to thread pool 
     @dataclass 
@@ -534,6 +525,16 @@ def get_latest_table_meta_data():
     logging.info(f"Pending records found: {loads.count()}")
     rows: List[Row] = loads.collect()
     table_meta_data: List[ParquetLoadConfig] = [ ParquetLoadConfig(**row.asDict()) for row in rows ]
+
+    loads.createOrReplaceTempView("loads")
+    
+    spark.sql("""
+        MERGE INTO config.synapse_extract_run_log AS t
+        USING (SELECT DISTINCT source_file_name FROM loads WHERE master_execution_id = 'historic-data') l
+        ON t.extract_file_name = l.source_file_name
+        WHEN MATCHED THEN UPDATE SET t.master_execution_id = 'historic-data'
+    """)
+    
     return table_meta_data
 
 # METADATA ********************
