@@ -35,7 +35,7 @@
              id_value=-1,
              columns_list=["product_cd", "created_dt", "updated_dt"],
              values_list=["\'unknown\'", "current_timestamp()", "current_timestamp()"]    
-            ) }}'
+            )  }}'
 
         ]
     )

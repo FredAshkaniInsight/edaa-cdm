@@ -2,7 +2,33 @@
     config(
         materialized='incremental',
         incremental_strategy='append',
-        partition_by=['date_sk']
+        partition_by=['date_sk'],
+        unique_key=['pk_hash_sk'],       
+        pre_hook=[
+            '{{ handle_unknown_dimension(
+                "`lh_cdm_cmn`.`dim_location`",
+                id_column="location_sk",
+                id_value=-1,
+                columns_list=["branch_long_nm", "created_dt", "updated_dt"],
+                values_list=["\'unknown\'", "current_timestamp()", "current_timestamp()"]
+            ) }}',
+
+            '{{ handle_unknown_dimension(
+                "`lh_cdm_cmn`.`dim_item`",
+                id_column="item_sk",
+                id_value=-1,
+                columns_list=["product_cd", "created_dt", "updated_dt"],
+                values_list=["\'unknown\'", "current_timestamp()", "current_timestamp()"]
+            ) }}',
+
+            '{{ handle_unknown_dimension(
+                "`lh_cdm_cmn`.`dim_vendor`",
+                id_column="vendor_sk",
+                id_value=-1,
+                columns_list=["supplier_nm", "created_dt", "updated_dt"],
+                values_list=["\'unknown\'", "current_timestamp()", "current_timestamp()"]
+            ) }}'
+        ]       
     )
 }}
 

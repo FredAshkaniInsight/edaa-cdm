@@ -5,7 +5,30 @@
     merge_exclude_columns=['created_dt', 'created_by'],
     pre_hook = [
        "SET spark.sql.legacy.parquet.datetimeRebaseModeInWrite = LEGACY",
-       "SET spark.sql.legacy.parquet.datetimeRebaseModeInRead = LEGACY"
+       "SET spark.sql.legacy.parquet.datetimeRebaseModeInRead = LEGACY",
+         '{{ handle_unknown_dimension(
+                "`lh_cdm_cmn`.`dim_location`",
+                id_column="location_sk",
+                id_value=-1,
+                columns_list=["branch_long_nm", "created_dt", "updated_dt"],
+                values_list=["\'unknown\'", "current_timestamp()", "current_timestamp()"]
+          ) }}',
+    
+          '{{ handle_unknown_dimension(
+                "`lh_cdm_cmn`.`dim_item`",
+                id_column="item_sk",
+                id_value=-1,
+                columns_list=["product_cd", "created_dt", "updated_dt"],
+                values_list=["\'unknown\'", "current_timestamp()", "current_timestamp()"]
+          ) }}',
+    
+          '{{ handle_unknown_dimension(
+                "`lh_cdm_cmn`.`dim_customer`",
+                id_column="customer_sk",
+                id_value=-1,
+                columns_list=["customer_cd", "created_dt", "updated_dt"],
+                values_list=["\'unknown\'", "current_timestamp()", "current_timestamp()"]
+          ) }}'
      ]
 ) }}
 
