@@ -13,8 +13,8 @@ data = [
         "target_table_name": "FCT_CONSOLIDATED_WHOLESALES",
         "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
-        "target_load_type": "overwrite", 
-        "execution_group": 2,
+        "target_load_type": "insert_overwrite", 
+        "execution_group": 1,
         "active_yn": "Y"
     }
 ]
