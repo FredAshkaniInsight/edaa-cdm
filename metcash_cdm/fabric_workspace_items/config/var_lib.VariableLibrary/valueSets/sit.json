@@ -52,7 +52,7 @@
     },
     {
       "name": "synapse_datasource_connection_id",
-      "value": "0c938d2f-2630-47f4-8dec-5bd48c26cf7b"
+      "value": "ba3d7e70-5e38-4060-86c2-a3e035f7e26e"
     },
     {
       "name": "synapse_external_table_schema",
@@ -88,5 +88,6 @@
     }
   ]
 }
+
 
 
