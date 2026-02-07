@@ -200,7 +200,7 @@ CAST(NULL AS STRING) GRO_SUPP_BRCH_NUM,
 CAST(NULL AS STRING) PER_SUPP_BRCH_NUM,
 CAST(NULL AS STRING) GM_SUPP_BRCH_NUM,
 mct.salesrepcode AS SALES_REPRESENTATIVE_CD,
-mct.salesrepname AS SALES_REPRESENTATIVE_NM,
+CAST(NULL AS STRING) AS SALES_REPRESENTATIVE_NM,   -- Sathish 07-feb-2026 salesrepname field is deleted in D365
 CAST(NULL AS STRING) LION_NATH_REP_IND,
 CAST(NULL AS STRING) DEBTOR_CD,
 CAST(NULL AS STRING) WS_PRICE_CD,
@@ -319,7 +319,7 @@ CASE WHEN leap.electronicaddressroles LIKE '%%Statement%%' THEN leap.locator ELS
 CASE WHEN leap.electronicaddressroles LIKE '%%Delivery%%' THEN leap.locator ELSE NULL END AS SHIP_TO_DETAILS_PHONE_NUMBER,
 CASE WHEN leaf.electronicaddressroles LIKE '%%Delivery%%' THEN leaf.locator ELSE NULL END AS SHIP_TO_DETAILS_FAX_NUMBER,
 CASE WHEN leae.electronicaddressroles LIKE '%%Delivery%%' THEN leae.locator ELSE NULL END AS CUSTOMER_SERVICE_EMAIL,
-mct.salesrepname AS SALES_REP_NAME,
+CAST(NULL AS STRING) AS SALES_REP_NAME, -- Sathish : 07-FEB-2026 , salesrepname field is deleted from D365, set it to NULL
 CASE WHEN ertv.name = 'Store number' THEN ertv.textvalue ELSE NULL END AS STORE_NUMBER,
 mct.excisenumber AS EXCISE_NUMBER,
 cmcgi.value AS BANK_G_TEE_AMOUNT,

@@ -175,7 +175,7 @@ final AS (
         ptvL.deliverydate AS expected_delivery_date, -- latest version per PO (ptv_latest)
         pt.currencycode AS currency_code,
         mpcr.changereasondesc AS change_reason_desc,
-        mpl.poachangeindicator AS poa_change_indicator,
+        CAST(NULL as BIGINT) AS poa_change_indicator,  -- Sathish 07-FEB-2026 , remove the column poachangeindicator as it is removed in PBMSBIZ
         mpl.volumeperqty AS volume_per_qty,
         mpl.weightperqty AS po_line_unit_weight,
         mpt.poasnsetting AS po_asn_setting,
