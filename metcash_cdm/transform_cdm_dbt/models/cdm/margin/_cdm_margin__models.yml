@@ -2158,7 +2158,7 @@ models:
     - name: base_price_inventory
       data_type: DECIMAL(18,4)
     - name: sales_item_pack
-      data_type: STRING
+      data_type: INT
     - name: market_cost
       data_type: DECIMAL(18,4)
     - name: actual_cost
@@ -2178,7 +2178,7 @@ models:
     - name: product_grade
       data_type: STRING
     - name: date_first_available_for_sale
-      data_type: STRING
+      data_type: INT
     - name: common_srp
       data_type: STRING
     - name: australian_made_and_grown
