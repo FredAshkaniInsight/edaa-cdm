@@ -1736,7 +1736,7 @@ models:
       - name: vend_group_name
         data_type: STRING
       - name: vend_state_national
-        data_type: BIGINT
+        data_type: VARCHAR(10)
       - name: vend_delete_status_change_dt
         data_type: TIMESTAMP
       - name: vend_distribution_method
@@ -1746,7 +1746,7 @@ models:
       - name: compliance_pgm
         data_type: STRING
       - name: prom_claim_type
-        data_type: BIGINT
+        data_type: VARCHAR(10)
       - name: credit_paym_term_id
         data_type: STRING
       - name: vend_private_label
