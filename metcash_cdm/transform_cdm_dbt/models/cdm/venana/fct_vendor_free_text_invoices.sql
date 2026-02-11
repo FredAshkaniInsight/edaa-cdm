@@ -30,13 +30,13 @@ src_pe_coop_ref AS (
 
 dim_location AS (
     SELECT *
-    FROM lh_cdm_cmn.dim_location
+    FROM {{ ref('dim_location') }}
     WHERE active_flag = 'Y'
 ),
 
 dim_item AS (
     SELECT *
-    FROM lh_cdm_cmn.dim_item
+    FROM {{ ref('dim_item') }}
     WHERE active_flag = 'Y'
 ),
 
