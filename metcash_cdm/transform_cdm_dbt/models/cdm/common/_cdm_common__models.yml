@@ -5565,6 +5565,8 @@ models:
       data_type: STRING
     - name: fee_amount
       data_type: DECIMAL(38,6)
+    - name: line_number
+      data_type: DECIMAL(38,16)
     - name: sink_modified_on
       data_type: TIMESTAMP
     - name: created_dt

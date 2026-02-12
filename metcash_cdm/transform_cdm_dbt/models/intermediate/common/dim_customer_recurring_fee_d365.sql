@@ -47,8 +47,9 @@ SELECT
     {{ generate_hash_key([
             'ct.accountnum',
             'miks.met_businesspillar',
-            'cit.templatename'
-        ]) }}                                   AS customer_recurring_fee_sk,
+            'cit.templatename',
+            'cilt.linenum'                      
+        ]) }}                                   AS customer_recurring_fee_sk, -- Added line number to the hash key to make it unique for each fee line
     ct.accountnum                               AS customer_cd,
     miks.met_businesspillar                     AS bus_pillar_cd, 
     cit.templatename                            AS fee_code, -- (PDM - Fee Code)
@@ -57,6 +58,7 @@ SELECT
     davc.displayvalue                           AS sub_acc_number_misc_billing, -- (PDM - Sub-Account Number Misc Billiing)
     davc.displayvalue                           AS minor_sub_acc_number_misc_billing, -- (PDM - Minor Sub-Account Number Misc Billing)
     cilt.amountcur                              AS fee_amount, -- (PDM - Fee Amount)
+    cilt.linenum                                AS line_number,
     -- Audit Fields
     GREATEST(
          COALESCE(ct.sinkmodifiedon, TIMESTAMP('1900-01-01')),
