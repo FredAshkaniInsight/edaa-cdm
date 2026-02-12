@@ -52,7 +52,7 @@ category_split AS (
         CASE 
             WHEN (CATEGORY_MANAGER_CD IS NULL OR CATEGORY_MANAGER_CD = '' OR CATEGORY_MANAGER_CD = '-') 
             THEN 'Unknown' 
-            ELSE LTRIM(CATEGORY_MANAGER_CD, '0') 
+            ELSE CATEGORY_MANAGER_CD --LTRIM('0', CATEGORY_MANAGER_CD) 
         END AS mcatm,
         SUM(CATEGORY_SPLIT_PERCENTAGE) AS mrper
     FROM {{ source('lh_cdm_stg', 'MAN_REF_CATEGORY_SPLIT') }} 
