@@ -8,15 +8,6 @@
      ]
 ) }}
 
-WITH source_deduped AS(
-    SELECT *,
-           ROW_NUMBER() OVER (PARTITION BY pk_hash_sk ORDER BY updated_dt DESC) AS row_num
-    FROM {{ source('lh_cdm_stg', 'HANA_FCT_RETAIL_SALES_ITEM')}}
-    {% if is_incremental() %}
-    WHERE updated_dt > (SELECT COALESCE(MAX(updated_dt), '1900-01-01') FROM {{ this }})
-    {% endif %}
-)
-
 SELECT
     pk_hash_sk,
     date_sk,
@@ -61,5 +52,7 @@ SELECT
     disc_amt_excl_gst,
     earn_points,
     store_extract_id
-FROM source_deduped
-WHERE row_num = 1
+FROM {{ source('lh_cdm_stg', 'HANA_FCT_RETAIL_SALES_ITEM')}}
+{% if is_incremental() %}
+WHERE updated_dt > (SELECT COALESCE(MAX(updated_dt), '1900-01-01') FROM {{ this }})
+{% endif %}
