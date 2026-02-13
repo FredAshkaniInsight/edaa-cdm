@@ -894,7 +894,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 2,
+        "execution_group": 5,
         "active_yn": "Y"
     },
     {
