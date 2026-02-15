@@ -1164,5 +1164,5 @@ combined AS (
     SELECT * FROM d365_new
 )
 
-select *
+select distinct *
 from combined
