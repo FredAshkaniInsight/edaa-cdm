@@ -327,6 +327,9 @@ vendor_d365 AS (
         gom_vsn.LocalizedLabel AS vend_state_national,
         gom_pct.LocalizedLabel AS prom_claim_type,
 
+        --330470 bugfix missing field
+        vt.createddatetime AS vendor_created_datetime,
+
         --PLATFORM FIELDS
         CURRENT_TIMESTAMP() AS eff_start_dt,
         {{ var('effective_end_date_default') }} AS eff_end_dt,

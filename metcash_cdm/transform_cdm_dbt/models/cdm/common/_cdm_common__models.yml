@@ -1831,6 +1831,8 @@ models:
         data_type: STRING
       - name: off_remittance
         data_type: STRING
+      - name: vendor_created_datetime
+        data_type: TIMESTAMP
       - name: eff_start_dt
         data_type: TIMESTAMP
       - name: eff_end_dt

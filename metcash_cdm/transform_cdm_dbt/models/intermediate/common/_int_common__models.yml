@@ -639,6 +639,7 @@ models:
         data_type: INT
       - name: record_type
         data_type: STRING
+
   - name: dim_vendor_d365
     columns:      
       - name: DATAAREA_ID
@@ -919,6 +920,8 @@ models:
         dataType: STRING
       - name: WAREHOUSE_EMAIL_ADDRESS
         dataType: STRING
+      - name: VENDOR_CREATED_DATETIME
+        dataType: TIMESTAMP
       - name: EFF_START_DT
         dataType: TIMESTAMP
       - name: EFF_END_DT
@@ -943,6 +946,7 @@ models:
         dataType: STRING
       - name: RN
         dataType: BIGINT
+
   - name: dim_vendor_base
     tests:
       - dbt_utils.unique_combination_of_columns:
@@ -1233,6 +1237,8 @@ models:
         data_type: BIGINT
       - name: warehouse_email_address
         data_type: STRING
+      - name: vendor_created_datetime
+        data_type: TIMESTAMP
       - name: eff_start_dt
         data_type: TIMESTAMP
       - name: eff_end_dt
