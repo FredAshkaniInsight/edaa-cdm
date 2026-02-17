@@ -183,3 +183,4 @@ sources:
       - name: guppricingrulecondition
       - name: guppricetermjournaltable
       - name: guppricetermjournaltrans
+      - name: guprebateagreementtype

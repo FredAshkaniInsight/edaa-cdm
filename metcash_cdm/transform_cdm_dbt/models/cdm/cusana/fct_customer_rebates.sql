@@ -127,6 +127,11 @@ metsalesline AS (
     FROM {{ source('lh_sc_d365', 'metsalesline') }}
     WHERE NOT IFNULL(isdelete, False)
 ),
+guprebateagreementtype AS (
+    SELECT *
+    FROM {{ source('lh_sc_d365', 'guprebateagreementtype') }}
+    WHERE NOT IFNULL(isdelete, False)
+),
 -- SUBQUERIES
 ledgerjournaltrans_v AS (
 	SELECT DISTINCT trdtljt.rebatedatetransrecid,
@@ -280,6 +285,7 @@ final AS (
         msl.actualunitvolume AS ullage_taxable,
         msl.supplierreference AS suppliercode,
         cit.invoiceid AS invoice_number,
+        grat.description AS rebate_type_id_description,
         -- Platform fields
         GREATEST(
             COALESCE(trt.sinkmodifiedon, TIMESTAMP('1900-01-01')),
@@ -380,6 +386,9 @@ final AS (
     LEFT JOIN metsalesline AS msl 
         ON msl.salesline = sl.recid 
         AND msl.dataareaid = sl.dataareaid
+    LEFT JOIN guprebateagreementtype AS grat 
+        ON trt.rebateagreementtype = grat.typename
+        AND trt.rebatecompanyid = grat.dataareaid
     --CDL Master Joins
     LEFT JOIN dim_item AS di
         ON di.product_cd = trtrans.ItemId

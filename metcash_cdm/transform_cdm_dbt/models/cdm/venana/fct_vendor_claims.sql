@@ -360,18 +360,6 @@ final AS (
         ON da_s.recid = gdct.defaultdimension
     LEFT JOIN dimensionattributevalueset_department AS da_d
         ON da_d.recid = gdct.defaultdimension
-    -- Product
-    LEFT JOIN pe_prom_ref AS prom_item 
-        ON st.inventlocationid = prom_item.location_id
-        AND mspc.pricecoderef = prom_item.allowance_code
-        AND sl.itemid = prom_item.item_attach_code
-        AND prom_item.item_attach_type = 'I'
-    --Subrange
-    LEFT JOIN pe_prom_ref AS prom_subrange 
-        ON st.inventlocationid = prom_subrange.location_id
-        AND mspc.pricecoderef = prom_subrange.allowance_code
-        AND sl.itemid = prom_subrange.item_attach_code
-        AND prom_subrange.item_attach_type = 'S'
     -- Dim Joins
     LEFT JOIN dim_location AS dl 
         ON dl.branch_num = st.inventlocationid
@@ -389,6 +377,18 @@ final AS (
         ON d_claimdt.greg_date = CASE WHEN gdc.status = 1 THEN CAST(gdc.modifiedon AS DATE) ELSE '' END
     LEFT JOIN dim_date AS d_invdt 
         ON d_invdt.greg_date = vij.invoicedate
+    -- Product
+    LEFT JOIN pe_prom_ref AS prom_item 
+        ON st.inventlocationid = prom_item.location_id
+        AND mspc.pricecoderef = prom_item.allowance_code
+        AND sl.itemid = prom_item.item_attach_code
+        AND prom_item.item_attach_type = 'I'
+    --Subrange
+    LEFT JOIN pe_prom_ref AS prom_subrange 
+        ON st.inventlocationid = prom_subrange.location_id
+        AND mspc.pricecoderef = prom_subrange.allowance_code
+        AND di.sub_range_cd = prom_subrange.item_attach_code
+        AND prom_subrange.item_attach_type = 'S'
 )
 
 SELECT * FROM final
