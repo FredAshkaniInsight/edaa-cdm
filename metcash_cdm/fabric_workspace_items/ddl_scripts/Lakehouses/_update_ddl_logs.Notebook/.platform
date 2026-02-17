@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "_update_ddl_logs"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f8a3b2c1-7d4e-4f6a-9b8c-2e1d0a3f5c7b"
+  }
+}

@@ -11,7 +11,7 @@ data = [
         "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
         "custom_select_sql": None,
         "execution_group": 1,
-        "active_yn": "Y",
+        "active_yn": "N",
         "pipeline_id": None,
         "synapse_datasource_name": None,
         "synapse_datasource_location": None

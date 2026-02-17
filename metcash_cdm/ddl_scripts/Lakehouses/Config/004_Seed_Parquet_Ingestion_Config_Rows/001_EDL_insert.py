@@ -125,8 +125,8 @@ data = [
         "target_table_name": "PE_REPORT_K48",
         "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
-        "target_load_type": "insert_overwrite",
-        "execution_group": 1,
+        "target_load_type": "overwrite",
+        "execution_group": 6,
         "active_yn": "Y"
     },        
     {
@@ -1247,7 +1247,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "overwrite",
         "execution_group": 1,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1263,7 +1263,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "overwrite",
         "execution_group": 1,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1279,7 +1279,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "overwrite",
         "execution_group": 1,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1295,7 +1295,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "overwrite",
         "execution_group": 1,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1311,7 +1311,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "overwrite",
         "execution_group": 1,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1327,7 +1327,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "overwrite",
         "execution_group": 2,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1343,7 +1343,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "overwrite",
         "execution_group": 1,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1359,7 +1359,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "merge",
         "execution_group": 2,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1375,7 +1375,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "merge",
         "execution_group": 2,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1391,7 +1391,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "merge",
         "execution_group": 2,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1407,7 +1407,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "merge",
         "execution_group": 2,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1423,7 +1423,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "overwrite",
         "execution_group": 2,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1439,7 +1439,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "overwrite",
         "execution_group": 2,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1455,7 +1455,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "overwrite",
         "execution_group": 2,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1471,7 +1471,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "overwrite",
         "execution_group": 1,
-        "active_yn": "Y"
+        "active_yn": "N"
     }
 ]
 
