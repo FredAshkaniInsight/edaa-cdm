@@ -16,7 +16,7 @@ WITH dim_item_d365 AS (
     FROM {{ source('lh_cdm_stg', 'HANA_DIM_CORPORATE_BRAND')}}
 ), ref_itemcritical_fields as
 (
-  SELECT src_file_nm
+  SELECT distinct src_file_nm   -- 18-FEB-2026 PE REPORT K48 has duplicates by design, need to select distinct ones
       ,division
       ,location
       ,warehouse
@@ -1424,7 +1424,7 @@ combined AS (
     SELECT * FROM hana_only
 )
 
-SELECT  *
+SELECT distinct *   -- 18-FEB-2025 , DE-DUP to avoid DBT RUN break
 FROM combined
 --Remove test and invalid products that cause duplication issues
 WHERE product_cd NOT LIKE '%%9999999999%%'
