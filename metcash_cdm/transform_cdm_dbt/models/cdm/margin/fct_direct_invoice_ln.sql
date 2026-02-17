@@ -5,7 +5,7 @@
      unique_key = ['pk_hash_sk']
      )
 }}
-    SELECT
+    SELECT DISTINCT
         PK_HASH_SK                                                      AS pk_hash_sk,
         CUSTOMER_BRANCH_SK                                              AS customer_branch_sk,
         ORDER_BY_CUSTOMER_SK                                            AS order_by_customer_sk,
