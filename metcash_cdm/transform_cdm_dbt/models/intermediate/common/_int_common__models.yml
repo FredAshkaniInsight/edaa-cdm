@@ -835,7 +835,7 @@ models:
       - name: VEND_DISTRIBUTION_METHOD
         dataType: STRING
       - name: METPAY_FINANCE_TIER
-        dataType: STRING
+        dataType: varchar(10)
       - name: COMPLIANCE_PGM
         dataType: STRING
       - name: PROM_CLAIM_TYPE
@@ -1152,7 +1152,7 @@ models:
       - name: vend_distribution_method
         data_type: STRING
       - name: metpay_finance_tier
-        data_type: BIGINT
+        data_type: varchar(10)
       - name: compliance_pgm
         data_type: STRING
       - name: prom_claim_type

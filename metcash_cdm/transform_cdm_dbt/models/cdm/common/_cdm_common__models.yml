@@ -1742,7 +1742,7 @@ models:
       - name: vend_distribution_method
         data_type: STRING
       - name: metpay_finance_tier
-        data_type: BIGINT
+        data_type: varchar(10)
       - name: compliance_pgm
         data_type: STRING
       - name: prom_claim_type

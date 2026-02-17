@@ -252,7 +252,8 @@ vendor_d365 AS (
         --metvend
         mvt.vendstatuschangedate AS vend_delete_status_change_dt,
         mvt.venddistributionmethod AS vend_distribution_method,
-        mvt.metpayfinancetier AS metpay_finance_tier,
+        --mvt.metpayfinancetier AS metpay_finance_tier,
+        gom.LocalizedLabel AS metpay_finance_tier,
         mvt.compliancepgm AS compliance_pgm,
         mvt.creditpaymtermid AS credit_paym_term_id,
         mvt.vendprivatelabel AS vend_private_label,
@@ -482,6 +483,10 @@ vendor_d365 AS (
         ON gom_pct.EntityName = 'metvendtable'
         AND gom_pct.OptionSetName = 'promclaimtype'
         AND gom_pct.Option = mvt.promclaimtype
+    LEFT JOIN {{ source('lh_sc_d365', 'GlobalOptionsetMetadata') }} AS gom
+        ON gom.EntityName = 'metvendtable' 
+        AND gom.OptionSetName = 'metpayfinancetier' 
+        AND gom.Option = mvt.metpayfinancetier
     WHERE vt.dataareaid IN (1000, 2000)
         AND vt.vendgroup IN ('ZNIC', 'ZTV1', 'TVBF')
         AND vt.IsDelete IS NULL
