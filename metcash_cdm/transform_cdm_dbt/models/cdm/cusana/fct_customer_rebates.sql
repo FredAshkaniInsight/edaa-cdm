@@ -286,6 +286,7 @@ final AS (
         msl.supplierreference AS suppliercode,
         cit.invoiceid AS invoice_number,
         grat.description AS rebate_type_id_description,
+        ct.metcustopergroupid AS cust_oper_group_id,
         -- Platform fields
         GREATEST(
             COALESCE(trt.sinkmodifiedon, TIMESTAMP('1900-01-01')),

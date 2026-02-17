@@ -153,6 +153,8 @@ models:
         data_type: varchar(8000)
       - name: rebate_type_id_description
         data_type: varchar(200)
+      - name: cust_oper_group_id
+        data_type: varchar(8000)
       # platform fields
       - name: sink_modified_on
         data_type: TIMESTAMP
