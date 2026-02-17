@@ -128,10 +128,6 @@ models:
         data_type: INT
       - name: warehouse_state_number
         data_type: INT
-      - name: met_ndc_warehouse
-        data_type: INT
-      - name: met_csd_warehouse
-        data_type: INT
       - name: eff_start_dt
         data_type: TIMESTAMP
       - name: eff_end_dt

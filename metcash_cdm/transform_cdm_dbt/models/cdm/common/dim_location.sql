@@ -100,8 +100,8 @@ d365_to_hana_transitions AS (
         ed.is_ndc_warehouse,
         ed.is_csd_warehouse,
         ed.warehouse_state_number,
-        ed.met_ndc_warehouse,
-        ed.met_csd_warehouse,
+        --ed.met_ndc_warehouse, -- duplicate column
+        --ed.met_csd_warehouse, -- duplicate column
         ed.is_deleted,
         ed.eff_start_dt,
         CURRENT_TIMESTAMP() AS eff_end_dt,
@@ -188,8 +188,8 @@ records_to_insert AS (
         id.is_ndc_warehouse,
         id.is_csd_warehouse,
         id.warehouse_state_number,
-        id.met_ndc_warehouse,
-        id.met_csd_warehouse,
+       -- id.met_ndc_warehouse, -- duplicate column
+       -- id.met_csd_warehouse, -- duplicate column
         id.is_deleted,
         id.eff_start_dt,
         id.eff_end_dt,
@@ -270,8 +270,8 @@ records_to_insert AS (
         id.is_ndc_warehouse,
         id.is_csd_warehouse,
         id.warehouse_state_number,
-        id.met_ndc_warehouse,
-        id.met_csd_warehouse,
+       -- id.met_ndc_warehouse, --duplicate column
+       -- id.met_csd_warehouse, --duplicate column
         id.is_deleted,
         id.eff_start_dt,
         id.eff_end_dt,
@@ -359,8 +359,8 @@ records_to_update AS (
         is_ndc_warehouse,
         is_csd_warehouse,
         warehouse_state_number,
-        met_ndc_warehouse,
-        met_csd_warehouse,
+        --met_ndc_warehouse,-- duplicate column
+        --met_csd_warehouse,-- duplicate column
         is_deleted,
         eff_start_dt,
         eff_end_dt,
@@ -437,8 +437,8 @@ records_to_update AS (
         id.is_ndc_warehouse,
         id.is_csd_warehouse,
         id.warehouse_state_number,
-        id.met_ndc_warehouse,
-        id.met_csd_warehouse,
+        --id.met_ndc_warehouse, -- duplicate column
+        --id.met_csd_warehouse, -- duplicate column
         id.is_deleted,
         id.eff_start_dt,
         id.eff_end_dt,
@@ -519,8 +519,8 @@ records_to_update AS (
         id.is_ndc_warehouse,
         id.is_csd_warehouse,
         id.warehouse_state_number,
-        id.met_ndc_warehouse,
-        id.met_csd_warehouse,
+        --id.met_ndc_warehouse, -- duplicate column
+        --id.met_csd_warehouse, -- duplicate column 
         id.is_deleted,
         id.eff_start_dt,
         id.eff_end_dt,
@@ -602,8 +602,8 @@ records_to_update AS (
         ed.is_ndc_warehouse,
         ed.is_csd_warehouse,
         ed.warehouse_state_number,
-        ed.met_ndc_warehouse,
-        ed.met_csd_warehouse,
+       -- ed.met_ndc_warehouse, -- duplicate column
+       -- ed.met_csd_warehouse, -- duplicate column
         ed.is_deleted,
         ed.eff_start_dt,
         id.eff_end_dt,
