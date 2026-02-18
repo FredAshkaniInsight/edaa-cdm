@@ -23,7 +23,7 @@ SELECT
     primary_supplier_desc,
     product_family_cd,
     product_family_nm,
-    source_system_cd,
+    TRY_CAST(source_system_cd AS INT) AS source_system_cd,
     rec_hash_key,
     country_cd,
     comp_cd,

@@ -35,7 +35,7 @@ models:
       - name: updated_dt
         data_type: TIMESTAMP
       - name: source_system_cd
-        data_type: decimal(10, 0)
+        data_type: int
 
   - name: ref_mdm_agreement
     columns:
@@ -672,7 +672,7 @@ models:
       - name: updated_by
         data_type: string
       - name: source_system_cd
-        data_type: decimal(10, 0)
+        data_type: int
       - name: cds_sup_reg_num
         data_type: string
 

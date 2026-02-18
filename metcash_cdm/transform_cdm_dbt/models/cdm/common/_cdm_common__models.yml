@@ -2608,7 +2608,7 @@ models:
       - name: updated_by
         data_type: STRING
       - name: source_system_cd
-        data_type: STRING
+        data_type: INT
 
   - name: ref_itemcritical_fields
     columns:

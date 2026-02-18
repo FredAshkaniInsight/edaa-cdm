@@ -227,7 +227,7 @@ select
     ic.UPDATED_BY as updated_by,
     ic.CREATED_DT as created_dt,
     ic.UPDATED_DT as updated_dt,
-    ic.SOURCE_SYSTEM_CD as source_system_cd,
+    TRY_CAST(ic.SOURCE_SYSTEM_CD AS INT) as source_system_cd,
     ic.is_deleted
 from cte_final ic
 where sink_modified_on >= COALESCE((SELECT DATE_SUB(MAX(sink_modified_on), 1) FROM {{ this }}), '1900-01-01')

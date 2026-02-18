@@ -33,7 +33,7 @@ SELECT
     SUPPLIER_CD             AS supplier_cd,
     PRODUCT_CD              AS product_cd,
     INTERNAL_SALES_IND      AS internal_sales_ind,
-    SOURCE_SYSTEM_CD        AS source_system_cd,
+    TRY_CAST(SOURCE_SYSTEM_CD AS INT) AS source_system_cd,
     EXTRACT_DAY_NUM         AS extract_day_num,
     CREATED_BY              AS created_by,
     CREATED_DT              AS created_dt,

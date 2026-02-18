@@ -43,5 +43,5 @@ SELECT
     UPDATED_DT as updated_dt,
     CREATED_BY as created_by,
     UPDATED_BY as updated_by,
-    SOURCE_SYSTEM_CD as source_system_cd
+    TRY_CAST(SOURCE_SYSTEM_CD AS INT) as source_system_cd
 FROM HANA_REF_PRODUCT_SCAN

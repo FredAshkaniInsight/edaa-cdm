@@ -38,7 +38,7 @@ SELECT
     updated_dt,
     updated_batch_no,
     updated_by,
-    source_system_cd,
+    TRY_CAST(source_system_cd AS INT) AS source_system_cd,
     fisc_yearperiod,
     price_match_sk,
     pm_programe_sk,

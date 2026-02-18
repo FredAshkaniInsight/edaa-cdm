@@ -55,5 +55,5 @@ SELECT
     updated_dt,
     created_by,
     updated_by,
-    source_system_cd
+    TRY_CAST(source_system_cd AS INT) AS source_system_cd
 FROM hana_fct_sales_beer_direct

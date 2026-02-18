@@ -68,7 +68,7 @@ models:
       - name: updated_dt
         data_type: timestamp
       - name: source_system_cd
-        data_type: STRING
+        data_type: int
       - name: is_deleted
         data_type: boolean
 
@@ -2360,7 +2360,7 @@ models:
       - name: internal_sales_ind
         data_type: STRING
       - name: source_system_cd
-        data_type: STRING
+        data_type: INT
       - name: extract_day_num
         data_type: DECIMAL(10, 0)
       - name: created_by

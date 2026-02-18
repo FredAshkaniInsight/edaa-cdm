@@ -25,7 +25,7 @@ SELECT
     retail_sales_range_group_cd,
     store_benchmark_group_cd,
     store_id,
-    source_system_cd,
+    TRY_CAST(source_system_cd AS INT) AS source_system_cd,
     extract_dtm,
     rec_hash_key,
     country_cd,

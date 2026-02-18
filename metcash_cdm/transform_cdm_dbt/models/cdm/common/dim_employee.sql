@@ -117,7 +117,7 @@ records_to_insert AS (
         id.updated_dt,
         id.created_by,
         id.updated_by,
-        id.source_system_cd,
+        TRY_CAST(id.source_system_cd AS INT) AS source_system_cd,
         'I' AS upsert_flag
     FROM incoming_data id
     LEFT JOIN existing_data ed
@@ -158,7 +158,7 @@ records_to_insert AS (
         id.updated_dt,
         id.created_by,
         id.updated_by,
-        id.source_system_cd,
+        TRY_CAST(id.source_system_cd AS INT) AS source_system_cd,
         'I' AS upsert_flag
     FROM incoming_data id
     LEFT JOIN existing_data ed
@@ -210,7 +210,7 @@ records_to_update AS (
         id.updated_dt,
         id.created_by,
         id.updated_by,
-        id.source_system_cd,
+        TRY_CAST(id.source_system_cd AS INT) AS source_system_cd,
         'U' AS upsert_flag
     FROM incoming_data id
     INNER JOIN existing_data ed
@@ -251,7 +251,7 @@ records_to_update AS (
         CURRENT_TIMESTAMP() AS updated_dt,
         id.created_by,
         {{ var('platform_created_by_default') }} AS updated_by,
-        id.source_system_cd,
+        TRY_CAST(id.source_system_cd AS INT) AS source_system_cd,
         'U' AS upsert_flag
     FROM incoming_data id
     INNER JOIN existing_data ed

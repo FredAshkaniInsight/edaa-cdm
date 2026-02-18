@@ -70,5 +70,5 @@ SELECT
     UPDATED_DT AS updated_dt,
     CREATED_BY AS created_by,
     UPDATED_BY AS updated_by,
-    SOURCE_SYSTEM_CD AS source_system_cd
+    TRY_CAST(SOURCE_SYSTEM_CD AS INT) AS source_system_cd
 FROM {{ source('lh_cdm_stg', 'HANA_REF_SUPPLIER') }}
