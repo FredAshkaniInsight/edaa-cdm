@@ -24,7 +24,7 @@
 MASTER_EXECUTION_ID = None  # auto-UUID if None
 MAX_CONCURRENCY = 15
 INCLUDE_SNAPSHOTS = True  # include snapshot tables in the extraction
-EXTRACTION_START_DATE = None  # string YYYY-MM-DD; defaults to current date - 4 days
+EXTRACTION_START_DATE = None  # string YYYY-MM-DD; defaults to current date - 2 days
 EXTRACTION_END_DATE = None    # string YYYY-MM-DD; defaults to current date
 BATCH_SIZE = 1 # number of days to process per work item
 TABLE_NAMES = None  # space-separated list of tables to extract; if None or empty, all tables from config will be processed
@@ -344,7 +344,7 @@ nest_asyncio.apply()
 
 # Parse global date params (strings) or apply defaults
 if EXTRACTION_START_DATE is None:
-    EXTRACTION_START_DATE = (datetime.now(timezone.utc) - timedelta(days=4)).date()
+    EXTRACTION_START_DATE = (datetime.now(timezone.utc) - timedelta(days=2)).date()
 else:
     EXTRACTION_START_DATE = datetime.strptime(EXTRACTION_START_DATE, "%Y-%m-%d").date()
 
