@@ -1914,6 +1914,10 @@ models:
         data_type: STRING
       - name: product_dept
         data_type: STRING
+      - name: item_created_date
+        data_type: TIMESTAMP
+      - name: item_created_by
+        data_type: STRING
       - name: eff_start_dt
         data_type: TIMESTAMP
       - name: eff_end_dt
@@ -2583,6 +2587,10 @@ models:
       - name: state
         data_type: STRING
       - name: product_dept
+        data_type: STRING
+      - name: item_created_date
+        data_type: TIMESTAMP
+      - name: item_created_by
         data_type: STRING
       - name: external_ranging_flag
         data_type: STRING

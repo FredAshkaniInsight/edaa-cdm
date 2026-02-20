@@ -369,6 +369,9 @@ d365_to_hana_transitions AS (
         ed.state_category_manager_name,
         ed.state,
         ed.product_dept,
+        -- New fields for Item Critical Model (SOLUTION GAP 339961)
+        ed.item_created_date,
+        ed.item_created_by,
         ed.eff_start_dt,
         CURRENT_TIMESTAMP() AS eff_end_dt,
         'N' AS active_flag,
@@ -726,6 +729,9 @@ records_to_insert AS (
         id.state_category_manager_name,
         id.state,
         id.product_dept,
+        -- New fields for Item Critical Model (SOLUTION GAP 339961)
+        id.item_created_date,
+        id.item_created_by,
         id.eff_start_dt,
         id.eff_end_dt,
         id.active_flag,
@@ -1077,6 +1083,9 @@ records_to_insert AS (
         id.state_category_manager_name,
         id.state,
         id.product_dept,
+        -- New fields for Item Critical Model (SOLUTION GAP 339961)
+        id.item_created_date,
+        id.item_created_by,
         id.eff_start_dt,
         id.eff_end_dt,
         id.active_flag,
@@ -1439,6 +1448,9 @@ records_to_update AS (
         id.state_category_manager_name,
         id.state,
         id.product_dept,
+        -- New fields for Item Critical Model (SOLUTION GAP 339961)
+        id.item_created_date,
+        id.item_created_by,
         id.eff_start_dt,
         id.eff_end_dt,
         id.active_flag,
@@ -1789,6 +1801,9 @@ records_to_update AS (
         id.state_category_manager_name,
         id.state,
         id.product_dept,
+        -- New fields for Item Critical Model (SOLUTION GAP 339961)
+        id.item_created_date,
+        id.item_created_by,
         id.eff_start_dt,
         id.eff_end_dt,
         id.active_flag,

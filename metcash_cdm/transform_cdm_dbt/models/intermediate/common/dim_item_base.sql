@@ -692,6 +692,9 @@ SELECT
         d.state_category_manager_name,
         d.state,
         d.product_dept,
+        -- New fields for Item Critical Model (SOLUTION GAP 339961)
+        d.item_created_date,
+        d.item_created_by,
         CAST('1900-01-01' AS TIMESTAMP) AS eff_start_dt,
         CAST('9999-12-31' AS TIMESTAMP) AS eff_end_dt,
         d.active_flag,
@@ -1043,6 +1046,9 @@ SELECT
         d.state_category_manager_name,
         d.state,
         d.product_dept,
+        -- New fields for Item Critical Model (SOLUTION GAP 339961)
+        d.item_created_date,
+        d.item_created_by,
         d.eff_start_dt,
         d.eff_end_dt,
         --COALESCE(d.active_flag, h.active_flag) AS active_flag,
@@ -1399,6 +1405,8 @@ hana_only AS
         NULL AS state_category_manager_name,
         NULL AS state,       
         NULL AS product_dept,
+        NULL AS item_created_date,
+        NULL AS item_created_by,
         CAST('1900-01-01' AS TIMESTAMP) AS eff_start_dt,
         CAST('9999-12-31' AS TIMESTAMP) AS eff_end_dt,
         h.active_flag,
