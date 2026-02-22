@@ -2301,9 +2301,9 @@ models:
     - name: allocation_deal_flag
       data_type: string
     - name: whs_buy_start_date
-      data_type: string
+      data_type: timestamp
     - name: whs_buy_end_date
-      data_type: string
+      data_type: timestamp
     - name: pad_claim_review_flag
       data_type: string
     - name: consumer_buy_start_week
@@ -2311,13 +2311,13 @@ models:
     - name: consumer_buy_end_week
       data_type: string
     - name: customer_buy_start_date
-      data_type: string
+      data_type: timestamp
     - name: customer_buy_end_date
-      data_type: string
+      data_type: timestamp
     - name: consumer_buy_start_date
-      data_type: string
+      data_type: timestamp
     - name: consumer_buy_end_date
-      data_type: string
+      data_type: timestamp
     - name: customer_allowance_per_case
       data_type: string
     - name: customer_dollar_or_percent

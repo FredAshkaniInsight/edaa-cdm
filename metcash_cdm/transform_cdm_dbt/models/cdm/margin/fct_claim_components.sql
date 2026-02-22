@@ -210,21 +210,19 @@ final AS (
     LEFT JOIN dimensionattributevaluecombination AS davc 
         ON cit2.ledgerdimension = davc.recid
     LEFT JOIN dim_location AS dl 
-        ON dl.branch_num = st2.inventlocationid
+        ON dl.branch_num = COALESCE(st2.inventlocationid, st3.inventlocationid)
     LEFT JOIN dim_customer AS dc 
-        ON dc.customer_cd = st2.custaccount 
+        ON dc.customer_cd = COALESCE(st2.custaccount, st3.custaccount) 
         AND dc.bus_pillar_cd = dl.bus_pillar_cd
     LEFT JOIN dim_item AS di 
-        ON di.product_cd = sl2.itemid 
-        AND di.brch_num = st2.inventlocationid 
+        ON di.product_cd = COALESCE(sl2.itemid, sl3.itemid) 
+        AND di.brch_num = COALESCE(st2.inventlocationid, st3.inventlocationid) 
         AND di.source_system_cd IN (1, 20)
     LEFT JOIN dim_vendor AS dv 
         ON dv.supplier_cd = di.buyfrom_vendor 
-        AND dv.assigned_wh = st2.inventlocationid
+        AND dv.assigned_wh = COALESCE(st2.inventlocationid, st3.inventlocationid)
     LEFT JOIN dim_store AS ds 
         ON ds.store_sk = dc.store_sk
-    LEFT JOIN dim_date AS dd 
-        ON dd.greg_date = cij.invoicedate
     WHERE st.dataareaid IN ('1000', '2000') AND mslpc.pricecoderef IS NOT NULL
 )
 
