@@ -130,6 +130,7 @@ final AS (
         coop.calendar_year AS calendar_year,
         coop.week_number AS week_number,
         coop.category_manager_name AS category_manager_name,
+        coop.category_manager_code AS category_manager_code,
 
         -- Platform Feilds --
         GREATEST(

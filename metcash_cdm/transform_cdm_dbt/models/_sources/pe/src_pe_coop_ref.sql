@@ -4,7 +4,7 @@
     )
 }}
 
-WITH PE_COST_CHANGE AS (
+WITH PE_COOP_REF AS (
     SELECT *
     FROM {{ source('lh_sc_raw_pe', 'pe_coop_ref') }}
 )
@@ -44,5 +44,6 @@ SELECT
     BILLING_DESCRIPTION AS billing_description,
     CALENDAR_YEAR AS calendar_year,
     WEEK_NUMBER AS week_number,
-    CATEGORY_MANAGER_NAME AS category_manager_name
-FROM PE_COST_CHANGE
+    CATEGORY_MANAGER_NAME AS category_manager_name,
+    CATEGORY_MANAGER_CODE AS category_manager_code
+FROM PE_COOP_REF
