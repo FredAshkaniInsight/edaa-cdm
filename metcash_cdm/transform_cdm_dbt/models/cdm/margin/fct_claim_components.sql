@@ -223,6 +223,8 @@ final AS (
         AND dv.assigned_wh = COALESCE(st2.inventlocationid, st3.inventlocationid)
     LEFT JOIN dim_store AS ds 
         ON ds.store_sk = dc.store_sk
+    LEFT JOIN dim_date AS dd
+        ON dd.greg_date = cij.invoicedate
     WHERE st.dataareaid IN ('1000', '2000') AND mslpc.pricecoderef IS NOT NULL
 )
 
