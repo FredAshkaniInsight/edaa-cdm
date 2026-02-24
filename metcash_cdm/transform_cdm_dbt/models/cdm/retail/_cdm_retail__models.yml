@@ -343,6 +343,13 @@ models:
         data_type: int
       - name: store_extract_id
         data_type: bigint
+      - name: p_year
+        data_type: int
+      - name: p_month
+        data_type: int   
+      - name: p_day
+        data_type: int   
+           
   - name: ref_site
     columns:
     - name: siteid

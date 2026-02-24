@@ -551,6 +551,7 @@ models:
     description: "Modelling table recreated in Fabric"
     data_tests:
       - dbt_utils.unique_combination_of_columns:
+          name: unique_logistics_gis_operational_compliance_base
           arguments:
             combination_of_columns:
               - date_sk

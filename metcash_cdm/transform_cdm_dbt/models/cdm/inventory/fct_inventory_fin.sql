@@ -1,10 +1,23 @@
-{{
-     config(
-     materialized = 'incremental',
-     incremental_strategy = 'merge',
-     unique_key = ['pk_hash_sk']
-     )
-}}
+
+{{ config(
+    materialized = 'incremental',
+    incremental_strategy = 'insert_overwrite', 
+    file_format = 'delta',
+    partition_by = ['p_year', 'p_month', 'p_day'],
+    use_replace_on_for_insert_overwrite=true,
+    
+    pre_hook = [
+      "SET spark.sql.sources.partitionOverwriteMode = dynamic",
+      "SET spark.sql.optimizer.dynamicPartitionPruning.enabled = true",
+      "SET spark.sql.adaptive.enabled = true",
+      "SET spark.sql.adaptive.skewJoin.enabled = true",
+       "SET spark.sql.parquet.filterPushdown = true",
+      "SET spark.sql.parquet.enableVectorizedReader = true",
+      "SET spark.sql.parquet.recordLevelFilter.enabled = true",
+    ]
+) }}
+
+WITH src AS (
 SELECT
     DATE_SK                           AS date_sk,
     BRANCH_SK                         AS branch_sk,
@@ -16,6 +29,7 @@ SELECT
     DUTY_UNIT_TAX_AMOUNT              AS duty_unit_tax_amount,
     P_YEAR                            AS p_year,
     P_MONTH                           AS p_month,
+    P_DATE                            AS p_day,
     DUTY_FREE_COST_AMT                AS duty_free_cost_amt,
     RETAINED_COST_AMT                 AS retained_cost_amt,
     ORDERING_UNIT_CD                  AS ordering_unit_cd,
@@ -107,5 +121,12 @@ SELECT
     SUB_VENDOR_CODE                   AS sub_vendor_code,
     STOCK_CONTROLLER_CODE             AS stock_controller_code
 FROM
-    {{ source('lh_cdm_stg', 'HANA_FCT_INVENTORY_FIN') }}
-WHERE UPDATED_DT > (SELECT COALESCE(MAX(updated_dt), '1900-01-01') FROM {{ this }})
+    {{ source('lh_cdm_stg', 'HANA_FCT_INVENTORY_FIN') }}  
+     WHERE UPDATED_DT > (SELECT COALESCE(MAX(updated_dt), '1900-01-01') FROM {{ this }})
+
+--DISTRIBUTE BY p_year, p_month
+SORT BY updated_dt
+
+)
+
+SELECT * FROM src;

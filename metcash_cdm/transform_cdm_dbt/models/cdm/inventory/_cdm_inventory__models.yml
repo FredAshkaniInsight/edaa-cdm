@@ -1,8 +1,9 @@
 version: 2
 
 models:
-  - name: fct_inventory_opn
-    columns:
+    - name: fct_inventory_opn
+      description: "Inventory opening balances"
+      columns:
       - name: date_sk
         data_type: BIGINT
       - name: branch_sk
@@ -157,8 +158,9 @@ models:
       - name: p_month
         data_type: INT
         
-  - name: fct_inventory_fin
-    columns:
+    - name: fct_inventory_fin
+      description: "Inventory financial data"
+      columns:
       - name: date_sk
         data_type: BIGINT
       - name: branch_sk
@@ -361,10 +363,13 @@ models:
       - name: p_year
         data_type: INT
       - name: p_month
-        data_type: INT 
-              
-  - name: fct_inventory_sum
-    columns:
+        data_type: INT
+      - name: p_day
+        data_type: INT
+  
+    - name: fct_inventory_sum
+      description: "Inventory summary data"
+      columns:
       - name: pk_hash_sk
         data_type: STRING
         description: Primary key hash generated from unique business keys
@@ -448,8 +453,9 @@ models:
         data_type: BOOLEAN
         description: Indicates if the record has been deleted
 
-  - name: fct_inventory_trans
-    columns:
+    - name: fct_inventory_trans
+      description: "Inventory transaction data"
+      columns:
       - name: pk_hash_sk
         data_type: STRING
         description: Primary key hash generated from unique business keys
@@ -528,9 +534,9 @@ models:
         description: Indicates if the record has been deleted
 
 
-  - name: fct_inventory_operational
-    description: "Operational inventory fact table sourced from DALLAS"
-    columns:
+    - name: fct_inventory_operational
+      description: "Operational inventory fact table sourced from DALLAS"
+      columns:
       - name: pk_hash_sk
         data_type: STRING
         description: Primary key hash generated from unique business keys
