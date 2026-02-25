@@ -128,10 +128,6 @@ models:
         data_type: INT
       - name: warehouse_state_number
         data_type: INT
-      - name: met_ndc_warehouse
-        data_type: INT
-      - name: met_csd_warehouse
-        data_type: INT
       - name: eff_start_dt
         data_type: TIMESTAMP
       - name: eff_end_dt
@@ -617,6 +613,10 @@ models:
         data_type: TIMESTAMP
         data_type: varchar(8000)
       - name: qld_cds_include_flg
+        data_type: varchar(1)
+      - name: item_attach_code
+        data_type: varchar(10)
+      - name: item_attach_type_code
         data_type: varchar(1)
       - name: eff_start_dt
         data_type: TIMESTAMP
@@ -1732,17 +1732,17 @@ models:
       - name: vend_group_name
         data_type: STRING
       - name: vend_state_national
-        data_type: BIGINT
+        data_type: VARCHAR(10)
       - name: vend_delete_status_change_dt
         data_type: TIMESTAMP
       - name: vend_distribution_method
         data_type: STRING
       - name: metpay_finance_tier
-        data_type: BIGINT
+        data_type: varchar(10)
       - name: compliance_pgm
         data_type: STRING
       - name: prom_claim_type
-        data_type: BIGINT
+        data_type: VARCHAR(10)
       - name: credit_paym_term_id
         data_type: STRING
       - name: vend_private_label
@@ -1827,6 +1827,8 @@ models:
         data_type: STRING
       - name: off_remittance
         data_type: STRING
+      - name: vendor_created_datetime
+        data_type: TIMESTAMP
       - name: eff_start_dt
         data_type: TIMESTAMP
       - name: eff_end_dt
@@ -2519,6 +2521,10 @@ models:
         data_type: STRING
       - name: product_dept
         data_type: STRING
+      - name: item_created_date
+        data_type: TIMESTAMP
+      - name: item_created_by
+        data_type: STRING
       - name: eff_start_dt
         data_type: TIMESTAMP
       - name: eff_end_dt
@@ -2606,7 +2612,7 @@ models:
       - name: updated_by
         data_type: STRING
       - name: source_system_cd
-        data_type: STRING
+        data_type: INT
 
   - name: ref_itemcritical_fields
     columns:
@@ -5561,6 +5567,8 @@ models:
       data_type: STRING
     - name: fee_amount
       data_type: DECIMAL(38,6)
+    - name: line_number
+      data_type: DECIMAL(38,16)
     - name: sink_modified_on
       data_type: TIMESTAMP
     - name: created_dt

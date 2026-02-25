@@ -26,7 +26,7 @@ SELECT
     UPDATED_DT           AS updated_dt,
     CREATED_BY           AS created_by,
     UPDATED_BY           AS updated_by,
-    SOURCE_SYSTEM_CD     AS source_system_cd,
+    TRY_CAST(SOURCE_SYSTEM_CD AS INT) AS source_system_cd,
     MACHINE_HOURS_FLG    AS machine_hours_flg,
     REPORTED_JOB_CD      AS reported_job_cd,
     REPORTED_JOB_DSC     AS reported_job_dsc

@@ -151,7 +151,7 @@ models:
       - name: updated_by
         data_type: VARCHAR(255)
       - name: source_system_cd
-        data_type: DECIMAL(10,0)
+        data_type: int
       - name: machine_hours_flg
         data_type: CHAR(1)
       - name: reported_job_cd
@@ -163,6 +163,9 @@ models:
     columns:
       - name: pk_hash_sk
         data_type: VARCHAR(40)
+        tests:
+          - not_null
+          - unique
       - name: fct_rec_hash_key
         data_type: VARCHAR(40)
       - name: reporting_date_sk
@@ -546,6 +549,20 @@ models:
 
   - name: logistics_gis_operational_compliance_base
     description: "Modelling table recreated in Fabric"
+<<<<<<< HEAD
+=======
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          name: unique_logistics_business_key
+          arguments:
+            combination_of_columns:
+              - date_sk
+              - branch_sk
+              - supplier_sk
+              - employee_sk
+              - po_num
+              - appointment_num
+>>>>>>> upstream/main
     columns:
       - name: date_sk
         data_type: INT

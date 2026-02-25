@@ -767,6 +767,9 @@ final AS (
         e.department AS product_dept,
         --pir.external_ranging_flag,
         CAST(NULL AS STRING) as external_ranging_flag,
+        -- New fields for Item Critical Model (SOLUTION GAP 339961)
+        it.createddatetime AS item_created_date,
+        it.createdby AS item_created_by,
         CAST(NULL AS TIMESTAMP) AS eff_start_dt,
         CAST(NULL AS TIMESTAMP) AS eff_end_dt,
         'Y' AS active_flag,

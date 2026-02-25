@@ -639,6 +639,7 @@ models:
         data_type: INT
       - name: record_type
         data_type: STRING
+
   - name: dim_vendor_d365
     columns:      
       - name: DATAAREA_ID
@@ -828,17 +829,17 @@ models:
       - name: VEND_GROUP_NAME
         dataType: STRING
       - name: VEND_STATE_NATIONAL
-        dataType: STRING
+        dataType: VARCHAR(10)
       - name: VEND_DELETE_STATUS_CHANGE_DT
         dataType: DATE
       - name: VEND_DISTRIBUTION_METHOD
         dataType: STRING
       - name: METPAY_FINANCE_TIER
-        dataType: STRING
+        dataType: varchar(10)
       - name: COMPLIANCE_PGM
         dataType: STRING
       - name: PROM_CLAIM_TYPE
-        dataType: STRING
+        dataType: VARCHAR(1)
       - name: CREDIT_PAYM_TERM_ID
         dataType: STRING
       - name: VEND_PRIVATE_LABEL
@@ -919,6 +920,8 @@ models:
         dataType: STRING
       - name: WAREHOUSE_EMAIL_ADDRESS
         dataType: STRING
+      - name: VENDOR_CREATED_DATETIME
+        dataType: TIMESTAMP
       - name: EFF_START_DT
         dataType: TIMESTAMP
       - name: EFF_END_DT
@@ -943,6 +946,7 @@ models:
         dataType: STRING
       - name: RN
         dataType: BIGINT
+
   - name: dim_vendor_base
     tests:
       - dbt_utils.unique_combination_of_columns:
@@ -1142,17 +1146,17 @@ models:
       - name: vend_group_name
         data_type: STRING
       - name: vend_state_national
-        data_type: BIGINT
+        data_type: VARCHAR(10)
       - name: vend_delete_status_change_dt
         data_type: TIMESTAMP
       - name: vend_distribution_method
         data_type: STRING
       - name: metpay_finance_tier
-        data_type: BIGINT
+        data_type: varchar(10)
       - name: compliance_pgm
         data_type: STRING
       - name: prom_claim_type
-        data_type: BIGINT
+        data_type: VARCHAR(1)
       - name: credit_paym_term_id
         data_type: STRING
       - name: vend_private_label
@@ -1233,6 +1237,8 @@ models:
         data_type: BIGINT
       - name: warehouse_email_address
         data_type: STRING
+      - name: vendor_created_datetime
+        data_type: TIMESTAMP
       - name: eff_start_dt
         data_type: TIMESTAMP
       - name: eff_end_dt
@@ -1908,6 +1914,10 @@ models:
         data_type: STRING
       - name: product_dept
         data_type: STRING
+      - name: item_created_date
+        data_type: TIMESTAMP
+      - name: item_created_by
+        data_type: STRING
       - name: eff_start_dt
         data_type: TIMESTAMP
       - name: eff_end_dt
@@ -2577,6 +2587,10 @@ models:
       - name: state
         data_type: STRING
       - name: product_dept
+        data_type: STRING
+      - name: item_created_date
+        data_type: TIMESTAMP
+      - name: item_created_by
         data_type: STRING
       - name: external_ranging_flag
         data_type: STRING

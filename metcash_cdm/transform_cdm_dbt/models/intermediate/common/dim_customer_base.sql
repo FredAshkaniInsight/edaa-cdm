@@ -392,6 +392,8 @@ SELECT
     d.invoice_email,
     d.last_order_date,
     d.qld_cds_include_flg,
+    d.item_attach_code,
+    d.item_attach_type_code,
     -- Platform Fields --
     CURRENT_TIMESTAMP() AS eff_start_dt,
     {{ var('effective_end_date_default') }} AS eff_end_dt,
@@ -637,6 +639,8 @@ WHERE h.CUSTOMER_CD IS NULL --1298
         d.invoice_email,
         d.last_order_date,
         d.qld_cds_include_flg,
+        d.item_attach_code,
+        d.item_attach_type_code,
         -- Platform Fields --
         h.eff_start_dt,
         h.eff_end_dt,
@@ -884,6 +888,8 @@ SELECT
         NULL AS invoice_email,
         NULL AS last_order_date,
         NULL AS qld_cds_include_flg,
+        NULL AS item_attach_code,
+        NULL AS item_attach_type_code,
         -- Platform Fields --
         h.eff_start_dt,
         h.eff_end_dt,
@@ -1127,6 +1133,8 @@ SELECT
         NULL AS invoice_email,
         NULL AS last_order_date,
         NULL AS qld_cds_include_flg,
+        NULL AS item_attach_code,
+        NULL AS item_attach_type_code,
         -- Platform Fields --
         h.eff_start_dt,
         h.eff_end_dt,
@@ -1156,5 +1164,5 @@ combined AS (
     SELECT * FROM d365_new
 )
 
-select *
+select distinct *
 from combined

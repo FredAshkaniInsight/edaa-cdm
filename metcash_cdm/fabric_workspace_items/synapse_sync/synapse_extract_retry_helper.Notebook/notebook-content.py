@@ -26,7 +26,7 @@
 MASTER_EXECUTION_ID = None     # Required: master_execution_id of the original run
 MAX_RETRIES = 3                # Maximum retry attempts per failed extraction
 MAX_CONCURRENCY = 5            # Concurrency for retry operations
-STATUS_FILTER = ["Failed", "Cancelled"]  # Statuses to consider for retry
+STATUS_FILTER = ["Failed", "Cancelled", "Timeout"]  # Statuses to consider for retry
 
 
 

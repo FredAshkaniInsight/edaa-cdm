@@ -1,0 +1,13 @@
+[
+    {
+      "name": "exports",
+      "path": "Files",
+      "target": {
+        "adlsGen2": {
+          "location": "$(/**/var_lib/synapse_adls_account)",
+          "subpath": "$(/**/var_lib/synapse_exports_full_path)",
+          "connectionId": "$(/**/var_lib/synapse_datasource_connection_id)"
+      }
+    }
+  }
+]

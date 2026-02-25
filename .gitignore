@@ -12,7 +12,6 @@ metcash_cdm/fabric_workspace_items/transform_cdm_dbt/
 .vscode/
 *.development.json
 !development.json
-**/lh_cdm_stg.Lakehouse/shortcuts.metadata.json
 platform_manifest_*.yml
 .user.yml
 local.json

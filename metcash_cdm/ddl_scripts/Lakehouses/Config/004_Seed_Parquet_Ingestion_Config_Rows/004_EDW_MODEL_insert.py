@@ -11,10 +11,10 @@ data = [
         "business_key": "loadid,item,source,loc,createdate",
         "target_schema_name": "",
         "target_table_name": "BY_FCT_OrderSkuSupplierToDC",
-        "target_partition_columns": "P_YEAR,P_MONTH",
+        "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 1,
+        "execution_group": 3,
         "active_yn": "Y"
     },
     {
@@ -27,10 +27,10 @@ data = [
         "business_key": "item,loc,startdate,processdate,updateddt",
         "target_schema_name": "",
         "target_table_name": "BY_FCT_SkuProjections_Daily",
-        "target_partition_columns": "P_YEAR,P_MONTH",
+        "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 1,
+        "execution_group": 3,
         "active_yn": "Y"
     },
     {
@@ -43,10 +43,10 @@ data = [
         "business_key": "item,loc,startdate,processdate,updateddt",
         "target_schema_name": "",
         "target_table_name": "BY_FCT_SkuProjections_Weekly",
-        "target_partition_columns": "P_YEAR,P_MONTH",
+        "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 1,
+        "execution_group": 3,
         "active_yn": "Y"
     },
     {
@@ -59,10 +59,10 @@ data = [
         "business_key": "item,loc,processdate,updateddt",
         "target_schema_name": "",
         "target_table_name": "BY_FCT_SkuSpecifications",
-        "target_partition_columns": "P_YEAR,P_MONTH",
+        "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
-        "target_load_type": "merge",
-        "execution_group": 1,
+        "target_load_type": "overwrite",
+        "execution_group": 3,
         "active_yn": "Y"
     },
     {
@@ -78,7 +78,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 1,
+        "execution_group": 4,
         "active_yn": "Y"
     },
     {
@@ -91,10 +91,10 @@ data = [
         "business_key": "dmdunit,dmdgroup,loc,fcstdate,startdate,createddt",
         "target_schema_name": "",
         "target_table_name": "BY_FCT_FcstSpecs",
-        "target_partition_columns": "P_YEAR,P_MONTH",
+        "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
-        "target_load_type": "merge",
-        "execution_group": 1,
+        "target_load_type": "overwrite",
+        "execution_group": 4,
         "active_yn": "Y"
     },
     {
@@ -107,10 +107,10 @@ data = [
         "business_key": "dmdunit,dmdgroup,loc,model,fcstdate,startdate",
         "target_schema_name": "",
         "target_table_name": "BY_FCT_FcstPerfStatic",
-        "target_partition_columns": "P_YEAR,P_MONTH",
+        "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 1,
+        "execution_group": 4,
         "active_yn": "Y"
     },
     {
@@ -123,10 +123,10 @@ data = [
         "business_key": "processdate,product,source,dest,createddt",
         "target_schema_name": "",
         "target_table_name": "BY_FCT_SourcingSpecifications",
-        "target_partition_columns": "P_YEAR,P_MONTH",
+        "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 1,
+        "execution_group": 4,
         "active_yn": "Y"
     },
     {
@@ -203,10 +203,10 @@ data = [
         "business_key": "LOYALTY_ID",
         "target_schema_name": "",
         "target_table_name": "SF_FCT_Loyalty",
-        "target_partition_columns": "P_YEAR,P_MONTH",
+        "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
         "target_load_type": "overwrite",
-        "execution_group": 1,
+        "execution_group": 2,
         "active_yn": "Y"
     },
     {
@@ -219,10 +219,10 @@ data = [
         "business_key": "ORDERITEM_ID,ORDERITEMSORT",
         "target_schema_name": "",
         "target_table_name": "SF_FCT_OrderItem",
-        "target_partition_columns": "P_YEAR,P_MONTH",
+        "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
         "target_load_type": "overwrite",
-        "execution_group": 1,
+        "execution_group": 2,
         "active_yn": "Y"
     },
     {

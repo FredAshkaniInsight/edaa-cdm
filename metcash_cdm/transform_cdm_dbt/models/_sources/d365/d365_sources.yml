@@ -173,12 +173,14 @@ sources:
       - name: custinvoicestandardlinetemplate
       - name: metindustrykeytable
       - name: metinternalcusttable
-      - name: PE_CUST_REF_GROUP
-      - name: PE_CUST_REF_CHANNEL
-      - name: PE_CUST_DETAIL 
       - name: met_routestop
       - name: met_warehousecarriercustomer
       - name: custtrans
       - name: markuptable
       - name: guppricetermtable
       - name: vendtrans
+      - name: ledgerjournaltable
+      - name: guppricingrulecondition
+      - name: guppricetermjournaltable
+      - name: guppricetermjournaltrans
+      - name: guprebateagreementtype

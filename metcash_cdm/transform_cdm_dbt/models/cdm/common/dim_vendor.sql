@@ -184,6 +184,7 @@ d365_to_hana_transitions AS (
         ed.remit_advise_method,
         ed.warehouse_email_address,
         ed.off_remittance, --Iteration 2
+        ed.vendor_created_datetime, -- bugfix 330470
         ed.eff_start_dt,
         CURRENT_TIMESTAMP() AS eff_end_dt,
         'N' AS active_flag,
@@ -357,6 +358,7 @@ records_to_insert AS (
         id.remit_advise_method,
         id.warehouse_email_address,
         id.off_remittance, --Iteration 2
+        id.vendor_created_datetime, -- bugfix 330470
         id.eff_start_dt,
         id.eff_end_dt,
         id.active_flag,
@@ -520,6 +522,7 @@ records_to_insert AS (
         id.remit_advise_method,
         id.warehouse_email_address,
         id.off_remittance, --Iteration 2
+        id.vendor_created_datetime, -- bugfix 330470
         id.eff_start_dt,
         id.eff_end_dt,
         id.active_flag,
@@ -693,6 +696,7 @@ records_to_update AS (
         remit_advise_method,
         warehouse_email_address,
         off_remittance, --Iteration 2
+        vendor_created_datetime, -- bugfix 330470
         eff_start_dt,
         eff_end_dt,
         active_flag,
@@ -852,6 +856,7 @@ records_to_update AS (
         id.remit_advise_method,
         id.warehouse_email_address,
         id.off_remittance, --Iteration 2
+        id.vendor_created_datetime, -- bugfix 330470
         id.eff_start_dt,
         id.eff_end_dt,
         id.active_flag,
@@ -1015,6 +1020,7 @@ records_to_update AS (
         id.remit_advise_method,
         id.warehouse_email_address,
         id.off_remittance, --Iteration 2
+        id.vendor_created_datetime, -- bugfix 330470
         id.eff_start_dt,
         id.eff_end_dt,
         id.active_flag,
@@ -1183,6 +1189,7 @@ records_to_update AS (
         ed.remit_advise_method,
         ed.warehouse_email_address,
         ed.off_remittance, --Iteration 2
+        ed.vendor_created_datetime, -- bugfix 330470
         ed.eff_start_dt,
         id.eff_end_dt,
         id.active_flag,

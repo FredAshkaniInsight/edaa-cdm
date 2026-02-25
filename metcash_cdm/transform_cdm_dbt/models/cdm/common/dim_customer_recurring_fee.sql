@@ -28,6 +28,7 @@ SELECT
        r.sub_acc_number_misc_billing,       -- (PDM - Sub-Account Number Misc Billiing)
        r.minor_sub_acc_number_misc_billing, -- (PDM - Minor Sub-Account Number Misc Billing)
        r.fee_amount,                        -- (PDM - Fee Amount)
+       r.line_number,
        -- Audit Fields
        r.sink_modified_on,
        r.created_dt,

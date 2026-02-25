@@ -38,7 +38,7 @@ SELECT
     transaction_tim,
     retail_location_cd,
     promotional_ind,
-    source_system_cd,
+    TRY_CAST(source_system_cd AS INT) AS source_system_cd,
     created_batch_no,
     updated_batch_no,
     created_by,

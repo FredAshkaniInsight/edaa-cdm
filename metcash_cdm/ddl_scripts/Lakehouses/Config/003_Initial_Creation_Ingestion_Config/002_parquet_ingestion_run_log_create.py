@@ -20,7 +20,7 @@ schema = StructType([
 target_lakehouse.create_table(
     table_name="parquet_load_run_log",
     schema=schema,
-    mode="overwrite",
+    mode="append",
     partition_by=["master_execution_id"],
     options={
         "parquet.vorder.default": "true",

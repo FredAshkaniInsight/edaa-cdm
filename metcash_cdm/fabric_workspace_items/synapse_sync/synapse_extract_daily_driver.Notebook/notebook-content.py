@@ -24,9 +24,10 @@
 MASTER_EXECUTION_ID = None  # auto-UUID if None
 MAX_CONCURRENCY = 15
 INCLUDE_SNAPSHOTS = True  # include snapshot tables in the extraction
-EXTRACTION_START_DATE = None  # string YYYY-MM-DD; defaults to current date - 4 days
+EXTRACTION_START_DATE = None  # string YYYY-MM-DD; defaults to current date - 2 days
 EXTRACTION_END_DATE = None    # string YYYY-MM-DD; defaults to current date
 BATCH_SIZE = 1 # number of days to process per work item
+TABLE_NAMES = None  # space-separated list of tables to extract; if None or empty, all tables from config will be processed
 
 
 
@@ -343,7 +344,7 @@ nest_asyncio.apply()
 
 # Parse global date params (strings) or apply defaults
 if EXTRACTION_START_DATE is None:
-    EXTRACTION_START_DATE = (datetime.now(timezone.utc) - timedelta(days=4)).date()
+    EXTRACTION_START_DATE = (datetime.now(timezone.utc) - timedelta(days=2)).date()
 else:
     EXTRACTION_START_DATE = datetime.strptime(EXTRACTION_START_DATE, "%Y-%m-%d").date()
 
@@ -462,6 +463,34 @@ if not work_items:
 else:
     logger.info(f"Prepared {len(work_items)} work items for processing")
     
+    if TABLE_NAMES and TABLE_NAMES.strip():
+        # Parse the space-separated table names into a set for efficient lookup
+        allowed_tables = set(TABLE_NAMES.strip().split())
+        
+        # Get original count for logging
+        original_count = len(work_items)
+        
+        # Filter work_items to only include those with source_table_name in allowed_tables
+        work_items = [
+            item for item in work_items 
+            if item.source_table_name in allowed_tables
+        ]
+        
+        # Log the filtering results
+        filtered_count = len(work_items)
+        print(f"Filtered work_items: {filtered_count} of {original_count} items match TABLE_NAMES")
+        
+        # Validate that all specified table names were found
+        found_tables = {item.source_table_name for item in work_items}
+        missing_tables = allowed_tables - found_tables
+        
+        if missing_tables:
+            print(f"Warning: The following tables in TABLE_NAMES were not found in work_items:")
+            for table in sorted(missing_tables):
+                print(f"   - {table}")
+    else:
+        print(f"TABLE_NAMES not specified - processing all {len(work_items)} work items")
+
     # Build extraction payloads and pre-log as 'Queued' to the run log
     work_item_dicts = [
         {
@@ -483,6 +512,8 @@ else:
         }
         for wi in work_items
     ]
+
+
     # Attach run-scoped metadata to each work item dict (single source of truth)
     for wi in work_item_dicts:
         wi["trigger_type"] = TRIGGER_TYPE

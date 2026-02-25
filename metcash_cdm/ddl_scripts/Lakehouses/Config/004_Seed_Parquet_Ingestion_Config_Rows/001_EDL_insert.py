@@ -14,7 +14,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 1,
+        "execution_group": 2,
         "active_yn": "Y"
     },
     {
@@ -46,7 +46,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 1,
+        "execution_group": 2,
         "active_yn": "Y"
     },
     {
@@ -55,14 +55,14 @@ data = [
         "cfg_target_lakehouse_workspace_id": "cdm_workspace_id",
         "cfg_target_lakehouse_id": "cdm_lakehouse_id",
         "source_file_name": "EDL_HANA_FCT_PURCHASE_ORDER_LINE_CURRENT",
-        "source_partition_column": "CREATED_DT",
-        "business_key": "PK_HASH_SK",
+        "source_partition_column": "",
+        "business_key": "",
         "target_schema_name": "",
         "target_table_name": "HANA_FCT_PURCHASE_ORDER_LINE_CURRENT",
-        "target_partition_columns": "P_YEAR,P_MONTH",
+        "target_partition_columns": "",
         "target_sort_columns": "",
-        "target_load_type": "merge",
-        "execution_group": 1,
+        "target_load_type": "overwrite",
+        "execution_group": 2,
         "active_yn": "Y"
     },
     {
@@ -75,10 +75,10 @@ data = [
         "business_key": "PK_HASH_SK",
         "target_schema_name": "",
         "target_table_name": "HANA_FCT_OPERATIONAL_EVENT",
-        "target_partition_columns": "P_YEAR,P_MONTH",
+        "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 1,
+        "execution_group": 2,
         "active_yn": "Y"
     },        
     {
@@ -94,7 +94,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 1,
+        "execution_group": 2,
         "active_yn": "Y"
     },        
     {
@@ -107,10 +107,10 @@ data = [
         "business_key": "PK_HASH_SK",
         "target_schema_name": "",
         "target_table_name": "HANA_FCT_INVENTORY_FIN",
-        "target_partition_columns": "P_YEAR,P_MONTH",
+        "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 1,
+        "execution_group": 2,
         "active_yn": "Y"
     },        
     {
@@ -125,8 +125,8 @@ data = [
         "target_table_name": "PE_REPORT_K48",
         "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
-        "target_load_type": "insert_overwrite",
-        "execution_group": 1,
+        "target_load_type": "overwrite",
+        "execution_group": 6,
         "active_yn": "Y"
     },        
     {
@@ -190,7 +190,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 1,
+        "execution_group": 2,
         "active_yn": "Y"
     },
     {
@@ -363,10 +363,10 @@ data = [
         "business_key": "PK_HASH_SK",
         "target_schema_name": "",
         "target_table_name": "HANA_FCT_SALES_LINE_FEES",
-        "target_partition_columns": "P_YEAR,P_MONTH",
+        "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 1,
+        "execution_group": 2,
         "active_yn": "Y"
     },
     {
@@ -875,10 +875,10 @@ data = [
         "business_key": "PK_HASH_SK",
         "target_schema_name": "",
         "target_table_name": "HANA_FCT_RETAIL_SALES_ALM",
-        "target_partition_columns": "P_YEAR,P_MONTH",
+        "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 1,
+        "execution_group": 2,
         "active_yn": "Y"
     },
     {
@@ -891,10 +891,10 @@ data = [
         "business_key": "PK_HASH_SK",
         "target_schema_name": "",
         "target_table_name": "HANA_FCT_RETAIL_SALES_ITEM",
-        "target_partition_columns": "P_YEAR,P_MONTH",
+        "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 1,
+        "execution_group": 5,
         "active_yn": "Y"
     },
     {
@@ -907,10 +907,10 @@ data = [
         "business_key": "PK_HASH_SK",
         "target_schema_name": "",
         "target_table_name": "HANA_FCT_SALES_INVOICE_LINE_ITEM",
-        "target_partition_columns": "P_YEAR,P_MONTH",
+        "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 1,
+        "execution_group": 2,
         "active_yn": "Y"
     },
     {
@@ -923,10 +923,10 @@ data = [
         "business_key": "PK_HASH_SK",
         "target_schema_name": "",
         "target_table_name": "HANA_FCT_INVENTORY_OPN",
-        "target_partition_columns": "P_YEAR,P_MONTH",
+        "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 1,
+        "execution_group": 2,
         "active_yn": "Y"
     },
     {
@@ -1134,7 +1134,7 @@ data = [
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 1,
+        "execution_group": 2,
         "active_yn": "Y"
     },
     {
@@ -1211,10 +1211,10 @@ data = [
         "business_key": "PK_HASH_SK",
         "target_schema_name": "",
         "target_table_name": "HANA_FCT_ALLOWANCE_TYPE",
-        "target_partition_columns": "P_YEAR,P_MONTH",
+        "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
         "target_load_type": "merge",
-        "execution_group": 1,
+        "execution_group": 2,
         "active_yn": "Y"
     },
     {
@@ -1230,7 +1230,7 @@ data = [
         "target_partition_columns": "",
         "target_sort_columns": "",
         "target_load_type": "overwrite",
-        "execution_group": 2,
+        "execution_group": 1,
         "active_yn": "Y"
     },
     {
@@ -1247,7 +1247,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "overwrite",
         "execution_group": 1,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1263,7 +1263,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "overwrite",
         "execution_group": 1,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1279,7 +1279,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "overwrite",
         "execution_group": 1,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1295,7 +1295,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "overwrite",
         "execution_group": 1,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1311,7 +1311,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "overwrite",
         "execution_group": 1,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1325,9 +1325,9 @@ data = [
         "target_table_name": "HANA_FCT_BRANCH_TEC_HOUR",
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
-        "target_load_type": "merge",
+        "target_load_type": "overwrite",
         "execution_group": 2,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1342,8 +1342,8 @@ data = [
         "target_partition_columns": "",
         "target_sort_columns": "",
         "target_load_type": "overwrite",
-        "execution_group": 2,
-        "active_yn": "Y"
+        "execution_group": 1,
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1359,7 +1359,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "merge",
         "execution_group": 2,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1375,7 +1375,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "merge",
         "execution_group": 2,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1387,11 +1387,11 @@ data = [
         "business_key": "PK_HASH_SK",
         "target_schema_name": "",
         "target_table_name": "HANA_FCT_PURCHASE_ORDER_LINE",
-        "target_partition_columns": "P_YEAR,P_MONTH",
+        "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
         "target_load_type": "merge",
         "execution_group": 2,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1407,7 +1407,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "merge",
         "execution_group": 2,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1419,11 +1419,11 @@ data = [
         "business_key": "",
         "target_schema_name": "",
         "target_table_name": "PE_REPORT_B65",
-        "target_partition_columns": "P_YEAR,P_MONTH",
+        "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
-        "target_load_type": "merge",
+        "target_load_type": "overwrite",
         "execution_group": 2,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1437,9 +1437,9 @@ data = [
         "target_table_name": "PE_REPORT_G34R3",
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
-        "target_load_type": "merge",
+        "target_load_type": "overwrite",
         "execution_group": 2,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1453,9 +1453,9 @@ data = [
         "target_table_name": "PE_REPORT_MT01R30",
         "target_partition_columns": "P_YEAR,P_MONTH",
         "target_sort_columns": "",
-        "target_load_type": "merge",
+        "target_load_type": "overwrite",
         "execution_group": 2,
-        "active_yn": "Y"
+        "active_yn": "N"
     },
     {
         "cfg_source_lakehouse_workspace_id": "edw_workspace_id",
@@ -1467,11 +1467,11 @@ data = [
         "business_key": "",
         "target_schema_name": "",
         "target_table_name": "PE_REPORT_P53",
-        "target_partition_columns": "P_YEAR,P_MONTH",
+        "target_partition_columns": "P_YEAR,P_MONTH,P_DATE",
         "target_sort_columns": "",
-        "target_load_type": "merge",
-        "execution_group": 2,
-        "active_yn": "Y"
+        "target_load_type": "overwrite",
+        "execution_group": 1,
+        "active_yn": "N"
     }
 ]
 

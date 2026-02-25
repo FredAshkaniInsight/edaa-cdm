@@ -68,7 +68,7 @@ models:
       - name: updated_dt
         data_type: timestamp
       - name: source_system_cd
-        data_type: STRING
+        data_type: int
       - name: is_deleted
         data_type: boolean
 
@@ -314,6 +314,30 @@ models:
         data_type: varchar(8000)
       - name: cigarette_sleeve_count_qty
         data_type: decimal(38,6)
+      - name: sales_rep_cost
+        data_type: DECIMAL(38,12)
+      - name: actual_cost
+        data_type: double
+      - name: market_cost
+        data_type: double
+      - name: class_code
+        data_type: STRING
+      - name: price_book_heading      
+        data_type: STRING
+      - name: trade_show_only
+        data_type: BIGINT
+      - name: consumer_units_per_tradeable_unit
+        data_type: DECIMAL(38,6)
+      - name: contract_bottling_flag
+        data_type: STRING
+      - name: cds_item_flag
+        data_type: STRING
+      - name: cds_material_type
+        data_type: STRING
+      - name: store_address
+        data_type: STRING
+      - name: store_suburb
+        data_type: STRING
       - name: sales_created_date_time
         data_type: timestamp
       - name: sales_modified_date_time
@@ -525,6 +549,30 @@ models:
         data_type: varchar(8000)
       - name: order_type
         data_type: varchar(8000)
+      - name: sales_rep_cost
+        data_type: DECIMAL(38,12)
+      - name: actual_cost
+        data_type: double
+      - name: market_cost
+        data_type: double
+      - name: class_code
+        data_type: STRING
+      - name: price_book_heading      
+        data_type: STRING
+      - name: trade_show_only
+        data_type: BIGINT
+      - name: consumer_units_per_tradeable_unit
+        data_type: DECIMAL(38,6)
+      - name: contract_bottling_flag
+        data_type: STRING
+      - name: cds_item_flag
+        data_type: STRING
+      - name: cds_material_type
+        data_type: STRING
+      - name: store_address
+        data_type: STRING
+      - name: store_suburb
+        data_type: STRING
       - name: sales_created_date_time
         data_type: timestamp
       - name: sales_modified_date_time
@@ -2110,7 +2158,7 @@ models:
     - name: base_price_inventory
       data_type: DECIMAL(18,4)
     - name: sales_item_pack
-      data_type: STRING
+      data_type: INT
     - name: market_cost
       data_type: DECIMAL(18,4)
     - name: actual_cost
@@ -2130,7 +2178,7 @@ models:
     - name: product_grade
       data_type: STRING
     - name: date_first_available_for_sale
-      data_type: STRING
+      data_type: INT
     - name: common_srp
       data_type: STRING
     - name: australian_made_and_grown
@@ -2265,8 +2313,6 @@ models:
         tests:
           - not_null
           - unique
-      - name: pk_hash_sk
-        data_type: STRING
       - name: date_sk
         data_type: BIGINT
       - name: branch_sk
@@ -2312,7 +2358,7 @@ models:
       - name: internal_sales_ind
         data_type: STRING
       - name: source_system_cd
-        data_type: STRING
+        data_type: INT
       - name: extract_day_num
         data_type: DECIMAL(10, 0)
       - name: created_by
@@ -2494,3 +2540,84 @@ models:
       data_type: float
     - name: unfunded_claim_xmt
       data_type: float
+  - name: fct_claim_components
+    columns:
+    - name: pk_hash_sk
+      data_type: string
+      tests:
+          - not_null
+          - unique
+    - name: location_sk
+      data_type: bigint
+    - name: customer_sk
+      data_type: bigint
+    - name: item_sk
+      data_type: bigint
+    - name: vendor_sk
+      data_type: bigint
+    - name: date_sk
+      data_type: bigint
+    - name: data_area_id
+      data_type: string
+    - name: return_number
+      data_type: string
+    - name: return_status
+      data_type: int
+    - name: return_sales_id
+      data_type: string
+    - name: original_sales_id
+      data_type: string
+    - name: return_invoice_id
+      data_type: string
+    - name: original_invoice_id
+      data_type: string
+    - name: return_invent_trans_id
+      data_type: string
+    - name: original_invent_trans_id
+      data_type: string
+    - name: item_id
+      data_type: string
+    - name: claim_qty
+      data_type: int
+    - name: claim_gl
+      data_type: string
+    - name: price_component
+      data_type: int
+    - name: component_gl
+      data_type: string
+    - name: component
+      data_type: string
+    - name: component_code
+      data_type: string
+    - name: component_detail_gl
+      data_type: string
+    - name: component_value
+      data_type: decimal(38, 6)
+    - name: fee_code
+      data_type: string
+    - name: price_code_ref
+      data_type: string
+    - name: discount_value
+      data_type: decimal(38, 6)
+    - name: discount_vendor_value
+      data_type: decimal(38, 6)
+    - name: discount_code
+      data_type: string
+    - name: discount_reference
+      data_type: string
+    - name: discount_component
+      data_type: string
+    - name: sink_modified_on
+      data_type: timestamp
+    - name: created_dt
+      data_type: timestamp
+    - name: updated_dt
+      data_type: timestamp
+    - name: created_by
+      data_type: string
+    - name: updated_by
+      data_type: string
+    - name: source_system_cd
+      data_type: int
+    - name: is_deleted
+      data_type: boolean

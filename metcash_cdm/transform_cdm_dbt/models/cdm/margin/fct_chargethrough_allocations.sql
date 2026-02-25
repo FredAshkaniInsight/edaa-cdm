@@ -52,7 +52,7 @@ category_split AS (
         CASE 
             WHEN (CATEGORY_MANAGER_CD IS NULL OR CATEGORY_MANAGER_CD = '' OR CATEGORY_MANAGER_CD = '-') 
             THEN 'Unknown' 
-            ELSE LTRIM(CATEGORY_MANAGER_CD, '0') 
+            ELSE CATEGORY_MANAGER_CD --LTRIM('0', CATEGORY_MANAGER_CD) 
         END AS mcatm,
         SUM(CATEGORY_SPLIT_PERCENTAGE) AS mrper
     FROM {{ source('lh_cdm_stg', 'MAN_REF_CATEGORY_SPLIT') }} 
@@ -83,8 +83,7 @@ category_split AS (
 
 ---------------- hana source facts ----------------
 direct_invoice_ln AS (
-    SELECT
-        PK_HASH_SK                                                      AS pk_hash_sk,
+    SELECT DISTINCT
         CUSTOMER_BRANCH_SK                                              AS customer_branch_sk,
         ORDER_BY_CUSTOMER_SK                                            AS order_by_customer_sk,
         SUPPLIER_SK                                                     AS supplier_sk,
@@ -138,7 +137,6 @@ direct_invoice_ln AS (
 ---------------- hana allocations (HANA_FCT_DIRECTS_ALLOCATION) ----------------
 hana_allocations_base AS (
     SELECT
-        FDIL.pk_hash_sk                                                 AS PK_HASH_SK, 
         FDIL.customer_branch_sk                                         AS CUSTOMER_BRANCH_SK,
         FDIL.order_by_customer_sk                                       AS ORDER_BY_CUSTOMER_SK,
         FDIL.supplier_sk                                                AS SUPPLIER_SK,
@@ -205,7 +203,6 @@ hana_allocations_base AS (
 ),
 hana_allocations AS (
     SELECT
-        PK_HASH_SK                                                          AS pk_hash_sk,
         DIR_INV_LN_DATE_SK                                                  AS date_sk,
         CUSTOMER_BRANCH_SK                                                  AS branch_sk,
         ORDER_BY_CUSTOMER_SK                                                AS customer_sk,
@@ -311,7 +308,6 @@ hana_allocations AS (
 
     FROM hana_allocations_base
     GROUP BY
-        PK_HASH_SK,
         DIR_INV_LN_DATE_SK,
         CUSTOMER_BRANCH_SK,
         ORDER_BY_CUSTOMER_SK,
@@ -582,8 +578,14 @@ d365_allocations AS (
 )
 
 SELECT 
-
-    pk_hash_sk,
+	{{ generate_hash_key([
+            'date_sk',
+            'branch_sk',
+            'customer_sk',
+            'supplier_sk',
+            'transaction_date',
+            'category_manager_cd'
+        ]) }} AS pk_hash_sk,
     COALESCE(date_sk, -1)           AS date_sk,  
     COALESCE(branch_sk, -1)         AS location_sk,   
     COALESCE(customer_sk, -1)       AS customer_sk,      

@@ -95,7 +95,7 @@ data = [
         "target_sort_columns": "",
         "target_load_type": "overwrite",
         "execution_group": 1,
-        "active_yn": "Y"
+        "active_yn": "N"
   }
 ]
 

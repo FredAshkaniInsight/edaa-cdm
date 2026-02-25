@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/variableLibrary/definition/valueSet/1.0.0/schema.json",
+  "name": "sit",
+  "variableOverrides": [
+    {
+      "name": "fabric_environment",
+      "value": "sit"
+    },
+    {
+      "name": "fabric_deployment_workspace_id",
+      "value": "a23b31c4-1e6e-4aac-becc-dce90fde5bed"
+    },
+    {
+      "name": "config_workspace_name",
+      "value": "EDAA_CDM_MAIN_SIT_001"
+    },
+    {
+      "name": "config_workspace_id",
+      "value": "a23b31c4-1e6e-4aac-becc-dce90fde5bed"
+    },
+    {
+      "name": "config_lakehouse_name",
+      "value": "config"
+    },
+    {
+      "name": "config_lakehouse_id",
+      "value": "2c144594-59d4-4c97-859e-51912f151810"
+    },
+    {
+      "name": "d365_fablink_workspace_id",
+      "value": "db283fbb-2eb4-4bb7-b3ac-e5e0a29a166a"
+    },
+    {
+      "name": "d365_fablink_lakehouse_id",
+      "value": "d61df497-916e-45c1-8afe-cd2ba0764852"
+    },
+    {
+      "name": "synapse_sync_fabric_pipeline_name",
+      "value": "extract_from_synapse"
+    },
+    {
+      "name": "synapse_datasource_name",
+      "value": "EDAA_FABRIC_CDM_EXPORTS_SIT"
+    },
+    {
+      "name": "synapse_datasource_location",
+      "value": "abfss://synapse-exports-cdm-sit@eimuatg2lake.dfs.core.windows.net"
+    },
+    {
+      "name": "synapse_adls_account",
+      "value": "https://eimuatg2lake.dfs.core.windows.net"
+    },
+    {
+      "name": "synapse_datasource_connection_id",
+      "value": "ba3d7e70-5e38-4060-86c2-a3e035f7e26e"
+    },
+    {
+      "name": "synapse_external_table_schema",
+      "value": "Fabric_exports_SIT"
+    },
+    {
+      "name": "synapse_connection_id",
+      "value": "c3af8bb9-2697-4bc4-8a84-53a2c55e793e"
+    },
+    {
+      "name": "synapse_exports_container",
+      "value": "synapse-exports-cdm-sit"
+    },
+    {
+      "name": "synapse_exports_full_path",
+      "value": "synapse-exports-cdm-sit/exports"
+    },
+    {
+      "name": "synapse_database_name",
+      "value": "EIM_EDW_PROD_COPY_CURRENT"
+    },
+    {
+      "name": "inbound_workspace_id",
+      "value": "7bb2a031-f838-4c76-a09a-b9c8d2ec7a0d"
+    },
+    {
+      "name": "peextract_lakehouse_id",
+      "value": "2f99abcd-c012-43ab-a016-026ad6daa519"
+    },
+    {
+      "name": "dallasextract_lakehouse_id",
+      "value": "6944cf35-f1a0-40f5-98e5-7949c3543067"
+    }
+  ]
+}
+
+
+

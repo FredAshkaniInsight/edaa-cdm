@@ -134,16 +134,6 @@ WHERE
     ) D
     WHERE rn=1
 ),
- pe_cust_detail AS (    
-    SELECT
-    ROW_NUMBER () OVER (PARTITION BY CUSTNO , INVENTSITE ORDER BY ORDGUIDE DESC) as rownum , *
-    FROM {{ source('lh_sc_d365', 'PE_CUST_DETAIL') }}
-),
- pe_cust_ref_group AS (    
-    SELECT
-    ROW_NUMBER () OVER (PARTITION BY ATTCODE ORDER BY Record_Start_Date DESC) as rownum , *
-    FROM {{ source('lh_sc_d365', 'PE_CUST_REF_GROUP') }}
-),
 cte_invoice_email AS
 (
 SELECT 
@@ -210,7 +200,7 @@ CAST(NULL AS STRING) GRO_SUPP_BRCH_NUM,
 CAST(NULL AS STRING) PER_SUPP_BRCH_NUM,
 CAST(NULL AS STRING) GM_SUPP_BRCH_NUM,
 mct.salesrepcode AS SALES_REPRESENTATIVE_CD,
-mct.salesrepname AS SALES_REPRESENTATIVE_NM,
+CAST(NULL AS STRING) AS SALES_REPRESENTATIVE_NM,   -- Sathish 07-feb-2026 salesrepname field is deleted in D365
 CAST(NULL AS STRING) LION_NATH_REP_IND,
 CAST(NULL AS STRING) DEBTOR_CD,
 CAST(NULL AS STRING) WS_PRICE_CD,
@@ -238,7 +228,7 @@ CAST(NULL AS STRING) HS_ORD_IND,
 CAST(NULL AS TIMESTAMP) HS_1ST_CONNECT_DT,
 CAST(NULL AS STRING) HS_WS_CD,
 CAST(NULL AS STRING) HS_SW_NM,
-COALESCE(mcl_l.licencenumber,NULL) AS LIQ_LIC_NUM,
+COALESCE(CAST(NULL AS STRING),NULL) AS LIQ_LIC_NUM,
 CAST(NULL AS STRING) DEBTOR_OWNER_NM,
 COALESCE(mcl_l.licencecategory,NULL) AS LIQ_LIC_TYPE_CD,
 CASE WHEN mcl_l.licencecategory = 0 THEN 'Blank' 
@@ -329,7 +319,7 @@ CASE WHEN leap.electronicaddressroles LIKE '%%Statement%%' THEN leap.locator ELS
 CASE WHEN leap.electronicaddressroles LIKE '%%Delivery%%' THEN leap.locator ELSE NULL END AS SHIP_TO_DETAILS_PHONE_NUMBER,
 CASE WHEN leaf.electronicaddressroles LIKE '%%Delivery%%' THEN leaf.locator ELSE NULL END AS SHIP_TO_DETAILS_FAX_NUMBER,
 CASE WHEN leae.electronicaddressroles LIKE '%%Delivery%%' THEN leae.locator ELSE NULL END AS CUSTOMER_SERVICE_EMAIL,
-mct.salesrepname AS SALES_REP_NAME,
+CAST(NULL AS STRING) AS SALES_REP_NAME, -- Sathish : 07-FEB-2026 , salesrepname field is deleted from D365, set it to NULL
 CASE WHEN ertv.name = 'Store number' THEN ertv.textvalue ELSE NULL END AS STORE_NUMBER,
 mct.excisenumber AS EXCISE_NUMBER,
 cmcgi.value AS BANK_G_TEE_AMOUNT,
@@ -342,7 +332,7 @@ CASE WHEN leae.electronicaddressroles LIKE '%%Business%%' THEN leae.locator ELSE
 COALESCE(mcl_t.licenceexpirydate,NULL) AS TOBACCO_LIC_EXPIRY,
 ct.accountstatement AS STATEMENT_ID,
 mct.tobaccopaymtermid AS TOBACCO_GRACE_DAYS,
-mcl_l.industryidentifier AS LMAA_NUMBER, 
+CAST(NULL AS STRING )  AS LMAA_NUMBER, 
 CASE WHEN ertv.name = 'Mail Brochure' THEN ertv.booleanvalue ELSE NULL END AS MAIL_BROCHURE_FLAG,
 COALESCE(mcl_t.licencenumber,NULL) AS TOBACCO_LIC_NO,
 CASE WHEN ertv.name = 'PSRP Type' THEN ertv.textvalue ELSE NULL END AS PSRP_TYPE,
@@ -393,17 +383,20 @@ ct.einvoice AS E_Invoice, --(PDM - Einvoice Flag)
 CASE WHEN cp.title = 'Store Owner' AND cp.inactive = 0 THEN dpt.name END AS Account_Owner_Name,  --(PDM - Account Owner Name)
 mcl_l.stateid AS Liquor_Licence_State, -- (PDM - Customer Liquor Licence State)
 --mict.accounttype AS Account_Type, -- (PDM - Account Type)        -- not required confirmed my modeller
-CASE WHEN pe_crg.GRPCODE LIKE 'FIN%%' THEN pe_crg.GRPCODE ELSE NULL END AS CUSTOMER_CHANNEL_CD, -- (PDM - ALM Customer Channel Code)
-CASE WHEN pe_crg.GRPCODE LIKE 'FIN%%' THEN pe_crg.GRPDESC ELSE NULL END AS CUSTOMER_CHANNEL_NM, -- (PDM - ALM Customer Channel Desc)
-pe_crc.SUPCHNCODE AS SUPER_CHANNEL_CD, -- (PDM - Super Channel ID)
-pe_crc.SUPCHNDESC AS SUPER_CHANNEL_NM, -- (PDM - Super Channel Desc)
-pe_cd.ORDGUIDE AS Order_Guide, -- (PDM - Order Guide Id)
-pe_cd.TRANSBRNCH AS Transfer_Branch, -- (PDM - Transfer Branch)
+pe_crg.group_channel_code  AS CUSTOMER_CHANNEL_CD, -- (PDM - ALM Customer Channel Code)
+pe_crg.group_channel_description AS CUSTOMER_CHANNEL_NM, -- (PDM - ALM Customer Channel Desc)
+pe_crc.super_channel_code AS SUPER_CHANNEL_CD, -- (PDM - Super Channel ID)
+pe_crc.super_channel_description AS SUPER_CHANNEL_NM, -- (PDM - Super Channel Desc)
+pe_cr.order_guide_number AS Order_Guide, -- (PDM - Order Guide Id)
+pe_cr.transfer_branch_code AS Transfer_Branch, -- (PDM - Transfer Branch)
 pe_cr.host_flag AS Host_Cust_Flag, -- (PDM - Host Customer Indicator)
 CASE WHEN lea.type = 6 AND lea.electronicaddressroles = 'Bill to' THEN lea.locator END AS BILL_TO_FAX_NUM, -- (PDM - Bill To Fax)
 CASE WHEN llrd_name = 'Invoice' THEN lea.locator END AS INVOICE_EMAIL, -- (PDM - Invoice Email)
 ctrans.transdate AS Last_Order_Date, -- (PDM - Date of last order)
 CASE WHEN ct.metcustopergroupid IN('I2032') THEN 'Y' ELSE CASE WHEN ct.accountnum IS NULL THEN 'N' ELSE 'Y' END END AS QLD_CDS_INCLUDE_FLG, -- (PDM - Qld CDS Include Indicator)
+--RS 093
+pe_crg.item_attach_code AS ITEM_ATTACH_CODE,
+pe_crg.item_attach_type_code AS ITEM_ATTACH_TYPE_CODE,
 -- Platform Fileds
 CAST(NULL AS TIMESTAMP) EFF_START_DT,
 CAST(NULL AS TIMESTAMP) EFF_END_DT,
@@ -519,16 +512,12 @@ FROM  {{ source('lh_sc_d365', 'custtable') }} ct--230590
    /* LEFT JOIN {{ source('lh_sc_d365', 'metinternalcusttable') }} AS mict    -- not required confirmed by modeller
         ON ct.accountnum = mict.accountnum             
         AND mik.dataareaid = mict.dataareaid */
-    LEFT JOIN pe_cust_ref_group AS pe_crg
-        ON ct.metcustopergroupid = pe_crg.ATTCODE
-        AND pe_crg.ATTTYPE = 'G'
-        AND pe_crg.rownum =1    -- deduplicating as multiple records exist for same ATTCODE and Record_Start_Date . Picking a random record
-    LEFT JOIN {{ source('lh_sc_d365', 'PE_CUST_REF_CHANNEL') }} AS pe_crc
-        ON mct.retailerchannelid = pe_crc.CHNCODE
-    LEFT JOIN pe_cust_detail AS pe_cd
-        ON ct.accountnum = pe_cd.CUSTNO 
-        AND ct.inventsiteid = pe_cd.INVENTSITE
-        AND pe_cd.rownum =1                      -- deduplicating as multiple records exist for same cust+site with different order guide 
+    LEFT JOIN {{ ref('src_pe_cust_reportinggroup') }} AS pe_crg
+        ON ct.metcustopergroupid = pe_crg.item_attach_code
+        AND pe_crg.item_attach_type_code = 'G'
+        AND pe_crg.group_channel_code LIKE 'FIN%%'
+    LEFT JOIN {{ ref('src_pe_cust_channel') }} AS pe_crc
+        ON mct.retailerchannelid = pe_crc.channel_code
     LEFT JOIN {{ ref('src_pe_cust_ref') }} AS pe_cr
         ON pe_cr.customer_id = ct.accountnum
        AND pe_cr.location_id = ct.InventLocation

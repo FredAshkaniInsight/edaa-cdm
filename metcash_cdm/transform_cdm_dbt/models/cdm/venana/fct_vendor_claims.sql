@@ -306,15 +306,15 @@ final AS (
         COALESCE(prom_item.allocation_deal, prom_subrange.allocation_deal) AS allocation_deal,
         COALESCE(prom_item.media_placement_code, prom_subrange.media_placement_code) AS media_placement_code,
         COALESCE(prom_item.allocation_deal_flag, prom_subrange.allocation_deal_flag) AS allocation_deal_flag,
-        COALESCE(prom_item.whs_buy_start_date, prom_subrange.whs_buy_start_date) AS whs_buy_start_date,
-        COALESCE(prom_item.whs_buy_end_date, prom_subrange.whs_buy_end_date) AS whs_buy_end_date,
+        COALESCE(TO_DATE(COALESCE(prom_item.whs_buy_start_date, prom_subrange.whs_buy_start_date), 'yyyymmdd'), DATE('1900-01-01')) AS whs_buy_start_date,
+        COALESCE(TO_DATE(COALESCE(prom_item.whs_buy_end_date, prom_subrange.whs_buy_end_date), 'yyyymmdd'), DATE('1900-01-01')) AS whs_buy_end_date,
         COALESCE(prom_item.pad_claim_review_flag, prom_subrange.pad_claim_review_flag) AS pad_claim_review_flag,
         COALESCE(prom_item.consumer_buy_start_week, prom_subrange.consumer_buy_start_week) AS consumer_buy_start_week,
         COALESCE(prom_item.consumer_buy_end_week, prom_subrange.consumer_buy_end_week) AS consumer_buy_end_week,
-        COALESCE(prom_item.customer_buy_start_date, prom_subrange.customer_buy_start_date) AS customer_buy_start_date,
-        COALESCE(prom_item.customer_buy_end_date, prom_subrange.customer_buy_end_date) AS customer_buy_end_date,
-        COALESCE(prom_item.consumer_buy_start_date, prom_subrange.consumer_buy_start_date) AS consumer_buy_start_date,
-        COALESCE(prom_item.consumer_buy_end_date, prom_subrange.consumer_buy_end_date) AS consumer_buy_end_date,
+        COALESCE(TO_DATE(COALESCE(prom_item.customer_buy_start_date, prom_subrange.customer_buy_start_date), 'yyyymmdd'), DATE('1900-01-01')) AS customer_buy_start_date,
+        COALESCE(TO_DATE(COALESCE(prom_item.customer_buy_end_date, prom_subrange.customer_buy_end_date), 'yyyymmdd'), DATE('1900-01-01')) AS customer_buy_end_date,
+        COALESCE(TO_DATE(COALESCE(prom_item.consumer_buy_start_date, prom_subrange.consumer_buy_start_date), 'yyyymmdd'), DATE('1900-01-01')) AS consumer_buy_start_date,
+        COALESCE(TO_DATE(COALESCE(prom_item.consumer_buy_end_date, prom_subrange.consumer_buy_end_date), 'yyyymmdd'), DATE('1900-01-01')) AS consumer_buy_end_date,
         COALESCE(prom_item.customer_allowance_per_case, prom_subrange.customer_allowance_per_case) AS customer_allowance_per_case,
         COALESCE(prom_item.customer_dollar_or_percent, prom_subrange.customer_dollar_or_percent) AS customer_dollar_or_percent,
         COALESCE(prom_item.promo_plan_header_message, prom_subrange.promo_plan_header_message) AS promo_plan_header_message,
@@ -394,18 +394,6 @@ final AS (
         ON da_s.recid = gdct.defaultdimension
     LEFT JOIN dimensionattributevalueset_department AS da_d
         ON da_d.recid = gdct.defaultdimension
-    -- Product
-    LEFT JOIN pe_prom_ref AS prom_item 
-        ON st.inventlocationid = prom_item.location_id
-        AND mspc.pricecoderef = prom_item.allowance_code
-        AND sl.itemid = prom_item.item_attach_code
-        AND prom_item.item_attach_type = 'I'
-    --Subrange
-    LEFT JOIN pe_prom_ref AS prom_subrange 
-        ON st.inventlocationid = prom_subrange.location_id
-        AND mspc.pricecoderef = prom_subrange.allowance_code
-        AND sl.itemid = prom_subrange.item_attach_code
-        AND prom_subrange.item_attach_type = 'S'
     -- Dim Joins
     LEFT JOIN dim_location AS dl 
         ON dl.branch_num = st.inventlocationid
@@ -423,6 +411,18 @@ final AS (
         ON d_claimdt.greg_date = CASE WHEN gdc.status = 1 THEN CAST(gdc.modifiedon AS DATE) ELSE '' END
     LEFT JOIN dim_date AS d_invdt 
         ON d_invdt.greg_date = vij.invoicedate
+    -- Product
+    LEFT JOIN pe_prom_ref AS prom_item 
+        ON st.inventlocationid = prom_item.location_id
+        AND mspc.pricecoderef = prom_item.allowance_code
+        AND sl.itemid = prom_item.item_attach_code
+        AND prom_item.item_attach_type = 'I'
+    --Subrange
+    LEFT JOIN pe_prom_ref AS prom_subrange 
+        ON st.inventlocationid = prom_subrange.location_id
+        AND mspc.pricecoderef = prom_subrange.allowance_code
+        AND di.sub_range_cd = prom_subrange.item_attach_code
+        AND prom_subrange.item_attach_type = 'S'
 )
 
 SELECT * FROM final

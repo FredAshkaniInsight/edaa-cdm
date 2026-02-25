@@ -38,7 +38,7 @@ SELECT
     updated_dt,
     updated_batch_no,
     updated_by,
-    source_system_cd,
+    TRY_CAST(source_system_cd AS INT) AS source_system_cd,
     fisc_yearperiod,
     price_match_sk,
     pm_programe_sk,
@@ -53,4 +53,6 @@ SELECT
     earn_points,
     store_extract_id
 FROM {{ source('lh_cdm_stg', 'HANA_FCT_RETAIL_SALES_ITEM')}}
+{% if is_incremental() %}
 WHERE updated_dt > (SELECT COALESCE(MAX(updated_dt), '1900-01-01') FROM {{ this }})
+{% endif %}

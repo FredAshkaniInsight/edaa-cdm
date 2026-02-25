@@ -19,6 +19,28 @@
 
 # MARKDOWN ********************
 
+# [comment]: # (Attach Default Lakehouse Markdown Cell)
+# # 📌 Attach Default Lakehouse
+# ❗**Note the code in the cell that follows is required to programatically attach the lakehouse and enable the running of spark.sql(). If this cell fails simply restart your session as this cell MUST be the first command executed on session start.**
+
+# CELL ********************
+
+# MAGIC %%configure
+# MAGIC {
+# MAGIC     "defaultLakehouse": {  
+# MAGIC         "name": "config",
+# MAGIC     }
+# MAGIC }
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "jupyter_python"
+# META }
+
+# MARKDOWN ********************
+
 # ## 『』Parameters
 
 # PARAMETERS CELL ********************
@@ -221,7 +243,7 @@ class parquet_load_utils:
         # Default the start_timestamp only if it is not provided
         if record.start_timestamp is None:
             record.start_timestamp = now_int64()
-      
+        
         df = spark.createDataFrame([record.to_tuple()], schema=parquet_load_utils.ExecutionLog.get_struct_type())
         df.write.format("delta").mode("append").partitionBy("master_execution_id").save(self.log_table_uri)
 
@@ -239,7 +261,8 @@ class parquet_load_utils:
                     "status": lit(record.status),
                     "error_message": lit(record.error_message),
                     "end_timestamp": lit(end_ts),
-                    "duration_sec": lit((end_ts - record.start_timestamp) / 1000).cast("int")
+                    "duration_sec": lit((end_ts - record.start_timestamp) / 1000).cast("int"),
+                    "record_count": lit(record.record_count)
                 }
 
                 delta_table.alias("log").update(
@@ -458,21 +481,23 @@ def get_latest_table_meta_data():
             cpl.target_sort_columns,
             cpl.target_load_type,
             cpl.execution_group,
-            lse.master_execution_id, 
-            CASE WHEN lse.extract_mode = 'incremental' AND lpl1.table_name IS NULL
-                THEN ""
+            CASE WHEN lse.extract_mode = 'incremental' AND (lpl1.table_name IS NULL OR cpl.target_load_type = 'overwrite')
+                THEN 'historic-data'
+                ELSE lse.master_execution_id END AS master_execution_id, 
+            CASE WHEN lse.extract_mode = 'incremental' AND (lpl1.table_name IS NULL OR cpl.target_load_type = 'overwrite')
+                THEN ''
                 ELSE lse.partition_clause END AS partition_clause,
-            CASE WHEN lse.extract_mode = 'incremental' AND lpl1.table_name IS NULL
+            CASE WHEN lse.extract_mode = 'incremental' AND (lpl1.table_name IS NULL OR cpl.target_load_type = 'overwrite')
                 THEN CONCAT('exports/incremental/',cpl.source_file_name,'/*/*/*')
                 ELSE lse.output_path END AS output_path,
-            CASE WHEN lse.extract_mode = 'incremental' AND lpl1.table_name IS NULL
+            CASE WHEN lse.extract_mode = 'incremental' AND (lpl1.table_name IS NULL OR cpl.target_load_type = 'overwrite')
                 then 1
                 ELSE lse.end_timestamp_int END as update_date
         FROM pl_config cpl
         INNER JOIN se_logs lse ON cpl.source_file_name = lse.extract_file_name
         LEFT JOIN pl_logs lpl1 ON lse.source_table_name = lpl1.table_name
         LEFT ANTI JOIN pl_logs lpl2 ON lse.master_execution_id = lpl2.master_execution_id
-                       AND lse.source_table_name = lpl2.table_name
+                        AND lse.source_table_name = lpl2.table_name
     """)
 
 
@@ -500,6 +525,16 @@ def get_latest_table_meta_data():
     logging.info(f"Pending records found: {loads.count()}")
     rows: List[Row] = loads.collect()
     table_meta_data: List[ParquetLoadConfig] = [ ParquetLoadConfig(**row.asDict()) for row in rows ]
+
+    loads.createOrReplaceTempView("loads")
+    
+    spark.sql("""
+        MERGE INTO config.synapse_extract_run_log AS t
+        USING (SELECT DISTINCT source_file_name FROM loads WHERE master_execution_id = 'historic-data') l
+        ON t.extract_file_name = l.source_file_name
+        WHEN MATCHED THEN UPDATE SET t.master_execution_id = 'historic-data'
+    """)
+    
     return table_meta_data
 
 # METADATA ********************
@@ -577,7 +612,7 @@ def delta_merge_upsert(
         - "overwrite": Full table overwrite
     - business_keys_str: Comma-separated string of business key columns
     - partition_cols_str: Comma-separated string of partition columns (for both initial write
-                          and, when merging, for partition pruning)
+                            and, when merging, for partition pruning)
     """
 
     # ------------------------
@@ -702,8 +737,6 @@ def delta_merge_upsert(
 # Set up basic logging
 logging.basicConfig(level=logging.INFO, format='[%(levelname)s] %(message)s')
 
-# Store logs for post-processing
-log_records = []
 
 def process_entry(entry, retries=1, delay=5):
 
@@ -785,8 +818,7 @@ def process_entry(entry, retries=1, delay=5):
             # Update log record for Completed
             log.status = "Completed"
             log.record_count = record_count
-            log_records.append((lu_target, log))
-            #plu_target.insert_log_record(log)
+            plu_target.insert_log_record(log)
             logging.info(f" Successfully wrote table: {entry.target_table_name}")
 
             # Stop the loop
@@ -799,7 +831,7 @@ def process_entry(entry, retries=1, delay=5):
                 logging.error(f"❌ All retries failed for {entry.target_table_name}")
                 log.status = "Failed"
                 log.error_message = str(e)
-                log_records.append((lu_target, log))
+                plu_target.insert_log_record(log)
                 #plu_target.update_log_record(log)
             else:
                 import time
@@ -844,13 +876,32 @@ for group_id in sorted(grouped_by_execution.keys()):
 
 
 
-# Final step: update logs sequentially
-for lu_target, log in log_records:
-    plu_target = parquet_load_utils(lu_target)
-    try:
-        plu_target.update_log_record(log)
-    except Exception as e:
-        logging.error(f"⚠️ Failed to update log for {log.table_name}: {e}")
+#### Final step - Cleanse Log Records ####
+
+# Create a DataFrame of the Completed keys
+completed_keys_df = spark.sql("""
+SELECT DISTINCT master_execution_id, execution_id, table_name
+FROM config.parquet_load_run_log
+WHERE status <> 'In Progress'
+""")
+
+# Reference the Delta table
+dt = DeltaTable.forName(spark, "config.parquet_load_run_log")
+
+# Merge and delete when target status is 'In Progress'
+(
+  dt.alias("t")
+    .merge(
+      source=completed_keys_df.alias("c"),
+      condition=(
+        "t.master_execution_id = c.master_execution_id AND "
+        "t.execution_id        = c.execution_id        AND "
+        "t.table_name          = c.table_name"
+      )
+    )
+    .whenMatchedDelete(condition="t.status = 'In Progress'")
+    .execute()
+)
 
 
 # METADATA ********************

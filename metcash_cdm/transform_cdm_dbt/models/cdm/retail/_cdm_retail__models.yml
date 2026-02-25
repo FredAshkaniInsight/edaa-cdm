@@ -58,7 +58,7 @@ models:
         tests:
           - not_null  
       - name: source_system_cd
-        data_type: varchar(8)
+        data_type: int
         tests:
           - not_null
       - name: extract_dtm
@@ -130,7 +130,7 @@ models:
       - name: product_family_nm
         data_type: varchar(50)
       - name: source_system_cd
-        data_type: varchar(8)
+        data_type: int
         tests:
           - not_null 
       - name: rec_hash_key
@@ -236,7 +236,7 @@ models:
       - name: promotional_ind
         data_type: varchar(1)
       - name: source_system_cd
-        data_type: varchar(8)
+        data_type: int
       - name: created_batch_no
         data_type: decimal(10, 0)
       - name: updated_batch_no
@@ -316,7 +316,7 @@ models:
       - name: updated_by
         data_type: varchar(100)
       - name: source_system_cd
-        data_type: varchar(8)
+        data_type: int
       - name: fisc_yearperiod
         data_type: int
       - name: price_match_sk
@@ -571,4 +571,4 @@ models:
     - name: updated_by
       data_type: string
     - name: source_system_cd
-      data_type: decimal(10,0)
+      data_type: int

@@ -250,12 +250,11 @@ vendor_d365 AS (
         --vendgroup
         vgrp.name AS vend_group_name,
         --metvend
-        mvt.vendstatenationalsuppliersetting AS vend_state_national,
         mvt.vendstatuschangedate AS vend_delete_status_change_dt,
         mvt.venddistributionmethod AS vend_distribution_method,
-        mvt.metpayfinancetier AS metpay_finance_tier,
+        --mvt.metpayfinancetier AS metpay_finance_tier,
+        gom.LocalizedLabel AS metpay_finance_tier,
         mvt.compliancepgm AS compliance_pgm,
-        mvt.promclaimtype AS prom_claim_type,
         mvt.creditpaymtermid AS credit_paym_term_id,
         mvt.vendprivatelabel AS vend_private_label,
         mvt.vendorgln AS vendor_gln,  --Iteration 2
@@ -325,6 +324,12 @@ vendor_d365 AS (
         remit_method.type AS remit_advise_method,
         wh_email.locator AS warehouse_email_address,
         mat.description AS off_remittance,  --Iteration 2
+
+        gom_vsn.LocalizedLabel AS vend_state_national,
+        gom_pct.LocalizedLabel AS prom_claim_type,
+
+        --330470 bugfix missing field
+        vt.createddatetime AS vendor_created_datetime,
 
         --PLATFORM FIELDS
         CURRENT_TIMESTAMP() AS eff_start_dt,
@@ -470,6 +475,18 @@ vendor_d365 AS (
     LEFT JOIN {{ source('lh_sc_d365', 'markupautotable') }} mat ON mat.accountrelation = vt.accountnum 
         AND mat.accountcode = 0
         AND mat.moduletype = 2
+    LEFT JOIN {{ source('lh_sc_d365', 'GlobalOptionsetMetadata') }} AS gom_vsn
+        ON gom_vsn.EntityName = 'metvendtable'
+        AND gom_vsn.OptionSetName = 'vendstatenationalsuppliersetting'
+        AND gom_vsn.Option = mvt.vendstatenationalsuppliersetting
+    LEFT JOIN {{ source('lh_sc_d365', 'GlobalOptionsetMetadata') }} AS gom_pct
+        ON gom_pct.EntityName = 'metvendtable'
+        AND gom_pct.OptionSetName = 'promclaimtype'
+        AND gom_pct.Option = mvt.promclaimtype
+    LEFT JOIN {{ source('lh_sc_d365', 'GlobalOptionsetMetadata') }} AS gom
+        ON gom.EntityName = 'metvendtable' 
+        AND gom.OptionSetName = 'metpayfinancetier' 
+        AND gom.Option = mvt.metpayfinancetier
     WHERE vt.dataareaid IN (1000, 2000)
         AND vt.vendgroup IN ('ZNIC', 'ZTV1', 'TVBF')
         AND vt.IsDelete IS NULL

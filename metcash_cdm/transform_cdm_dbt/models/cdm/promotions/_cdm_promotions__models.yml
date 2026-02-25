@@ -199,6 +199,6 @@ models:
       - name: updated_dt
         data_type: timestamp
       - name: source_system_cd
-        data_type: string
+        data_type: int
       - name: is_deleted
         data_type: boolean

@@ -611,8 +611,9 @@ final AS (
 		ON da_d.recid = trtrans.defaultdimension
 		AND da_d.name = 'Department'
     LEFT JOIN mettierratetrans AS mtratet
-        ON mtratet.rebateid = trt.rebateid
-        AND mtratet.tamrebatedealid = trdeal.deal
+	    -- Missing field in PBMSBIZ
+        -- ON mtratet.rebateid = trt.rebateid  
+        ON mtratet.tamrebatedealid = trdeal.deal
         AND mtratet.rebatetransactiontype = 1
     LEFT JOIN vendpackingslipjour AS vpsj  --ADDED ITR 2
         ON trdtrans.refcompanyid = vpsj.dataareaid 

@@ -223,6 +223,7 @@ AS (
         NULL AS remit_advise_method,
         NULL AS warehouse_email_address,
         NULL AS off_remittance, --Iteration 2
+        NULL AS vendor_created_datetime, --330470 bugfix missing field
         eff_start_dt,
         eff_end_dt,
         active_flag,
@@ -388,6 +389,7 @@ AS (
         d.remit_advise_method,
         d.warehouse_email_address,
         d.off_remittance, --Iteration 2
+        d.vendor_created_datetime, --330470 bugfix missing field
         d.eff_start_dt,
         d.eff_end_dt,
         d.active_flag,
@@ -557,6 +559,7 @@ AS (
         d1.remit_advise_method,
         d1.warehouse_email_address,
         d1.off_remittance, --Iteration 2
+        d1.vendor_created_datetime, --330470 bugfix missing field
         h1.eff_start_dt,
         h1.eff_end_dt,
         h1.active_flag,
@@ -577,8 +580,8 @@ AS (
         ) h1 ON d1.SUPPLIER_CD = h1.SUPPLIER_CD
         AND d1.BUS_PILLAR_CD = h1.BUS_PILLAR_CD
         AND d1.PILLAR_STATE_CD = h1.PILLAR_STATE_CD
-        AND d1.ASSIGNED_SITE = h1.ASSIGNED_SITE
-        AND d1.ASSIGNED_WH = h1.ASSIGNED_WH
+        AND COALESCE(d1.ASSIGNED_SITE, '-') = COALESCE(h1.ASSIGNED_SITE, '-')
+        AND COALESCE(d1.ASSIGNED_WH, '-') = COALESCE(h1.ASSIGNED_WH, '-')
         AND d1.rn = 1
 ),
 hana_historical
@@ -727,6 +730,7 @@ AS (
         h2.remit_advise_method,
         h2.warehouse_email_address,
         h2.off_remittance, --Iteration 2
+        h2.vendor_created_datetime, --330470 bugfix missing field
         h2.eff_start_dt,
         h2.eff_end_dt,
         h2.active_flag,
@@ -888,6 +892,7 @@ AS (
         h3.remit_advise_method,
         h3.warehouse_email_address,
         h3.off_remittance, --Iteration 2
+        h3.vendor_created_datetime, --330470 bugfix missing field
         h3.eff_start_dt,
         h3.eff_end_dt,
         h3.active_flag,
