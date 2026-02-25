@@ -240,7 +240,7 @@ from pyspark.sql.types import (
 
 # CELL ********************
 
-guid="db3b12a53b43"
+guid="2c106544314d"
 object_name = "001_synapse_extract_objects_create"
 
 def script_to_execute():
