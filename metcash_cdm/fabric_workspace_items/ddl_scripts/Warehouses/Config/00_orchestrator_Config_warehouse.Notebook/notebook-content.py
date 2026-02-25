@@ -4,15 +4,14 @@
 
 # META {
 # META   "kernel_info": {
-# META     "name": "jupyter",
-# META     "jupyter_kernel_name": "python3.11"
+# META     "name": "synapse_pyspark",
+# META     "display_name": "PySpark (Synapse)"
 # META   },
 # META   "language_info": {
-# META     "name": "python"
+# META     "name": "python",
+# META     "language_group": "synapse_pyspark"
 # META   }
 # META }
-
-
 
 # MARKDOWN ********************
 
@@ -22,8 +21,7 @@
 # PARAMETERS CELL ********************
 
 
-
-# Default parameters  
+# Default parameters
 # Add default parameters here
 
 
@@ -32,7 +30,7 @@
 
 # META {
 # META   "language": "python",
-# META   "language_group": "jupyter_python"
+# META   "language_group": "synapse_pyspark"
 # META }
 
 # MARKDOWN ********************
@@ -55,16 +53,15 @@ if "notebookutils" in sys.modules:
     sys.path.insert(0, mount_path)
 
     
-    # Python environment - no spark session needed
-    spark = None
+    # PySpark environment - spark session should be available
     
 else:
     print("NotebookUtils not available, assumed running in local mode.")
-    from ingen_fab.python_libs.python.notebook_utils_abstraction import (
+    from ingen_fab.python_libs.pyspark.notebook_utils_abstraction import (
         NotebookUtilsFactory,
     )
     notebookutils = NotebookUtilsFactory.create_instance()
-    
+        
     spark = None
     
     mount_path = None
@@ -151,8 +148,8 @@ if run_mode == "fabric":
 
 if run_mode == "local":
     from ingen_fab.python_libs.common.config_utils import *
-    from ingen_fab.python_libs.python.ddl_utils import ddl_utils
-    from ingen_fab.python_libs.python.notebook_utils_abstraction import NotebookUtilsFactory
+    from ingen_fab.python_libs.pyspark.ddl_utils import ddl_utils
+    from ingen_fab.python_libs.pyspark.notebook_utils_abstraction import NotebookUtilsFactory
     from ingen_fab.python_libs.python.sql_templates import SQLTemplates
     from ingen_fab.python_libs.python.warehouse_utils import warehouse_utils
     from ingen_fab.python_libs.python.pipeline_utils import PipelineUtils
@@ -160,8 +157,8 @@ if run_mode == "local":
 else:
     files_to_load = [
         "ingen_fab/python_libs/common/config_utils.py",
-        "ingen_fab/python_libs/python/ddl_utils.py",
-        "ingen_fab/python_libs/python/notebook_utils_abstraction.py",
+        "ingen_fab/python_libs/pyspark/ddl_utils.py",
+        "ingen_fab/python_libs/pyspark/notebook_utils_abstraction.py",
         "ingen_fab/python_libs/python/sql_templates.py",
         "ingen_fab/python_libs/python/warehouse_utils.py",
         "ingen_fab/python_libs/python/pipeline_utils.py"
@@ -226,8 +223,8 @@ def execute_notebook(notebook_name, index, total, timeout_seconds=3600):
         # Use notebook utils abstraction for cross-environment compatibility
         result = notebookutils.mssparkutils.notebook.run(
             notebook_name,
-            timeout=timeout_seconds,
-            params=params
+            timeout_seconds,
+            params
         )
         
         if (result == 'success'):
@@ -257,7 +254,7 @@ def execute_notebook(notebook_name, index, total, timeout_seconds=3600):
         print(f"Error: {str(e)}")
         return False
 
-print(f"Starting orchestration for  warehouse")
+print(f"Starting orchestration for Config warehouse")
 print(f"Start time: {start_time}")
 print(f"Total notebooks to execute: 1")
 print("="*60)
@@ -300,6 +297,6 @@ else:
 
 # META {
 # META   "language": "python",
-# META   "language_group": "jupyter_python"
+# META   "language_group": "synapse_pyspark"
 # META }
 

@@ -8,15 +8,15 @@
     },
     {
       "name": "fabric_deployment_workspace_id",
-      "value": "eecff319-c4b2-41e9-a37e-d5a494120b25"
+      "value": "59610d23-1a5b-47f7-a925-2beae4f7a7d8"
     },
     {
       "name": "config_workspace_name",
-      "value": "EDAA_CDM_DEV_021"
+      "value": "EDAA_CDM_MAIN_DEV_001"
     },
     {
       "name": "config_workspace_id",
-      "value": "eecff319-c4b2-41e9-a37e-d5a494120b25"
+      "value": "59610d23-1a5b-47f7-a925-2beae4f7a7d8"
     },
     {
       "name": "config_lakehouse_name",
@@ -24,7 +24,7 @@
     },
     {
       "name": "config_lakehouse_id",
-      "value": "4259c00e-5c9f-49ed-826b-630e77674237"
+      "value": "ed3ff211-47c2-4a8f-845a-fca3d5c615df"
     },
     {
       "name": "d365_fablink_workspace_id",
@@ -76,15 +76,15 @@
     },
     {
       "name": "inbound_workspace_id",
-      "value": "9b8e5a69-233d-4736-9cf7-a37b9b894a8b"
+      "value": "f0c2841a-17c4-45b7-84ff-41aae40d103d"
     },
     {
       "name": "peextract_lakehouse_id",
-      "value": "18879624-9e4b-4296-a2f9-2aa730204206"
+      "value": "ce576e59-a476-407a-bb01-99ad29d93677"
     },
     {
       "name": "dallasextract_lakehouse_id",
-      "value": "92ef8b6c-4fe1-447f-b6c5-ca96e91e98aa"
+      "value": "3c049c1f-4b0f-428d-8017-4ebd50334dfe"
     }
   ]
 }
