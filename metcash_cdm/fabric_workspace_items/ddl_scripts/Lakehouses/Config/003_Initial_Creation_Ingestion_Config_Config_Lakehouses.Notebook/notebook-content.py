@@ -240,7 +240,7 @@ from pyspark.sql.types import (
 
 # CELL ********************
 
-guid="97688e2374fb"
+guid="beb8dbfcd426"
 object_name = "001_parquet_ingestion_objects_create"
 
 def script_to_execute():
@@ -276,7 +276,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "001_parquet_ingestion_objects_create","97688e2374fb")
+du.run_once(script_to_execute, "001_parquet_ingestion_objects_create","beb8dbfcd426")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -296,7 +296,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="560f9e41cd7f"
+guid="609bf9aae299"
 object_name = "002_parquet_ingestion_run_log_create"
 
 def script_to_execute():
@@ -322,7 +322,7 @@ def script_to_execute():
     target_lakehouse.create_table(
         table_name="parquet_load_run_log",
         schema=schema,
-        mode="append",
+        mode="overwrite",
         partition_by=["master_execution_id"],
         options={
             "parquet.vorder.default": "true",
@@ -331,7 +331,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "002_parquet_ingestion_run_log_create","560f9e41cd7f")
+du.run_once(script_to_execute, "002_parquet_ingestion_run_log_create","609bf9aae299")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -387,4 +387,3 @@ notebookutils.mssparkutils.notebook.exit("success")
 # META   "language": "python",
 # META   "language_group": "synapse_pyspark"
 # META }
-

@@ -240,7 +240,7 @@ from pyspark.sql.types import (
 
 # CELL ********************
 
-guid="09324c4a0826"
+guid="03d5d72c901a"
 object_name = "001_EDL_insert"
 
 def script_to_execute():
@@ -868,9 +868,9 @@ def script_to_execute():
             "source_schema_name": "EDL",
             "source_table_name": "HANA_FCT_PURCHASE_ORDER_LINE_CURRENT",
             "export_base_dir": "exports",
-            "extract_mode": "snapshot",
-            "single_date_filter": None,
-            "date_range_filter": None,
+            "extract_mode": "incremental",
+            "single_date_filter": "WHERE CREATED_DT >= '@date' AND CREATED_DT < DATEADD(DAY, 1, '@date')",
+            "date_range_filter": "WHERE CREATED_DT >= '@start_date' AND CREATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
             "active_yn": "Y",
@@ -1428,7 +1428,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 2,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None
@@ -1443,7 +1443,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None
@@ -1458,7 +1458,7 @@ def script_to_execute():
             "date_range_filter": "WHERE CREATED_DT >= '@start_date' AND CREATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 2,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None
@@ -1473,11 +1473,11 @@ def script_to_execute():
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None
-        },
+        }
         {
             "synapse_connection_name": "EIMUATG2LAKE",
             "source_schema_name": "EDL",
@@ -1488,7 +1488,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 2,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None
@@ -1503,7 +1503,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None
@@ -1518,7 +1518,7 @@ def script_to_execute():
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None
@@ -1533,7 +1533,7 @@ def script_to_execute():
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None
@@ -1548,7 +1548,7 @@ def script_to_execute():
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None
@@ -1563,7 +1563,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None
@@ -1578,7 +1578,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None
@@ -1593,7 +1593,7 @@ def script_to_execute():
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None
@@ -1608,7 +1608,7 @@ def script_to_execute():
             "date_range_filter": "WHERE CREATED_DT >= '@start_date' AND CREATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None
@@ -1623,7 +1623,7 @@ def script_to_execute():
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None
@@ -1638,7 +1638,7 @@ def script_to_execute():
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "synapse_sync_fabric_pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None
@@ -1673,7 +1673,7 @@ def script_to_execute():
     
     
 
-du.run_once(script_to_execute, "001_EDL_insert","09324c4a0826")
+du.run_once(script_to_execute, "001_EDL_insert","03d5d72c901a")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -1693,7 +1693,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="bba10f019f51"
+guid="52fa6e584350"
 object_name = "002_EDL_MDATA_insert"
 
 def script_to_execute():
@@ -1819,7 +1819,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "002_EDL_MDATA_insert","bba10f019f51")
+du.run_once(script_to_execute, "002_EDL_MDATA_insert","52fa6e584350")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -1839,7 +1839,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="04525972ac8f"
+guid="877503fb4dfc"
 object_name = "003_EDW_insert"
 
 def script_to_execute():
@@ -1901,7 +1901,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None
@@ -1916,7 +1916,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None
@@ -1950,7 +1950,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "003_EDW_insert","04525972ac8f")
+du.run_once(script_to_execute, "003_EDW_insert","877503fb4dfc")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -1970,7 +1970,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="5d1b9ad0ba0d"
+guid="0ac1b0aa75f0"
 object_name = "004_EDW_MODEL_insert"
 
 def script_to_execute():
@@ -2247,7 +2247,7 @@ def script_to_execute():
     
     
 
-du.run_once(script_to_execute, "004_EDW_MODEL_insert","5d1b9ad0ba0d")
+du.run_once(script_to_execute, "004_EDW_MODEL_insert","0ac1b0aa75f0")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -2267,7 +2267,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="30959b75d264"
+guid="0bf2a5a4c4e7"
 object_name = "005_FOOD_DW_insert"
 
 def script_to_execute():
@@ -2359,7 +2359,7 @@ def script_to_execute():
             "date_range_filter": None,
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None
@@ -2393,7 +2393,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "005_FOOD_DW_insert","30959b75d264")
+du.run_once(script_to_execute, "005_FOOD_DW_insert","0bf2a5a4c4e7")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -2413,7 +2413,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="d6002bf38327"
+guid="42725e7f629d"
 object_name = "006_ALM_DW_insert"
 
 def script_to_execute():
@@ -2464,7 +2464,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "006_ALM_DW_insert","d6002bf38327")
+du.run_once(script_to_execute, "006_ALM_DW_insert","42725e7f629d")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -2484,7 +2484,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="6dd893f5343f"
+guid="7be9cbca0b2f"
 object_name = "007_REF_insert"
 
 def script_to_execute():
@@ -2655,7 +2655,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "007_REF_insert","6dd893f5343f")
+du.run_once(script_to_execute, "007_REF_insert","7be9cbca0b2f")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -2675,7 +2675,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="73a49478b5af"
+guid="43d9d7c8010c"
 object_name = "008_METADATA_insert"
 
 def script_to_execute():
@@ -2726,7 +2726,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "008_METADATA_insert","73a49478b5af")
+du.run_once(script_to_execute, "008_METADATA_insert","43d9d7c8010c")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -2746,7 +2746,7 @@ def script_to_execute():
 
 # CELL ********************
 
-guid="b8f72557bb09"
+guid="efee4eb4c2e2"
 object_name = "009_LOGISTICS_insert"
 
 def script_to_execute():
@@ -2763,7 +2763,7 @@ def script_to_execute():
             "date_range_filter": "WHERE UPDATED_DT >= '@start_date' AND UPDATED_DT < DATEADD(DAY, 1, '@end_date')",
             "custom_select_sql": None,
             "execution_group": 1,
-            "active_yn": "N",
+            "active_yn": "Y",
             "pipeline_id": None,
             "synapse_datasource_name": None,
             "synapse_datasource_location": None
@@ -2799,7 +2799,7 @@ def script_to_execute():
     )
     
 
-du.run_once(script_to_execute, "009_LOGISTICS_insert","b8f72557bb09")
+du.run_once(script_to_execute, "009_LOGISTICS_insert","efee4eb4c2e2")
 
 def script_to_execute():
     print("Script block is empty. No action taken.")
@@ -2855,4 +2855,3 @@ notebookutils.mssparkutils.notebook.exit("success")
 # META   "language": "python",
 # META   "language_group": "synapse_pyspark"
 # META }
-
